@@ -1,0 +1,73 @@
+# VHE-SO-Game — Build Plan
+
+**Status:** Plan v1 (2026-12-27)
+**Reference:** `specs.md` v0.1 (approved 2026-12-27) — amended below where it conflicts with later decisions
+
+> This file is the single source of truth. After every chunk: mark it done, add a
+> Progress Log line, and refresh `CURRENT_STATE.md`. A fresh session should need
+> only `CURRENT_STATE.md` + the files listed in the next chunk's contract.
+
+---
+
+## 1. What we're building
+
+One static web app where kids prepare for Georgia Science Olympiad study events: a
+subject picker (deep-linkable), the quiz engine migrated from SOQuestionApp (sessions
+of 5/10/20/30, progress bar, streaks, results), a "Progress and Study" tab whose
+mastery-colored categories open template study pages, and gamification ported from
+24Game — nickname profiles (no accounts, no network, localStorage only), points,
+per-subject sticker shelves, and daily/mastery/weekly challenges. v1 = the two
+migrated subjects (Backyard Biologist, 237 questions; Starry, Starry Night, 214).
+An expansion phase adds the six remaining study events; a final phase adds bespoke
+interactive pages per subject with weakness-driven emphasis.
+
+## 2. Locked decisions
+
+Carried from `specs.md` §4 — the full table lives there; these are the ones every
+chunk must honor:
+
+| Decision | Choice |
+|---|---|
+| Architecture | One app shell + `data/manifest.json` + per-subject data files |
+| Repo & hosting | Private repo; public GitHub Pages site (`*.github.io`); kid data never touches it |
+| v1 scope | Phases A–C, 2 migrated subjects; 6 more subjects = expansion phase after |
+| Landing | Subject picker + `?subject=<id>` deep links; unknown id → picker |
+| Tabs | Two: Quiz \| Progress and Study; sticker shelf on the profile chip |
+| Identity | 24Game layer ported wholesale minus classroom/competition; Guest = memory-only; 30-min idle reset |
+| School tablets | Honest practice: live in-session points, nothing persists for Guests |
+| Rewards | Points (accuracy) + per-subject sticker ladders (~12–15), consistency-weighted; emoji art only |
+| Challenges | Daily + mastery committed; weekly auto-rotate + curated file override; timed sim = stretch |
+| Study pages | Template for every category in v1; bespoke = one interactive page per subject, categories as hotspots, weak categories emphasized, built last (Phase E) |
+| Themes | Per-subject palettes + themed CSS/SVG backgrounds from the manifest; dark-mode variants; reduced-motion safe |
+| Content pipeline | Official PDF → researched questions, correct answer first, source URL, review flag |
+| Progress data | Starts empty on the new origin; Export/Import = manual carry-over |
+| `personal/` copies | Untouched, out of scope |
+| Performance budgets | specs.md §5.7 — measured before/after build, recorded there first |
+
+## 3. Chunks
+
+Every chunk declares its verification gate before any code is written. Chunking is a
+proposal pending Robb's approval (2026-12-27).
+
+| Chunk | Name | Depends on | Verification gate | Status |
+|---|---|---|---|---|
+| 01 | Data migration + manifest (A) | — | `python3 tools/check.py` exits clean: 237 + 214 questions, schema fields complete, categories 7/8, ids unique per subject, manifest consistent with data; copies byte-identical to source | planned |
+| 02 | App shell: picker, deep links, themes + backgrounds (A) | 01 | Served at :8000, both subjects play end-to-end at phone + tablet sizes; `?subject=` works; unknown id → picker; `node --check app.js` clean; zero console errors | planned |
+| 03 | Identity port (A) | 02 | Two nickname profiles coexist on one device; Guest state wiped on reload; 30-min idle reset fires; header chip renders on all screens | planned |
+| 04 | Rewards core: points + sticker shelves (B) | 03 | Points accrue and persist per profile; per-subject shelves award milestones; Guest awards stay session-only | planned |
+| 05 | Challenges: daily, mastery, weekly (B) | 04 | Daily set identical for all profiles the same date; mastery awards at ≥90%; curated weekly file overrides auto set when present; timed sim is stretch (droppable without plan change) | planned |
+| 06 | Progress and Study tab (C) | 02 | Existing stats unchanged; every category mastery-colored and clickable; colors reflect real history | planned |
+| 07 | Template study pages (C) | 06 | Every category in both subjects has a study page (facts, flip cards, mini quiz); "Practice this category" launches a filtered session; zero console errors → **v1 complete** | planned |
+| 08 | Weather or Not (D) | 07 | check.py extended: new subject passes schema + counts; study content + sticker ladder live; review flags set | planned |
+| 09 | Disease Detectives (D) | 08 | Same gate as 08 | planned |
+| 10 | Data Crunchers (D) | 09 | Same gate as 08 | planned |
+| 11 | Deep Blue Sea (D) | 10 | Same gate as 08 | planned |
+| 12 | No Bones About It (D) | 11 | Same gate as 08 | planned |
+| 13 | Rock Hound (D) | 12 | Same gate as 08 → **all 8 subjects live** | planned |
+| 14+ | Bespoke subject pages (E, v2) | 13 | One chunk per subject; order set at Phase E kickoff; gate per page | planned |
+
+## 4. Progress log
+
+| Date | Chunk | Verdict | Note |
+|---|---|---|---|
+| 2026-12-27 | — | spec approved | `specs.md` v0.1 approved as-is at the review gate; scaffold committed |
