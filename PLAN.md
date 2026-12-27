@@ -29,7 +29,7 @@ chunk must honor:
 | Decision | Choice |
 |---|---|
 | Architecture | One app shell + `data/manifest.json` + per-subject data files |
-| Repo & hosting | Private repo; public GitHub Pages site (`*.github.io`); kid data never touches it |
+| Repo & hosting | ~~Private repo~~ **amended 2026-12-27: public repo** (GitHub plan can't serve Pages from private repos; SOQuiz/StarryNightQuiz/24Game are public too — Robb approved); public GitHub Pages site (`*.github.io`); kid data never touches it |
 | v1 scope | Phases A–C, 2 migrated subjects; 6 more subjects = expansion phase after |
 | Landing | Subject picker + `?subject=<id>` deep links; unknown id → picker |
 | Tabs | Two: Quiz \| Progress and Study; sticker shelf on the profile chip |
@@ -73,3 +73,4 @@ approved by Robb 2026-12-27.
 | 2026-12-27 | — | spec approved | `specs.md` v0.1 approved as-is at the review gate; scaffold committed |
 | 2026-12-27 | 01 | done | Both question sets copied verbatim (sha256 match sources); `data/manifest.json` + `tools/check.py` authored; gate passed: 237 + 214 questions, 7/8 categories, schema + id checks clean, exit 0. Checker negative-tested (injected faults → exit 1). No scope expansion. Uncommitted pending Robb. |
 | 2026-12-27 | 02 | done | `index.html` + `style.css` + `app.js` written; manifest gained `questions` counts only. Engine ported from SOQuestionApp, re-keyed to `vhso_<sid>.*.v1`; picker + deep links + per-subject themes/backgrounds from manifest. Gates passed: `node --check` clean, `check.py` exit 0, both subjects played end-to-end in-browser (sessions, resume, filters, weak mode, export/import/reset), zero console errors, only `manifest.json` fetched pre-selection. Port notes: export re-keyed to `so-prep` app id + `so-prep-<sid>-progress.json` filename; inline `data:,` favicon link added to kill a 404 console error. Width/dark/reduced-motion verified structurally (600px, zero overflow; CSSOM rule checks) — device spot-check pending Robb. |
+| 2026-12-27 | 02 | published | GitHub remote created and pushed (`robbbrady/vhe-so-game`); repo made **public** + Pages enabled after the private-repo plan limit surfaced (Robb approved; spec §4 row amended above). Live at `https://robbbrady.github.io/vhe-so-game/` — index, manifest, and deep link all 200. |

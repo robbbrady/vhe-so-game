@@ -4,9 +4,8 @@
 subject picker, `?subject=<id>` deep links, runtime themes + themed SVG backgrounds,
 and the quiz engine + Progress view ported from SOQuestionApp. Both subjects are
 playable end-to-end at `http://localhost:8000`.
-**Next:** GitHub remote decision is due (deferred "until end of chunk 02" — see
-bottom). After that, chunk 03 (identity port) kickoff: paste `docs/chunks/03.md`
-contract creation + kickoff once Robb green-lights. Nothing is started until then.
+**Next:** chunk 03 (identity port) — draft `docs/chunks/03.md` contract + kickoff
+for Robb's approval. Nothing is started until then.
 **Date:** 2026-12-27
 
 ## What exists
@@ -82,6 +81,11 @@ accent `#f2b632`). Robb should spot-check those three on a real phone/tablet.
 - Reference material (`VHE-SO/` docs, cue-card photos, `Context/` files) stays out
   of the repo; the content pipeline reads it only at build time.
 - Commit style: short imperative subject lines.
-- GitHub remote deferred: no `gh repo create`/push/Pages until the end of chunk
-  02 (Robb, 2026-12-27). **Now due** — ask Robb before creating the private repo
-  + public Pages site per specs.md §4.
+- GitHub remote (due at end of chunk 02): **done 2026-12-27.** Repo
+  `robbbrady/vhe-so-game` created + pushed. Spec §4's "private repo + public
+  Pages" turned out to be impossible on this GitHub plan (no Pages from private
+  repos), so Robb approved making the repo **public** — same pattern as
+  SOQuiz/StarryNightQuiz/24Game; nothing kid-related is ever in the repo.
+  PLAN.md's locked-decisions row is amended. Pages live at
+  `https://robbbrady.github.io/vhe-so-game/` (index, manifest, `?subject=` deep
+  link verified 200).
