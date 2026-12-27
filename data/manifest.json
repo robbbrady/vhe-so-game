@@ -1,0 +1,89 @@
+{
+  "app": {
+    "title": "SO Prep"
+  },
+  "subjects": [
+    {
+      "id": "backyard-biologist",
+      "title": "Backyard Biologist",
+      "subtitle": "Georgia Science Olympiad 2026",
+      "data": "data/backyard-biologist.json",
+      "reviewStatus": "partial",
+      "studyGuide": "template",
+      "theme": {
+        "light": {
+          "--bg": "#f6f8f4",
+          "--card": "#ffffff",
+          "--text": "#1d2a1f",
+          "--muted": "#5d6b5f",
+          "--line": "#d9e0d5",
+          "--accent": "#2f6b3a",
+          "--accent-text": "#ffffff",
+          "--good": "#1f7a3a",
+          "--good-bg": "#e0f3e5",
+          "--bad": "#b3261e",
+          "--bad-bg": "#fbe4e2",
+          "--warn": "#b26a00",
+          "--bar": "#e5eae1"
+        },
+        "dark": {
+          "--bg": "#121712",
+          "--card": "#1b231c",
+          "--text": "#e8efe8",
+          "--muted": "#a3b0a4",
+          "--line": "#2f3b30",
+          "--accent": "#5fb36f",
+          "--accent-text": "#0d150e",
+          "--good": "#6fd08a",
+          "--good-bg": "#17331f",
+          "--bad": "#ff8f87",
+          "--bad-bg": "#3a1c1a",
+          "--warn": "#e5a94a",
+          "--bar": "#2a352b"
+        }
+      },
+      "background": "meadow"
+    },
+    {
+      "id": "starry-starry-night",
+      "title": "Starry, Starry Night",
+      "subtitle": "Georgia Science Olympiad 2026",
+      "data": "data/starry-starry-night.json",
+      "reviewStatus": "unreviewed",
+      "studyGuide": "template",
+      "theme": {
+        "light": {
+          "--bg": "#f4f6fc",
+          "--card": "#ffffff",
+          "--text": "#1a2040",
+          "--muted": "#5a6485",
+          "--line": "#d5daec",
+          "--accent": "#2f45b8",
+          "--accent-text": "#ffffff",
+          "--good": "#1f7a3a",
+          "--good-bg": "#e0f3e5",
+          "--bad": "#b3261e",
+          "--bad-bg": "#fbe4e2",
+          "--warn": "#b26a00",
+          "--bar": "#e1e6f3"
+        },
+        "dark": {
+          "--bg": "#0b1030",
+          "--card": "#151c42",
+          "--text": "#e8ecfa",
+          "--muted": "#a3acd0",
+          "--line": "#2a3566",
+          "--accent": "#f2b632",
+          "--accent-text": "#0b1030",
+          "--good": "#6fd08a",
+          "--good-bg": "#17331f",
+          "--bad": "#ff8f87",
+          "--bad-bg": "#3a1c1a",
+          "--warn": "#e5a94a",
+          "--bar": "#263058"
+        }
+      },
+      "background": "night-sky"
+    }
+  ]
+}
