@@ -33,3 +33,6 @@ pending — pasting the 01 kickoff prompt into a build session is the go-ahead.
 - Reference material (`VHE-SO/` docs, cue-card photos, `Context/` files) stays out
   of the repo; the content pipeline reads it only at build time.
 - Commit style: short imperative subject lines.
+- GitHub remote deferred: no `gh repo create`/push/Pages until the end of chunk
+  02 (Robb, 2026-12-27). When due: private repo + public Pages site per
+  specs.md §4.
