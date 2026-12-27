@@ -46,8 +46,8 @@ chunk must honor:
 
 ## 3. Chunks
 
-Every chunk declares its verification gate before any code is written. Chunking is a
-proposal pending Robb's approval (2026-12-27).
+Every chunk declares its verification gate before any code is written. Chunking
+approved by Robb 2026-12-27.
 
 | Chunk | Name | Depends on | Verification gate | Status |
 |---|---|---|---|---|

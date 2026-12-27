@@ -1,10 +1,10 @@
 # Current State
 
 **Chunk:** none — scaffold complete (2026-12-27). `specs.md` v0.1 was approved
-as-is at the review gate; `PLAN.md` carries the proposed chunk breakdown
-(01–13 for v1 + expansion, 14+ bespoke). No app code exists yet. The chunk-01
-contract and kickoff prompt are ready at `docs/chunks/`. Chunking approval is
-pending — pasting the 01 kickoff prompt into a build session is the go-ahead.
+as-is at the review gate; `PLAN.md` carries the chunk breakdown (01–13 for v1
++ expansion, 14+ bespoke), approved by Robb 2026-12-27. No app code exists yet;
+the chunk-01 contract and kickoff prompt are ready at `docs/chunks/`. Pasting
+the 01 kickoff prompt into a fresh build session is the go-ahead.
 **Next:** 01 — Data migration + manifest.
 **Date:** 2026-12-27
 
