@@ -7,6 +7,10 @@
   var RECENT_SKIP = 6;           // don't repeat the last N questions
   var PICKER_SUB = "Pick a subject to start practicing";
   var NEUTRAL_ACCENT = "#4c5a6b";  // matches the :root default in style.css
+  var IDLE_MS = 30 * 60 * 1000;    // untouched this long: ask who is playing (24Game rule)
+  var AVATARS = ["🦊", "🐼", "🦖", "🐙", "🦉", "🐯", "🐸", "🐢", "🚀", "⚽", "🎸", "🤖"];
+  var PLAYERS_KEY = "vhso_players.v1";
+  var IDENTITY_KEY = "vhso_identity.v1";
 
   var manifest = null;
   var ctx = null;                // active subject (built in enterSubject); null on the picker
@@ -28,6 +32,21 @@
     catch (e) { return fallback; }
   }
   function save(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+
+  // Identity-routed subject stores: a profile writes localStorage; a Guest writes
+  // memory only (spec §5.3 — Guest state never persists). `me`/`guestMem` are
+  // declared in the identity section below.
+  function kindKeyFor(sid, kind) {
+    return kind === "progress" ? storeKeyFor(sid) : kind === "prefs" ? prefKeyFor(sid) : sessionKeyFor(sid);
+  }
+  function storeGet(sid, kind, fallback) {
+    if (me === null) { var gk = sid + "." + kind; return gk in guestMem ? guestMem[gk] : fallback; }
+    return load(kindKeyFor(sid, kind), fallback);
+  }
+  function storeSet(sid, kind, val) {
+    if (me === null) { guestMem[sid + "." + kind] = val; return; }
+    save(kindKeyFor(sid, kind), val);
+  }
 
   function el(tag, attrs, kids) {
     var n = document.createElement(tag);
@@ -165,6 +184,248 @@
   }
 
 
+  // ---------- identity: nickname profiles, Guest, idle reset (ported from 24Game) ----------
+  var players = [];
+  var me = null;                  // active profile object; null = Guest
+  var guestMem = {};              // Guest state: memory only, never localStorage
+  var lastActive = Date.now();
+  var sheetEl = document.getElementById("sheet");
+  var sheetBody = document.getElementById("sheet-body");
+  var chipBtn = document.getElementById("who");
+  var sheetLocked = false;
+
+  // One reusable dialog (24Game pattern). locked: cannot be dismissed without choosing.
+  function sheetOpen(build, locked) {
+    sheetBody.textContent = ""; sheetLocked = !!locked;
+    build(sheetBody);
+    sheetEl.hidden = false; sheetBody.scrollTop = 0;
+  }
+  function sheetClose() { sheetEl.hidden = true; sheetLocked = false; }
+  sheetEl.addEventListener("click", function (e) { if (e.target === sheetEl && !sheetLocked) sheetClose(); });
+
+  function dayIndex(t) {
+    var d = new Date(t);
+    return Math.floor(new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() / 864e5);
+  }
+  function ago(t) {
+    var d = dayIndex(Date.now()) - dayIndex(t);
+    return d <= 0 ? "today" : d === 1 ? "yesterday" : d + " days ago";
+  }
+
+  function loadPlayers() { players = load(PLAYERS_KEY, []); if (!Array.isArray(players)) players = []; }
+  function savePlayers() { save(PLAYERS_KEY, players); }
+  function saveIdentitySeen() {
+    var idl = load(IDENTITY_KEY, { current: null, seen: 0 });
+    idl.seen = lastActive; save(IDENTITY_KEY, idl);
+  }
+  function markSeen() { if (me) { me.seen = Date.now(); savePlayers(); } }
+  function updateChip() {
+    chipBtn.textContent = me ? me.avatar + " " + me.name : "👤 Guest";
+  }
+  chipBtn.addEventListener("click", function () { showWho(false); });
+
+  // Make p (profile) or null (Guest) the active player; views re-render from the new owner's stores.
+  function switchTo(p) {
+    me = p || null;
+    if (!me) guestMem = {};
+    var idl = load(IDENTITY_KEY, { current: null, seen: 0 });
+    idl.current = me ? me.id : null; idl.seen = Date.now();
+    save(IDENTITY_KEY, idl);
+    lastActive = Date.now();
+    markSeen();
+    updateChip();
+    if (ctx) { ctx.current = null; ctx.recent = []; loadSubjectStores(); render(); }
+    else renderPicker();
+  }
+
+  function showWho(force, manage) {
+    sheetOpen(function (b) {
+      b.appendChild(el("h2", { text: "Who's playing?" }));
+      if (players.length) {
+        var g = el("div", { class: "pgrid" }); b.appendChild(g);
+        // Most recent first, so this week's player is not hunting through last week's.
+        players.slice().sort(function (a, c) { return (c.seen || 0) - (a.seen || 0); }).forEach(function (p) {
+          var t = el("button", { class: "ptile" + (manage ? " rm" : "") }, [
+            el("span", { class: "av", text: p.avatar }),
+            el("span", { class: "nm", text: p.name }),
+            el("small", { text: p.seen ? ago(p.seen) : "new" })
+          ]);
+          t.onclick = function () {
+            if (manage) { removePlayer(p, force); return; }
+            sheetClose();
+            askBringOver(p, function () { switchTo(p); });
+          };
+          g.appendChild(t);
+        });
+      } else {
+        b.appendChild(el("p", { text: "Add your name — it stays on this device." }));
+      }
+      if (manage) {
+        b.appendChild(el("p", { text: "Tap a player to remove them from this device." }));
+        b.appendChild(el("button", { class: "btn", text: "Done", onclick: function () { showWho(force, false); } }));
+        return;
+      }
+      b.appendChild(el("button", { class: "btn", text: "+ Add player", onclick: function () { showAdd(force); } }));
+      b.appendChild(el("button", { class: "btn secondary", text: "Just play (nothing saved)", onclick: function () {
+        sheetClose(); switchTo(null); } }));
+      if (players.length) {
+        b.appendChild(el("button", { class: "btn secondary", text: "Remove a player", onclick: function () { showWho(force, true); } }));
+        // Shared devices collect players who have moved on: offer to clear them, never automatically.
+        var old = players.filter(function (p) { return p.seen && Date.now() - p.seen > 30 * 864e5 && !(me && me.id === p.id); });
+        if (old.length) b.appendChild(el("button", {
+          class: "btn danger", text: "Tidy up: remove " + old.length + " not seen in 30 days",
+          onclick: function () {
+            if (!confirm("Remove " + old.map(function (p) { return p.name; }).join(", ") +
+              "? Their profile on this device will be deleted.")) return;
+            players = players.filter(function (q) {
+              return !old.some(function (o) { return o.id === q.id; });
+            });
+            savePlayers(); showWho(force, false);
+          } }));
+      }
+      if (!force) b.appendChild(el("button", { class: "btn secondary", text: "Cancel", onclick: sheetClose }));
+    }, force);
+  }
+
+  function removePlayer(p, force) {
+    if (!confirm("Remove " + p.name + "? Their profile on this device will be deleted.")) return;
+    players = players.filter(function (q) { return q.id !== p.id; });
+    savePlayers();
+    if (me && me.id === p.id) {
+      me = null; guestMem = {};
+      var idl = load(IDENTITY_KEY, { current: null, seen: 0 });
+      idl.current = null; save(IDENTITY_KEY, idl);
+      updateChip();
+      if (ctx) { ctx.current = null; ctx.recent = []; loadSubjectStores(); render(); }
+      else renderPicker();
+      force = true;
+    }
+    showWho(force, false);
+  }
+
+  // Guest progress earned this sitting is never moved to a profile silently — the player is asked.
+  function guestAnswerCount() {
+    var n = 0;
+    Object.keys(guestMem).forEach(function (k) {
+      if (k.slice(-9) !== ".progress") return;
+      var p = guestMem[k];
+      if (!p || typeof p !== "object") return;
+      Object.keys(p).forEach(function (id) {
+        var v = p[id];
+        if (v && typeof v.c === "number" && typeof v.w === "number") n += v.c + v.w;
+      });
+    });
+    return n;
+  }
+  function askBringOver(p, go) {
+    var n = guestAnswerCount();
+    if (!n) { go(); return; }
+    sheetOpen(function (b) {
+      b.appendChild(el("h2", { text: "Keep what you just earned?" }));
+      b.appendChild(el("p", { text: n + " answer" + (n === 1 ? "" : "s") + " from playing as a guest just now." +
+        " Move them to " + p.name + "'s profile?" }));
+      b.appendChild(el("button", { class: "btn", text: "Yes, bring it over", onclick: function () {
+        Object.keys(guestMem).forEach(function (k) {
+          if (k.slice(-9) !== ".progress") return;
+          var sid = k.slice(0, k.length - 9);
+          var gp = guestMem[k], cur = load(kindKeyFor(sid, "progress"), {});
+          Object.keys(gp).forEach(function (id) {
+            var v = gp[id];
+            if (!v || typeof v.c !== "number" || typeof v.w !== "number") return;
+            // merge by keeping whichever record has more answers
+            var c = cur[id] || { c: 0, w: 0, last: 0 };
+            if (v.c + v.w > c.c + c.w) cur[id] = { c: v.c, w: v.w, last: v.last || 0 };
+          });
+          save(kindKeyFor(sid, "progress"), cur);
+        });
+        guestMem = {};
+        sheetClose();
+        go();
+      } }));
+      b.appendChild(el("button", { class: "btn secondary", text: "No, start fresh", onclick: function () {
+        guestMem = {}; sheetClose(); go(); } }));
+    }, true);
+  }
+
+  function showAdd(force) {
+    sheetOpen(function (b) {
+      b.appendChild(el("h2", { text: "New player" }));
+      var inp = el("input", { class: "field", type: "text", maxlength: "12", placeholder: "First name or nickname",
+        autocomplete: "off", "aria-label": "Your name" });
+      inp.setAttribute("autocapitalize", "words");
+      b.appendChild(inp);
+      b.appendChild(el("p", { text: "Stays on this device. Nothing is sent anywhere." }));
+      b.appendChild(el("div", { class: "shd", text: "Pick a buddy" }));
+      var av = AVATARS[Math.floor(Math.random() * AVATARS.length)];
+      var g = el("div", { class: "agrid" }); b.appendChild(g);
+      AVATARS.forEach(function (a) {
+        var x = el("button", { class: a === av ? "on" : null, text: a, onclick: function () {
+          av = a; Array.prototype.forEach.call(g.children, function (c) { c.classList.toggle("on", c === x); }); } });
+        g.appendChild(x);
+      });
+      var row = el("div", { class: "row2" }); b.appendChild(row);
+      row.appendChild(el("button", { class: "btn secondary", text: "Back", onclick: function () { showWho(force); } }));
+      var saveBtn = el("button", { class: "btn", text: "Let's play", onclick: function () {
+        var name = inp.value.replace(/\s+/g, " ").trim().slice(0, 12);
+        if (!name) return;
+        var p = { id: Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36),
+          name: name, avatar: av, seen: Date.now() };
+        players.push(p); savePlayers();
+        sheetClose();
+        askBringOver(p, function () { switchTo(p); });
+      } });
+      saveBtn.disabled = true;
+      row.appendChild(saveBtn);
+      inp.addEventListener("input", function () { saveBtn.disabled = !inp.value.trim(); });
+      inp.addEventListener("keydown", function (e) { if (e.key === "Enter" && !saveBtn.disabled) saveBtn.click(); });
+      setTimeout(function () { inp.focus(); }, 60);
+    }, force);
+  }
+
+  // Idle: the app cannot know whether a device is shared or personal, so one rule
+  // covers both — after 30 minutes untouched it asks before carrying on.
+  function showContinue() {
+    sheetOpen(function (b) {
+      b.appendChild(el("h2", { text: "Welcome back!" }));
+      b.appendChild(el("p", { text: "Check who is playing before you carry on." }));
+      b.appendChild(el("button", { class: "btn", text: "Continue as " + (me ? me.avatar + " " + me.name : "👤 Guest"),
+        onclick: function () { lastActive = Date.now(); saveIdentitySeen(); markSeen(); sheetClose(); } }));
+      b.appendChild(el("button", { class: "btn secondary", text: "I'm someone else", onclick: function () { showWho(true); } }));
+    }, true);
+  }
+  function idleCheck() {
+    if (sheetLocked || Date.now() - lastActive <= IDLE_MS) return;
+    showContinue();
+  }
+  ["pointerdown", "keydown"].forEach(function (ev) {
+    document.addEventListener(ev, function () { if (!sheetLocked) lastActive = Date.now(); }, true);
+  });
+  setInterval(idleCheck, 15000);
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") idleCheck(); else saveIdentitySeen();
+  });
+  window.addEventListener("pagehide", saveIdentitySeen);
+
+  // Boot resolution (24Game): remembered player + seen within 30 min → straight in;
+  // remembered but stale → forced "Welcome back!"; nobody remembered → forced who-sheet.
+  function initIdentity() {
+    loadPlayers();
+    chipBtn.hidden = false;
+    var idl = load(IDENTITY_KEY, { current: null, seen: 0 });
+    var p0 = null;
+    if (idl.current) players.forEach(function (p) { if (p.id === idl.current) p0 = p; });
+    if (p0) {
+      me = p0;
+      updateChip();
+      if (Date.now() - (idl.seen || 0) < IDLE_MS) lastActive = Date.now();
+      else showContinue();
+    } else {
+      updateChip();
+      showWho(true);
+    }
+  }
+
+
   // ---------- picker ----------
   function findSubject(sid) {
     if (!manifest) return null;
@@ -174,7 +435,7 @@
     return null;
   }
   function masteryLabel(sid) {
-    var p = load(storeKeyFor(sid), {});
+    var p = storeGet(sid, "progress", {});
     var c = 0, w = 0;
     Object.keys(p).forEach(function (id) {
       var v = p[id];
@@ -204,12 +465,21 @@
 
 
   // ---------- subject enter / exit ----------
+  // (Re)load the active subject's stores through the identity routing — used on
+  // subject entry and whenever the active player changes.
+  function loadSubjectStores() {
+    var sid = ctx.meta.id;
+    ctx.progress = storeGet(sid, "progress", {});
+    ctx.prefs = storeGet(sid, "prefs", { category: "All", mode: "random" });
+    ctx.session = storeGet(sid, "session", null);
+    if (ctx.session && !(ctx.session.total > 0 && Array.isArray(ctx.session.seen))) ctx.session = null;
+    if (ctx.prefs.category !== "All" && ctx.categories.indexOf(ctx.prefs.category) < 0) ctx.prefs.category = "All";
+  }
   function enterSubject(sid) {
     var meta = findSubject(sid);
     if (!meta) { showPicker(); return; }
     ctx = {
       meta: meta,
-      storeKey: storeKeyFor(sid), prefKey: prefKeyFor(sid), sessionKey: sessionKeyFor(sid),
       questions: [], byId: {}, categories: [],
       progress: {}, prefs: { category: "All", mode: "random" },
       session: null, current: null, recent: [], view: "quiz"
@@ -227,11 +497,7 @@
         if (!ctx || ctx.meta.id !== sid) return;   // user backed out while loading
         ctx.questions = data;
         data.forEach(function (q) { ctx.byId[q.id] = q; if (ctx.categories.indexOf(q.category) < 0) ctx.categories.push(q.category); });
-        ctx.progress = load(ctx.storeKey, {});
-        ctx.prefs = load(ctx.prefKey, { category: "All", mode: "random" });
-        ctx.session = load(ctx.sessionKey, null);
-        if (ctx.session && !(ctx.session.total > 0 && Array.isArray(ctx.session.seen))) ctx.session = null;
-        if (ctx.prefs.category !== "All" && ctx.categories.indexOf(ctx.prefs.category) < 0) ctx.prefs.category = "All";
+        loadSubjectStores();
         render();
       })
       .catch(function () {
@@ -304,24 +570,24 @@
     if (!avail) return;
     n = Math.max(1, Math.min(n, avail));
     ctx.session = { total: n, done: 0, right: 0, wrong: 0, streak: 0, best: 0, seen: [], missed: [] };
-    save(ctx.sessionKey, ctx.session);
+    storeSet(ctx.meta.id, "session", ctx.session);
     nextQuestion(); render(); window.scrollTo(0, 0);
   }
   function endSession() {
-    if (ctx.session) { ctx.session.total = ctx.session.done; save(ctx.sessionKey, ctx.session); }
+    if (ctx.session) { ctx.session.total = ctx.session.done; storeSet(ctx.meta.id, "session", ctx.session); }
     ctx.current = null; render();
   }
-  function clearSession() { ctx.session = null; ctx.current = null; save(ctx.sessionKey, null); render(); }
+  function clearSession() { ctx.session = null; ctx.current = null; storeSet(ctx.meta.id, "session", null); render(); }
 
   function filters() {
     var cats = ["All"].concat(ctx.categories);
     var sel = el("select", { "aria-label": "Category", class: "select", onchange: function () {
-      ctx.prefs.category = sel.value; save(ctx.prefKey, ctx.prefs); render(); } },
+      ctx.prefs.category = sel.value; storeSet(ctx.meta.id, "prefs", ctx.prefs); render(); } },
       cats.map(function (c) { return el("option", { value: c, text: c }); }));
     sel.value = ctx.prefs.category;
     function mode(m, label) {
       return el("button", { class: "chip" + (ctx.prefs.mode === m ? " on" : ""), text: label, onclick: function () {
-        ctx.prefs.mode = m; save(ctx.prefKey, ctx.prefs); render(); } });
+        ctx.prefs.mode = m; storeSet(ctx.meta.id, "prefs", ctx.prefs); render(); } });
     }
     return [sel, el("div", { class: "chips", style: "margin-top:10px", role: "group", "aria-label": "Mode" },
       [mode("random", "Random"), mode("weak", "Drill my weak spots")])];
@@ -414,7 +680,7 @@
     p.last = Date.now();
     ctx.progress[q.id] = p;
     ctx.current.msg = feedback(ok, streakBefore);
-    save(ctx.storeKey, ctx.progress); save(ctx.sessionKey, ctx.session);
+    storeSet(ctx.meta.id, "progress", ctx.progress); storeSet(ctx.meta.id, "session", ctx.session);
     render();
   }
 
@@ -510,7 +776,7 @@
       }
       if (ranked.length || tw) {
         adv.appendChild(el("button", { class: "btn", text: "Drill my weak spots", onclick: function () {
-          ctx.prefs.mode = "weak"; ctx.prefs.category = "All"; save(ctx.prefKey, ctx.prefs); clearSession(); setView("quiz"); } }));
+          ctx.prefs.mode = "weak"; ctx.prefs.category = "All"; storeSet(ctx.meta.id, "prefs", ctx.prefs); clearSession(); setView("quiz"); } }));
       }
     }
     return adv;
@@ -565,7 +831,7 @@
       el("button", { class: "btn secondary", text: "Export", onclick: exportData }),
       el("button", { class: "btn secondary", text: "Import", onclick: function () { file.click(); } }),
       el("button", { class: "btn danger", text: "Reset", onclick: function () {
-        if (confirm("Erase all progress on this device?")) { ctx.progress = {}; ctx.session = null; ctx.current = null; save(ctx.storeKey, ctx.progress); save(ctx.sessionKey, null); render(); } } })
+        if (confirm("Erase all progress on this device?")) { ctx.progress = {}; ctx.session = null; ctx.current = null; storeSet(ctx.meta.id, "progress", ctx.progress); storeSet(ctx.meta.id, "session", null); render(); } } })
     ]));
     tools.appendChild(file);
     app.appendChild(tools);
@@ -591,7 +857,7 @@
           if (v.c + v.w > p.c + p.w) { ctx.progress[id] = { c: v.c, w: v.w, last: v.last || 0 }; }
           n++;
         });
-        save(ctx.storeKey, ctx.progress);
+        storeSet(ctx.meta.id, "progress", ctx.progress);
         alert("Imported " + n + " question records.");
         render();
       } catch (err) { alert("That file isn't a valid progress export."); }
@@ -621,6 +887,7 @@
         document.title = m.app.title;
         document.getElementById("app-title").textContent = m.app.title;
       }
+      initIdentity();
       var sid = new URLSearchParams(location.search).get("subject");
       var meta = sid ? findSubject(sid) : null;
       if (meta) enterSubject(meta.id); else showPicker();

@@ -11,7 +11,10 @@
 <body>
 <header>
   <button id="back" class="back" hidden>← Subjects</button>
-  <h1 id="app-title">SO Prep</h1>
+  <div class="titlerow">
+    <h1 id="app-title">SO Prep</h1>
+    <button id="who" class="chip" aria-label="Switch player" hidden></button>
+  </div>
   <p class="sub" id="app-sub">Pick a subject to start practicing</p>
   <nav id="tabs" hidden>
     <button id="tab-quiz" class="tab active" data-view="quiz">Quiz</button>
@@ -20,6 +23,9 @@
 </header>
 <main id="app" aria-live="polite">Loading subjects…</main>
 <div id="bg" aria-hidden="true"></div>
+<div class="modal" id="sheet" role="dialog" aria-modal="true" hidden>
+  <div class="dlg" id="sheet-body"></div>
+</div>
 <script src="app.js"></script>
 </body>
 </html>
