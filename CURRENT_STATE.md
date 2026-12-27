@@ -1,11 +1,13 @@
 # Current State
 
-**Chunk:** 03 done + committed (2026-12-27). The 24Game identity layer is ported:
-nickname profiles with avatars, memory-only Guest, 30-min idle reset, the bring-over
-ask, and the header profile chip + reusable identity sheet. Subject progress/prefs/
-session stores are routed through identity: profile → localStorage, Guest → memory.
-**Next:** chunk 04 (rewards core: points + sticker shelves) — draft
-`docs/chunks/04.md` contract + kickoff for Robb's approval. Nothing is started
+**Chunk:** 04 done + committed (2026-12-27). Rewards core shipped: finished sessions
+pay points scaled by accuracy (+ perfect bonus), per-subject 12-slot sticker ladders
+live in the manifest and are validated by `check.py`, the per-profile rewards store
+`vhso_rewards.v1` routes through the chunk-03 identity layer (Guest → memory only),
+the chip shows pts, and the identity sheet gains the sticker shelf. The bring-over
+ask now moves Guest points + stickers too.
+**Next:** chunk 05 (challenges: daily, mastery, weekly) — draft
+`docs/chunks/05.md` contract + kickoff for Robb's approval. Nothing is started
 until then.
 **Date:** 2026-12-27
 
@@ -17,6 +19,7 @@ until then.
 - `docs/chunks/01.md` + `01-kickoff.md` — chunk-01 contract (done) and kickoff.
 - `docs/chunks/02.md` + `02-kickoff.md` — chunk-02 contract (done) and kickoff.
 - `docs/chunks/03.md` + `03-kickoff.md` — chunk-03 contract (done) and kickoff.
+- `docs/chunks/04.md` + `04-kickoff.md` — chunk-04 contract (done) and kickoff.
 - `index.html` — shell: header (`#back`, `#app-title`, `#app-sub`, `#tabs` with
   Quiz / Progress and Study), `<main id="app">`, `<div id="bg">`, neutral
   `theme-color` meta, inline `data:,` favicon (suppresses a 404 console error).
@@ -105,6 +108,53 @@ Notes for chunk 04:
 - Testing idle reset requires stubbing `localStorage.setItem` for the identity key
   before reload — the old page's `pagehide` handler rewrites `seen` (correct app
   behavior, but it defeats naive backdating).
+
+## Chunk 04 verdict (recorded)
+
+Gate passed 2026-12-27 (contract approved by Robb before implementation).
+`node --check app.js` clean; `python3 tools/check.py` exit 0 incl. ladder
+validation, negative-tested (duplicate id + bogus axis → exit 1). In-browser at
+:8000: finished 5-question sessions paid exactly per the formula (4/5 → +40;
+5/5 → +75 = 10×5×1.0 + 25 bonus), persisted under the profile's id in
+`vhso_rewards.v1`, survived reload, chip showed `N pts` on quiz, progress, and
+picker screens. No double-award: tab-switch re-render, reload, and a third
+session with everything already owned all left points and the fresh-sticker list
+untouched. Milestones each fired exactly once: first, perfect, sweep (5 in a
+row), best, streak3 (seeded 2-day streak → 3), cat90; the three challenge-axis
+slots never awarded. Two profiles accrued separately (Tester 265 pts / 6
+stickers vs a seeded Buddy 30 pts / 1 Starry sticker) with correct chip + shelf
+per profile; shelf showed earned dates, dimmed locked slots with hints, and
+"N of 12 collected" per subject. Guest: rewards live in-session (results + chip),
+localStorage byte-identical before/after, wiped on reload; shelf carried
+"(guest: not saved)". Bring-over ask listed "N answers, N points, N stickers";
+"Yes" added points (190+75→265), unioned stickers keeping original earn dates,
+and merged progress; "No, start fresh" discarded and left the profile untouched.
+Removing a profile confirmed with wording covering points and stickers and
+deleted its rewards entry; removing the current player dropped to Guest forced
+(empty who-sheet). Idle reset regression-checked via a `Date.now` stub +
+dispatched `visibilitychange` (no storage games needed): forced "Welcome back!"
+with both buttons. Zero console errors throughout; test localStorage cleared,
+tab closed.
+
+Notes for chunk 05:
+- **cat90 semantics (recorded, deliberate):** the cat90 slot aggregates
+  attempts per *category* across all progress (≥2 category attempts at ≥90%),
+  not per question — a session with 3/3 in one category legitimately awards it.
+  This surprised me mid-gate; it matches the contract's "cat90 from progress
+  data at ≥2 attempts" and the ladder hint wording. Don't "fix" it without a
+  decision.
+- The award pass lives in `awardSession()` in `app.js` — chunk 05's challenge
+  counters (daily10/weekly4/mastery1) plug in there; the session already carries
+  `awarded`/`awardGain`/`awardFresh` so re-renders never re-pay.
+- `endSession()` sets `endedEarly` so early-ended sessions earn nothing; keep
+  that invariant when touching sessions.
+- Chip pts shows only when > 0; `updateChip()` reads `rewardsPeek()` (display
+  path never creates store entries).
+- Testing milestone dates: seed `vhso_rewards.v1` directly (streak
+  `lastDay`/`count`/`best`), or stub `Date.now` + dispatch `visibilitychange`
+  for idle checks (cleaner than the `setItem` stub noted above).
+- Subject data files stay byte-identical to their sources — ladders live in the
+  manifest, not the question files. Keep it that way.
 
 ## Conventions in force
 
