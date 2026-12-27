@@ -1,15 +1,12 @@
 # Current State
 
-**Chunk:** 01 done + committed (2026-12-27) — data migration + manifest. Chunk 02
-contract + kickoff drafted at `docs/chunks/02.md` / `02-kickoff.md`, **pending
-Robb's approval**. No app code exists yet; nothing beyond the draft contract is
-started.
-**Next:** approve (or amend) the chunk-02 contract, then paste the 02 kickoff
-prompt into a fresh build session — that is the go-ahead for implementation.
-**One flagged decision in the 02 contract:** it adds a `questions` count field to
-each subject in `data/manifest.json` (237 / 214). Reason: specs §5.2 puts question
-counts on picker cards, but §5.7 forbids loading data files before subject
-selection — counts must live in the manifest. Approve or reject with the contract.
+**Chunk:** 01 done + committed (2026-12-27). Chunk 02 contract **approved**
+(Robb, 2026-12-27) at `docs/chunks/02.md`, including the manifest `questions`
+count field (resolves the §5.2-vs-§5.7 tension: picker counts come from the
+manifest, data stays lazy). No app code exists yet.
+**Next:** implementation go-ahead for 02 — paste `docs/chunks/02-kickoff.md`
+into a fresh build session, or give the go in a session that has read the
+contract. Nothing is started until then.
 **Date:** 2026-12-27
 
 ## What exists
@@ -18,8 +15,8 @@ selection — counts must live in the manifest. Approve or reject with the contr
 - `PLAN.md` — build plan; chunk 01 done, progress log current.
 - `AGENTS.md` — session rules, project invariants, check commands.
 - `docs/chunks/01.md` + `01-kickoff.md` — chunk-01 contract (done) and kickoff.
-- `docs/chunks/02.md` + `02-kickoff.md` — chunk-02 contract (draft, pending
-  approval) and paste-ready kickoff prompt.
+- `docs/chunks/02.md` + `02-kickoff.md` — chunk-02 contract (approved
+  2026-12-27) and paste-ready kickoff prompt.
 - `data/backyard-biologist.json` — verbatim copy of
   `~/Workspace/Opencode/SOQuestionApp/questions.json` (237 questions, 7
   categories; sha256 `b78c4274…` matches source).
