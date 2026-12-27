@@ -52,7 +52,7 @@ approved by Robb 2026-12-27.
 | Chunk | Name | Depends on | Verification gate | Status |
 |---|---|---|---|---|
 | 01 | Data migration + manifest (A) | — | `python3 tools/check.py` exits clean: 237 + 214 questions, schema fields complete, categories 7/8, ids unique per subject, manifest consistent with data; copies byte-identical to source | **done** |
-| 02 | App shell: picker, deep links, themes + backgrounds (A) | 01 | Served at :8000, both subjects play end-to-end at phone + tablet sizes; `?subject=` works; unknown id → picker; `node --check app.js` clean; zero console errors | planned |
+| 02 | App shell: picker, deep links, themes + backgrounds (A) | 01 | Served at :8000, both subjects play end-to-end at phone + tablet sizes; `?subject=` works; unknown id → picker; `node --check app.js` clean; zero console errors | **done** |
 | 03 | Identity port (A) | 02 | Two nickname profiles coexist on one device; Guest state wiped on reload; 30-min idle reset fires; header chip renders on all screens | planned |
 | 04 | Rewards core: points + sticker shelves (B) | 03 | Points accrue and persist per profile; per-subject shelves award milestones; Guest awards stay session-only | planned |
 | 05 | Challenges: daily, mastery, weekly (B) | 04 | Daily set identical for all profiles the same date; mastery awards at ≥90%; curated weekly file overrides auto set when present; timed sim is stretch (droppable without plan change) | planned |
@@ -72,3 +72,4 @@ approved by Robb 2026-12-27.
 |---|---|---|---|
 | 2026-12-27 | — | spec approved | `specs.md` v0.1 approved as-is at the review gate; scaffold committed |
 | 2026-12-27 | 01 | done | Both question sets copied verbatim (sha256 match sources); `data/manifest.json` + `tools/check.py` authored; gate passed: 237 + 214 questions, 7/8 categories, schema + id checks clean, exit 0. Checker negative-tested (injected faults → exit 1). No scope expansion. Uncommitted pending Robb. |
+| 2026-12-27 | 02 | done | `index.html` + `style.css` + `app.js` written; manifest gained `questions` counts only. Engine ported from SOQuestionApp, re-keyed to `vhso_<sid>.*.v1`; picker + deep links + per-subject themes/backgrounds from manifest. Gates passed: `node --check` clean, `check.py` exit 0, both subjects played end-to-end in-browser (sessions, resume, filters, weak mode, export/import/reset), zero console errors, only `manifest.json` fetched pre-selection. Port notes: export re-keyed to `so-prep` app id + `so-prep-<sid>-progress.json` filename; inline `data:,` favicon link added to kill a 404 console error. Width/dark/reduced-motion verified structurally (600px, zero overflow; CSSOM rule checks) — device spot-check pending Robb. |
