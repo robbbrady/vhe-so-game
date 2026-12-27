@@ -5,13 +5,13 @@
 :root {
   --bg: #f6f7f9; --card: #ffffff; --text: #20242a; --muted: #5f6875; --line: #dde1e7;
   --accent: #4c5a6b; --accent-text: #ffffff; --good: #1f7a3a; --good-bg: #e0f3e5;
-  --bad: #b3261e; --bad-bg: #fbe4e2; --warn: #b26a00; --bar: #e6e9ee;
+  --bad: #b3261e; --bad-bg: #fbe4e2; --warn: #b26a00; --warn-bg: #fbeed6; --bar: #e6e9ee;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #14161a; --card: #1e2126; --text: #e7eaee; --muted: #9aa3ae; --line: #31363e;
     --accent: #8fa3b8; --accent-text: #14161a; --good: #6fd08a; --good-bg: #17331f;
-    --bad: #ff8f87; --bad-bg: #3a1c1a; --warn: #e5a94a; --bar: #2a2e35;
+    --bad: #ff8f87; --bad-bg: #3a1c1a; --warn: #e5a94a; --warn-bg: #3a2c11; --bar: #2a2e35;
   }
 }
 [hidden] { display: none !important; }
@@ -59,8 +59,19 @@ main { padding-bottom: 48px; padding-top: 12px; }
 .bar { height: 10px; background: var(--bar); border-radius: 6px; overflow: hidden; }
 .bar > i { display: block; height: 100%; background: var(--good); }
 .bar.low > i { background: var(--bad); } .bar.mid > i { background: var(--warn); }
-.cat { margin: 10px 0; }
-.cat .line { display: flex; justify-content: space-between; font-size: .92rem; margin-bottom: 4px; }
+button.cat { display: block; width: 100%; margin: 6px 0; padding: 8px 10px; text-align: left;
+  background: none; border: 1px solid transparent; border-radius: 10px; font: inherit; color: inherit; cursor: pointer; }
+button.cat:hover { border-color: var(--line); background: var(--bg); }
+button.cat:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.cat .line { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .92rem; margin-bottom: 4px; }
+.catname { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; min-width: 0; }
+.catword { font-size: .72rem; font-weight: 700; border-radius: 999px; padding: 2px 8px;
+  border: 1px solid transparent; white-space: nowrap; }
+.lvl-none .catword { color: var(--muted); border-color: var(--line); }
+.lvl-low .catword { color: var(--bad); background: var(--bad-bg); }
+.lvl-mid .catword { color: var(--warn); background: var(--warn-bg); }
+.lvl-strong .catword { color: var(--good); background: var(--good-bg); }
+.catlegend { margin-top: 0; }
 .muted { color: var(--muted); } .small { font-size: .85rem; }
 ul.plain { padding-left: 18px; margin: 6px 0; }
 ul.plain li { margin: 4px 0; }

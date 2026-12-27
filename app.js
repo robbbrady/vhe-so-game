@@ -1068,9 +1068,33 @@
     });
     return Object.keys(g).map(function (k) { return g[k]; });
   }
-  function barEl(a) {
-    var cls = a == null ? "" : a < 60 ? "low" : a < 80 ? "mid" : "";
+  // mastery level from device-global progress (same ≥90% + MIN_ATTEMPTS rule as the cat90 slot)
+  function masteryLevel(category) {
+    var c = 0, w = 0;
+    ctx.questions.forEach(function (q) {
+      if (q.category !== category) return;
+      var p = ctx.progress[q.id]; if (!p) return;
+      c += p.c; w += p.w;
+    });
+    var n = c + w, a = pct(c, w);
+    if (!n) return { key: "none", word: "not started", acc: null };
+    if (a >= 90 && n >= MIN_ATTEMPTS) return { key: "strong", word: "strong", acc: a };
+    if (a >= 70) return { key: "mid", word: "getting there", acc: a };
+    return { key: "low", word: "learning", acc: a };
+  }
+  function barEl(levelKey, a) {
+    var cls = levelKey === "low" ? "low" : levelKey === "mid" ? "mid" : "";
     return el("div", { class: "bar " + cls }, [el("i", { style: "width:" + (a || 0) + "%" })]);
+  }
+  // progress-tab category click → practice that category (chunk 07 re-points this at the study pages)
+  function practiceCategory(name) {
+    var s = ctx.session;
+    if (s && s.done > 0 && s.done < s.total &&
+        !confirm("Your current session isn't finished. Replace it with " + name + " practice?")) return;
+    ctx.session = null; ctx.current = null;
+    storeSet(ctx.meta.id, "session", null);
+    ctx.prefs.category = name; storeSet(ctx.meta.id, "prefs", ctx.prefs);
+    ctx.view = "quiz"; render(); window.scrollTo(0, 0);
   }
 
   function adviceCard(title) {
@@ -1132,14 +1156,22 @@
 
     app.appendChild(adviceCard("What to study next"));
 
-    // by category
-    var cc = el("div", { class: "card" }, [el("h2", { text: "By category", style: "margin-top:0" })]);
+    // by category — mastery-colored, clickable (practice launch; chunk 07 re-points at study pages)
+    var cc = el("div", { class: "card" }, [el("h2", { text: "By category", style: "margin-top:0" }),
+      el("p", { class: "small muted catlegend", text: "Colors show where you stand: not started · learning (under 70%) · getting there (70–89%) · strong (90%+). Tap a category to practice it." })]);
     cats.sort(function (a, b) { return ctx.categories.indexOf(a.name) - ctx.categories.indexOf(b.name); }).forEach(function (c) {
-      var a = pct(c.c, c.w);
-      cc.appendChild(el("div", { class: "cat" }, [
-        el("div", { class: "line" }, [el("span", { text: c.name }),
-          el("span", { class: "muted", text: (a == null ? "not started" : a + "%") + " · " + c.seen + "/" + c.total + " seen" })]),
-        barEl(a)]));
+      var lvl = masteryLevel(c.name);
+      var stat = (lvl.acc == null ? "" : lvl.acc + "% · ") + c.seen + "/" + c.total + " seen";
+      cc.appendChild(el("button", {
+        class: "cat lvl-" + lvl.key,
+        "aria-label": c.name + " — " + lvl.word + (lvl.acc == null ? "" : ", " + lvl.acc + "%") + ", " + c.seen + "/" + c.total + " seen. Practice this category",
+        onclick: function () { practiceCategory(c.name); }
+      }, [
+        el("div", { class: "line" }, [
+          el("span", { class: "catname" }, [c.name,
+            el("span", { class: "catword", text: lvl.word + (lvl.key === "strong" ? " ✓" : "") })]),
+          el("span", { class: "muted", text: stat })]),
+        barEl(lvl.key, lvl.acc)]));
     });
     app.appendChild(cc);
 
