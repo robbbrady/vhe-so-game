@@ -101,6 +101,16 @@ input.select { width: auto; flex: 1 1 120px; }
   font: inherit; font-weight: 600; font-size: .9rem; color: var(--text); max-width: 45vw;
   flex: none; }
 .chip .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip .pts { flex: none; border-left: 1px solid var(--line); padding-left: 7px; font-variant-numeric: tabular-nums; }
+
+/* ---------- rewards: sticker shelf grid + results block (chunk 04) ---------- */
+.sgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; text-align: left; }
+.stile { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px;
+  display: flex; flex-direction: column; gap: 2px; font-size: .85rem; }
+.stile .se { font-size: 1.4rem; line-height: 1.2; }
+.stile small { color: var(--muted); font-size: .7rem; }
+.stile.locked { opacity: .45; }
+.stile.locked .se { filter: grayscale(1); }
 .modal { position: fixed; inset: 0; background: rgba(0, 0, 0, .55); display: flex;
   align-items: center; justify-content: center; padding: 16px; z-index: 60; }
 .dlg { background: var(--card); border: 1px solid var(--line); border-radius: 18px;

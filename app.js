@@ -11,6 +11,9 @@
   var AVATARS = ["🦊", "🐼", "🦖", "🐙", "🦉", "🐯", "🐸", "🐢", "🚀", "⚽", "🎸", "🤖"];
   var PLAYERS_KEY = "vhso_players.v1";
   var IDENTITY_KEY = "vhso_identity.v1";
+  var REWARDS_KEY = "vhso_rewards.v1";   // { "<playerId>": { points, stickers, streak, bestAcc } }
+  var POINTS_PER_Q = 10;                 // finished session: 10 × size × accuracy …
+  var PERFECT_BONUS = 25;                // … plus a flat bonus when nothing was missed
 
   var manifest = null;
   var ctx = null;                // active subject (built in enterSubject); null on the picker
@@ -220,7 +223,10 @@
   }
   function markSeen() { if (me) { me.seen = Date.now(); savePlayers(); } }
   function updateChip() {
-    chipBtn.textContent = me ? me.avatar + " " + me.name : "👤 Guest";
+    chipBtn.textContent = "";
+    var pts = rewardsPeek().points;
+    chipBtn.appendChild(el("span", { text: me ? me.avatar + " " + me.name : "👤 Guest" }));
+    if (pts > 0) chipBtn.appendChild(el("span", { class: "pts", text: pts + " pts" }));
   }
   chipBtn.addEventListener("click", function () { showWho(false); });
 
@@ -265,6 +271,7 @@
         b.appendChild(el("button", { class: "btn", text: "Done", onclick: function () { showWho(force, false); } }));
         return;
       }
+      if (!force) b.appendChild(el("button", { class: "btn secondary", text: "⭐ Sticker shelf", onclick: showShelf }));
       b.appendChild(el("button", { class: "btn", text: "+ Add player", onclick: function () { showAdd(force); } }));
       b.appendChild(el("button", { class: "btn secondary", text: "Just play (nothing saved)", onclick: function () {
         sheetClose(); switchTo(null); } }));
@@ -276,9 +283,10 @@
           class: "btn danger", text: "Tidy up: remove " + old.length + " not seen in 30 days",
           onclick: function () {
             if (!confirm("Remove " + old.map(function (p) { return p.name; }).join(", ") +
-              "? Their profile on this device will be deleted.")) return;
+              "? Their profile, points, and stickers on this device will be deleted.")) return;
             players = players.filter(function (q) {
-              return !old.some(function (o) { return o.id === q.id; });
+              if (old.some(function (o) { return o.id === q.id; })) { dropRewardsFor(q); return false; }
+              return true;
             });
             savePlayers(); showWho(force, false);
           } }));
@@ -288,9 +296,10 @@
   }
 
   function removePlayer(p, force) {
-    if (!confirm("Remove " + p.name + "? Their profile on this device will be deleted.")) return;
+    if (!confirm("Remove " + p.name + "? Their profile, points, and stickers on this device will be deleted.")) return;
     players = players.filter(function (q) { return q.id !== p.id; });
     savePlayers();
+    dropRewardsFor(p);
     if (me && me.id === p.id) {
       me = null; guestMem = {};
       var idl = load(IDENTITY_KEY, { current: null, seen: 0 });
@@ -317,12 +326,21 @@
     });
     return n;
   }
+  function guestRewardCount() {
+    var g = guestMem.rewards;
+    if (!g || typeof g !== "object") return { pts: 0, stk: 0 };
+    return { pts: g.points || 0, stk: Object.keys(g.stickers || {}).length };
+  }
   function askBringOver(p, go) {
-    var n = guestAnswerCount();
-    if (!n) { go(); return; }
+    var n = guestAnswerCount(), rw = guestRewardCount();
+    if (!n && !rw.pts && !rw.stk) { go(); return; }
+    var parts = [];
+    if (n) parts.push(n + " answer" + (n === 1 ? "" : "s"));
+    if (rw.pts) parts.push(rw.pts + " point" + (rw.pts === 1 ? "" : "s"));
+    if (rw.stk) parts.push(rw.stk + " sticker" + (rw.stk === 1 ? "" : "s"));
     sheetOpen(function (b) {
       b.appendChild(el("h2", { text: "Keep what you just earned?" }));
-      b.appendChild(el("p", { text: n + " answer" + (n === 1 ? "" : "s") + " from playing as a guest just now." +
+      b.appendChild(el("p", { text: parts.join(", ") + " from playing as a guest just now." +
         " Move them to " + p.name + "'s profile?" }));
       b.appendChild(el("button", { class: "btn", text: "Yes, bring it over", onclick: function () {
         Object.keys(guestMem).forEach(function (k) {
@@ -338,6 +356,16 @@
           });
           save(kindKeyFor(sid, "progress"), cur);
         });
+        // Guest points + stickers ride along too (24Game pattern): points add,
+        // stickers union (an already-owned sticker keeps its original date).
+        var gr = guestMem.rewards;
+        if (gr && typeof gr === "object") {
+          var rstore = rewardsStore();
+          var curR = rstore[p.id] && typeof rstore[p.id] === "object" ? rstore[p.id] : defaultRewards();
+          curR.points = (curR.points || 0) + (gr.points || 0);
+          Object.keys(gr.stickers || {}).forEach(function (k) { if (!curR.stickers[k]) curR.stickers[k] = gr.stickers[k]; });
+          rstore[p.id] = curR; save(REWARDS_KEY, rstore);
+        }
         guestMem = {};
         sheetClose();
         go();
@@ -423,6 +451,110 @@
       updateChip();
       showWho(true);
     }
+  }
+
+
+  // ---------- rewards: lifetime points + per-subject sticker shelves (chunk 04) ----------
+  function defaultRewards() {
+    return { points: 0, stickers: {}, streak: { lastDay: "", count: 0, best: 0 }, bestAcc: 0 };
+  }
+  function rewardsStore() { var s = load(REWARDS_KEY, {}); return s && typeof s === "object" ? s : {}; }
+  function rewardsPeek() {
+    // display-only: never creates a store entry (a profile with no entry yet shows 0)
+    if (me === null) { var g = guestMem.rewards; return g && typeof g === "object" ? g : defaultRewards(); }
+    var s = rewardsStore()[me.id];
+    return s && typeof s === "object" ? s : defaultRewards();
+  }
+  function saveMyRewards(r) {
+    if (me === null) { guestMem.rewards = r; return; }   // Guest: memory only
+    var s = rewardsStore(); s[me.id] = r; save(REWARDS_KEY, s);
+  }
+  function dropRewardsFor(p) {
+    var s = rewardsStore();
+    if (s[p.id]) { delete s[p.id]; save(REWARDS_KEY, s); }
+  }
+  function dayStr(t) {
+    var d = new Date(t);
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+
+  // The award pass runs once per completed session — the session carries the flag,
+  // so re-renders, tab switches, and reloads never pay twice. Early-ended sessions
+  // earn nothing (contract: points are for finished sessions only).
+  function awardSession() {
+    var s = ctx.session;
+    if (!s || s.awarded || s.endedEarly || !s.total || s.done < s.total) return;
+    s.awarded = true;
+    var acc = s.right / s.total;
+    var gain = Math.round(POINTS_PER_Q * s.total * acc) + (s.wrong === 0 ? PERFECT_BONUS : 0);
+    var r = rewardsPeek();
+    r.points = (r.points || 0) + gain;
+    // daily streak: one day counts, however many sessions that day
+    var today = dayStr(Date.now()), yest = dayStr(Date.now() - 864e5);
+    if (r.streak.lastDay !== today) {
+      r.streak.count = r.streak.lastDay === yest ? (r.streak.count || 0) + 1 : 1;
+      r.streak.lastDay = today;
+      r.streak.best = Math.max(r.streak.best || 0, r.streak.count);
+    }
+    var prevBest = r.bestAcc || 0;
+    if (acc > prevBest) r.bestAcc = acc;
+    // category mastery for the cat90 slot (device-global progress, ≥ MIN_ATTEMPTS)
+    var cat90 = false, cw = {};
+    ctx.questions.forEach(function (q) {
+      var p = ctx.progress[q.id]; if (!p) return;
+      cw[q.category] = cw[q.category] || { c: 0, w: 0 };
+      cw[q.category].c += p.c; cw[q.category].w += p.w;
+    });
+    Object.keys(cw).forEach(function (k) {
+      var v = cw[k];
+      if (v.c + v.w >= MIN_ATTEMPTS && pct(v.c, v.w) >= 90) cat90 = true;
+    });
+    var fresh = [];
+    (ctx.meta.stickers || []).forEach(function (st) {
+      if (r.stickers[ctx.meta.id + ":" + st.id]) return;
+      var ok = false;
+      switch (st.id) {
+        case "first": ok = true; break;
+        case "streak3": ok = r.streak.best >= 3; break;
+        case "streak7": ok = r.streak.best >= 7; break;
+        case "streak14": ok = r.streak.best >= 14; break;
+        case "streak30": ok = r.streak.best >= 30; break;
+        case "perfect": ok = s.wrong === 0; break;
+        case "cat90": ok = cat90; break;
+        case "best": ok = acc > prevBest; break;
+        case "sweep": ok = s.best >= 5; break;
+        default: break;  // challenge-axis slots (daily10/weekly4/mastery1) award from chunk 05
+      }
+      if (ok) { r.stickers[ctx.meta.id + ":" + st.id] = Date.now(); fresh.push(st.id); }
+    });
+    s.awardGain = gain; s.awardFresh = fresh;
+    saveMyRewards(r);
+    storeSet(ctx.meta.id, "session", s);
+    updateChip();
+  }
+
+  function showShelf() {
+    sheetOpen(function (b) {
+      b.appendChild(el("h2", { text: "Sticker shelf" }));
+      var r = rewardsPeek();
+      manifest.subjects.forEach(function (meta) {
+        var owned = 0, ladder = meta.stickers || [];
+        b.appendChild(el("div", { class: "shd", text: meta.title }));
+        var g = el("div", { class: "sgrid" });
+        ladder.forEach(function (st) {
+          var ts = r.stickers[meta.id + ":" + st.id];
+          if (ts) owned++;
+          g.appendChild(el("div", { class: "stile" + (ts ? "" : " locked") }, [
+            el("span", { class: "se", text: st.e }),
+            el("b", { text: st.n }),
+            el("small", { text: ts ? "earned " + new Date(ts).toLocaleDateString() : st.h })
+          ]));
+        });
+        b.appendChild(g);
+        b.appendChild(el("p", { text: owned + " of " + ladder.length + " collected" + (me === null ? " (guest: not saved)" : "") }));
+      });
+      b.appendChild(el("button", { class: "btn secondary", text: "Done", onclick: sheetClose }));
+    }, false);
   }
 
 
@@ -574,7 +706,7 @@
     nextQuestion(); render(); window.scrollTo(0, 0);
   }
   function endSession() {
-    if (ctx.session) { ctx.session.total = ctx.session.done; storeSet(ctx.meta.id, "session", ctx.session); }
+    if (ctx.session) { ctx.session.endedEarly = true; ctx.session.total = ctx.session.done; storeSet(ctx.meta.id, "session", ctx.session); }
     ctx.current = null; render();
   }
   function clearSession() { ctx.session = null; ctx.current = null; storeSet(ctx.meta.id, "session", null); render(); }
@@ -685,15 +817,30 @@
   }
 
   function renderResults() {
+    if (ctx.session.done >= ctx.session.total) awardSession();   // pays once; guarded by s.awarded
     var n = ctx.session.done, pc = pct(ctx.session.right, ctx.session.wrong);
     var headline = pc == null ? "Session ended" : pc >= 90 ? "Outstanding! 🌟" : pc >= 70 ? "Great job! 👏" : pc >= 50 ? "Good effort! 🌱" : "Keep practicing, you're learning! 💪";
+    var stats = [
+      el("div", { class: "stat" }, [el("b", { text: ctx.session.right + "/" + n }), el("span", { text: "correct" })]),
+      el("div", { class: "stat" }, [el("b", { text: pc == null ? "–" : pc + "%" }), el("span", { text: "accuracy" })]),
+      el("div", { class: "stat" }, [el("b", { text: ctx.session.best }), el("span", { text: "best streak" })])];
+    if (ctx.session.awardGain) stats.push(el("div", { class: "stat" }, [el("b", { text: "+" + ctx.session.awardGain }), el("span", { text: "points" })]));
     app.appendChild(el("div", { class: "card" }, [
       el("h2", { text: headline, style: "margin-top:0" }),
-      el("div", { class: "stats" }, [
-        el("div", { class: "stat" }, [el("b", { text: ctx.session.right + "/" + n }), el("span", { text: "correct" })]),
-        el("div", { class: "stat" }, [el("b", { text: pc == null ? "–" : pc + "%" }), el("span", { text: "accuracy" })]),
-        el("div", { class: "stat" }, [el("b", { text: ctx.session.best }), el("span", { text: "best streak" })])]),
+      el("div", { class: "stats" }, stats),
       ctx.session.total ? sessionBar() : null]));
+
+    if (ctx.session.awardFresh && ctx.session.awardFresh.length) {
+      var ladder = {}; (ctx.meta.stickers || []).forEach(function (st) { ladder[st.id] = st; });
+      var box = el("div", { class: "card" }, [el("h2", { text: "New sticker" + (ctx.session.awardFresh.length === 1 ? "" : "s") + "!", style: "margin-top:0" })]);
+      ctx.session.awardFresh.forEach(function (id) {
+        var st = ladder[id]; if (!st) return;
+        box.appendChild(el("div", { class: "stile new" }, [
+          el("span", { class: "se", text: st.e }), el("b", { text: st.n }),
+          el("small", { text: st.h })]));
+      });
+      app.appendChild(box);
+    }
 
     var missed = ctx.session.missed.filter(function (id) { return ctx.byId[id]; }).map(function (id) { return ctx.byId[id]; });
     if (missed.length) {

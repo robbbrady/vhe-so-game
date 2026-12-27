@@ -43,7 +43,21 @@
           "--bar": "#2a352b"
         }
       },
-      "background": "meadow"
+      "background": "meadow",
+      "stickers": [
+        { "id": "first",    "e": "🐣", "n": "First Flight",   "h": "Play your first session",           "axis": "consistency" },
+        { "id": "streak3",  "e": "🪺", "n": "Nest Keeper",    "h": "Practice 3 days in a row",          "axis": "consistency" },
+        { "id": "streak7",  "e": "🐦", "n": "Weekend Flock",  "h": "Practice 7 days in a row",          "axis": "consistency" },
+        { "id": "streak14", "e": "🦉", "n": "Owl Knows",      "h": "Practice 14 days in a row",         "axis": "consistency" },
+        { "id": "streak30", "e": "🦅", "n": "Full Flock",     "h": "Practice 30 days in a row",         "axis": "consistency" },
+        { "id": "daily10",  "e": "📅", "n": "Daily Ten",      "h": "Complete 10 daily challenges",      "axis": "challenge" },
+        { "id": "weekly4",  "e": "🗓️", "n": "Weekly Four",   "h": "Complete 4 weekly challenges",      "axis": "challenge" },
+        { "id": "mastery1", "e": "🎯", "n": "Sharpshooter",   "h": "Earn your first mastery challenge", "axis": "challenge" },
+        { "id": "perfect",  "e": "💯", "n": "Perfect Day",    "h": "Finish a session with no misses",   "axis": "accuracy" },
+        { "id": "cat90",    "e": "🌟", "n": "Star Pupil",     "h": "Reach 90%+ on any category",        "axis": "accuracy" },
+        { "id": "best",     "e": "🏆", "n": "Personal Best",  "h": "Beat your best session accuracy",   "axis": "accuracy" },
+        { "id": "sweep",    "e": "⚡", "n": "Hot Streak",     "h": "Get 5 right in a row",              "axis": "accuracy" }
+      ]
     },
     {
       "id": "starry-starry-night",
@@ -85,7 +99,21 @@
           "--bar": "#263058"
         }
       },
-      "background": "night-sky"
+      "background": "night-sky",
+      "stickers": [
+        { "id": "first",    "e": "🌠", "n": "First Spark",    "h": "Play your first session",           "axis": "consistency" },
+        { "id": "streak3",  "e": "🌙", "n": "Three Nights",   "h": "Practice 3 days in a row",          "axis": "consistency" },
+        { "id": "streak7",  "e": "✨", "n": "Seven Stars",    "h": "Practice 7 days in a row",          "axis": "consistency" },
+        { "id": "streak14", "e": "🌌", "n": "Fourteen Nights","h": "Practice 14 days in a row",         "axis": "consistency" },
+        { "id": "streak30", "e": "🪐", "n": "Full Orbit",     "h": "Practice 30 days in a row",         "axis": "consistency" },
+        { "id": "daily10",  "e": "🌞", "n": "Daily Ten",      "h": "Complete 10 daily challenges",      "axis": "challenge" },
+        { "id": "weekly4",  "e": "🌛", "n": "Weekly Four",   "h": "Complete 4 weekly challenges",      "axis": "challenge" },
+        { "id": "mastery1", "e": "🔭", "n": "First Discovery","h": "Earn your first mastery challenge", "axis": "challenge" },
+        { "id": "perfect",  "e": "💯", "n": "Perfect Night",  "h": "Finish a session with no misses",   "axis": "accuracy" },
+        { "id": "cat90",    "e": "🌟", "n": "Guiding Star",   "h": "Reach 90%+ on any category",        "axis": "accuracy" },
+        { "id": "best",     "e": "🏆", "n": "Personal Best",  "h": "Beat your best session accuracy",   "axis": "accuracy" },
+        { "id": "sweep",    "e": "☄️", "n": "Comet Streak",   "h": "Get 5 right in a row",              "axis": "accuracy" }
+      ]
     }
   ]
 }

@@ -30,7 +30,9 @@ BASELINES = {
 REQUIRED_FIELDS = ["id", "category", "topic", "question", "choices",
                    "answerIndex", "explanation", "source"]
 SUBJECT_KEYS = ["id", "title", "subtitle", "data", "reviewStatus",
-                "studyGuide", "theme", "background"]
+                "studyGuide", "theme", "background", "stickers"]
+STICKER_AXES = {"consistency", "accuracy", "challenge"}
+STICKER_FIELDS = ["id", "e", "n", "h", "axis"]
 
 errors = []
 
@@ -77,6 +79,38 @@ def check_manifest():
                 for m in ("light", "dark")):
             fail(f"{label}: theme must have non-empty 'light' and 'dark' objects")
     return manifest
+
+
+def check_stickers(subject):
+    """Validate a subject's sticker ladder (chunk-04 contract)."""
+    sid = subject.get("id", "<no id>")
+    ladder = subject.get("stickers")
+    if not isinstance(ladder, list):
+        fail(f"{sid}: 'stickers' must be a list")
+        return
+    if not (12 <= len(ladder) <= 15):
+        fail(f"{sid}: sticker ladder must hold 12-15 entries, found {len(ladder)}")
+    seen = set()
+    for i, st in enumerate(ladder):
+        where = f"{sid}.stickers[{i}]"
+        if not isinstance(st, dict):
+            fail(f"{where}: not an object")
+            continue
+        for field in STICKER_FIELDS:
+            if field not in st:
+                fail(f"{where}: missing '{field}'")
+        for field in ("id", "e", "n", "h"):
+            val = st.get(field)
+            if field in st and not (isinstance(val, str) and val.strip()):
+                fail(f"{where}: '{field}' must be a non-empty string")
+        axis = st.get("axis")
+        if "axis" in st and axis not in STICKER_AXES:
+            fail(f"{where}: 'axis' must be one of {sorted(STICKER_AXES)}, got {axis!r}")
+        stid = st.get("id")
+        if isinstance(stid, str) and stid:
+            if stid in seen:
+                fail(f"{where}: duplicate sticker id '{stid}'")
+            seen.add(stid)
 
 
 def check_questions(subject):
@@ -164,6 +198,7 @@ def main():
 
     counts = []
     for subj in manifest.get("subjects", []):
+        check_stickers(subj)
         n = check_questions(subj)
         if n is not None:
             counts.append(n)
