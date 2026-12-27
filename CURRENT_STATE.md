@@ -1,26 +1,26 @@
 # Current State
 
-**Chunk:** 05 done + committed (2026-12-27). Challenges shipped: date-seeded daily
-and ISO-weekly sets (identical on every profile/device for the same date/week),
-first-completion +25 bonuses with replay suppression, mastery challenges (single
-category, ≥90%), per-profile completion records in the rewards entry (`ch`), the
-three challenge-axis ladder slots (daily10/weekly4/mastery1) now award, a
-Challenges card on the quiz setup screen, and the curated weekly-file override
-lever (`data/weekly/index.json`, ships empty — `check.py` validates it).
-**Next:** chunk 06 (Progress and Study tab) — draft `docs/chunks/06.md` contract +
+**Chunk:** 06 done + committed (2026-12-27). Progress and Study tab reworked:
+category rows are mastery-colored (not started / learning / getting there /
+strong ✓ — status word always shown as a chip) and clickable → practice launch
+with the category preselected (confirm before replacing an in-flight session).
+Colors derive from device-global progress only; bar fill follows the level;
+summary/advice/review/Export/Import/Reset untouched.
+**Next:** chunk 07 (template study pages) — draft `docs/chunks/07.md` contract +
 kickoff for Robb's approval. Nothing is started until then.
 **Date:** 2026-12-27
 
 ## What exists
 
 - `specs.md` — approved spec v0.1.
-- `PLAN.md` — build plan; chunks 01–05 done, progress log current.
+- `PLAN.md` — build plan; chunks 01–06 done, progress log current.
 - `AGENTS.md` — session rules, project invariants, check commands.
 - `docs/chunks/01.md` + `01-kickoff.md` — chunk-01 contract (done) and kickoff.
 - `docs/chunks/02.md` + `02-kickoff.md` — chunk-02 contract (done) and kickoff.
 - `docs/chunks/03.md` + `03-kickoff.md` — chunk-03 contract (done) and kickoff.
 - `docs/chunks/04.md` + `04-kickoff.md` — chunk-04 contract (done) and kickoff.
 - `docs/chunks/05.md` + `05-kickoff.md` — chunk-05 contract (done) and kickoff.
+- `docs/chunks/06.md` + `06-kickoff.md` — chunk-06 contract (done) and kickoff.
 - `index.html` — shell: header (`#back`, `#app-title`, `#app-sub`, `#tabs` with
   Quiz / Progress and Study), `<main id="app">`, `<div id="bg">`, neutral
   `theme-color` meta, inline `data:,` favicon (suppresses a 404 console error).
@@ -36,7 +36,9 @@ kickoff for Robb's approval. Nothing is started until then.
   moon via `fill-rule="evenodd"`); quiz engine ported from the source (sessions
   5/10/20/30 + custom, unseen-first weighting, drill mode, streaks, feedback
   lines, results + "Work on these", category/topics progress, export/import,
-  reset) re-keyed to `vhso_<sid>.{progress,prefs,session}.v1`.
+  reset) re-keyed to `vhso_<sid>.{progress,prefs,session}.v1`; progress tab
+  carries chunk 06's mastery-colored clickable category rows (`masteryLevel()`,
+  `practiceCategory()`, level-driven `barEl()`).
 - `data/manifest.json` — unchanged except `questions` counts added (237 / 214).
 - `data/backyard-biologist.json`, `data/starry-starry-night.json`,
   `tools/check.py` — question files untouched since chunk 01; check.py extended in
@@ -215,6 +217,66 @@ Notes for chunk 06:
   `category` + `chIds` on the session object; `awardSession()` is the single award
   pass — keep new session types flowing through it, never re-implement awards.
 - Timed test sim (spec §5.4 stretch) remains deferred/droppable per PLAN.
+
+## Chunk 06 verdict (recorded)
+
+Gate passed 2026-12-27 (contract approved by Robb before implementation).
+`node --check app.js` clean; `python3 tools/check.py` exit 0 (no data changes —
+confirms nothing regressed). In-browser at :8000: seeded hand-checked progress
+tables in **both subjects** rendered all four mastery levels with the right word
+and color — backyard-biologist (60% → learning; exactly 70% → getting there;
+100%·n=1 → getting there via the MIN_ATTEMPTS guard; exactly 90%·n=10 → strong ✓;
+0 → not started with an empty bar) and starry-starry-night (100%·n=2 → strong ✓
+— the boundary at exactly MIN_ATTEMPTS answers; 67% → learning; 88% → getting
+there; four untouched categories → not started). Computed colors matched the
+`--bad`/`--warn`/`--good` variables in both themes; every row is a native
+`<button>` with a full aria-label. Live update: answering one Birds question and
+switching to Progress (no reload) moved the row 60% → 67% and the summary card
+tracked it. Practice launch: row click persisted `prefs.category`, setup opened
+with the category preselected, and a started 5-question session drew only that
+category's questions; Enter fired via the native button; with an in-flight
+`done > 0` session, the native confirm appeared — dismiss kept the session on
+Progress, accept replaced it and preselected the new category. Regressions clean:
+summary stats card unchanged; advice card + "Drill my weak spots" works; review
+list grew to 1 on a first-time wrong answer (and correctly showed 0 when no
+question had w ≥ c); Export downloaded; Import merged the richer record
+(10/0 replaced 4/2) and skipped a bogus id; Reset confirmed and cleared. Guest:
+rows colored from memory-only progress (all "not started"), practice launch
+worked, and Guest writes never touched localStorage — stored prefs/session kept
+the profile's values through a Guest row click (identity routing proven; the
+`vhso_identity.v1` rewrite is the pre-existing chunk-03 behavior). Switching back
+to the profile restored every row. Zero console warnings/errors on both tabs;
+0 failed of 14 requests; test localStorage cleared, tabs closed.
+
+Gate-reading notes (recorded, not defects):
+- **Dark mode + phone width**: structural only — the in-app browser has no
+  emulation tooling (same limitation as chunk 02; Robb's real-device spot-check
+  still pending). The new styles are variable-driven and `--warn-bg` is defined
+  in both the light and dark `:root` blocks; `button.cat` is block/width:100%
+  with flex rows, so phone-width wrapping is by construction.
+- The gate's "90% with 2 answers" boundary is arithmetically impossible at
+  exactly 90% (needs 9/10); the intent — the MIN_ATTEMPTS flip at n ≥ 2 — was
+  demonstrated from both sides (100%·n=1 → getting there; 100%·n=2 and
+  90%·n=10 → strong).
+- Test artifact worth remembering: with an empty filtered pool (e.g. Plants +
+  weak mode), the setup screen's size buttons render **disabled** (pre-existing
+  chunk-02 behavior) and `startSession()` no-ops — a scripted click on a
+  disabled button silently does nothing. Not an app bug.
+
+Notes for chunk 07:
+- `practiceCategory(name)` in `app.js` is the single rewiring point: rows call
+  it, and 07 re-points it at the study page (contract decision 3). Keep the
+  confirm-on-in-flight-session behavior or replace it deliberately in the
+  contract — don't silently change it.
+- `masteryLevel(cat)` returns `{ key, word, acc }` from device-global
+  `ctx.progress` — reuse it for weak-category emphasis on study pages; it
+  honors Guest routing automatically (ctx.progress is identity-routed).
+- `barEl(levelKey, a)` is level-driven now; study pages can reuse `.bar` styles
+  and the `--good`/`--warn`/`--bad` (+ `-bg`) variables.
+- Category order for pages: `ctx.categories` (manifest order) — rows sort by it;
+  keep study pages consistent.
+- Spec §5.8 Phase C gate: "every category browsable, practice launch works" —
+  7 categories × backyard + 8 × starry = 15 template pages minimum.
 
 ## Conventions in force
 
