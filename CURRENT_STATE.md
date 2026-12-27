@@ -1,25 +1,26 @@
 # Current State
 
-**Chunk:** 04 done + committed (2026-12-27). Rewards core shipped: finished sessions
-pay points scaled by accuracy (+ perfect bonus), per-subject 12-slot sticker ladders
-live in the manifest and are validated by `check.py`, the per-profile rewards store
-`vhso_rewards.v1` routes through the chunk-03 identity layer (Guest → memory only),
-the chip shows pts, and the identity sheet gains the sticker shelf. The bring-over
-ask now moves Guest points + stickers too.
-**Next:** chunk 05 (challenges: daily, mastery, weekly) — draft
-`docs/chunks/05.md` contract + kickoff for Robb's approval. Nothing is started
-until then.
+**Chunk:** 05 done + committed (2026-12-27). Challenges shipped: date-seeded daily
+and ISO-weekly sets (identical on every profile/device for the same date/week),
+first-completion +25 bonuses with replay suppression, mastery challenges (single
+category, ≥90%), per-profile completion records in the rewards entry (`ch`), the
+three challenge-axis ladder slots (daily10/weekly4/mastery1) now award, a
+Challenges card on the quiz setup screen, and the curated weekly-file override
+lever (`data/weekly/index.json`, ships empty — `check.py` validates it).
+**Next:** chunk 06 (Progress and Study tab) — draft `docs/chunks/06.md` contract +
+kickoff for Robb's approval. Nothing is started until then.
 **Date:** 2026-12-27
 
 ## What exists
 
 - `specs.md` — approved spec v0.1.
-- `PLAN.md` — build plan; chunks 01 + 02 done, progress log current.
+- `PLAN.md` — build plan; chunks 01–05 done, progress log current.
 - `AGENTS.md` — session rules, project invariants, check commands.
 - `docs/chunks/01.md` + `01-kickoff.md` — chunk-01 contract (done) and kickoff.
 - `docs/chunks/02.md` + `02-kickoff.md` — chunk-02 contract (done) and kickoff.
 - `docs/chunks/03.md` + `03-kickoff.md` — chunk-03 contract (done) and kickoff.
 - `docs/chunks/04.md` + `04-kickoff.md` — chunk-04 contract (done) and kickoff.
+- `docs/chunks/05.md` + `05-kickoff.md` — chunk-05 contract (done) and kickoff.
 - `index.html` — shell: header (`#back`, `#app-title`, `#app-sub`, `#tabs` with
   Quiz / Progress and Study), `<main id="app">`, `<div id="bg">`, neutral
   `theme-color` meta, inline `data:,` favicon (suppresses a 404 console error).
@@ -38,7 +39,10 @@ until then.
   reset) re-keyed to `vhso_<sid>.{progress,prefs,session}.v1`.
 - `data/manifest.json` — unchanged except `questions` counts added (237 / 214).
 - `data/backyard-biologist.json`, `data/starry-starry-night.json`,
-  `tools/check.py` — untouched in chunk 02 (check.py still exit 0).
+  `tools/check.py` — question files untouched since chunk 01; check.py extended in
+  chunks 04 (ladders) and 05 (weekly index).
+- `data/weekly/index.json` — `{ "available": [] }`; the curated weekly-file lever
+  (chunk 05). Robb curates `<sid>-<isoWeek>.json` files here later; v1 ships none.
 - Source apps (outside this repo, read-only): `~/Workspace/Opencode/SOQuestionApp/`
   and its `StarryStarryNight/` subfolder.
 
@@ -155,6 +159,62 @@ Notes for chunk 05:
   for idle checks (cleaner than the `setItem` stub noted above).
 - Subject data files stay byte-identical to their sources — ladders live in the
   manifest, not the question files. Keep it that way.
+
+## Chunk 05 verdict (recorded)
+
+Gate passed 2026-12-27 (contract approved by Robb before implementation).
+`node --check app.js` clean; `python3 tools/check.py` exit 0 incl. weekly-index
+validation, negative-tested four ways (listed-but-missing file, bad question
+schema, non-list `available`, path-traversal name → each exit 1). PRNG + week math
+verified offline: `isoWeek()` matches Python's `date.isocalendar()` on 9 cases
+(incl. year boundaries 2026-W53 / 2022-W52 / 2020-W53 / 2020-W01); `seededIds()`
+same-seed-stable, subject- and date-divergent, 10 unique ids, n-capped.
+In-browser at :8000 (profiles Tessa/Milo): today's daily set was the same 10
+questions across both profiles and across a reload, and differed for the other
+subject. First daily completion paid +150 (10×10×1.0 + 25 perfect + 25 challenge)
+with the "+25 challenge bonus" stat, recorded `ch.daily["2026-12-27"]`, card flipped
+to "Done ✓ · play again"; the replay showed no points/bonus stats and changed
+nothing; a second profile completing the same day got its own +25 (per-profile).
+Weekly: first completion +25 recorded under `2026-W52`, replay silent. Override:
+a temporary 3-question curated file listed in the index replaced the weekly set
+(total 3, curated ids); after cleanup (empty index, file removed) the auto set
+returned unchanged and the tree ended clean apart from the empty index. Mastery:
+all 10 questions from the chosen category; an 80% run recorded nothing (+80 pts);
+a 90% run recorded `ch.mastery` and awarded `mastery1` exactly once ("New
+sticker!"); a same-category replay paid normal points with no re-record (same
+timestamp) and no re-award. Ladder slots: seeding 10 daily + 4 weekly `ch` entries
+fired Daily Ten + Weekly Four on the next finished session, timestamps identical
+on a following session (once each). Guest: daily + weekly completions lived
+in-session (+150/+25 each, chip "300 pts"), rewards/progress/session keys
+byte-identical throughout, wiped on reload (profiles untouched); bring-over "Yes"
+kept Tessa's existing daily timestamp, unioned the guest weekly key with the
+guest's timestamp, added 300 pts and unioned stickers; "No, start fresh" left
+Milo byte-identical. No double-award: reloading onto a finished session re-rendered
+results without re-paying. Regressions clean: identity sheets, shelf (challenge
+slots with dates), progress tab, chip pts, idle reset ("Welcome back!" via the
+`Date.now` stub + `visibilitychange` trick). Zero console warnings/errors; network
+audit: 0 4xx/5xx/failed of 43 requests — weekly index fetched 200/304 only, no
+probe for any missing file. Test localStorage cleared, tab closed.
+
+Gate-reading note (recorded, not a defect): the contract's Guest gate says "zero
+`vhso_*` writes". Switching to Guest rewrites `vhso_identity.v1` (`current: null`)
+— that is pre-existing chunk-03 identity persistence (git diff confirms chunk 05
+didn't touch identity code), and Guest *state* (rewards/progress/session incl.
+challenge completions) is memory-only as required. Every other key stayed
+byte-identical.
+
+Notes for chunk 06:
+- Progress-tab mastery coloring is chunk 06 (spec §5.3); the Progress tab already
+  renders "By category" with seen/accuracy per category — coloring hooks there.
+- `ch` completion dates are stored so a future daily-run streak UI (24Game's
+  `dailyRun()` pattern) can compute from them; out of scope until a contract says so.
+- Curated weekly files are Robb's to create later; the mechanism + checker support
+  them. A listed file must pass `check.py` or the gate fails — keep the index empty
+  unless a real curated file exists.
+- Challenge sessions carry `kind` ("daily"/"weekly"/"mastery") + `date`/`week`/
+  `category` + `chIds` on the session object; `awardSession()` is the single award
+  pass — keep new session types flowing through it, never re-implement awards.
+- Timed test sim (spec §5.4 stretch) remains deferred/droppable per PLAN.
 
 ## Conventions in force
 
