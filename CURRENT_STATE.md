@@ -1,11 +1,12 @@
 # Current State
 
-**Chunk:** 02 done + committed (2026-12-27). The app shell exists: manifest-driven
-subject picker, `?subject=<id>` deep links, runtime themes + themed SVG backgrounds,
-and the quiz engine + Progress view ported from SOQuestionApp. Both subjects are
-playable end-to-end at `http://localhost:8000`.
-**Next:** chunk 03 (identity port) — draft `docs/chunks/03.md` contract + kickoff
-for Robb's approval. Nothing is started until then.
+**Chunk:** 03 done + committed (2026-12-27). The 24Game identity layer is ported:
+nickname profiles with avatars, memory-only Guest, 30-min idle reset, the bring-over
+ask, and the header profile chip + reusable identity sheet. Subject progress/prefs/
+session stores are routed through identity: profile → localStorage, Guest → memory.
+**Next:** chunk 04 (rewards core: points + sticker shelves) — draft
+`docs/chunks/04.md` contract + kickoff for Robb's approval. Nothing is started
+until then.
 **Date:** 2026-12-27
 
 ## What exists
@@ -15,6 +16,7 @@ for Robb's approval. Nothing is started until then.
 - `AGENTS.md` — session rules, project invariants, check commands.
 - `docs/chunks/01.md` + `01-kickoff.md` — chunk-01 contract (done) and kickoff.
 - `docs/chunks/02.md` + `02-kickoff.md` — chunk-02 contract (done) and kickoff.
+- `docs/chunks/03.md` + `03-kickoff.md` — chunk-03 contract (done) and kickoff.
 - `index.html` — shell: header (`#back`, `#app-title`, `#app-sub`, `#tabs` with
   Quiz / Progress and Study), `<main id="app">`, `<div id="bg">`, neutral
   `theme-color` meta, inline `data:,` favicon (suppresses a 404 console error).
@@ -69,6 +71,40 @@ mode, and reduced-motion were verified structurally — zero horizontal overflow
 at 600px; CSSOM checks confirmed dark `:root`/`.subj-card`/`#bg` rules, the
 `prefers-reduced-motion` hide, and manifest dark theme blocks (incl. SSN dark
 accent `#f2b632`). Robb should spot-check those three on a real phone/tablet.
+
+## Chunk 03 verdict (recorded)
+
+Gate passed 2026-12-27 (contract approved by Robb before implementation).
+`node --check app.js` clean; `python3 tools/check.py` exit 0. In-browser at :8000:
+first run (empty storage) forces the "Who's playing?" sheet over the picker with no
+Cancel; added two players (Robin 🐼, Case 🦖) — both coexist, chip switches, both
+persist across reload; reload within 30 min goes straight in with the session
+resumed (chunk-02 behavior intact). Guest ("Just play"): answered questions with
+zero `vhso_*` progress writes (localStorage byte-identical before/after), session
+state memory-only, wiped on reload (forced sheet + fresh setup). Bring-over ask:
+Guest with 2 answers → selecting a profile asks "Keep what you just earned?";
+"Yes" merged into the profile's progress, switch to Robin resumed his session.
+Idle reset: backdated `vhso_identity.v1.seen` 31 min → forced "Welcome back!"
+sheet; "Continue as …" resumed, "I'm someone else" opened the forced who-sheet.
+Remove-player and tidy-up both `confirm()` before deleting (30-days-ago player
+offered as "Tidy up: remove 1"); removing the *current* player dropped to Guest
+with a forced sheet. Chip rendered on picker, quiz, and progress screens.
+Export/Import/Reset operate through the identity routing (Reset cleared the
+profile's progress). Zero console errors throughout; test localStorage cleared
+afterward.
+
+Two bugs found and fixed during the gate run (in-scope, recorded):
+- the chip had no click handler (contract: tap opens the identity sheet);
+- the bring-over sheet stayed open after choosing — both handlers now `sheetClose()`.
+
+Notes for chunk 04:
+- The chip currently shows `avatar · name` with no pts slot — §5.2's pts appears
+  with rewards (chunk 04).
+- Guest awards must stay session-only: rewards need the same `storeGet`/`storeSet`
+  routing identity established here (`vhso_rewards.v1` is per spec §5.1).
+- Testing idle reset requires stubbing `localStorage.setItem` for the identity key
+  before reload — the old page's `pagehide` handler rewrites `seen` (correct app
+  behavior, but it defeats naive backdating).
 
 ## Conventions in force
 
