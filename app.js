@@ -11,9 +11,11 @@
   var AVATARS = ["🦊", "🐼", "🦖", "🐙", "🦉", "🐯", "🐸", "🐢", "🚀", "⚽", "🎸", "🤖"];
   var PLAYERS_KEY = "vhso_players.v1";
   var IDENTITY_KEY = "vhso_identity.v1";
-  var REWARDS_KEY = "vhso_rewards.v1";   // { "<playerId>": { points, stickers, streak, bestAcc } }
+  var REWARDS_KEY = "vhso_rewards.v1";   // { "<playerId>": { points, stickers, streak, bestAcc, ch } }
   var POINTS_PER_Q = 10;                 // finished session: 10 × size × accuracy …
   var PERFECT_BONUS = 25;                // … plus a flat bonus when nothing was missed
+  var CHALLENGE_SIZE = 10;               // questions in a daily/weekly/mastery challenge set
+  var CHALLENGE_BONUS = 25;              // first completion of the day (daily) / ISO week (weekly)
 
   var manifest = null;
   var ctx = null;                // active subject (built in enterSubject); null on the picker
@@ -358,12 +360,18 @@
         });
         // Guest points + stickers ride along too (24Game pattern): points add,
         // stickers union (an already-owned sticker keeps its original date).
+        // Challenge completions union the same way (chunk 05).
         var gr = guestMem.rewards;
         if (gr && typeof gr === "object") {
           var rstore = rewardsStore();
           var curR = rstore[p.id] && typeof rstore[p.id] === "object" ? rstore[p.id] : defaultRewards();
           curR.points = (curR.points || 0) + (gr.points || 0);
           Object.keys(gr.stickers || {}).forEach(function (k) { if (!curR.stickers[k]) curR.stickers[k] = gr.stickers[k]; });
+          var gch = chOf(gr), cch = chOf(curR);
+          ["daily", "weekly", "mastery"].forEach(function (kind) {
+            Object.keys(gch[kind]).forEach(function (k) { if (!cch[kind][k]) cch[kind][k] = gch[kind][k]; });
+          });
+          curR.ch = cch;
           rstore[p.id] = curR; save(REWARDS_KEY, rstore);
         }
         guestMem = {};
@@ -456,7 +464,8 @@
 
   // ---------- rewards: lifetime points + per-subject sticker shelves (chunk 04) ----------
   function defaultRewards() {
-    return { points: 0, stickers: {}, streak: { lastDay: "", count: 0, best: 0 }, bestAcc: 0 };
+    return { points: 0, stickers: {}, streak: { lastDay: "", count: 0, best: 0 }, bestAcc: 0,
+             ch: { daily: {}, weekly: {}, mastery: {} } };
   }
   function rewardsStore() { var s = load(REWARDS_KEY, {}); return s && typeof s === "object" ? s : {}; }
   function rewardsPeek() {
@@ -477,6 +486,15 @@
     var d = new Date(t);
     return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
   }
+  function chOf(r) {
+    // normalized challenge-completion records: { daily: {date: ts}, weekly: {week: ts}, mastery: {cat: ts} }
+    var ch = r && r.ch && typeof r.ch === "object" ? r.ch : {};
+    return {
+      daily: ch.daily && typeof ch.daily === "object" ? ch.daily : {},
+      weekly: ch.weekly && typeof ch.weekly === "object" ? ch.weekly : {},
+      mastery: ch.mastery && typeof ch.mastery === "object" ? ch.mastery : {}
+    };
+  }
 
   // The award pass runs once per completed session — the session carries the flag,
   // so re-renders, tab switches, and reloads never pay twice. Early-ended sessions
@@ -486,8 +504,22 @@
     if (!s || s.awarded || s.endedEarly || !s.total || s.done < s.total) return;
     s.awarded = true;
     var acc = s.right / s.total;
-    var gain = Math.round(POINTS_PER_Q * s.total * acc) + (s.wrong === 0 ? PERFECT_BONUS : 0);
     var r = rewardsPeek();
+    var ch = chOf(r); r.ch = ch;
+    var gain = Math.round(POINTS_PER_Q * s.total * acc) + (s.wrong === 0 ? PERFECT_BONUS : 0);
+    var bonus = 0;
+    if (s.kind === "daily" || s.kind === "weekly") {
+      var key = s.kind === "daily" ? s.date : s.week;
+      if (ch[s.kind][key]) {
+        gain = 0;                 // replay: practice only — pays no points, no bonus, records nothing
+      } else {
+        ch[s.kind][key] = Date.now();
+        bonus = CHALLENGE_BONUS;  // first completion of the day / ISO week
+        gain += bonus;
+      }
+    } else if (s.kind === "mastery") {
+      if (acc >= 0.9 && !ch.mastery[s.category]) ch.mastery[s.category] = Date.now();
+    }
     r.points = (r.points || 0) + gain;
     // daily streak: one day counts, however many sessions that day
     var today = dayStr(Date.now()), yest = dayStr(Date.now() - 864e5);
@@ -523,11 +555,14 @@
         case "cat90": ok = cat90; break;
         case "best": ok = acc > prevBest; break;
         case "sweep": ok = s.best >= 5; break;
-        default: break;  // challenge-axis slots (daily10/weekly4/mastery1) award from chunk 05
+        case "daily10": ok = Object.keys(ch.daily).length >= 10; break;
+        case "weekly4": ok = Object.keys(ch.weekly).length >= 4; break;
+        case "mastery1": ok = Object.keys(ch.mastery).length >= 1; break;
+        default: break;
       }
       if (ok) { r.stickers[ctx.meta.id + ":" + st.id] = Date.now(); fresh.push(st.id); }
     });
-    s.awardGain = gain; s.awardFresh = fresh;
+    s.awardGain = gain; s.awardBonus = bonus; s.awardFresh = fresh;
     saveMyRewards(r);
     storeSet(ctx.meta.id, "session", s);
     updateChip();
@@ -557,6 +592,141 @@
     }, false);
   }
 
+
+  // ---------- challenges: daily, mastery, weekly (chunk 05) ----------
+  // Date-seeded sets: identical questions for every kid on a given day/week —
+  // the question files are byte-identical everywhere, so the seeds agree
+  // without any network. PRNG ported from 24Game's seeded() (mulberry32 hash).
+  function seeded(str) {
+    var h = 1779033703 ^ str.length;
+    for (var i = 0; i < str.length; i++) {
+      h = Math.imul(h ^ str.charCodeAt(i), 3432918353);
+      h = (h << 13) | (h >>> 19);
+    }
+    var a = h >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function isoWeek(t) {
+    // ISO-8601 week label ("2026-W52"): weeks run Mon–Sun and belong to the
+    // year of their Thursday. Dates are pinned to UTC midnight so DST can't shift a day.
+    var d = new Date(t);
+    var target = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    target.setUTCDate(target.getUTCDate() - ((target.getUTCDay() + 6) % 7) + 3);
+    var year = target.getUTCFullYear();
+    var jan4 = new Date(Date.UTC(year, 0, 4));
+    jan4.setUTCDate(jan4.getUTCDate() - ((jan4.getUTCDay() + 6) % 7) + 3);   // week 1's Thursday
+    var week = 1 + Math.round((target - jan4) / 6048e5);
+    return year + "-W" + (week < 10 ? "0" : "") + week;
+  }
+  function seededIds(qs, seedStr, n) {
+    // Fisher–Yates with the seeded PRNG; the first n ids are the challenge set.
+    var rnd = seeded(seedStr), idx = [], i;
+    for (i = 0; i < qs.length; i++) idx.push(i);
+    for (i = idx.length - 1; i > 0; i--) {
+      var j = Math.floor(rnd() * (i + 1));
+      var tmp = idx[i]; idx[i] = idx[j]; idx[j] = tmp;
+    }
+    var out = [];
+    for (i = 0; i < Math.min(n, idx.length); i++) out.push(qs[idx[i]].id);
+    return out;
+  }
+  function weeklyIndex() {
+    // data/weekly/index.json lists curated override files; fetched once per
+    // subject entry (the challenges card warms it) so a missing file is never
+    // probed directly — that would 404 in the console.
+    if (ctx.weeklyIdx === undefined) {
+      ctx.weeklyIdx = fetch("data/weekly/index.json", { cache: "no-cache" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; })
+        .then(function (idx) {
+          return idx && Array.isArray(idx.available) ? idx.available : [];
+        });
+    }
+    return ctx.weeklyIdx;
+  }
+  function beginChallenge(kind, stampField, stamp, ids) {
+    ctx.session = { kind: kind, total: ids.length, done: 0, right: 0, wrong: 0,
+      streak: 0, best: 0, seen: [], missed: [] };
+    ctx.session[stampField] = stamp;
+    ctx.session.chIds = ids;
+    storeSet(ctx.meta.id, "session", ctx.session);
+    nextQuestion(); render(); window.scrollTo(0, 0);
+  }
+  function startDaily() {
+    var date = dayStr(Date.now());
+    beginChallenge("daily", "date", date,
+      seededIds(ctx.questions, "so-prep-daily-" + ctx.meta.id + "-" + date, CHALLENGE_SIZE));
+  }
+  function startWeekly() {
+    var week = isoWeek(Date.now());
+    var autoIds = seededIds(ctx.questions, "so-prep-weekly-" + ctx.meta.id + "-" + week, CHALLENGE_SIZE);
+    weeklyIndex().then(function (available) {
+      if (!ctx) return;
+      var name = ctx.meta.id + "-" + week + ".json";
+      if (available.indexOf(name) < 0) { beginChallenge("weekly", "week", week, autoIds); return; }
+      // curated override: the listed file replaces the auto set for this week
+      return fetch("data/weekly/" + name, { cache: "no-cache" })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (qs) {
+          if (!ctx) return;
+          if (!Array.isArray(qs) || !qs.length) { beginChallenge("weekly", "week", week, autoIds); return; }
+          qs.forEach(function (q) {   // curated questions join the in-memory pool
+            if (q && q.id && !ctx.byId[q.id]) {
+              ctx.questions.push(q); ctx.byId[q.id] = q;
+              if (ctx.categories.indexOf(q.category) < 0) ctx.categories.push(q.category);
+            }
+          });
+          beginChallenge("weekly", "week", week, qs.map(function (q) { return q.id; }));
+        })
+        .catch(function () { beginChallenge("weekly", "week", week, autoIds); });
+    });
+  }
+  function startMastery(category) {
+    // one category, unseeded random draw like normal play; ≥90% completes it
+    var avail = 0;
+    ctx.questions.forEach(function (q) { if (q.category === category) avail++; });
+    if (!avail) return;
+    ctx.session = { kind: "mastery", category: category, total: Math.min(CHALLENGE_SIZE, avail),
+      done: 0, right: 0, wrong: 0, streak: 0, best: 0, seen: [], missed: [] };
+    storeSet(ctx.meta.id, "session", ctx.session);
+    nextQuestion(); render(); window.scrollTo(0, 0);
+  }
+  function chRow(emoji, name, desc, done, newLabel, onStart) {
+    return el("div", { class: "chrow" }, [
+      el("div", { class: "chinfo" }, [
+        el("b", { text: emoji + " " + name }),
+        el("small", { class: "muted", text: desc })]),
+      el("span", { class: "chstat" + (done ? " done" : ""),
+        text: done ? "Done ✓ · play again" : newLabel }),
+      el("button", { class: "btn secondary", text: "Start", onclick: onStart })]);
+  }
+  function challengesCard() {
+    var ch = chOf(rewardsPeek());
+    var today = dayStr(Date.now()), week = isoWeek(Date.now());
+    var card = el("div", { class: "card" }, [
+      el("h2", { text: "Challenges", style: "margin-top:0" }),
+      el("p", { class: "small muted", text: "Daily and weekly sets are the same for everyone. " +
+        "The first completion each day/week earns a +" + CHALLENGE_BONUS + " bonus — replays are practice and pay nothing." })]);
+    weeklyIndex();   // warm the override cache; startWeekly uses the result
+    card.appendChild(chRow("📅", "Daily", "10 questions · " + today, !!ch.daily[today], "New today", startDaily));
+    card.appendChild(chRow("🗓️", "Weekly", "10 questions · week " + week, !!ch.weekly[week], "New this week", startWeekly));
+    var mrow = el("div", { class: "chrow" });
+    mrow.appendChild(el("div", { class: "chinfo" }, [
+      el("b", { text: "🎯 Mastery" }),
+      el("small", { class: "muted", text: "10 questions from one category — score 90%+ to finish it" })]));
+    var sel = el("select", { class: "select", "aria-label": "Mastery category" },
+      ctx.categories.map(function (c) { return el("option", { value: c, text: c }); }));
+    mrow.appendChild(sel);
+    mrow.appendChild(el("button", { class: "btn secondary", text: "Start",
+      onclick: function () { startMastery(sel.value); } }));
+    card.appendChild(mrow);
+    return card;
+  }
 
   // ---------- picker ----------
   function findSubject(sid) {
@@ -614,7 +784,8 @@
       meta: meta,
       questions: [], byId: {}, categories: [],
       progress: {}, prefs: { category: "All", mode: "random" },
-      session: null, current: null, recent: [], view: "quiz"
+      session: null, current: null, recent: [], view: "quiz",
+      weeklyIdx: undefined          // data/weekly/index.json cache (chunk 05)
     };
     applyTheme(meta);
     setBackground(meta.background);
@@ -667,15 +838,19 @@
     return 0.5 + 4 * miss;
   }
   function pool(forStart) {
+    // a mastery session draws from its own category regardless of prefs
+    var mastery = ctx.session && ctx.session.kind === "mastery";
+    var cat = mastery ? ctx.session.category : ctx.prefs.category;
+    var weak = ctx.prefs.mode === "weak" && !mastery;
     return ctx.questions.filter(function (q) {
-      if (ctx.prefs.category !== "All" && q.category !== ctx.prefs.category) return false;
-      if (ctx.prefs.mode === "weak") { var p = ctx.progress[q.id]; if (!p || p.w === 0) return false; }
+      if (cat !== "All" && q.category !== cat) return false;
+      if (weak) { var p = ctx.progress[q.id]; if (!p || p.w === 0) return false; }
       if (!forStart && ctx.session && ctx.session.seen.indexOf(q.id) >= 0) return false;   // no repeats within a session
       return true;
     });
   }
   function pick() {
-    var drill = ctx.prefs.mode === "weak";
+    var drill = ctx.prefs.mode === "weak" && !(ctx.session && ctx.session.kind === "mastery");
     var cand = pool(false);
     var weighted = cand.map(function (q) { return [q, weight(q, drill)]; }).filter(function (x) { return x[1] > 0; });
     if (!weighted.length) return null;
@@ -692,7 +867,16 @@
   function nextQuestion() {
     ctx.current = null;
     if (!ctx.session || ctx.session.done >= ctx.session.total) return;
-    var q = pick();
+    var q = null;
+    if (ctx.session.chIds) {
+      // seeded challenge set: fixed order, skipping anything already answered
+      for (var i = ctx.session.done; i < ctx.session.chIds.length && !q; i++) {
+        var cand = ctx.byId[ctx.session.chIds[i]];
+        if (cand && ctx.session.seen.indexOf(cand.id) < 0) q = cand;
+      }
+    } else {
+      q = pick();
+    }
     if (!q) return;
     ctx.current = { q: q, order: shuffle([0, 1, 2, 3]), picked: null, msg: "" };
     ctx.recent.push(q.id); if (ctx.recent.length > RECENT_SKIP) ctx.recent.shift();
@@ -742,6 +926,7 @@
       ? "No missed questions here yet. Nice! Switch to Random to keep practicing." : "No questions in this category." }));
     else f.appendChild(el("p", { class: "small muted", text: avail + " question" + (avail === 1 ? "" : "s") + " available." }));
     app.appendChild(f);
+    app.appendChild(challengesCard());
   }
 
   function sessionBar() {
@@ -825,6 +1010,7 @@
       el("div", { class: "stat" }, [el("b", { text: pc == null ? "–" : pc + "%" }), el("span", { text: "accuracy" })]),
       el("div", { class: "stat" }, [el("b", { text: ctx.session.best }), el("span", { text: "best streak" })])];
     if (ctx.session.awardGain) stats.push(el("div", { class: "stat" }, [el("b", { text: "+" + ctx.session.awardGain }), el("span", { text: "points" })]));
+    if (ctx.session.awardBonus) stats.push(el("div", { class: "stat" }, [el("b", { text: "+" + ctx.session.awardBonus }), el("span", { text: "challenge bonus" })]));
     app.appendChild(el("div", { class: "card" }, [
       el("h2", { text: headline, style: "margin-top:0" }),
       el("div", { class: "stats" }, stats),

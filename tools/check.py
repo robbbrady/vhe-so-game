@@ -9,6 +9,11 @@ Checks data/manifest.json against the per-subject question files:
   - choices is a list of exactly 4 non-empty strings; answerIndex in range
   - ids are unique within each subject
 
+Also validates the weekly-challenge override mechanism (chunk-05 contract):
+  - data/weekly/index.json parses; "available" is a list of simple file names
+  - each listed file exists, parses, and carries the question schema
+    (unique ids, 4 choices, answerIndex in range)
+
 Exit code 0 = all checks pass; 1 = any failure (each failure is printed).
 Extend BASELINES when a new subject lands (see PLAN.md chunks 08-13).
 """
@@ -19,6 +24,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = ROOT / "data" / "manifest.json"
+WEEKLY_DIR = ROOT / "data" / "weekly"
+WEEKLY_INDEX = WEEKLY_DIR / "index.json"
 
 # Approved baselines from the chunk-01 contract (docs/chunks/01.md).
 # questions, categories. New subjects add a row here at their chunk kickoff.
@@ -187,6 +194,70 @@ def check_questions(subject):
     return len(questions)
 
 
+def check_weekly():
+    """Validate data/weekly/index.json and any curated files it lists (chunk 05).
+
+    A name listed in the index but missing on disk is a failure: the app would
+    probe for it and log a 404, breaking the zero-console-errors invariant.
+    """
+    if not WEEKLY_INDEX.is_file():
+        fail("weekly: index not found: data/weekly/index.json")
+        return 0
+    try:
+        with open(WEEKLY_INDEX, encoding="utf-8") as f:
+            idx = json.load(f)
+    except (OSError, json.JSONDecodeError) as e:
+        fail(f"weekly: cannot read/parse data/weekly/index.json: {e}")
+        return 0
+    if not isinstance(idx, dict):
+        fail("weekly: index must be a JSON object")
+        return 0
+    available = idx.get("available")
+    if not isinstance(available, list) or not all(
+            isinstance(n, str) and n.strip() for n in available):
+        fail("weekly: 'available' must be a list of file names")
+        return 0
+
+    for name in available:
+        if not name.endswith(".json") or "/" in name or "\\" in name or name.startswith("."):
+            fail(f"weekly: '{name}' must be a simple .json file name")
+            continue
+        path = WEEKLY_DIR / name
+        if not path.is_file():
+            fail(f"weekly: '{name}' is listed in the index but not found")
+            continue
+        try:
+            with open(path, encoding="utf-8") as f:
+                qs = json.load(f)
+        except (json.JSONDecodeError, UnicodeDecodeError) as e:
+            fail(f"weekly/{name}: cannot parse: {e}")
+            continue
+        if not isinstance(qs, list) or not qs:
+            fail(f"weekly/{name}: must be a non-empty JSON array")
+            continue
+        seen = set()
+        for i, q in enumerate(qs):
+            where = f"weekly/{name}[{i}]"
+            if not isinstance(q, dict):
+                fail(f"{where}: not an object")
+                continue
+            qid = q.get("id")
+            if not (isinstance(qid, str) and qid.strip()):
+                fail(f"{where}: missing 'id'")
+            elif qid in seen:
+                fail(f"{where}: duplicate id '{qid}'")
+            else:
+                seen.add(qid)
+            choices = q.get("choices")
+            if not isinstance(choices, list) or len(choices) != 4 or \
+                    not all(isinstance(c, str) and c.strip() for c in choices):
+                fail(f"{where}: 'choices' must be 4 non-empty strings")
+            ai = q.get("answerIndex")
+            if not isinstance(ai, int) or isinstance(ai, bool) or not (0 <= ai < 4):
+                fail(f"{where}: 'answerIndex' must be an int in 0..3")
+    return len(available)
+
+
 def main():
     print(f"SO Prep data check — {ROOT}")
     manifest = check_manifest()
@@ -203,12 +274,15 @@ def main():
         if n is not None:
             counts.append(n)
 
+    n_weekly = check_weekly()
+
     if errors:
         for e in errors:
             print(f"FAIL: {e}")
         print(f"\n{len(errors)} error(s).")
         return 1
 
+    print(f"  weekly index: {n_weekly} curated file(s) listed")
     print(f"\nOK: {len(manifest['subjects'])} subjects, "
           f"{sum(counts)} questions total.")
     return 0
