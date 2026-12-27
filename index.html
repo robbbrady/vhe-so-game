@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4c5a6b">
+<title>SO Prep</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="back" class="back" hidden>← Subjects</button>
+  <h1 id="app-title">SO Prep</h1>
+  <p class="sub" id="app-sub">Pick a subject to start practicing</p>
+  <nav id="tabs" hidden>
+    <button id="tab-quiz" class="tab active" data-view="quiz">Quiz</button>
+    <button id="tab-progress" class="tab" data-view="progress">Progress and Study</button>
+  </nav>
+</header>
+<main id="app" aria-live="polite">Loading subjects…</main>
+<div id="bg" aria-hidden="true"></div>
+<script src="app.js"></script>
+</body>
+</html>

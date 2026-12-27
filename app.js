@@ -1,0 +1,631 @@
+(function () {
+  "use strict";
+
+  // ---------- constants ----------
+  var SIZES = [5, 10, 20, 30];
+  var MIN_ATTEMPTS = 2;          // attempts before a topic is ranked
+  var RECENT_SKIP = 6;           // don't repeat the last N questions
+  var PICKER_SUB = "Pick a subject to start practicing";
+  var NEUTRAL_ACCENT = "#4c5a6b";  // matches the :root default in style.css
+
+  var manifest = null;
+  var ctx = null;                // active subject (built in enterSubject); null on the picker
+  var app = document.getElementById("app");
+  var bg = document.getElementById("bg");
+  var tabsNav = document.getElementById("tabs");
+  var backBtn = document.getElementById("back");
+  var subEl = document.getElementById("app-sub");
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  var darkMQ = window.matchMedia("(prefers-color-scheme: dark)");
+  var themeStyle = null;
+
+  function storeKeyFor(sid) { return "vhso_" + sid + ".progress.v1"; }
+  function prefKeyFor(sid) { return "vhso_" + sid + ".prefs.v1"; }
+  function sessionKeyFor(sid) { return "vhso_" + sid + ".session.v1"; }
+
+  function load(key, fallback) {
+    try { var v = JSON.parse(localStorage.getItem(key)); return v && typeof v === "object" ? v : fallback; }
+    catch (e) { return fallback; }
+  }
+  function save(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (attrs[k] == null) return;
+      if (k === "class") n.className = attrs[k];
+      else if (k === "text") n.textContent = attrs[k];
+      else if (k.indexOf("on") === 0) n.addEventListener(k.slice(2), attrs[k]);
+      else n.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (c) { if (c != null) n.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function pct(c, w) { return c + w ? Math.round(100 * c / (c + w)) : null; }
+
+
+  // ---------- encouragement ----------
+  var GOOD = ["Good job!", "Nice work!", "Nailed it!", "You got it!", "Great answer!", "Awesome!", "Spot on!",
+    "Way to go!", "Brilliant!", "That's right!", "Super biologist!", "Excellent!"];
+  var TRY = ["Good try! Now you know for next time.", "Not quite, but that's how we learn.", "So close! Read the answer and remember it.",
+    "Mistakes help your brain grow.", "Keep going, you've got this!", "That one's tricky. You'll get it next time.",
+    "No worries, every scientist gets stumped.", "Almost! Check the explanation below."];
+  var STREAK = { 3: "3 in a row! You're on a roll!", 5: "5 in a row! On fire!", 7: "7 in a row! Unstoppable!",
+    10: "10 in a row! Amazing streak!", 15: "15 in a row! Expert level!", 20: "20 in a row! Champion!" };
+  var lastMsg = "";
+  function choose(list) {
+    var m; do { m = list[Math.floor(Math.random() * list.length)]; } while (m === lastMsg && list.length > 1);
+    lastMsg = m; return m;
+  }
+  function feedback(ok, streakBefore) {
+    if (ok) {
+      var st = ctx.session.streak;
+      if (STREAK[st]) return STREAK[st];
+      if (st > 20 && st % 5 === 0) return st + " in a row! Incredible!";
+      return choose(GOOD);
+    }
+    var base = choose(TRY);
+    return streakBefore >= 3 ? "Streak ended at " + streakBefore + ", great run! " + base : base;
+  }
+
+
+  // ---------- theme & background ----------
+  function cssProps(obj) {
+    return Object.keys(obj).map(function (k) { return k + ":" + obj[k]; }).join(";");
+  }
+  function applyTheme(meta) {
+    clearTheme();
+    themeStyle = document.createElement("style");
+    themeStyle.id = "subject-theme";
+    themeStyle.textContent =
+      ":root{" + cssProps(meta.theme.light) + "}" +
+      "@media (prefers-color-scheme: dark){:root{" + cssProps(meta.theme.dark) + "}}";
+    document.head.appendChild(themeStyle);
+    syncThemeColor();
+  }
+  function clearTheme() {
+    if (themeStyle) { themeStyle.remove(); themeStyle = null; }
+  }
+  function syncThemeColor() {
+    if (!ctx) { themeMeta.setAttribute("content", NEUTRAL_ACCENT); return; }
+    var pal = darkMQ.matches ? ctx.meta.theme.dark : ctx.meta.theme.light;
+    themeMeta.setAttribute("content", pal["--accent"] || NEUTRAL_ACCENT);
+  }
+  if (darkMQ.addEventListener) darkMQ.addEventListener("change", syncThemeColor);
+  else if (darkMQ.addListener) darkMQ.addListener(syncThemeColor);
+
+  function seededRandom(seed) {
+    return function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  }
+  function meadowSVG() {
+    var s = "";
+    // birds
+    [[58, 118], [212, 78], [296, 168], [138, 216]].forEach(function (p) {
+      s += '<path d="M' + p[0] + " " + p[1] + "q7 -9 14 0q7 -9 14 0" +
+        '" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>';
+    });
+    // trees: trunk + foliage clumps
+    function tree(x, r) {
+      return '<rect x="' + (x - 5) + '" y="' + (844 - r * 2.4) + '" width="10" height="' + (r * 2.4) +
+        '" rx="4" fill="var(--muted)"/>' +
+        '<circle cx="' + x + '" cy="' + (844 - r * 2.6) + '" r="' + r + '" fill="var(--good)"/>' +
+        '<circle cx="' + (x - r * .85) + '" cy="' + (844 - r * 2.05) + '" r="' + (r * .72) + '" fill="var(--good)"/>' +
+        '<circle cx="' + (x + r * .85) + '" cy="' + (844 - r * 2.05) + '" r="' + (r * .72) + '" fill="var(--good)"/>';
+    }
+    s += tree(64, 44) + tree(196, 32) + tree(322, 50);
+    // bushes + flowers along the bottom
+    s += '<ellipse cx="36" cy="852" rx="72" ry="34" fill="var(--good)"/>' +
+      '<ellipse cx="182" cy="858" rx="92" ry="30" fill="var(--good)"/>' +
+      '<ellipse cx="344" cy="852" rx="82" ry="36" fill="var(--good)"/>';
+    [[108, 806], [252, 818], [362, 798], [26, 818]].forEach(function (p) {
+      s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="6" fill="var(--warn)"/>';
+    });
+    // grass blades
+    [[90, 844], [150, 844], [230, 844], [300, 844], [370, 844]].forEach(function (p) {
+      s += '<path d="M' + p[0] + " " + p[1] + "q3 -18 -4 -26" +
+        '" fill="none" stroke="var(--good)" stroke-width="3" stroke-linecap="round"/>';
+    });
+    return s;
+  }
+  function nightSkySVG() {
+    var rnd = seededRandom(20261227);
+    var s = "";
+    // stars
+    for (var i = 0; i < 60; i++) {
+      var x = Math.round(rnd() * 390), y = Math.round(rnd() * 844), r = (1 + rnd() * 1.8).toFixed(1);
+      var fill = i % 4 === 0 ? "var(--warn)" : i % 3 === 0 ? "var(--muted)" : "var(--accent)";
+      s += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + fill + '"/>';
+    }
+    // constellations: polylines with node stars
+    function constellation(pts) {
+      var out = '<polyline points="' + pts.map(function (p) { return p.join(","); }).join(" ") +
+        '" fill="none" stroke="var(--muted)" stroke-width="1.5"/>';
+      pts.forEach(function (p) { out += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.5" fill="var(--accent)"/>'; });
+      return out;
+    }
+    s += constellation([[54, 148], [108, 112], [156, 158], [138, 222], [72, 206], [54, 148]]);
+    s += constellation([[258, 428], [306, 386], [344, 442], [298, 486], [258, 428]]);
+    s += constellation([[70, 600], [130, 640], [110, 700]]);
+    // crescent moon: evenodd hole punches the offset circle out of the full circle
+    s += '<path fill-rule="evenodd" fill="var(--warn)" d="M284 92a34 34 0 1 0 68 0a34 34 0 1 0 -68 0Z' +
+      ' M304 84a28 28 0 1 0 56 0a28 28 0 1 0 -56 0Z"/>';
+    return s;
+  }
+  function setBackground(kind) {
+    var inner = kind === "meadow" ? meadowSVG() : kind === "night-sky" ? nightSkySVG() : null;
+    if (!inner) { bg.innerHTML = ""; return; }
+    var align = kind === "meadow" ? "xMidYMax slice" : "xMidYMid slice";
+    bg.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" preserveAspectRatio="' +
+      align + '" width="100%" height="100%">' + inner + "</svg>";
+  }
+
+
+  // ---------- picker ----------
+  function findSubject(sid) {
+    if (!manifest) return null;
+    for (var i = 0; i < manifest.subjects.length; i++) {
+      if (manifest.subjects[i].id === sid) return manifest.subjects[i];
+    }
+    return null;
+  }
+  function masteryLabel(sid) {
+    var p = load(storeKeyFor(sid), {});
+    var c = 0, w = 0;
+    Object.keys(p).forEach(function (id) {
+      var v = p[id];
+      if (v && typeof v.c === "number" && typeof v.w === "number") { c += v.c; w += v.w; }
+    });
+    var pc = pct(c, w);
+    return pc == null ? "not started" : pc + "% mastered";
+  }
+  function renderPicker() {
+    app.textContent = "";
+    manifest.subjects.forEach(function (meta) {
+      var accL = (meta.theme.light || {})["--accent"] || "";
+      var accD = (meta.theme.dark || {})["--accent"] || "";
+      var count = typeof meta.questions === "number" ? meta.questions : null;
+      app.appendChild(el("button", {
+        class: "card subj-card",
+        style: "--acc-light:" + accL + ";--acc-dark:" + accD,
+        onclick: function () { enterSubject(meta.id); }
+      }, [
+        el("span", { class: "subj-title", text: meta.title }),
+        el("span", { class: "subj-sub muted", text: meta.subtitle }),
+        el("span", { class: "subj-meta small muted",
+          text: (count == null ? "" : count + " questions · ") + masteryLabel(meta.id) })
+      ]));
+    });
+  }
+
+
+  // ---------- subject enter / exit ----------
+  function enterSubject(sid) {
+    var meta = findSubject(sid);
+    if (!meta) { showPicker(); return; }
+    ctx = {
+      meta: meta,
+      storeKey: storeKeyFor(sid), prefKey: prefKeyFor(sid), sessionKey: sessionKeyFor(sid),
+      questions: [], byId: {}, categories: [],
+      progress: {}, prefs: { category: "All", mode: "random" },
+      session: null, current: null, recent: [], view: "quiz"
+    };
+    applyTheme(meta);
+    setBackground(meta.background);
+    backBtn.hidden = false;
+    tabsNav.hidden = false;
+    subEl.textContent = meta.title + " · " + meta.subtitle;
+    history.replaceState(null, "", location.pathname + "?subject=" + sid);
+    app.textContent = "Loading questions…";
+    fetch(meta.data, { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) {
+        if (!ctx || ctx.meta.id !== sid) return;   // user backed out while loading
+        ctx.questions = data;
+        data.forEach(function (q) { ctx.byId[q.id] = q; if (ctx.categories.indexOf(q.category) < 0) ctx.categories.push(q.category); });
+        ctx.progress = load(ctx.storeKey, {});
+        ctx.prefs = load(ctx.prefKey, { category: "All", mode: "random" });
+        ctx.session = load(ctx.sessionKey, null);
+        if (ctx.session && !(ctx.session.total > 0 && Array.isArray(ctx.session.seen))) ctx.session = null;
+        if (ctx.prefs.category !== "All" && ctx.categories.indexOf(ctx.prefs.category) < 0) ctx.prefs.category = "All";
+        render();
+      })
+      .catch(function () {
+        if (!ctx || ctx.meta.id !== sid) return;
+        app.textContent = "";
+        app.appendChild(el("div", { class: "card" }, [
+          el("p", { text: "Could not load " + meta.data + ". If you opened this file directly, serve it over http (see README)." }),
+          el("button", { class: "btn secondary", text: "Back to subjects", onclick: showPicker })
+        ]));
+      });
+  }
+  function showPicker() {
+    ctx = null;
+    clearTheme();
+    bg.innerHTML = "";
+    backBtn.hidden = true;
+    tabsNav.hidden = true;
+    subEl.textContent = PICKER_SUB;
+    history.replaceState(null, "", location.pathname);
+    syncThemeColor();
+    renderPicker();
+  }
+
+
+  // ---------- selection ----------
+  function weight(q, drill) {
+    var p = ctx.progress[q.id];
+    if (drill) {
+      if (!p || p.w === 0) return 0;
+      var net = p.w - p.c * 0.6;       // missed more than learned -> heavier
+      return Math.max(0.3, net + 1);
+    }
+    if (!p) return 3;                  // unseen first
+    var miss = p.w / (p.c + p.w);
+    return 0.5 + 4 * miss;
+  }
+  function pool(forStart) {
+    return ctx.questions.filter(function (q) {
+      if (ctx.prefs.category !== "All" && q.category !== ctx.prefs.category) return false;
+      if (ctx.prefs.mode === "weak") { var p = ctx.progress[q.id]; if (!p || p.w === 0) return false; }
+      if (!forStart && ctx.session && ctx.session.seen.indexOf(q.id) >= 0) return false;   // no repeats within a session
+      return true;
+    });
+  }
+  function pick() {
+    var drill = ctx.prefs.mode === "weak";
+    var cand = pool(false);
+    var weighted = cand.map(function (q) { return [q, weight(q, drill)]; }).filter(function (x) { return x[1] > 0; });
+    if (!weighted.length) return null;
+    var fresh = weighted.filter(function (x) { return ctx.recent.indexOf(x[0].id) < 0; });
+    if (fresh.length) weighted = fresh;
+    var total = weighted.reduce(function (s, x) { return s + x[1]; }, 0);
+    var r = Math.random() * total;
+    for (var i = 0; i < weighted.length; i++) { r -= weighted[i][1]; if (r <= 0) return weighted[i][0]; }
+    return weighted[weighted.length - 1][0];
+  }
+
+
+  // ---------- quiz view ----------
+  function nextQuestion() {
+    ctx.current = null;
+    if (!ctx.session || ctx.session.done >= ctx.session.total) return;
+    var q = pick();
+    if (!q) return;
+    ctx.current = { q: q, order: shuffle([0, 1, 2, 3]), picked: null, msg: "" };
+    ctx.recent.push(q.id); if (ctx.recent.length > RECENT_SKIP) ctx.recent.shift();
+  }
+  function startSession(n) {
+    var avail = pool(true).length;
+    if (!avail) return;
+    n = Math.max(1, Math.min(n, avail));
+    ctx.session = { total: n, done: 0, right: 0, wrong: 0, streak: 0, best: 0, seen: [], missed: [] };
+    save(ctx.sessionKey, ctx.session);
+    nextQuestion(); render(); window.scrollTo(0, 0);
+  }
+  function endSession() {
+    if (ctx.session) { ctx.session.total = ctx.session.done; save(ctx.sessionKey, ctx.session); }
+    ctx.current = null; render();
+  }
+  function clearSession() { ctx.session = null; ctx.current = null; save(ctx.sessionKey, null); render(); }
+
+  function filters() {
+    var cats = ["All"].concat(ctx.categories);
+    var sel = el("select", { "aria-label": "Category", class: "select", onchange: function () {
+      ctx.prefs.category = sel.value; save(ctx.prefKey, ctx.prefs); render(); } },
+      cats.map(function (c) { return el("option", { value: c, text: c }); }));
+    sel.value = ctx.prefs.category;
+    function mode(m, label) {
+      return el("button", { class: "chip" + (ctx.prefs.mode === m ? " on" : ""), text: label, onclick: function () {
+        ctx.prefs.mode = m; save(ctx.prefKey, ctx.prefs); render(); } });
+    }
+    return [sel, el("div", { class: "chips", style: "margin-top:10px", role: "group", "aria-label": "Mode" },
+      [mode("random", "Random"), mode("weak", "Drill my weak spots")])];
+  }
+
+  function renderStart() {
+    var avail = pool(true).length;
+    var card = el("div", { class: "card" }, [el("h2", { text: "How many questions today?", style: "margin-top:0" }),
+      el("p", { class: "small muted", text: "Pick a short session so it never feels like too much. You can stop early any time." })]);
+    card.appendChild(el("div", { class: "row" }, SIZES.map(function (n) {
+      return el("button", { class: "btn", text: String(n), disabled: avail ? null : "disabled", onclick: function () { startSession(n); } });
+    })));
+    var inp = el("input", { type: "number", min: "1", max: "100", inputmode: "numeric", placeholder: "Custom", class: "select", "aria-label": "Custom number of questions" });
+    card.appendChild(el("div", { class: "row", style: "margin-top:10px" }, [inp,
+      el("button", { class: "btn secondary", text: "Start", onclick: function () {
+        var n = parseInt(inp.value, 10); if (n > 0) startSession(n); else inp.focus(); } })]));
+    app.appendChild(card);
+    var f = el("div", { class: "card" }, [el("h2", { text: "What to practice", style: "margin-top:0" })].concat(filters()));
+    if (!avail) f.appendChild(el("p", { class: "muted", text: ctx.prefs.mode === "weak"
+      ? "No missed questions here yet. Nice! Switch to Random to keep practicing." : "No questions in this category." }));
+    else f.appendChild(el("p", { class: "small muted", text: avail + " question" + (avail === 1 ? "" : "s") + " available." }));
+    app.appendChild(f);
+  }
+
+  function sessionBar() {
+    var segs = [];
+    for (var i = 0; i < ctx.session.total; i++) {
+      var cls = "seg";
+      if (i < ctx.session.done) cls += ctx.session.results && ctx.session.results[i] === 0 ? " bad" : " good";
+      segs.push(el("i", { class: cls }));
+    }
+    return el("div", { class: "segs", role: "img", "aria-label": ctx.session.right + " right, " + ctx.session.wrong + " wrong, " +
+      (ctx.session.total - ctx.session.done) + " to go" }, segs);
+  }
+
+  function renderQuiz() {
+    if (!ctx.session) return renderStart();
+    if (!ctx.current) {
+      if (ctx.session.done >= ctx.session.total) return renderResults();
+      nextQuestion();
+      if (!ctx.current) return renderResults();      // ran out of questions
+    }
+    var q = ctx.current.q, answered = ctx.current.picked !== null;
+    var top = el("div", { class: "card" }, [
+      el("div", { class: "meta" }, [
+        el("span", { text: "Question " + Math.min(ctx.session.done + (answered ? 0 : 1), ctx.session.total) + " of " + ctx.session.total }),
+        el("span", { text: ctx.session.right + " right · " + ctx.session.wrong + " wrong" + (ctx.session.streak >= 2 ? " · 🔥 " + ctx.session.streak : "") })]),
+      sessionBar()]);
+    app.appendChild(top);
+
+    var card = el("div", { class: "card" });
+    card.appendChild(el("div", { class: "meta" }, [el("span", { text: q.category + " · " + q.topic })]));
+    card.appendChild(el("p", { class: "q", text: q.question }));
+    ctx.current.order.forEach(function (idx, pos) {
+      var cls = "choice";
+      if (answered) {
+        if (idx === q.answerIndex) cls += " correct";
+        else if (idx === ctx.current.picked) cls += " wrong";
+      }
+      var b = el("button", { class: cls, onclick: function () { answer(idx); } },
+        [String.fromCharCode(65 + pos) + ".  " + q.choices[idx]]);
+      if (answered) b.disabled = true;
+      card.appendChild(b);
+    });
+    if (answered) {
+      var ok = ctx.current.picked === q.answerIndex;
+      card.appendChild(el("p", { class: "result " + (ok ? "good" : "bad"), text: ctx.current.msg }));
+      card.appendChild(el("p", { class: "explain", text: q.explanation }));
+      if (q.url && /^https?:\/\//.test(q.url)) card.appendChild(el("p", { class: "small" }, [
+        el("a", { href: q.url, target: "_blank", rel: "noopener noreferrer", text: "Source" })]));
+      var last = ctx.session.done >= ctx.session.total;
+      card.appendChild(el("button", { class: "btn block", text: last ? "See my results" : "Next question", onclick: function () {
+        nextQuestion(); render(); window.scrollTo(0, 0); } }));
+    }
+    app.appendChild(card);
+    app.appendChild(el("p", { class: "small", style: "text-align:center" }, [
+      el("button", { class: "link", text: ctx.session.done ? "End session and see results" : "Cancel session", onclick: function () {
+        if (ctx.session.done) endSession(); else clearSession(); } })]));
+  }
+
+  function answer(idx) {
+    if (!ctx.current || ctx.current.picked !== null) return;
+    ctx.current.picked = idx;
+    var q = ctx.current.q, ok = idx === q.answerIndex, streakBefore = ctx.session.streak;
+    var p = ctx.progress[q.id] || { c: 0, w: 0, last: 0 };
+    ctx.session.results = ctx.session.results || [];
+    ctx.session.done++; ctx.session.seen.push(q.id);
+    if (ok) { p.c++; ctx.session.right++; ctx.session.streak++; ctx.session.best = Math.max(ctx.session.best, ctx.session.streak); ctx.session.results.push(1); }
+    else { p.w++; ctx.session.wrong++; ctx.session.streak = 0; ctx.session.missed.push(q.id); ctx.session.results.push(0); }
+    p.last = Date.now();
+    ctx.progress[q.id] = p;
+    ctx.current.msg = feedback(ok, streakBefore);
+    save(ctx.storeKey, ctx.progress); save(ctx.sessionKey, ctx.session);
+    render();
+  }
+
+  function renderResults() {
+    var n = ctx.session.done, pc = pct(ctx.session.right, ctx.session.wrong);
+    var headline = pc == null ? "Session ended" : pc >= 90 ? "Outstanding! 🌟" : pc >= 70 ? "Great job! 👏" : pc >= 50 ? "Good effort! 🌱" : "Keep practicing, you're learning! 💪";
+    app.appendChild(el("div", { class: "card" }, [
+      el("h2", { text: headline, style: "margin-top:0" }),
+      el("div", { class: "stats" }, [
+        el("div", { class: "stat" }, [el("b", { text: ctx.session.right + "/" + n }), el("span", { text: "correct" })]),
+        el("div", { class: "stat" }, [el("b", { text: pc == null ? "–" : pc + "%" }), el("span", { text: "accuracy" })]),
+        el("div", { class: "stat" }, [el("b", { text: ctx.session.best }), el("span", { text: "best streak" })])]),
+      ctx.session.total ? sessionBar() : null]));
+
+    var missed = ctx.session.missed.filter(function (id) { return ctx.byId[id]; }).map(function (id) { return ctx.byId[id]; });
+    if (missed.length) {
+      var byTopic = {};
+      missed.forEach(function (q) { var t = byTopic[q.topic] || (byTopic[q.topic] = { n: 0, cat: q.category }); t.n++; });
+      var topics = Object.keys(byTopic).sort(function (a, b) { return byTopic[b].n - byTopic[a].n; });
+      var work = el("div", { class: "card" }, [el("h2", { text: "Work on these", style: "margin-top:0" })]);
+      var ul = el("ul", { class: "plain" });
+      topics.forEach(function (t) {
+        ul.appendChild(el("li", {}, [el("b", { text: t }), " (" + byTopic[t].cat + ") · missed " + byTopic[t].n]));
+      });
+      work.appendChild(ul);
+      missed.forEach(function (q) {
+        work.appendChild(el("div", { class: "miss" }, [
+          el("div", { text: q.question }),
+          el("div", { class: "small", style: "color:var(--good)", text: "Answer: " + q.choices[q.answerIndex] }),
+          el("div", { class: "small muted", text: q.explanation })]));
+      });
+      app.appendChild(work);
+    } else if (n) {
+      app.appendChild(el("div", { class: "card" }, [el("p", { text: "Perfect session, nothing missed! 🎉" })]));
+    }
+    app.appendChild(adviceCard("Overall: what to study next"));
+    app.appendChild(el("div", { class: "row" }, [
+      el("button", { class: "btn", text: "Start another session", onclick: function () { clearSession(); window.scrollTo(0, 0); } }),
+      el("button", { class: "btn secondary", text: "See all progress", onclick: function () { setView("progress"); } })]));
+  }
+
+
+  // ---------- progress view ----------
+  function group(keyFn) {
+    var g = {};
+    ctx.questions.forEach(function (q) {
+      var k = keyFn(q);
+      var x = g[k] || (g[k] = { name: k, total: 0, seen: 0, c: 0, w: 0, cat: q.category });
+      x.total++;
+      var p = ctx.progress[q.id];
+      if (p) { x.seen++; x.c += p.c; x.w += p.w; }
+    });
+    return Object.keys(g).map(function (k) { return g[k]; });
+  }
+  function barEl(a) {
+    var cls = a == null ? "" : a < 60 ? "low" : a < 80 ? "mid" : "";
+    return el("div", { class: "bar " + cls }, [el("i", { style: "width:" + (a || 0) + "%" })]);
+  }
+
+  function adviceCard(title) {
+    var tc = 0, tw = 0;
+    ctx.questions.forEach(function (q) { var p = ctx.progress[q.id]; if (p) { tc += p.c; tw += p.w; } });
+    var cats = group(function (q) { return q.category; });
+    var topics = group(function (q) { return q.topic; });
+    var adv = el("div", { class: "card" }, [el("h2", { text: title, style: "margin-top:0" })]);
+    var ranked = topics.filter(function (t) { return t.c + t.w >= MIN_ATTEMPTS; })
+      .map(function (t) { t.acc = pct(t.c, t.w); return t; })
+      .filter(function (t) { return t.acc < 85; })
+      .sort(function (a, b) { return a.acc - b.acc; }).slice(0, 5);
+    var untouched = topics.filter(function (t) { return t.seen === 0; });
+    if (!tc && !tw) {
+      adv.appendChild(el("p", { class: "muted", text: "Answer a few questions and advice will show up here." }));
+    } else {
+      if (ranked.length) {
+        adv.appendChild(el("p", { text: "Review these topics first. They have the lowest scores:" }));
+        var ul = el("ul", { class: "plain" });
+        ranked.forEach(function (t) {
+          ul.appendChild(el("li", {}, [el("b", { text: t.name }), " (" + t.cat + ") — " + t.acc + "% over " + (t.c + t.w) + " answers"]));
+        });
+        adv.appendChild(ul);
+      } else {
+        var wc = cats.filter(function (c) { return c.c + c.w >= 3 && pct(c.c, c.w) < 85; })
+          .sort(function (a, b) { return pct(a.c, a.w) - pct(b.c, b.w); }).slice(0, 3);
+        if (wc.length) {
+          adv.appendChild(el("p", { text: "Weakest categories so far: " + wc.map(function (c) { return c.name + " (" + pct(c.c, c.w) + "%)"; }).join(", ") + ". Keep answering to see which topics inside them need work." }));
+        } else {
+          adv.appendChild(el("p", { text: "No weak spots yet. Keep going." }));
+        }
+      }
+      if (untouched.length) {
+        adv.appendChild(el("p", { class: "small muted", text: "Not started: " + untouched.slice(0, 8).map(function (t) { return t.name; }).join(", ") +
+          (untouched.length > 8 ? " and " + (untouched.length - 8) + " more" : "") + "." }));
+      }
+      if (ranked.length || tw) {
+        adv.appendChild(el("button", { class: "btn", text: "Drill my weak spots", onclick: function () {
+          ctx.prefs.mode = "weak"; ctx.prefs.category = "All"; save(ctx.prefKey, ctx.prefs); clearSession(); setView("quiz"); } }));
+      }
+    }
+    return adv;
+
+  }
+
+  function renderProgress() {
+    app.textContent = "";
+    var tc = 0, tw = 0, seen = 0;
+    ctx.questions.forEach(function (q) { var p = ctx.progress[q.id]; if (p) { tc += p.c; tw += p.w; seen++; } });
+    var acc = pct(tc, tw);
+    app.appendChild(el("div", { class: "card" }, [el("div", { class: "stats" }, [
+      el("div", { class: "stat" }, [el("b", { text: acc == null ? "–" : acc + "%" }), el("span", { text: "overall accuracy" })]),
+      el("div", { class: "stat" }, [el("b", { text: tc + tw }), el("span", { text: "answers (" + tc + " ✓ / " + tw + " ✗)" })]),
+      el("div", { class: "stat" }, [el("b", { text: seen + "/" + ctx.questions.length }), el("span", { text: "questions seen" })])
+    ])]));
+
+    var cats = group(function (q) { return q.category; });
+    var topics = group(function (q) { return q.topic; });
+
+    app.appendChild(adviceCard("What to study next"));
+
+    // by category
+    var cc = el("div", { class: "card" }, [el("h2", { text: "By category", style: "margin-top:0" })]);
+    cats.sort(function (a, b) { return ctx.categories.indexOf(a.name) - ctx.categories.indexOf(b.name); }).forEach(function (c) {
+      var a = pct(c.c, c.w);
+      cc.appendChild(el("div", { class: "cat" }, [
+        el("div", { class: "line" }, [el("span", { text: c.name }),
+          el("span", { class: "muted", text: (a == null ? "not started" : a + "%") + " · " + c.seen + "/" + c.total + " seen" })]),
+        barEl(a)]));
+    });
+    app.appendChild(cc);
+
+    // missed questions
+    var missed = ctx.questions.filter(function (q) { var p = ctx.progress[q.id]; return p && p.w > 0 && p.w >= p.c; })
+      .sort(function (a, b) { return ctx.progress[b.id].last - ctx.progress[a.id].last; });
+    var md = el("details", { class: "card" }, [el("summary", { text: "Questions to review (" + missed.length + ")" })]);
+    if (!missed.length) md.appendChild(el("p", { class: "muted", text: "Nothing here yet." }));
+    missed.slice(0, 30).forEach(function (q) {
+      md.appendChild(el("div", { class: "miss" }, [
+        el("div", { text: q.question }),
+        el("div", { class: "small", style: "color:var(--good)", text: "Answer: " + q.choices[q.answerIndex] }),
+        el("div", { class: "small muted", text: q.explanation })]));
+    });
+    app.appendChild(md);
+
+    // data tools
+    var tools = el("div", { class: "card" }, [el("h2", { text: "Your data", style: "margin-top:0" }),
+      el("p", { class: "small muted", text: "Progress is saved on this device only. Export to move it to another device." })]);
+    var file = el("input", { type: "file", accept: "application/json", style: "display:none", onchange: importFile });
+    tools.appendChild(el("div", { class: "row" }, [
+      el("button", { class: "btn secondary", text: "Export", onclick: exportData }),
+      el("button", { class: "btn secondary", text: "Import", onclick: function () { file.click(); } }),
+      el("button", { class: "btn danger", text: "Reset", onclick: function () {
+        if (confirm("Erase all progress on this device?")) { ctx.progress = {}; ctx.session = null; ctx.current = null; save(ctx.storeKey, ctx.progress); save(ctx.sessionKey, null); render(); } } })
+    ]));
+    tools.appendChild(file);
+    app.appendChild(tools);
+  }
+
+  function exportData() {
+    var blob = new Blob([JSON.stringify({ app: "so-prep", subject: ctx.meta.id, version: 1, progress: ctx.progress }, null, 1)], { type: "application/json" });
+    var a = el("a", { href: URL.createObjectURL(blob), download: "so-prep-" + ctx.meta.id + "-progress.json" });
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  function importFile(e) {
+    var f = e.target.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      try {
+        var d = JSON.parse(r.result), imp = d.progress, n = 0;
+        if (!imp || typeof imp !== "object") throw new Error("bad file");
+        Object.keys(imp).forEach(function (id) {
+          var v = imp[id];
+          if (!ctx.byId[id] || typeof v.c !== "number" || typeof v.w !== "number") return;
+          var p = ctx.progress[id] || { c: 0, w: 0, last: 0 };
+          // merge by keeping whichever record has more answers
+          if (v.c + v.w > p.c + p.w) { ctx.progress[id] = { c: v.c, w: v.w, last: v.last || 0 }; }
+          n++;
+        });
+        save(ctx.storeKey, ctx.progress);
+        alert("Imported " + n + " question records.");
+        render();
+      } catch (err) { alert("That file isn't a valid progress export."); }
+    };
+    r.readAsText(f);
+  }
+
+
+  // ---------- shell ----------
+  function setView(v) { if (!ctx) return; ctx.view = v; render(); }
+  function render() {
+    document.getElementById("tab-quiz").classList.toggle("active", ctx.view === "quiz");
+    document.getElementById("tab-progress").classList.toggle("active", ctx.view === "progress");
+    app.textContent = "";
+    if (ctx.view === "quiz") renderQuiz(); else renderProgress();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) {
+    b.addEventListener("click", function () { setView(b.getAttribute("data-view")); });
+  });
+  backBtn.addEventListener("click", showPicker);
+
+  fetch("data/manifest.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (m) {
+      manifest = m;
+      if (m.app && m.app.title) {
+        document.title = m.app.title;
+        document.getElementById("app-title").textContent = m.app.title;
+      }
+      var sid = new URLSearchParams(location.search).get("subject");
+      var meta = sid ? findSubject(sid) : null;
+      if (meta) enterSubject(meta.id); else showPicker();
+    })
+    .catch(function () {
+      app.textContent = "Could not load data/manifest.json. If you opened this file directly, serve it over http (see README).";
+    });
+})();

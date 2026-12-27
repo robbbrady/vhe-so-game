@@ -8,6 +8,7 @@
       "title": "Backyard Biologist",
       "subtitle": "Georgia Science Olympiad 2026",
       "data": "data/backyard-biologist.json",
+      "questions": 237,
       "reviewStatus": "partial",
       "studyGuide": "template",
       "theme": {
@@ -49,6 +50,7 @@
       "title": "Starry, Starry Night",
       "subtitle": "Georgia Science Olympiad 2026",
       "data": "data/starry-starry-night.json",
+      "questions": 214,
       "reviewStatus": "unreviewed",
       "studyGuide": "template",
       "theme": {
