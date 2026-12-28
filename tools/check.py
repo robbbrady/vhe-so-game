@@ -14,6 +14,12 @@ Also validates the weekly-challenge override mechanism (chunk-05 contract):
   - each listed file exists, parses, and carries the question schema
     (unique ids, 4 choices, answerIndex in range)
 
+Also validates the study files (chunk-07 contract):
+  - data/study/<sid>.json exists for every subject
+  - its category keys match the question categories exactly (both directions)
+  - 3-6 facts per category; each fact has non-empty text and source,
+    and an https:// url
+
 Exit code 0 = all checks pass; 1 = any failure (each failure is printed).
 Extend BASELINES when a new subject lands (see PLAN.md chunks 08-13).
 """
@@ -26,6 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = ROOT / "data" / "manifest.json"
 WEEKLY_DIR = ROOT / "data" / "weekly"
 WEEKLY_INDEX = WEEKLY_DIR / "index.json"
+STUDY_DIR = ROOT / "data" / "study"
 
 # Approved baselines from the chunk-01 contract (docs/chunks/01.md).
 # questions, categories. New subjects add a row here at their chunk kickoff.
@@ -121,7 +128,7 @@ def check_stickers(subject):
 
 
 def check_questions(subject):
-    """Returns the question count, or None if the file could not be checked."""
+    """Returns (question count, category set), or None if unchecked."""
     sid = subject.get("id", "<no id>")
     data_rel = subject.get("data")
     if not isinstance(data_rel, str):
@@ -191,7 +198,63 @@ def check_questions(subject):
              f"found {len(categories)}: {sorted(categories)}")
 
     print(f"  {sid}: {len(questions)} questions, {len(categories)} categories")
-    return len(questions)
+    return len(questions), categories
+
+
+def check_study(subject, question_categories):
+    """Validate data/study/<sid>.json (chunk-07 contract).
+
+    question_categories: the set of categories from the subject's question
+    file (may be None if that file could not be checked).
+    """
+    sid = subject.get("id", "<no id>")
+    path = STUDY_DIR / f"{sid}.json"
+    if not path.is_file():
+        fail(f"{sid}: study file not found: data/study/{sid}.json")
+        return
+
+    try:
+        with open(path, encoding="utf-8") as f:
+            study = json.load(f)
+    except (json.JSONDecodeError, UnicodeDecodeError) as e:
+        fail(f"{sid}: cannot parse data/study/{sid}.json: {e}")
+        return
+
+    cats = study.get("categories") if isinstance(study, dict) else None
+    if not isinstance(cats, dict):
+        fail(f"{sid}: study file must be an object with a 'categories' object")
+        return
+
+    if question_categories is not None:
+        missing = sorted(question_categories - set(cats))
+        extra = sorted(set(cats) - question_categories)
+        if missing:
+            fail(f"{sid}: study file missing categories: {missing}")
+        if extra:
+            fail(f"{sid}: study file has unknown categories: {extra}")
+
+    n_facts = 0
+    for cat, facts in cats.items():
+        where = f"{sid} study/{cat!r}"
+        if not isinstance(facts, list):
+            fail(f"{where}: facts must be a list")
+            continue
+        if not (3 <= len(facts) <= 6):
+            fail(f"{where}: expected 3-6 facts, found {len(facts)}")
+        for i, fact in enumerate(facts):
+            fw = f"{where}[{i}]"
+            if not isinstance(fact, dict):
+                fail(f"{fw}: not an object")
+                continue
+            for field in ("text", "source"):
+                val = fact.get(field)
+                if not (isinstance(val, str) and val.strip()):
+                    fail(f"{fw}: '{field}' must be a non-empty string")
+            url = fact.get("url")
+            if not (isinstance(url, str) and url.startswith("https://")):
+                fail(f"{fw}: 'url' must be a non-empty https:// URL")
+            n_facts += 1
+    print(f"  {sid} study: {len(cats)} categories, {n_facts} facts")
 
 
 def check_weekly():
@@ -270,9 +333,10 @@ def main():
     counts = []
     for subj in manifest.get("subjects", []):
         check_stickers(subj)
-        n = check_questions(subj)
-        if n is not None:
-            counts.append(n)
+        result = check_questions(subj)
+        if result is not None:
+            counts.append(result[0])
+            check_study(subj, result[1])
 
     n_weekly = check_weekly()
 

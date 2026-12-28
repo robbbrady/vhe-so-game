@@ -1,0 +1,193 @@
+{
+  "categories": {
+    "Plants": [
+      {
+        "text": "Plants make their own food: using energy from sunlight, they turn water and carbon dioxide into sugars and release oxygen. That is why plants sit at the base of almost every food chain.",
+        "source": "Ask A Biologist (Arizona State University) — Photosynthesis",
+        "url": "https://askabiologist.asu.edu/sites/default/files/bits/pdf/biology-bits-photosynthesis.pdf"
+      },
+      {
+        "text": "Poison ivy is easier to recognize than its rash: three leaflets per leaf — 'leaves of three, let it be.' Every part of the plant produces urushiol, the oil that causes an itchy rash, even after the leaves drop.",
+        "source": "University of Georgia Extension — Controlling Poison Ivy in the Landscape",
+        "url": "https://extension.uga.edu/publications/detail.html?number=C867-10"
+      },
+      {
+        "text": "Forests come in two main flavors: broadleaf deciduous forests, where trees like oaks and maples drop their leaves in fall, and coniferous forests, where needle-leaved evergreens like pines and spruce keep their needles year-round.",
+        "source": "National Geographic Society — Forest Biome",
+        "url": "https://education.nationalgeographic.org/resource/forest-biome/"
+      },
+      {
+        "text": "Kudzu is an invasive vine from Asia, promoted in the early 1900s for erosion control. Today it blankets trees and other plants across the Southeast, one of the fastest-spreading invasive plants in North America.",
+        "source": "National Invasive Species Information Center (USDA) — Kudzu",
+        "url": "https://www.invasivespeciesinfo.gov/terrestrial/plants/kudzu"
+      },
+      {
+        "text": "Seeds travel everywhere: some ride the wind, some float on water, and some hitch a ride on animals or cling to fur. A seed that lands far from its parent has a better chance of growing.",
+        "source": "National Park Service — Plant Adaptations",
+        "url": "https://nps.gov/teachers/classrooms/plant-adaptations.htm"
+      }
+    ],
+    "Birds": [
+      {
+        "text": "Birds are the only animals with feathers — and scientists consider them living dinosaurs, descended from small, feathered dinosaurs that lived alongside T. rex.",
+        "source": "American Museum of Natural History — Birds Are Dinosaurs",
+        "url": "https://amnh.org/content/download/438949/6431430/file/mi-birds-are-dinosaurs.pdf"
+      },
+      {
+        "text": "A beak is a feeding tool: short, thick cones crack seeds; long probes pull worms from mud and sip nectar; wide, gaping mouths catch insects in mid-air. Beak shape tells you what a bird eats.",
+        "source": "U.S. Geological Survey — Lessons on the Lake: Bird Beak Buffet",
+        "url": "https://pubs.usgs.gov/of/1998/of98-805/lessons/chpt2/act5.htm"
+      },
+      {
+        "text": "Offer black-oil sunflower seeds and nearly every feeder species will line up: the thin shells are easy for small birds to crack, and the kernel inside is rich energy.",
+        "source": "National Audubon Society — Guide to Bird Seed",
+        "url": "https://media.audubon.org/audubon_guide_to_birdseed.pdf"
+      },
+      {
+        "text": "Feathers are made of protein and wear out, so birds molt — replacing feathers in a planned pattern, usually after breeding. A chickadee's round, fluffy look is mostly trapped air its feathers hold in for warmth.",
+        "source": "Cornell Lab of Ornithology — All About Birds: Carolina Chickadee",
+        "url": "https://www.allaboutbirds.org/guide/Carolina_Chickadee/lifehistory"
+      },
+      {
+        "text": "Owls swallow prey whole or in chunks, then later cough up a pellet — a compact disk of bone, fur, and insect parts they could not digest. Scientists crack pellets open to find out what owls have been eating.",
+        "source": "Cornell Lab of Ornithology — All About Birds: Great Horned Owl",
+        "url": "https://www.allaboutbirds.org/guide/Great_Horned_Owl/lifehistory"
+      }
+    ],
+    "Reptiles & Amphibians": [
+      {
+        "text": "Amphibians — frogs, toads, and salamanders — have moist skin they can breathe through, and most begin life in water as gill-breathing tadpoles before metamorphosing into land adults.",
+        "source": "University of Georgia Savannah River Ecology Lab — Herps of South Carolina and Georgia",
+        "url": "https://srelherp.uga.edu/reptiles-and-amphibians-of-south-carolina-and-georgia"
+      },
+      {
+        "text": "Reptiles wear dry, scaly skin that keeps them from drying out, and they breathe with lungs their whole lives. Nearly all lay their eggs on land.",
+        "source": "University of Georgia Savannah River Ecology Lab — Herps of South Carolina and Georgia",
+        "url": "https://srelherp.uga.edu/reptiles-and-amphibians-of-south-carolina-and-georgia"
+      },
+      {
+        "text": "Frogs and toads are both amphibians, but frogs usually have smooth skin, long powerful jumping legs, and swim well, while toads have dry warty skin, shorter legs, and spend most of their time on land.",
+        "source": "University of Georgia Savannah River Ecology Lab — Herps of South Carolina and Georgia",
+        "url": "https://srelherp.uga.edu/reptiles-and-amphibians-of-south-carolina-and-georgia"
+      },
+      {
+        "text": "The gopher tortoise is a keystone species of sandy Southeastern soils: its hand-dug burrows shelter hundreds of other animals, including gopher frogs, indigo snakes, and burrowing owls.",
+        "source": "University of Georgia Savannah River Ecology Lab — Gopher Tortoise",
+        "url": "https://srelherp.uga.edu/turtles/gopher-tortoise"
+      },
+      {
+        "text": "Four of Georgia's snakes are venomous: the copperhead, timber rattlesnake, cottonmouth (water moccasin), and eastern coral snake. The herpetologists' rule is simple: admire from a distance, never handle.",
+        "source": "University of Georgia Savannah River Ecology Lab — Northern Copperhead",
+        "url": "https://srelherp.uga.edu/snakes/copperhead/"
+      }
+    ],
+    "Mammals": [
+      {
+        "text": "Mammals are warm-blooded vertebrates with hair or fur, and every mammal mother nurses her young on milk — from blue whales to little brown bats.",
+        "source": "Smithsonian's National Zoo — Mammals",
+        "url": "https://nationalzoo.si.edu/animals"
+      },
+      {
+        "text": "Bats are the only mammals capable of sustained flight, and most species eat insects — little brown bats snack on mosquitoes, moths, and midges night after night.",
+        "source": "U.S. Fish and Wildlife Service — Little Brown Bat",
+        "url": "https://www.fws.gov/species/little-brown-bat-myotis-lucifugus"
+      },
+      {
+        "text": "A whitetail deer's tail is dark on top and white underneath. When a deer bounds away holding its tail up — 'flagging' — it is warning the rest of the herd.",
+        "source": "Animal Diversity Web (University of Michigan) — White-tailed deer",
+        "url": "https://animaldiversity.org/accounts/Odocoileus_virginianus/"
+      },
+      {
+        "text": "Teeth reveal diet: flat molars grind plants, sharp canines tear meat, and chisel incisors gnaw. Compare a deer's grinding molars with a fox's stabbing canines and you can guess either animal's menu.",
+        "source": "Animal Diversity Web (University of Michigan) — Kinds of teeth",
+        "url": "https://animaldiversity.org/collections/mammal_anatomy/kinds_of_teeth/"
+      },
+      {
+        "text": "Black bears need large blocks of unbroken forest with food like acorns and safe dens for winter. That is why Georgia holds only three strong bear regions while raccoons live in all six ecoregions.",
+        "source": "Minnesota Department of Natural Resources — American Black Bear",
+        "url": "https://www.mndnr.gov/mammals/blackbear.html"
+      }
+    ],
+    "Insects & Arachnids": [
+      {
+        "text": "Count the legs: insects have six legs and three body sections — head, thorax, abdomen. Spiders, scorpions, and ticks are arachnids: eight legs and two body sections.",
+        "source": "Missouri Department of Conservation — Insect, Spider, and Kin Facts",
+        "url": "https://mdc.mo.gov/wildlife/wildlife-facts/insect-spider-and-kin-facts"
+      },
+      {
+        "text": "Complete metamorphosis is a full transformation: egg, caterpillar, chrysalis, adult butterfly. Incomplete metamorphosis is gradual: egg, then a nymph that looks like a small wingless adult and molts into a winged one.",
+        "source": "U.S. Fish and Wildlife Service — Monarch Butterfly",
+        "url": "https://www.fws.gov/species/monarch-butterfly-danaus-plexippus"
+      },
+      {
+        "text": "Honeybees report flowers with a waggle dance: the angle of the waggle run matches the flower's angle from the sun, and how long it lasts tells the hive how far away the prize is.",
+        "source": "North Carolina State University Extension — The Honey Bee Dance Language",
+        "url": "https://content.ces.ncsu.edu/honey-bee-dance-language"
+      },
+      {
+        "text": "Eastern bumblebees buzz-pollinate: they clamp a flower and vibrate their flight muscles at just the right pitch to shake out pollen — a trick that works on tomatoes, blueberries, and many native flowers honeybees cannot tap.",
+        "source": "U.S. Forest Service — Pollinator of the Month: American Bumble Bee",
+        "url": "https://www.fs.usda.gov/wildflowers/pollinators/pollinator-of-the-month/american-bumble-bee.shtml"
+      },
+      {
+        "text": "Bees and flies pollinate flowers and crops, while ladybugs, lacewings, and spiders hunt the plant-eaters. Most insects are friends; only a handful of species ever cause real trouble for people.",
+        "source": "University of Maryland Extension — Pollinators and Beneficial Insects",
+        "url": "https://extension.umd.edu/resources/yard-garden/outdoor-insects/pollinators-and-beneficial-insects"
+      }
+    ],
+    "Georgia Ecoregions": [
+      {
+        "text": "Scientists divide the land into ecoregions by shared landforms, soils, water, and natural communities. Georgia's Science Olympiad list names six: Blue Ridge, Ridge and Valley, Piedmont, Southeastern Plains, Southwestern Appalachians, and Southern Coastal Plains.",
+        "source": "U.S. EPA — Level III Ecoregions of the United States",
+        "url": "https://www.epa.gov/eco-research/ecoregion-download-files-state-region-4"
+      },
+      {
+        "text": "The Piedmont — 'foot of the piedmont' — is Atlanta's ecoregion: rolling hills over red clay, stretching from the Fall Line south. Its clay is red from iron that weathered out of ancient rocks.",
+        "source": "New Georgia Encyclopedia — Piedmont",
+        "url": "https://georgiaencyclopedia.org/articles/geography-environment/piedmont"
+      },
+      {
+        "text": "Brasstown Bald — Georgia's roof at 4,784 feet — rises in the Blue Ridge, the state's oldest and highest mountains, worn round by hundreds of millions of years and clothed in forest.",
+        "source": "U.S. Forest Service — Brasstown Bald Visitor Information Center",
+        "url": "https://fs.usda.gov/r08/chattahoochee-oconee/recreation/brasstown-bald-visitor-information-center"
+      },
+      {
+        "text": "The Ridge and Valley ecoregion is named for its shape: long, narrow, parallel ridges separated by wide flat valleys — a wrinkle pattern running southwest to northeast across northwest Georgia.",
+        "source": "U.S. EPA — Level III Ecoregions of the United States",
+        "url": "https://www.epa.gov/eco-research/ecoregion-download-files-state-region-4"
+      },
+      {
+        "text": "The Okefenokee Swamp — a vast wetland of peat beds and dark water — lies in the flat, low Southern Coastal Plains. It is one of the largest and most intact rainwater-fed swamps in North America.",
+        "source": "U.S. Fish and Wildlife Service — Okefenokee National Wildlife Refuge",
+        "url": "https://fws.gov/locations/okefenokee-national-wildlife-refuge/about-us"
+      },
+      {
+        "text": "Longleaf pine dominates the dry, sandy soils of the Southeast — a tree built for poor, fast-draining ground and the fires that sweep through it, which longleaf tolerates but most competitors cannot.",
+        "source": "North Carolina State University Extension — Longleaf Pine",
+        "url": "https://plants.ces.ncsu.edu/plants/pinus-palustris/"
+      }
+    ],
+    "Putting It Together": [
+      {
+        "text": "Energy flows one way through an ecosystem: producers (plants) capture sunlight, consumers eat plants and each other, and decomposers — fungi and bacteria — break down whatever is left and return nutrients to the soil.",
+        "source": "National Geographic Society — Food Web",
+        "url": "https://education.nationalgeographic.org/resource/food-web/"
+      },
+      {
+        "text": "A keystone species holds a whole community together out of all proportion to its numbers. Remove the gopher tortoise and the dozens of animals that live in its burrows lose their homes.",
+        "source": "National Geographic Society — Keystone Species",
+        "url": "https://education.nationalgeographic.org/resource/keystone-species/"
+      },
+      {
+        "text": "Adaptations come in two flavors: structural — a copperhead's leaf-matching camouflage, a woodpecker's chisel bill — and behavioral — migrating, hunting at night, or caching food for winter.",
+        "source": "University of Georgia Savannah River Ecology Lab — Northern Copperhead",
+        "url": "https://srelherp.uga.edu/snakes/copperhead/"
+      },
+      {
+        "text": "Animals move seeds and pollen too: pollinators like bumblebees carry pollen between flowers so plants can make the seeds of next year, and animals that bury nuts plant trees they will never see.",
+        "source": "U.S. Forest Service — Pollinator of the Month: American Bumble Bee",
+        "url": "https://www.fs.usda.gov/wildflowers/pollinators/pollinator-of-the-month/american-bumble-bee.shtml"
+      }
+    ]
+  }
+}

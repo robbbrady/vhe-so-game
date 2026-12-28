@@ -161,3 +161,22 @@ input.select { width: auto; flex: 1 1 120px; }
 .field { background: var(--card); border: 2px solid var(--line); border-radius: 12px;
   padding: 12px; font: inherit; font-size: 1.1rem; text-align: center; width: 100%; color: var(--text); }
 .field:focus { outline: none; border-color: var(--accent); }
+
+/* ---------- study pages (chunk 07): facts, flip cards, mini quiz ---------- */
+.card a { color: var(--accent); }
+.fact { border-top: 1px solid var(--line); padding: 8px 0; }
+.fact:first-of-type { border-top: 0; }
+.fact p { margin: 4px 0; }
+.fcgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; margin-top: 6px; }
+.fc { position: relative; min-height: 130px; padding: 0; font: inherit; color: inherit; text-align: left;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px; cursor: pointer;
+  display: grid; place-items: stretch; perspective: 900px; }
+.fc .inner { grid-area: 1 / 1; display: grid; transition: transform .45s ease; transform-style: preserve-3d; }
+.fc.on .inner { transform: rotateY(180deg); }
+.fc .face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; font-size: .85rem; }
+.fc .face p { margin: 0; }
+.fc .back { transform: rotateY(180deg); background: var(--bg); }
+.flip-hint { margin-top: auto; align-self: flex-end; }
+.flip-ans { font-weight: 700; color: var(--good); }
+@media (prefers-reduced-motion: reduce) { .fc .inner { transition: none; } }

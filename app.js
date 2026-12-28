@@ -16,6 +16,7 @@
   var PERFECT_BONUS = 25;                // … plus a flat bonus when nothing was missed
   var CHALLENGE_SIZE = 10;               // questions in a daily/weekly/mastery challenge set
   var CHALLENGE_BONUS = 25;              // first completion of the day (daily) / ISO week (weekly)
+  var MINI_QS = 5;                       // questions in a study-page mini quiz (records nothing)
 
   var manifest = null;
   var ctx = null;                // active subject (built in enterSubject); null on the picker
@@ -785,7 +786,10 @@
       questions: [], byId: {}, categories: [],
       progress: {}, prefs: { category: "All", mode: "random" },
       session: null, current: null, recent: [], view: "quiz",
-      weeklyIdx: undefined          // data/weekly/index.json cache (chunk 05)
+      weeklyIdx: undefined,         // data/weekly/index.json cache (chunk 05)
+      study: undefined,             // data/study/<sid>.json cache (chunk 07)
+      studyCat: null,               // category shown by the study view (chunk 07)
+      mini: null                    // mini-quiz state; ctx-only, never persisted (chunk 07)
     };
     applyTheme(meta);
     setBackground(meta.background);
@@ -1086,7 +1090,8 @@
     var cls = levelKey === "low" ? "low" : levelKey === "mid" ? "mid" : "";
     return el("div", { class: "bar " + cls }, [el("i", { style: "width:" + (a || 0) + "%" })]);
   }
-  // progress-tab category click → practice that category (chunk 07 re-points this at the study pages)
+  // study-page "Practice this category" → pref persistence + in-flight confirm + setup
+  // (chunk 06 flow, unchanged; chunk 07 reaches it from the study page instead of the row)
   function practiceCategory(name) {
     var s = ctx.session;
     if (s && s.done > 0 && s.done < s.total &&
@@ -1156,16 +1161,16 @@
 
     app.appendChild(adviceCard("What to study next"));
 
-    // by category — mastery-colored, clickable (practice launch; chunk 07 re-points at study pages)
+    // by category — mastery-colored, clickable (chunk 07: rows open the study page)
     var cc = el("div", { class: "card" }, [el("h2", { text: "By category", style: "margin-top:0" }),
-      el("p", { class: "small muted catlegend", text: "Colors show where you stand: not started · learning (under 70%) · getting there (70–89%) · strong (90%+). Tap a category to practice it." })]);
+      el("p", { class: "small muted catlegend", text: "Colors show where you stand: not started · learning (under 70%) · getting there (70–89%) · strong (90%+). Tap a category to open its study page." })]);
     cats.sort(function (a, b) { return ctx.categories.indexOf(a.name) - ctx.categories.indexOf(b.name); }).forEach(function (c) {
       var lvl = masteryLevel(c.name);
       var stat = (lvl.acc == null ? "" : lvl.acc + "% · ") + c.seen + "/" + c.total + " seen";
       cc.appendChild(el("button", {
         class: "cat lvl-" + lvl.key,
-        "aria-label": c.name + " — " + lvl.word + (lvl.acc == null ? "" : ", " + lvl.acc + "%") + ", " + c.seen + "/" + c.total + " seen. Practice this category",
-        onclick: function () { practiceCategory(c.name); }
+        "aria-label": c.name + " — " + lvl.word + (lvl.acc == null ? "" : ", " + lvl.acc + "%") + ", " + c.seen + "/" + c.total + " seen. Open study page",
+        onclick: function () { openStudyPage(c.name); }
       }, [
         el("div", { class: "line" }, [
           el("span", { class: "catname" }, [c.name,
@@ -1231,13 +1236,173 @@
   }
 
 
+  // ---------- study view (chunk 07) ----------
+  // A third view (ctx.view === "study" + ctx.studyCat), opened from a progress row.
+  // Opening a page never touches the session; "Practice this category" is the only
+  // recording path and calls practiceCategory() unchanged. The mini quiz keeps all
+  // its state in ctx.mini — zero writes to progress/rewards/session stores.
+  function openStudyPage(name) {
+    ctx.studyCat = name;
+    ctx.mini = null;                 // fresh 5-question sample each time the page opens
+    ctx.view = "study"; render(); window.scrollTo(0, 0);
+  }
+
+  // Fetch once per subject; ctx.study caches the resolved payload
+  // (undefined = not fetched yet, null = failed, object = loaded).
+  function loadStudy(name) {
+    if (ctx.study !== undefined) return;
+    fetch("data/study/" + ctx.meta.id + ".json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { ctx.study = d && d.categories ? d : null; })
+      .catch(function () { ctx.study = null; })
+      .then(function () {
+        if (ctx && ctx.view === "study" && ctx.studyCat === name) render();
+      });
+  }
+
+  function flipCard(q) {
+    // front = question; back = the correct choice (choices[answerIndex]) + explanation + source.
+    // Native <button>: Enter/Space flip for free. The .on class drives the CSS flip.
+    var front = el("div", { class: "face front" }, [
+      el("p", { text: q.question }),
+      el("p", { class: "flip-hint muted small", text: "tap to flip" })]);
+    var backKids = [
+      el("p", { class: "flip-ans", text: q.choices[q.answerIndex] }),
+      el("p", { text: q.explanation })];
+    if (q.url && /^https?:\/\//.test(q.url)) {
+      backKids.push(el("p", { class: "small" }, [
+        el("a", { href: q.url, target: "_blank", rel: "noopener noreferrer", text: q.source })]));
+    }
+    var b = el("button", { class: "fc", "aria-pressed": "false", "aria-label": q.question + " — flip card" }, [
+      el("div", { class: "inner" }, [front, el("div", { class: "face back" }, backKids)])]);
+    b.addEventListener("click", function () {
+      var on = b.classList.toggle("on");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    return b;
+  }
+
+  function miniQuizCard(name) {
+    var card = el("div", { class: "card" }, [
+      el("h2", { text: "Mini quiz", style: "margin-top:0" }),
+      el("p", { class: "small muted", text: "Five quick questions to check yourself — nothing here is saved. “Practice this category” below is what counts." })]);
+    var body = el("div", {});
+    card.appendChild(body);
+
+    function sample() {
+      var qs = shuffle(ctx.questions.filter(function (q) { return q.category === name; })).slice(0, MINI_QS);
+      ctx.mini = { cat: name, i: 0, score: 0, picked: null,
+        qs: qs.map(function (q) { return { q: q, order: shuffle([0, 1, 2, 3]) }; }) };
+    }
+    if (!ctx.mini || ctx.mini.cat !== name) sample();
+
+    function paint() {
+      body.textContent = "";
+      var m = ctx.mini;
+      if (m.i >= m.qs.length) {
+        var pc = pct(m.score, m.qs.length - m.score);
+        body.appendChild(el("p", { class: "result " + (pc >= 70 ? "good" : ""), style: pc >= 70 ? "" : "color:var(--text)",
+          text: "You got " + m.score + " of " + m.qs.length + (pc >= 90 ? " — amazing!" : pc >= 70 ? " — great job!" : " — keep studying the facts above.") }));
+        body.appendChild(el("button", { class: "btn block", text: "Try again", onclick: function () { sample(); paint(); } }));
+        return;
+      }
+      var item = m.qs[m.i], q = item.q, answered = m.picked !== null;
+      body.appendChild(el("div", { class: "meta" }, [
+        el("span", { text: "Question " + (m.i + 1) + " of " + m.qs.length }),
+        el("span", { text: m.score + " right so far" })]));
+      body.appendChild(el("p", { class: "q", text: q.question }));
+      item.order.forEach(function (idx, pos) {
+        var cls = "choice";
+        if (answered) {
+          if (idx === q.answerIndex) cls += " correct";
+          else if (idx === m.picked) cls += " wrong";
+        }
+        var b = el("button", { class: cls, onclick: function () {
+          if (m.picked !== null) return;
+          m.picked = idx; if (idx === q.answerIndex) m.score++;
+          paint();
+        } }, [String.fromCharCode(65 + pos) + ".  " + q.choices[idx]]);
+        if (answered) b.disabled = true;
+        body.appendChild(b);
+      });
+      if (answered) {
+        var ok = m.picked === q.answerIndex;
+        body.appendChild(el("p", { class: "result " + (ok ? "good" : "bad"), text: ok ? "Correct!" : "Not quite." }));
+        body.appendChild(el("p", { class: "explain", text: q.explanation }));
+        if (q.url && /^https?:\/\//.test(q.url)) {
+          body.appendChild(el("p", { class: "small" }, [
+            el("a", { href: q.url, target: "_blank", rel: "noopener noreferrer", text: "Source" })]));
+        }
+        body.appendChild(el("button", { class: "btn block", text: m.i + 1 >= m.qs.length ? "See my score" : "Next question",
+          onclick: function () { m.i++; m.picked = null; paint(); } }));
+      }
+    }
+    paint();
+    return card;
+  }
+
+  function renderStudy() {
+    var name = ctx.studyCat;
+    if (!name || ctx.categories.indexOf(name) < 0) { setView("progress"); return; }
+    app.appendChild(el("button", { class: "back", text: "← Back to progress", onclick: function () { setView("progress"); } }));
+
+    // header: mastery badge (same chip word/color + bar as the progress row) + practice launch
+    var lvl = masteryLevel(name);
+    var head = el("div", { class: "card lvl-" + lvl.key }, [
+      el("div", { class: "catname", style: "font-size:1.15rem" }, [name,
+        el("span", { class: "catword", text: lvl.word + (lvl.key === "strong" ? " ✓" : "") })]),
+      el("div", { style: "margin-top:8px" }, [barEl(lvl.key, lvl.acc)]),
+      el("p", { class: "small muted", text: lvl.acc == null ? "Not practiced yet — start below or hit Practice." :
+        lvl.acc + "% accuracy so far on this category." }),
+      el("button", { class: "btn block", text: "Practice this category", onclick: function () { practiceCategory(name); } })]);
+    app.appendChild(head);
+
+    // key facts (lazy-fetched once per subject, cached in ctx.study)
+    var facts = el("div", { class: "card" }, [el("h2", { text: "Key facts", style: "margin-top:0" })]);
+    if (ctx.study === undefined) {
+      loadStudy(name);
+      facts.appendChild(el("p", { class: "muted", text: "Loading study notes…" }));
+    } else if (!ctx.study) {
+      facts.appendChild(el("p", { class: "muted", text: "Study notes aren't available right now." }));
+    } else {
+      (ctx.study.categories[name] || []).forEach(function (f) {
+        facts.appendChild(el("div", { class: "fact" }, [
+          el("p", { text: f.text }),
+          el("p", { class: "small muted" }, ["Source: ",
+            el("a", { href: f.url, target: "_blank", rel: "noopener noreferrer", text: f.source })])]));
+      });
+    }
+    app.appendChild(facts);
+
+    // flip cards — every question in the category, grouped by topic, file order within a topic
+    var qs = ctx.questions.filter(function (q) { return q.category === name; });
+    var byTopic = {}, order = [];
+    qs.forEach(function (q) {
+      if (!byTopic[q.topic]) { byTopic[q.topic] = []; order.push(q.topic); }
+      byTopic[q.topic].push(q);
+    });
+    var fc = el("div", { class: "card" }, [el("h2", { text: "Flip cards", style: "margin-top:0" }),
+      el("p", { class: "small muted", text: qs.length + " cards from this category's question bank. Front: the question. Back: the answer, why, and the source." })]);
+    order.forEach(function (t) {
+      fc.appendChild(el("div", { class: "shd", text: t }));
+      fc.appendChild(el("div", { class: "fcgrid" }, byTopic[t].map(flipCard)));
+    });
+    app.appendChild(fc);
+
+    app.appendChild(miniQuizCard(name));
+  }
+
+
   // ---------- shell ----------
   function setView(v) { if (!ctx) return; ctx.view = v; render(); }
   function render() {
     document.getElementById("tab-quiz").classList.toggle("active", ctx.view === "quiz");
-    document.getElementById("tab-progress").classList.toggle("active", ctx.view === "progress");
+    // the study page lives under the Progress and Study tab (chunk 07 decision 1)
+    document.getElementById("tab-progress").classList.toggle("active", ctx.view === "progress" || ctx.view === "study");
     app.textContent = "";
-    if (ctx.view === "quiz") renderQuiz(); else renderProgress();
+    if (ctx.view === "quiz") renderQuiz();
+    else if (ctx.view === "study") renderStudy();
+    else renderProgress();
   }
   Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) {
     b.addEventListener("click", function () { setView(b.getAttribute("data-view")); });
