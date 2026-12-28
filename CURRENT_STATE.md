@@ -6,8 +6,9 @@ topic-grouped flip cards from the question bank, a 5-question no-write mini
 quiz, mastery badge, and "Practice this category". Progress rows now open the
 study page instead of launching practice directly. **Phase C exit gate passed —
 v1 is complete.**
-**Next:** chunk 08 (Weather or Not, phase D) — draft `docs/chunks/08.md`
-contract + kickoff for Robb's approval. Nothing is started until then.
+**Next:** paused before chunk 08. Robb is reviewing the study-page format for
+improvements (new session) — chunk 08 (Weather or Not) stays undrafted until
+that review concludes. Nothing else is started.
 **Date:** 2026-12-27
 
 ## What exists
