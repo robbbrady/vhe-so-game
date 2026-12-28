@@ -1,19 +1,19 @@
 # Current State
 
-**Chunk:** 06 done + committed (2026-12-27). Progress and Study tab reworked:
-category rows are mastery-colored (not started / learning / getting there /
-strong ✓ — status word always shown as a chip) and clickable → practice launch
-with the category preselected (confirm before replacing an in-flight session).
-Colors derive from device-global progress only; bar fill follows the level;
-summary/advice/review/Export/Import/Reset untouched.
-**Next:** chunk 07 (template study pages) — draft `docs/chunks/07.md` contract +
-kickoff for Robb's approval. Nothing is started until then.
+**Chunk:** 07 done + committed (2026-12-27). Template study pages shipped — one
+per category in both subjects (15 pages): key facts with named https sources,
+topic-grouped flip cards from the question bank, a 5-question no-write mini
+quiz, mastery badge, and "Practice this category". Progress rows now open the
+study page instead of launching practice directly. **Phase C exit gate passed —
+v1 is complete.**
+**Next:** chunk 08 (Weather or Not, phase D) — draft `docs/chunks/08.md`
+contract + kickoff for Robb's approval. Nothing is started until then.
 **Date:** 2026-12-27
 
 ## What exists
 
 - `specs.md` — approved spec v0.1.
-- `PLAN.md` — build plan; chunks 01–06 done, progress log current.
+- `PLAN.md` — build plan; chunks 01–07 done (v1 complete), progress log current.
 - `AGENTS.md` — session rules, project invariants, check commands.
 - `docs/chunks/01.md` + `01-kickoff.md` — chunk-01 contract (done) and kickoff.
 - `docs/chunks/02.md` + `02-kickoff.md` — chunk-02 contract (done) and kickoff.
@@ -21,13 +21,16 @@ kickoff for Robb's approval. Nothing is started until then.
 - `docs/chunks/04.md` + `04-kickoff.md` — chunk-04 contract (done) and kickoff.
 - `docs/chunks/05.md` + `05-kickoff.md` — chunk-05 contract (done) and kickoff.
 - `docs/chunks/06.md` + `06-kickoff.md` — chunk-06 contract (done) and kickoff.
+- `docs/chunks/07.md` + `07-kickoff.md` — chunk-07 contract (done) and kickoff.
 - `index.html` — shell: header (`#back`, `#app-title`, `#app-sub`, `#tabs` with
   Quiz / Progress and Study), `<main id="app">`, `<div id="bg">`, neutral
   `theme-color` meta, inline `data:,` favicon (suppresses a 404 console error).
 - `style.css` — structural rules ported from SOQuestionApp; neutral slate `:root`
   defaults (light + dark) since subject palettes are injected at runtime; shell
   additions (`.back`, `.subj-card`, `#bg` fixed layer, opacity .12/.16,
-  `prefers-reduced-motion` hides `#bg`).
+  `prefers-reduced-motion` hides `#bg`); chunk-07 study styles (`.fact`,
+  `.fcgrid`/`.fc` flip cards with `prefers-reduced-motion` instant flip —
+  variables only).
 - `app.js` — single IIFE: manifest fetch → picker; `?subject=` deep link (unknown
   → picker, URL kept in sync via `history.replaceState`); per-subject `ctx` built
   in `enterSubject` with lazy data fetch; theme injected as `<style
@@ -37,12 +40,21 @@ kickoff for Robb's approval. Nothing is started until then.
   5/10/20/30 + custom, unseen-first weighting, drill mode, streaks, feedback
   lines, results + "Work on these", category/topics progress, export/import,
   reset) re-keyed to `vhso_<sid>.{progress,prefs,session}.v1`; progress tab
-  carries chunk 06's mastery-colored clickable category rows (`masteryLevel()`,
-  `practiceCategory()`, level-driven `barEl()`).
+  carries chunk 06's mastery-colored category rows and chunk 07's study view —
+  rows open `openStudyPage(name)`; `renderStudy()` renders the mastery badge,
+  key facts (lazy-fetched, cached in `ctx.study`), topic-grouped flip cards,
+  and the ctx-only mini quiz (`ctx.mini`); "Practice this category" calls
+  `practiceCategory()` unchanged. ~1,430 lines; module split deferred,
+  recommended before phase E.
 - `data/manifest.json` — unchanged except `questions` counts added (237 / 214).
 - `data/backyard-biologist.json`, `data/starry-starry-night.json`,
   `tools/check.py` — question files untouched since chunk 01; check.py extended in
-  chunks 04 (ladders) and 05 (weekly index).
+  chunks 04 (ladders), 05 (weekly index), and 07 (study validation).
+- `data/study/backyard-biologist.json` (7 categories, 35 facts) and
+  `data/study/starry-starry-night.json` (8 categories, 33 facts) — chunk 07 key
+  facts; every fact has `{ text, source, url }` with a named source + https URL.
+  Category keys must match the question bank's categories both directions
+  (check.py enforces). Fetched lazily on first study-page open per subject.
 - `data/weekly/index.json` — `{ "available": [] }`; the curated weekly-file lever
   (chunk 05). Robb curates `<sid>-<isoWeek>.json` files here later; v1 ships none.
 - Source apps (outside this repo, read-only): `~/Workspace/Opencode/SOQuestionApp/`
@@ -277,6 +289,80 @@ Notes for chunk 07:
   keep study pages consistent.
 - Spec §5.8 Phase C gate: "every category browsable, practice launch works" —
   7 categories × backyard + 8 × starry = 15 template pages minimum.
+
+## Chunk 07 verdict (recorded)
+
+Gate passed 2026-12-27 (contract approved by Robb before implementation).
+**Phase C exit gate — v1 complete.** `node --check app.js` clean;
+`python3 tools/check.py` exit 0 incl. study validation (backyard-biologist:
+7 categories / 35 facts; starry-starry-night: 8 / 33), negative-tested four ways
+(missing study file, category-key mismatch in both directions, empty source,
+`http://` url → each exit 1; files restored, exit 0 after). URL audit of all 57
+unique source URLs across both study files (browser UA): 55×200 — including the
+macombso 2026 rules PDF, which timed out at 25s on first attempt and confirmed
+200 on retry — and 2×403 (allaboutbirds Carolina Chickadee + Great Horned Owl
+lifehistory pages: bot-blocked URLs inherited from the question bank, kept per
+bank precedent; the pages exist). In-browser at :8000: **all 15 pages render**
+from progress rows — flip-card count == category question count on every page
+(backyard 51/45/36/34/32/25/14; starry 53/17/14/15/30/25/20/40), backs complete
+(correct choice + explanation + source link where the bank question has a url),
+4–6 key facts per page each with named source + https link, topic-group labels
+match the bank's topics, mastery badge word matches the progress row (Plants
+showed "learning" after one recorded practice answer — the mini quiz recorded
+nothing), Back returns to progress, and the tab stays highlighted on "Progress
+and Study" while a study page is open. Flip cards: native `<button>`s, click and
+Enter both flip, `aria-pressed` toggles, CSS 3D flip with
+`prefers-reduced-motion` → instant. Mini quiz: full 5-question run + "Try again"
+resample verified on Plants (backyard), Constellations (starry), and as Guest —
+localStorage byte-identical before/after on all three, zero new keys. Practice
+launch from a study page: setup opened with the category preselected; with an
+in-flight session the chunk-06 confirm fired ("Your current session isn't
+finished. Replace it with Birds practice?") — dismiss kept the session (1/5
+intact) and stayed on the study page, accept replaced it and landed on Birds
+setup. Guest zero-writes gate: full mini quiz + five card flips as Guest left
+localStorage byte-identical with zero new `vhso_*` keys (the study path never
+calls storeSet/storeGet). Keyboard: rows, Back, practice, mini-quiz choices, and
+flip cards are all native buttons; Enter-flip verified. Zero console errors
+after the in-session fix below; both study files fetched 200; no failed requests
+on any of the 15 pages. Test profile + data cleaned up afterward.
+
+Bug found and fixed during the gate run (in-scope, recorded):
+- the first cut cached the fetch **promise** in `ctx.study` while `renderStudy()`
+  treated it as resolved data → `TypeError ... reading 'Plants'` on first page
+  open. Fixed with `loadStudy(name)`, which caches only the resolved payload
+  (`undefined` = not fetched yet, `null` = failed, object = loaded) and re-renders
+  guarded by view + category.
+
+Gate-reading notes (recorded, not defects):
+- The gate's "back shows the first-listed choice" assumed the project invariant
+  "correct answer listed FIRST"; the shipped backyard bank breaks it on 17
+  questions (answerIndex 0×220, 1×14, 2×3; starry all 0). Implemented per
+  contract line 54 — the back shows the **correct choice**
+  (`choices[q.answerIndex]`), spot-checked on v001 (answerIndex 1 → "Black
+  Walnut", not choice A).
+- 133 of 237 backyard bank questions carry no `url` field (all 214 starry
+  questions do); flip-card backs and quiz feedback show a source link only when
+  the bank question has one — consistent with chunk-02 quiz behavior.
+- Dark mode + phone width: structural only — same no-emulation limitation as
+  chunks 02/06 (Robb's real-device spot-check still pending). The new styles are
+  variable-only (`--card`/`--line`/`--bg`/`--accent`/`--good` + inherited text),
+  `.fcgrid` is `repeat(auto-fill, minmax(160px, 1fr))` so it wraps at phone
+  width by construction, and the reduced-motion media query is present.
+
+Notes for chunk 08:
+- Weather or Not (D) adds a subject end-to-end: manifest entry + counts,
+  `data/weather-or-not.json`, `data/study/weather-or-not.json`, sticker ladder,
+  `check.py` BASELINES + the new subject's counts. Study categories must match
+  question categories both directions (check.py enforces since chunk 07).
+- Flip cards and study pages derive purely from the question bank + study file —
+  a new subject gets all 15-template machinery for free once its data lands.
+- Researched content keeps its source URL + review flag (AGENTS.md invariant);
+  study facts need `{ text, source, url }` with https (check.py enforces).
+- `app.js` is at ~1,430 lines. The chunk-07 contract deferred the module split;
+  recommendation stands — split before phase E, and reconsider if chunk 08's
+  subject work pushes the file much past ~1,500.
+- Weekly index stays empty (`{"available": []}`) unless a real curated file
+  exists for the new subject (chunk-05 note still in force).
 
 ## Conventions in force
 
