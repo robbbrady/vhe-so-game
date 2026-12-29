@@ -1,0 +1,57 @@
+{
+ "_note": "Mammals batch selection verdicts (2026-12-28, pre-gen while Robb away). winner = candidate suffix (c1/c2/c3). No prior set exists for this category — winner becomes the final image when the Mammals page is built and reviewed by Robb. Each slug judged against the ID feature its prompt names.",
+ "picks": {
+  "armadillo": {
+   "winner": "c1",
+   "reason": "All four prompt features in one profile: banded armor plates, pointy pig-like snout, pink ears, big digging front claws in sandy soil. c2/c3 frontal views also pass but show fewer features at once."
+  },
+  "beaver": {
+   "winner": "c3",
+   "reason": "The paddle-tail test: c3 has the largest, clearest scaly flat tail plus orange chisel teeth and webbed hind feet visible at the pond edge. c1/c2 tails are smaller/less detailed."
+  },
+  "black-bear": {
+   "winner": "c1",
+   "reason": "Profile shows the two diagnostic marks best: prominent shoulder hump and short curved snout with small rounded ears. c2/c3 pass but the hump reads weaker from 3/4 angles."
+  },
+  "bobcat": {
+   "winner": "c1",
+   "reason": "Complete ID set: tufted ears, cheek ruff, spotted tawny coat, short bobbed tail with dark tip — all visible on the log. c2 close; c3 hides the tail."
+  },
+  "coyote": {
+   "winner": "c1",
+   "reason": "Classic coyote silhouette in golden light: lean build, tall pricked ears, narrow muzzle, bushy tail carried low, slender legs in open field. c2/c3 pass but c1 is the cleanest read."
+  },
+  "eastern-chipmunk": {
+   "winner": "c3",
+   "reason": "The stuffed-pouch test: BOTH cheek pouches visibly bulging with seeds, plus clear facial stripe pattern and body stripes. c1/c2 show pouches less symmetrically."
+  },
+  "grey-fox": {
+   "winner": "c2",
+   "reason": "The grizzle test (red-fox contrast): salt-and-pepper silver-grey fur, black ears, dark stockings, white tail tip — c2 shows all four cleanly. c1 close; c3's rusty wash is stronger than typical."
+  },
+  "mole": {
+   "winner": "c1",
+   "reason": "Shovel-hand test: huge pink front hands with long digging claws, pig-like pink nose, tiny eyes, velvety fur pushing through soil — c1 is the sharpest read of all four."
+  },
+  "opossum": {
+   "winner": "c1",
+   "reason": "Profile delivers the full ID: pointed white face, pink ears, pink prehensile tail curled up, slightly open mouth showing teeth, on a branch at night. c2/c3 frontal views lose the snout point."
+  },
+  "raccoon": {
+   "winner": "c2",
+   "reason": "Front-facing with clear black mask, ringed tail, and dexterous black hands holding food — the prompt's full feature list. c1/c3 pass but at side angles."
+  },
+  "red-fox": {
+   "winner": "c2",
+   "reason": "The white-tail-tip test (grey-fox contrast): rusty coat, black stockings, black-backed ears, narrow muzzle, and the white tail tip clearly visible in the curled tail. Full body in profile."
+  },
+  "vole": {
+   "winner": "c2",
+   "reason": "Stout body, thick grizzled fur, short blunt nose, tiny ears hidden in fur — and running on the gnawed grass run above ground (vole sign, not mouse sign). c2 is the clearest close-up."
+  },
+  "white-tailed-deer": {
+   "winner": "c2",
+   "reason": "The alarm-tail test: tail raised showing the white underside flag, large ears, white throat, antlered buck behind — the diagnostic white-tail behavior captured. c1/c3 tails are down."
+  }
+ }
+}
