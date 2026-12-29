@@ -171,6 +171,45 @@ build with Robb reviewing.
 **Next when Robb is back: build pages per category (Birds page first, 45 q),
 then the remaining 5** — SSN design language, greens palette, zero questions,
 insert winner images, per-page Robb review + manifest `studyPages` entry.
+
+**Birds page COMPLETE — approved & integrated 2026-12-29.**
+`study-pages/birds.html`: Field Guide (15-species explorer from the official
+2026 list), Owl Alley, Beak Lab, Nest & Egg Lab (11 builders, filters
+cavity/cup/stick/mud/platform), Regulars & Visitors, Big Ideas — zero
+questions, covers all 45 bank questions' topics. Robb's three review change
+requests, all done: (1) selection chips moved under the photo in every
+explorer (photo → chips → panel stack; iPad annoyance fixed); (2) Nest & Egg
+images regenerated as a new `bird-nests` ComfyUI category — 11 slugs (`nest-
+<bird>`), prompts show the bird WITH its nest/eggs and the nest type is the
+ID feature (robin's gray mud band, dove's flimsy platform + exactly two eggs,
+owl on bare ledge, swallow carrying mud, wren's protruding stick nest,
+chickadee/titmouse/bluebird fluffy cavity linings, GHO/eagle massive stick
+platforms, thrasher's leafy cup, bluebird's blue eggs). 33 renders, all 11
+strips passed the montage gate — no re-rolls; verdicts in
+`images/bird-nests/picks.json`, winners promoted to
+`images/bird-nests/<slug>.png` (Field Guide keeps the bird-only photos in
+`images/birds/`). (3) **Call Lab section** — the exam PDF allows "audio such
+as bird calls", so 15 real recordings were sourced from xeno-canto.org (site
+is bot-filtered against curl; searches + per-recording license checks driven
+through the in-app browser; New World barn owl is listed as *Tyto furcata*).
+All 15 licenses individually verified as CC BY-NC-SA 4.0; ffmpeg-compressed
+to 3.4 MB of mono m4a; provenance per clip (recordist, date, location, XC id,
+license) in `study-pages/audio/birds/genlog.json`. Two clips are Georgia
+birds: Eastern Bluebird (Hiawassee, Towns County) + Carolina Chickadee
+(Henry County). **AGENTS.md audio invariant amended 2026-12-29 (Robb):**
+bird-call recordings only, CC BY-NC-SA sources, stored in repo with per-clip
+source URL + recording ID + attribution. Call Lab: 15 cards with identity
+clues (Barred Owl "who cooks for you" — the one call written out in the bank;
+mockingbird 3-repeat vs thrasher 2-repeat counting rule) + ▶ play buttons,
+one shared `Audio` object so only one clip plays.
+Integration (Robb approved 2026-12-29): manifest `studyPages` gains
+`"Birds": "study-pages/birds.html"` (check.py: "2 embedded study page(s)").
+Gates: `node --check` clean, 26 image refs all on disk, browser pass — 11
+builders → 11 distinct nest images, all filters + Call Lab play/switch/pause
+tested, verified embedded in-app as Guest (all 7 sections render inside the
+frame, zero console errors). Committed with the AGENTS.md amendment +
+`generate_comfy_all.py` bird-nests category. NOT pushed.
+Next: Mammals page (34 q, 13 pre-picked winners in `images/mammals/`).
 **Date:** 2026-12-29
 
 ## Study-page rebuild conventions (Robb-approved 2026-12-28)

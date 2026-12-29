@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>Birds — Backyard Biologist Guide</title>
+<style>
+  :root{
+    --bg:#0c1410;
+    --bg2:#122019;
+    --card:rgba(255,255,255,.05);
+    --stroke:rgba(255,255,255,.12);
+    --sun:#e8b64c;
+    --leaf:#5fb36f;
+    --deep:#2f6b3a;
+    --sky:#6fb7d9;
+    --berry:#c084fc;
+    --alert:#f87171;
+    --bark:#c9a876;
+    --accent:#5fb36f;
+    --text:#e6efe6;
+    --muted:#9db3a2;
+    --radius:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;
+  }
+  /* ---------- animated background ---------- */
+  .bg-orbs{position:fixed;inset:0;z-index:-1;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3;animation:drift 26s ease-in-out infinite alternate}
+  .orb.o1{width:520px;height:520px;background:#1d4a2a;top:-140px;left:-120px}
+  .orb.o2{width:480px;height:480px;background:#3a2c14;bottom:-120px;right:-100px;animation-delay:-8s}
+  .orb.o3{width:380px;height:380px;background:#14352a;top:40%;left:55%;animation-delay:-16s}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,-50px) scale(1.15)}}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 6vw;background:rgba(12,20,16,.78);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--stroke);
+  }
+  .logo{font-weight:800;font-size:1.25rem;letter-spacing:.5px}
+  .logo span{background:linear-gradient(90deg,var(--sun),var(--leaf),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav ul{display:flex;gap:18px;list-style:none;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;font-size:.92rem;transition:color .2s}
+  nav a:hover{color:#fff}
+
+  /* ---------- hero ---------- */
+  header{
+    min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:70px 6vw 50px;position:relative;
+  }
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:4px;font-size:.8rem;color:var(--sun);
+    border:1px solid var(--stroke);padding:6px 18px;border-radius:99px;background:var(--card);
+  }
+  h1{
+    font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;line-height:1.1;margin:26px 0 14px;
+    background:linear-gradient(120deg,#fff 20%,var(--sun) 50%,var(--leaf) 78%,var(--sky));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .subtitle{max-width:640px;color:var(--muted);font-size:1.1rem}
+  .hero-btns{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+  .btn{
+    padding:13px 30px;border-radius:99px;font-weight:700;text-decoration:none;font-size:1rem;
+    transition:transform .2s,box-shadow .2s;cursor:pointer;border:none;display:inline-block;
+  }
+  .btn.primary{background:linear-gradient(90deg,var(--sun),var(--leaf));color:#0c1410;box-shadow:0 8px 30px rgba(95,179,111,.35)}
+  .btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--stroke)}
+  .btn:hover{transform:translateY(-3px) scale(1.03)}
+  .float-leaf{position:absolute;pointer-events:none;user-select:none;animation:floaty 9s ease-in-out infinite;opacity:.85}
+  .fl1{top:16%;left:9%;font-size:2.4rem}
+  .fl2{top:60%;left:13%;font-size:1.8rem;animation-delay:-3s}
+  .fl3{top:22%;right:10%;font-size:2rem;animation-delay:-5s}
+  .fl4{top:66%;right:14%;font-size:1.6rem;animation-delay:-7s}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-24px) rotate(6deg)}}
+
+  /* ---------- sections ---------- */
+  section{padding:80px 6vw;max-width:1200px;margin:0 auto}
+  .section-tag{color:var(--accent);text-transform:uppercase;letter-spacing:3px;font-size:.78rem;font-weight:700}
+  h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:850;margin:8px 0 10px}
+  .lead{color:var(--muted);max-width:760px;margin-bottom:34px}
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ---------- explorer (stage + panel + chips) ---------- */
+  .explorer{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}
+  @media(max-width:900px){.explorer{grid-template-columns:1fr}}
+  .explorer-left{display:flex;flex-direction:column;min-width:0}
+  .photo-stage{
+    position:relative;border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    min-height:440px;background:linear-gradient(180deg,#0a120d 0%,#0c1410 60%,#122019 100%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .photo-stage img{width:100%;height:100%;max-height:560px;object-fit:cover;display:block}
+  .stage-caption{
+    position:absolute;left:0;right:0;bottom:0;padding:10px 18px;font-size:.82rem;color:var(--muted);
+    background:linear-gradient(180deg,transparent,rgba(7,12,9,.88));text-align:center;pointer-events:none;
+  }
+  .stage-badge{position:absolute;top:10px;left:12px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--xpc,var(--sun));background:rgba(12,20,16,.72);border:1px solid var(--stroke);border-radius:999px;padding:4px 12px}
+  .info-panel{
+    background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;min-height:440px;transition:border-color .3s,box-shadow .3s;
+  }
+  .info-panel.glow{border-color:var(--xpc,var(--accent));box-shadow:0 0 34px -12px var(--xpc,var(--accent))}
+  .info-panel h3{font-size:1.5rem;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+  .fact-pill{
+    font-size:.7rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);
+    border:1px solid var(--stroke);padding:4px 12px;border-radius:99px;margin:10px 0 14px;
+    display:inline-block;width:fit-content;
+  }
+  .info-panel p{color:var(--muted);margin-bottom:10px}
+  .info-panel .bird-fact{color:#d3e2d3;background:rgba(255,255,255,.04);border-left:3px solid var(--xpc,var(--accent));padding:10px 14px;border-radius:0 10px 10px 0;margin-top:6px}
+  .info-panel .bird-fact b{color:#fff}
+  .info-panel .hint{margin-top:auto;padding-top:18px;font-size:.85rem;color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+  .chip{
+    padding:8px 15px;border-radius:99px;background:var(--card);border:1px solid var(--stroke);
+    font-size:.84rem;cursor:pointer;color:var(--muted);transition:all .2s;font-family:inherit;
+  }
+  .chip:hover{color:#fff;border-color:var(--xpc,var(--accent));transform:translateY(-2px)}
+  .chip.on{color:#fff;border-color:var(--xpc,var(--accent));background:color-mix(in srgb,var(--xpc,var(--accent)) 18%,transparent);box-shadow:0 0 14px -4px var(--xpc,var(--accent))}
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+  .sf{
+    padding:7px 18px;border-radius:99px;border:1px solid var(--stroke);background:var(--card);
+    color:var(--muted);font-weight:700;cursor:pointer;font-size:.88rem;transition:all .2s;font-family:inherit;
+  }
+  .sf:hover{color:#fff;border-color:var(--accent)}
+  .sf.on{background:linear-gradient(90deg,#1d4a2a,#14352a);color:#c9e8cf;border-color:var(--leaf)}
+
+  /* ---------- photo cards ---------- */
+  .fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .photo-card{
+    background:linear-gradient(160deg,rgba(47,107,58,.22),rgba(12,20,16,.4));
+    border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    transition:transform .25s,border-color .25s;display:flex;flex-direction:column;
+  }
+  .photo-card:hover{transform:translateY(-5px);border-color:var(--xpc,var(--leaf))}
+  .photo-card img{width:100%;height:170px;object-fit:cover;display:block}
+  .photo-card .pc-body{padding:18px 20px 20px}
+  .photo-card .big{font-size:1.6rem;margin-bottom:6px;display:block}
+  .photo-card h3{font-size:1.05rem;margin-bottom:6px}
+  .photo-card p{color:var(--muted);font-size:.92rem}
+  .photo-card.txt .pc-body .big{font-size:2rem}
+
+  /* ---------- beak tools ---------- */
+  .tool-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+  .tool{
+    padding:12px 20px;border-radius:16px;background:var(--card);border:1px solid var(--stroke);
+    color:var(--muted);font-weight:700;cursor:pointer;font-size:.95rem;transition:all .2s;font-family:inherit;
+    display:flex;align-items:center;gap:10px;
+  }
+  .tool:hover{color:#fff;border-color:var(--sun);transform:translateY(-2px)}
+  .tool.on{color:#fff;border-color:var(--xpc,var(--sun));background:color-mix(in srgb,var(--xpc,var(--sun)) 16%,transparent);box-shadow:0 0 16px -5px var(--xpc,var(--sun))}
+  .tool .t-emoji{font-size:1.4rem}
+
+  /* ---------- compare ---------- */
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:760px){.vs{grid-template-columns:1fr}}
+  .vs .photo-card.res:hover{border-color:var(--leaf)}
+  .vs .photo-card.mig:hover{border-color:var(--sky)}
+
+  /* ---------- call lab ---------- */
+  .call-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+  .call-card{
+    background:var(--card);border:1px solid var(--stroke);border-radius:18px;
+    padding:18px;display:flex;flex-direction:column;gap:10px;transition:border-color .25s,box-shadow .25s;
+  }
+  .call-card:hover{border-color:var(--sun)}
+  .call-card.playing{border-color:var(--sun);box-shadow:0 0 22px -8px var(--sun)}
+  .call-card h3{font-size:1rem;display:flex;align-items:center;gap:8px}
+  .call-card .call-desc{color:var(--muted);font-size:.85rem;flex:1}
+  .call-btn{
+    align-self:flex-start;display:flex;align-items:center;gap:9px;padding:9px 18px;border-radius:99px;
+    background:linear-gradient(90deg,rgba(232,182,76,.16),rgba(95,179,111,.16));border:1px solid var(--stroke);
+    color:var(--text);font-weight:700;font-size:.9rem;cursor:pointer;font-family:inherit;transition:all .2s;
+  }
+  .call-btn:hover{border-color:var(--sun);transform:translateY(-2px)}
+  .call-btn .ic{font-size:1.05rem}
+  .call-credit{margin-top:18px;font-size:.78rem;color:var(--muted)}
+  .call-credit a{color:var(--accent)}
+
+  footer{
+    text-align:center;padding:46px 6vw;color:var(--muted);font-size:.9rem;
+    border-top:1px solid var(--stroke);
+  }
+  footer b{color:var(--text)}
+  @media (prefers-reduced-motion: reduce){
+    .orb,.float-leaf{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<nav>
+  <div class="logo">🐦 <span>Birds</span></div>
+  <ul>
+    <li><a href="#guide">Field Guide</a></li>
+    <li><a href="#owls">Owls</a></li>
+    <li><a href="#calls">Calls</a></li>
+    <li><a href="#beaks">Beaks &amp; Feet</a></li>
+    <li><a href="#nests">Nests &amp; Eggs</a></li>
+    <li><a href="#regulars">Regulars</a></li>
+    <li><a href="#ideas">Big Ideas</a></li>
+  </ul>
+</nav>
+
+<header>
+  <span class="float-leaf fl1">🪶</span>
+  <span class="float-leaf fl2">🐦</span>
+  <span class="float-leaf fl3">🪺</span>
+  <span class="float-leaf fl4">🥚</span>
+  <span class="eyebrow">Backyard Biologist · Georgia 2026 List</span>
+  <h1>Birds of the Backyard</h1>
+  <p class="subtitle">Birds are the only animals with feathers — and scientists consider them
+  living dinosaurs, descended from small feathered dinosaurs that lived alongside T. rex.
+  Fifteen species on the 2026 list: learn their field marks, their calls, and their
+  feeding tools, and the backyard comes alive.</p>
+  <div class="hero-btns">
+    <a class="btn primary" href="#guide">Enter the Field Guide</a>
+    <a class="btn ghost" href="#ideas">Big Ideas</a>
+  </div>
+</header>
+
+<!-- ================= FIELD GUIDE ================= -->
+<section id="guide" class="reveal">
+  <span class="section-tag">Bird ID &amp; behavior</span>
+  <h2>🔭 Backyard Field Guide</h2>
+  <p class="lead">Fifteen birds on the 2026 list — every one with field marks worth knowing.
+  Tap a bird to see the features that identify it and the behavior that makes it
+  unmistakable once you've seen it working.</p>
+  <div class="explorer">
+    <div class="explorer-left">
+      <div class="photo-stage" id="fgStage">
+        <span class="stage-badge" id="fgBadge">Species</span>
+        <img id="fgImg" src="images/birds/american-robin.png" alt="Bird species">
+        <div class="stage-caption" id="fgCaption">American Robin — orange breast, dark back, lawn hunter</div>
+      </div>
+      <div class="chips" id="fgChips" role="group" aria-label="Bird species"></div>
+    </div>
+    <aside class="info-panel" id="fgPanel" aria-live="polite"></aside>
+  </div>
+
+  <div class="fact-grid" style="margin-top:34px">
+    <div class="photo-card txt" style="--xpc:var(--berry)"><div class="pc-body">
+      <span class="big">🎭</span>
+      <h3>The master of disguise: mimicry</h3>
+      <p>The <b>Blue Jay</b> imitates the <b>Red-Shouldered Hawk's</b> loud "kee-ah" —
+      which may scare other birds away from a feeder. The <b>Northern Mockingbird</b>
+      copies whole songs of other birds, repeating each phrase three or more times.</p>
+    </div></div>
+    <div class="photo-card txt" style="--xpc:var(--sun)"><div class="pc-body">
+      <span class="big">🌳</span>
+      <h3>The jay that plants forests</h3>
+      <p><b>Blue Jays</b> carry and cache <b>thousands of acorns</b> each fall. The ones
+      they never retrieve sprout — backyard jays are why oak forests grow.</p>
+    </div></div>
+    <div class="photo-card txt" style="--xpc:var(--leaf)"><div class="pc-body">
+      <span class="big">🧠</span>
+      <h3>The memory champion</h3>
+      <p><b>Carolina Chickadees</b> cache seeds in fall and remember <b>hundreds of hidden
+      locations</b> through winter. A round, fluffy chickadee is mostly trapped air its
+      feathers hold in for warmth.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= OWLS ================= -->
+<section id="owls" class="reveal">
+  <span class="section-tag">Owls &amp; bird calls</span>
+  <h2>🦉 Owl Alley</h2>
+  <p class="lead">Three owls on the 2026 list — <b>Barred, Barn and Great Horned</b> — and
+  each one is a different answer to the same question: how do you hunt at night?
+  Tap an owl to compare faces, eyes and calls.</p>
+  <div class="explorer">
+    <div class="explorer-left">
+      <div class="photo-stage" id="owStage">
+        <span class="stage-badge" id="owBadge">Owl</span>
+        <img id="owImg" src="images/birds/barred-owl.png" alt="Owl species">
+        <div class="stage-caption" id="owCaption">Barred Owl — round head, dark eyes, no ear tufts</div>
+      </div>
+      <div class="chips" id="owChips" role="group" aria-label="Owl species"></div>
+    </div>
+    <aside class="info-panel" id="owPanel" aria-live="polite"></aside>
+  </div>
+
+  <div class="fact-grid" style="margin-top:34px">
+    <div class="photo-card txt" style="--xpc:var(--berry)"><div class="pc-body">
+      <span class="big">🦴</span>
+      <h3>The pellet: an owl's receipt</h3>
+      <p>Owls swallow prey whole or in chunks, then later cough up a <b>pellet</b> — a
+      compact disk of bone, fur and insect parts they couldn't digest. Scientists crack
+      pellets open to find out what owls have been eating.</p>
+    </div></div>
+    <div class="photo-card txt" style="--xpc:var(--sky)"><div class="pc-body">
+      <span class="big">🌙</span>
+      <h3>Silent flight, ears that aim</h3>
+      <p>The Barn Owl's <b>soft fringed wing feathers</b> let it fly silently, and its
+      heart-shaped facial dish <b>funnels sound</b> to the ears — together they pinpoint a
+      mouse by hearing alone, in total darkness.</p>
+    </div></div>
+    <div class="photo-card txt" style="--xpc:var(--sun)"><div class="pc-body">
+      <span class="big">🐭</span>
+      <h3>A farmer's best friend</h3>
+      <p>One Barn Owl family can eat <b>over a thousand rodents</b> in a nesting season —
+      almost entirely voles and mice. That makes the barn owl the farmer's best friend.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= CALL LAB ================= -->
+<section id="calls" class="reveal">
+  <span class="section-tag">Bird calls</span>
+  <h2>🔊 Call Lab</h2>
+  <p class="lead">The 2026 exam can include <b>audio such as bird calls</b> — and the
+  binder writes out one call verbatim: the Barred Owl's
+  <b>"who cooks for you, who cooks for you all?"</b> Tap ▶ on any bird to hear a real
+  recording. Learn the rhythm, not just the name.</p>
+  <div class="call-grid" id="callGrid">
+    <div class="call-card" data-slug="barred-owl"><h3>🦉 Barred Owl</h3>
+      <p class="call-desc">"Who cooks for you, who cooks for you all?" — the only call written out in the binder. The 8-note phrase is the giveaway.</p>
+      <button class="call-btn"><span class="ic">▶</span> Hear it</button></div>
+    <div class="call-card" data-slug="barn-owl"><h3>🌙 Barn Owl</h3>
+      <p class="call-desc">A harsh, raspy <b>shriek</b> — not a hoot. Long and noisy, heard at night over open fields.</p>
+      <button class="call-btn"><span class="ic">▶</span> Hear it</button></div>
+    <div class="call-card" data-slug="great-horned-owl"><h3>🟡 Great Horned Owl</h3>
+      <p class="call-desc">Deep, slow <b>hoots</b> — a resonant to-TOO-TOO-TOO that carries a mile through woods.</p>
+      <button class="call-btn"><span class="ic">▶</span> Hear it</button></div>
+    <div class="call-card" data-slug="northern-mockingbird"><h3>🎶 Northern Mockingbird</h3>
+      <p class="call-desc">A copying machine: whole songs of other birds, each phrase repeated <b>three or more</b> times.</p>
+      <button class="call-btn"><span class="ic">▶</span> Hear it</button></div>
+    <div class="call-card" data-slug="brown-thrasher"><h3>⭐ Brown Thrasher</h3>
+      <p class="call-desc">Many songs, but each phrase is usually repeated only <b>twice</b> — the counting rule that separates it from a mockingbird.</p>
+      <button class="call-btn"><span class="ic">▶</span> Hear it</button></div>
+    <div class="call-card" data-slug="american-robin"><h3>🐦 American Robin</h3>
+      <p class="call-desc">The cheerful caroling of spring — rolling warbling phrases, "cheerily, cheer-up, cheerio."</p>
+      <button class="call-btn"><span class="ic">▶</span> Hear it</button></div>
+    <div class="call-card" data-slug="carolina-chickadee"><h3>⚫ Carolina Chickadee</h3>
+      <p class="call-desc">The <b>"fee-bee"</b> song and the busy <b>"chick-a-dee"</b> call that gives the bird its name.</p>
+      <button class="call-btn"><span class="ic">▶</span> Hear it</button></div>
+    <div class="call-card" data-slug="tufted-titmouse"><h3>🎩 Tufted Titmouse</h3>
+      <p class="call-desc">A clear, musical <b>"peter-peter-peter"</b> — often the first song you hear at dawn.</p>
+      <button class="call-btn"><span class="ic">▶</span> Hear it</button></div>
+    <div class="call-card" data-slug="blue-jay"><h3>🔵 Blue Jay</h3>
+      <p class="call-desc">A harsh <b>"jay! jay!"</b> — and the mimic that copies the Red-Shouldered Hawk's "kee-ah" near feeders.</p>
+      <button class="call-btn"><span class="ic">▶</span> Hear it</button></div>
+    <div class="call-card" data-slug="eastern-bluebird"><h3>💙 Eastern Bluebird</h3>
+      <p class="call-desc">A soft, sweet twittering — much quieter than you'd expect from such a bright bird.</p>
+      <button class="call-btn"><span class="ic">▶</span> Hear it</button></div>
+    <div class="call-card" data-slug="house-wren"><h3>🪶 House Wren</h3>
+      <p class="call-desc">A rush of busy bubbling and chattering notes — tiny bird, enormous volume.</p>
+      <button class="call-btn"><span class="ic">▶</span> Hear it</button></div>
+    <div class="call-card" data-slug="mourning-dove"><h3>🕊 Mourning Dove</h3>
+      <p class="call-desc">A wistful, muffled <b>"coo-OO-oo-oo"</b> — the sound of a warm afternoon.</p>
+      <button class="call-btn"><span class="ic">▶</span> Hear it</button></div>
+    <div class="call-card" data-slug="barn-swallow"><h3>💨 Barn Swallow</h3>
+      <p class="call-desc">A liquid twitter and warble thrown around while hunting insects on the wing.</p>
+      <button class="call-btn"><span class="ic">▶</span> Hear it</button></div>
+    <div class="call-card" data-slug="red-shouldered-hawk"><h3>🦅 Red-Shouldered Hawk</h3>
+      <p class="call-desc">A loud, repeating <b>"kee-ah, kee-ah"</b> — the call Blue Jays love to imitate.</p>
+      <button class="call-btn"><span class="ic">▶</span> Hear it</button></div>
+    <div class="call-card" data-slug="bald-eagle"><h3>🦅 Bald Eagle</h3>
+      <p class="call-desc">A surprisingly weak chirping chatter — movies dub over it with a red-tailed hawk's scream.</p>
+      <button class="call-btn"><span class="ic">▶</span> Hear it</button></div>
+  </div>
+  <p class="call-credit">Bird-call recordings © their recorders, via
+  <a href="https://xeno-canto.org" rel="noopener">xeno-canto.org</a>,
+  licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener">CC BY-NC-SA 4.0</a> —
+  per-clip attribution and source URLs in <code>audio/birds/genlog.json</code>.</p>
+</section>
+
+<!-- ================= BEAKS & FEET ================= -->
+<section id="beaks" class="reveal">
+  <span class="section-tag">Beaks &amp; feet</span>
+  <h2>🍽️ The Beak Lab</h2>
+  <p class="lead">A beak is a feeding tool: <b>shape tells you what a bird eats</b>.
+  Tap a tool to see how it works and which birds on the 2026 list carry it.</p>
+  <div class="tool-row" id="bkTools" role="group" aria-label="Beak tools">
+    <button class="tool on" data-t="cracker" style="--xpc:var(--sun)"><span class="t-emoji">🥜</span> The Cracker</button>
+    <button class="tool" data-t="probe" style="--xpc:var(--leaf)"><span class="t-emoji">🪱</span> The Worm Probe</button>
+    <button class="tool" data-t="trap" style="--xpc:var(--sky)"><span class="t-emoji">🪰</span> The Insect Trap</button>
+    <button class="tool" data-t="hook" style="--xpc:var(--alert)"><span class="t-emoji">🪃</span> Hook &amp; Talons</button>
+  </div>
+  <div class="explorer">
+    <div class="photo-stage" id="bkStage">
+      <span class="stage-badge" id="bkBadge">Tool</span>
+      <img id="bkImg" src="images/birds/carolina-chickadee.png" alt="Bird with this beak type">
+      <div class="stage-caption" id="bkCaption">Carolina Chickadee — a seed-cracking cone</div>
+    </div>
+    <aside class="info-panel" id="bkPanel" aria-live="polite"></aside>
+  </div>
+
+  <div class="fact-grid" style="margin-top:34px">
+    <div class="photo-card txt" style="--xpc:var(--sun)"><div class="pc-body">
+      <span class="big">🌻</span>
+      <h3>The one seed that works for all</h3>
+      <p>Offer <b>black-oil sunflower seeds</b> and nearly every feeder species will line
+      up: the thin shells are easy for small birds to crack, and the kernel inside is
+      rich energy.</p>
+    </div></div>
+    <div class="photo-card txt" style="--xpc:var(--berry)"><div class="pc-body">
+      <span class="big">🍒</span>
+      <h3>The omnivore's menu changes</h3>
+      <p><b>Northern Mockingbirds</b> eat mostly insects in summer, then berries and fruit
+      take over in fall and winter. <b>Chickadees</b> are similar: insects and spiders most
+      of the year — about <b>half plants in winter</b>.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= NESTS & EGGS ================= -->
+<section id="nests" class="reveal">
+  <span class="section-tag">Bird nests &amp; eggs</span>
+  <h2>🪺 Nest &amp; Egg Lab</h2>
+  <p class="lead">Birds build five kinds of real estate: lined <b>cavities</b>, woven
+  <b>cups</b>, piled <b>stick nests</b>, sculpted <b>mud cups</b>, and flimsy
+  <b>platforms</b>. Filter by nest type, then meet the builder.</p>
+  <div class="filters" id="nsFilters" role="group" aria-label="Nest type filters">
+    <button class="sf on" data-f="all">All</button>
+    <button class="sf" data-f="cavity">🕳 Cavity</button>
+    <button class="sf" data-f="cup">🥣 Cup</button>
+    <button class="sf" data-f="stick">🪵 Stick nest</button>
+    <button class="sf" data-f="mud">🧱 Mud cup</button>
+    <button class="sf" data-f="platform">🪹 Platform</button>
+  </div>
+  <div class="explorer">
+    <div class="explorer-left">
+      <div class="photo-stage" id="nsStage">
+        <span class="stage-badge" id="nsBadge">Nest</span>
+        <img id="nsImg" src="images/bird-nests/carolina-chickadee.png" alt="Nest builder">
+        <div class="stage-caption" id="nsCaption">Carolina Chickadee — a cavity lined with hair and fibers</div>
+      </div>
+      <div class="chips" id="nsChips" role="group" aria-label="Nest builders"></div>
+    </div>
+    <aside class="info-panel" id="nsPanel" aria-live="polite"></aside>
+  </div>
+
+  <div class="fact-grid" style="margin-top:34px">
+    <div class="photo-card txt" style="--xpc:var(--sky)"><div class="pc-body">
+      <span class="big">🥚</span>
+      <h3>Egg colors worth knowing</h3>
+      <p><b>Eastern Bluebirds</b> lay <b>pale blue</b> eggs inside a cavity or nest box.
+      <b>American Robins</b> lay <b>bright blue</b> eggs in their mud-strengthened grass
+      cup. <b>Mourning Doves</b> lay just <b>two</b> eggs on their flimsy platform.</p>
+    </div></div>
+    <div class="photo-card txt" style="--xpc:var(--bark)"><div class="pc-body">
+      <span class="big">🍼</span>
+      <h3>Crop milk</h3>
+      <p><b>Mourning Dove</b> parents feed their chicks "crop milk" — a nutritious liquid
+      made from cells lining the <b>crop</b>, a pouch in the throat. Both parents make it.</p>
+    </div></div>
+    <div class="photo-card txt" style="--xpc:var(--alert)"><div class="pc-body">
+      <span class="big">🏗️</span>
+      <h3>The nest that grows for decades</h3>
+      <p><b>Bald Eagles</b> reuse the same enormous stick nest year after year, adding
+      more sticks each time — some grow <b>5 to 6 feet across</b>.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= REGULARS & MIGRANTS ================= -->
+<section id="regulars" class="reveal">
+  <span class="section-tag">Residents &amp; migrants</span>
+  <h2>🗓️ Regulars &amp; Visitors</h2>
+  <p class="lead">Some birds stay in Georgia all year — <b>year-round residents</b>.
+  Others raise their young here in summer and winter elsewhere — <b>migrants</b>
+  visiting for the season.</p>
+  <div class="vs">
+    <div class="photo-card res" style="--xpc:var(--leaf)"><img src="images/birds/northern-mockingbird.png" alt="Northern Mockingbird" loading="lazy">
+      <div class="pc-body"><h3>Year-round residents</h3>
+      <p>Birds that stay in Georgia all year instead of migrating. On the 2026 list:
+      <b>Northern Mockingbird, Brown Thrasher, Carolina Chickadee, Blue Jay, Tufted
+      Titmouse and Barred Owl</b>.</p></div></div>
+    <div class="photo-card mig" style="--xpc:var(--sky)"><img src="images/birds/barn-swallow.png" alt="Barn Swallow" loading="lazy">
+      <div class="pc-body"><h3>Summer guests</h3>
+      <p>The <b>Barn Swallow</b> is a summer nester in Georgia, not a year-round resident:
+      it builds mud cup nests under bridges and barn eaves and catches insects on the wing
+      all summer — then heads south.</p></div></div>
+  </div>
+  <div class="fact-grid" style="margin-top:20px">
+    <div class="photo-card" style="--xpc:var(--sky)"><img src="images/birds/eastern-bluebird.png" alt="Eastern Bluebird" loading="lazy">
+      <div class="pc-body"><h3>The drop-hunt</h3>
+      <p>An <b>Eastern Bluebird</b> spots something on the grass below its perch and drops
+      — most likely catching a <b>caterpillar or grasshopper</b>. In fall and winter it
+      eats berries too.</p></div></div>
+    <div class="photo-card" style="--xpc:var(--berry)"><img src="images/birds/blue-jay.png" alt="Blue Jay" loading="lazy">
+      <div class="pc-body"><h3>Feeder troublemaker</h3>
+      <p>A <b>Blue Jay's</b> imitation of a hawk's "kee-ah" may scare other birds away
+      from a feeder — the jay just profit s from the empty tray.</p></div></div>
+    <div class="photo-card" style="--xpc:var(--sun)"><img src="images/birds/carolina-chickadee.png" alt="Carolina Chickadee" loading="lazy">
+      <div class="pc-body"><h3>Winter half-plant diet</h3>
+      <p>In winter, about <b>half</b> of a <b>Carolina Chickadee's</b> diet comes from
+      plants. The rest of the year it eats mostly <b>insects and spiders</b> to feed its
+      fast-growing chicks.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= BIG IDEAS ================= -->
+<section id="ideas" class="reveal">
+  <span class="section-tag">Big ideas</span>
+  <h2>💡 Six Things Worth Remembering</h2>
+  <div class="fact-grid">
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🦖</span>
+      <h3>Birds are living dinosaurs</h3>
+      <p>Birds are the only animals with feathers — and scientists consider them
+      descended from small, feathered dinosaurs that lived alongside T. rex.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🍽️</span>
+      <h3>A beak is a feeding tool</h3>
+      <p>Short thick cones crack seeds; long probes pull worms and sip nectar; wide gaping
+      mouths catch insects in mid-air. Beak shape tells you what a bird eats.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🪶</span>
+      <h3>Feathers wear out — birds molt</h3>
+      <p>Feathers are made of protein and wear out, so birds replace them in a planned
+      pattern, usually after breeding. Fluffiness is trapped air kept for warmth.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🦴</span>
+      <h3>Owls leave receipts</h3>
+      <p>Owls swallow prey whole, then cough up a pellet of bone, fur and insect parts.
+      Crack one open to read the owl's recent menu.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🔢</span>
+      <h3>The counting-song rule</h3>
+      <p>Mockingbird repeats each song phrase <b>three or more</b> times; thrasher usually
+      repeats it <b>twice</b>. Both are year-round residents — the song count tells them
+      apart.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🏡</span>
+      <h3>The cavity-apartment story</h3>
+      <p>Chickadees dig or borrow holes; titmice borrow woodpecker holes; bluebirds, wrens
+      and barn owls move into nest boxes. Nest box programs helped the Eastern Bluebird
+      recover — a Georgia conservation success story.</p></div></div>
+  </div>
+</section>
+
+<footer>
+  <b>Backyard Biologist study page</b> · Georgia Science Olympiad 2026 event list ·
+  content grounded in the official GAESO event materials.<br>
+  All photographs are AI-generated locally (ComfyUI) and stored in this repo —
+  no licensed images, no network calls.
+</footer>
+
+<script>
+/* ---------------- field guide data ---------------- */
+const BIRDS = [
+  { id:"robin", name:"American Robin", emoji:"🐦", img:"images/birds/american-robin.png",
+    pill:"Thrush · lawn hunter", cap:"American Robin — orange breast, dark back, upright thrush posture",
+    text:"Warm orange-red breast against a brown-grey back and white belly, worn with an upright thrush posture on the lawn.",
+    fact:"It runs and stops across lawns, cocking its head to hunt <b>earthworms</b> — partly by sight, partly by feeling worm movement in the soil. Its cup of grass and twigs is reinforced with a <b>middle layer of mud</b>, and the eggs are <b>bright blue</b>." },
+  { id:"eagle", name:"Bald Eagle", emoji:"🦅", img:"images/birds/bald-eagle.png",
+    pill:"Bird of prey · fisherman", cap:"Bald Eagle — white head, huge pale-yellow hooked beak",
+    text:"An unmistakable white head and tail against a dark brown body, with a huge pale-yellow hooked beak and a fierce gaze.",
+    fact:"The white head and tail arrive at about <b>4 to 5 years</b> — young eagles are mottled brown and often mistaken for hawks or vultures. It eats mostly <b>fish</b>, plus waterbirds and carrion, and builds an enormous stick nest high in a tall tree near water." },
+  { id:"barnowl", name:"Barn Owl", emoji:"🌙", img:"images/birds/barn-owl.png",
+    pill:"Owl · the moon face", cap:"Barn Owl — pure white heart-shaped face, dark eyes",
+    text:"A striking <b>pure white heart-shaped facial dish</b> like a moon face, <b>dark brown eyes</b> (not yellow), a dark beak, and golden-tawny upperparts. It gives a harsh raspy <b>shriek</b> instead of a hoot. NEW to the 2026 list.",
+    fact:"The heart-shaped face <b>funnels sound</b> to the ears so it can find prey by hearing in total darkness, and soft fringed wing feathers let it fly <b>silently</b>. It nests in barns, silos, church steeples, hollow trees and nest boxes — with almost no nest material." },
+  { id:"swallow", name:"Barn Swallow", emoji:"💨", img:"images/birds/barn-swallow.png",
+    pill:"Aerial insect catcher", cap:"Barn Swallow — glossy blue, rusty throat, long forked tail",
+    text:"Glossy steel-blue upperparts, a rusty-orange face and throat, and a long deeply <b>forked tail</b> with streamers.",
+    fact:"It catches insects <b>on the wing</b> and is a <b>summer nester</b> in Georgia, not a year-round resident. Both the male and the female carry mud to shape the famous <b>mud cup nest</b> under bridges and barn eaves." },
+  { id:"barredowl", name:"Barred Owl", emoji:"🦉", img:"images/birds/barred-owl.png",
+    pill:"Owl · who cooks for you", cap:"Barred Owl — round head, dark eyes, fine facial rings",
+    text:"A large round head with <b>NO ear tufts</b>, <b>dark brown eyes</b>, a pale grey-brown face with fine dark concentric rings, and dark barring across the chest and belly.",
+    fact:"Its call — <b>\"who cooks for you, who cooks for you all?\"</b> — is the only written call description among the owls on the binder list. A <b>year-round resident</b> of Georgia woods." },
+  { id:"jay", name:"Blue Jay", emoji:"🔵", img:"images/birds/blue-jay.png",
+    pill:"Crested mimic · acorn planter", cap:"Blue Jay — raised crest, barred wings, necklace stripe",
+    text:"A bright blue <b>crest</b> (often raised), blue-and-white <b>barred</b> wings and tail, white underparts with a dark <b>necklace stripe</b> across the chest.",
+    fact:"It <b>mimics the Red-Shouldered Hawk's</b> loud \"kee-ah\" call — which may scare other birds away from a feeder. It also caches <b>thousands of acorns</b> each fall; the forgotten ones grow into oak trees." },
+  { id:"thrasher", name:"Brown Thrasher", emoji:"⭐", img:"images/birds/brown-thrasher.png",
+    pill:"Georgia's state bird", cap:"Brown Thrasher — rufous, heavily streaked, yellow eye",
+    text:"Rich rufous-brown above, a buffy breast <b>heavily streaked</b> with dark brown, a long folded tail, and a bright <b>yellow eye</b>.",
+    fact:"<b>Georgia's state bird.</b> It sings many songs but usually repeats each phrase <b>twice</b> — a mockingbird repeats three or more. Its bulky twig nest hides <b>low in a thorny shrub</b> or small tree, or on the ground." },
+  { id:"chickadee", name:"Carolina Chickadee", emoji:"⚫", img:"images/birds/carolina-chickadee.png",
+    pill:"The cache master", cap:"Carolina Chickadee — black cap and bib, white cheeks",
+    text:"A small round bird with a <b>solid black cap</b> and <b>black throat bib</b>, bright <b>white cheeks</b>, grey back and white belly.",
+    fact:"It <b>remembers hundreds of hidden food locations</b>, caching seeds in fall and recalling the spots through winter. It nests in a tree cavity or nest box, lined softly with <b>hair and fibers</b>." },
+  { id:"bluebird", name:"Eastern Bluebird", emoji:"💙", img:"images/birds/eastern-bluebird.png",
+    pill:"Nest box success story", cap:"Eastern Bluebird — blue above, rusty breast, white belly",
+    text:"Brilliant <b>blue upperparts</b>, rusty-orange cheeks and upper breast, and a white belly — a small thrush silhouette on open meadow fence posts.",
+    fact:"It nests in holes and readily moves into <b>nest boxes</b> — a Georgia conservation success story. The eggs are <b>pale blue</b>. It spots insects on the ground and <b>drops</b> from a perch to catch them; berries join the diet in fall and winter." },
+  { id:"ghowl", name:"Great Horned Owl", emoji:"🟡", img:"images/birds/great-horned-owl.png",
+    pill:"Owl · the ear tufts", cap:"Great Horned Owl — ear tufts, yellow eyes, deep hoot",
+    text:"A very large owl with prominent <b>ear tufts</b>, staring <b>bright yellow eyes</b>, a heavy yellow beak, and mottled grey-brown plumage.",
+    fact:"It gives deep hoots — and it <b>does not build nests</b>. A Great Horned Owl moves into an old nest built by other animals: hawks, crows or herons." },
+  { id:"wren", name:"House Wren", emoji:"🪶", img:"images/birds/house-wren.png",
+    pill:"The cavity hoarder", cap:"House Wren — plain brown, barred wings, cocked tail",
+    text:"A tiny plain brown bird with <b>finely barred</b> wings and tail, its tail <b>cocked slightly upward</b>, and a faint eyebrow stripe.",
+    fact:"A House Wren will fill a nest box, an old can, or even a boot with <b>small sticks and twigs</b> — then add a soft lining on top." },
+  { id:"dove", name:"Mourning Dove", emoji:"🕊", img:"images/birds/mourning-dove.png",
+    pill:"Crop milk parent", cap:"Mourning Dove — slender, small head, long pointed tail",
+    text:"A small, slender pale brownish-grey dove with a <b>small head</b>, a <b>long pointed tail</b>, and tiny <b>black spots</b> on the side of the neck.",
+    fact:"Its nest is a <b>thin, loose platform</b> of twigs and grass with little lining — just two eggs. Both parents feed the chicks <b>\"crop milk\"</b>, a nutritious liquid made in the parent's throat." },
+  { id:"mockingbird", name:"Northern Mockingbird", emoji:"🎶", img:"images/birds/northern-mockingbird.png",
+    pill:"The singer with an ear", cap:"Northern Mockingbird — grey-and-white with flashing wing patches",
+    text:"A grey-and-white bird with striking <b>white wing patches</b> that flash boldly on the black-and-white wing, a long tail, and a slender posture.",
+    fact:"Famous for <b>copying other birds' songs</b>, repeating each phrase <b>three or more</b> times — it often sings into the night, mostly unmated males. Diet shifts with the seasons: mostly <b>insects in summer, fruit in fall and winter</b>." },
+  { id:"rshawk", name:"Red-Shouldered Hawk", emoji:"🦅", img:"images/birds/red-shouldered-hawk.png",
+    pill:"Bird of prey · wetland woods", cap:"Red-Shouldered Hawk — rusty breast, checkered flight feathers",
+    text:"Rusty-red barring across the breast, rufous wings, a <b>black-and-white checkered</b> pattern on the flight feathers, and a red eye.",
+    fact:"Its loud repeated <b>\"kee-ah\"</b> is imitated by the Blue Jay. It drops onto <b>frogs, snakes, lizards and small mammals</b> on the forest floor — and its presence means <b>tall woods near water</b>." },
+  { id:"titmouse", name:"Tufted Titmouse", emoji:"🎩", img:"images/birds/tufted-titmouse.png",
+    pill:"The cavity borrower", cap:"Tufted Titmouse — tall pointed crest, black forehead patch",
+    text:"A small crested grey bird with a <b>tall pointed crest</b>, a pale <b>peach wash</b> on the flanks, a white face, and a small <b>black bib</b> above the beak.",
+    fact:"It <b>cannot dig its own nest hole</b> — it nests in an old woodpecker hole, a natural cavity or a nest box, and often lines the nest with soft hair or fur to cushion and warm the eggs." },
+];
+
+const OWLS = [
+  { id:"barredowl", name:"Barred Owl", emoji:"🦉", img:"images/birds/barred-owl.png",
+    pill:"Round face · dark eyes", cap:"Barred Owl — round brown-streaked face, dark eyes",
+    text:"A large round head with <b>no ear tufts</b>, <b>dark eyes</b>, and a pale face finely ringed in dark — plus dense barring below.",
+    fact:"Call: <b>\"who cooks for you, who cooks for you all?\"</b> — the only owl on the list with a written call description in the binder. A year-round resident." },
+  { id:"barnowl", name:"Barn Owl", emoji:"🌙", img:"images/birds/barn-owl.png",
+    pill:"Heart face · dark eyes", cap:"Barn Owl — white heart-shaped face, dark eyes, tawny above",
+    text:"A <b>pure white heart-shaped facial dish</b>, <b>dark eyes</b> (not yellow), and golden-tawny upperparts. It shrieks instead of hooting.",
+    fact:"The dish <b>funnels sound</b> to the ears; fringed feathers make flight <b>silent</b>. It hunts <b>voles and mice</b> low over open fields at night and nests in barns, silos, steeples, hollow trees and boxes — with almost no nest." },
+  { id:"ghowl", name:"Great Horned Owl", emoji:"🟡", img:"images/birds/great-horned-owl.png",
+    pill:"Ear tufts · yellow eyes", cap:"Great Horned Owl — ear tufts, yellow eyes, deep hoot",
+    text:"Prominent <b>ear tufts</b>, staring <b>yellow eyes</b>, a heavy yellow beak, and deep hoots — the largest, most powerful owl on the list.",
+    fact:"It <b>doesn't build a nest</b> — it takes over old stick nests of hawks, crows or herons, and reuses them." },
+];
+
+const BEAK_TOOLS = {
+  cracker:{ badge:"The Cracker", color:"var(--sun)", img:"images/birds/carolina-chickadee.png",
+    cap:"Carolina Chickadee — a short, thick, seed-cracking cone",
+    text:"<b>Short, thick and cone-shaped</b> — built for cracking seeds. The cone crushes hard shells so the kernel inside is easy to eat.",
+    birds:"Seed-eaters on the 2026 list: <b>Carolina Chickadee</b>, <b>Tufted Titmouse</b> and <b>Mourning Dove</b>.",
+    fact:"Feeders: <b>black-oil sunflower seeds</b> suit nearly every species — thin shells, rich kernel." },
+  probe:{ badge:"The Worm Probe", color:"var(--leaf)", img:"images/birds/american-robin.png",
+    cap:"American Robin — probing for earthworms",
+    text:"A <b>long, fine probe</b> pulls worms from mud and soil and sips nectar from flowers — precision over power.",
+    birds:"The <b>American Robin</b> runs and stops across lawns, cocking its head to hunt earthworms — feeling worm movement in the soil as much as seeing it.",
+    fact:"Long-beaked birds can reach into crevices and flowers where short cones can't work." },
+  trap:{ badge:"The Insect Trap", color:"var(--sky)", img:"images/birds/barn-swallow.png",
+    cap:"Barn Swallow — a wide gaping mouth catches insects on the wing",
+    text:"A <b>wide, gaping mouth</b> catches insects in mid-air — the bird flies with its mouth open and scoops.",
+    birds:"The <b>Barn Swallow</b> catches insects on the wing; the <b>Eastern Bluebird</b> spots insects from a perch and <b>drops</b> to catch a caterpillar or grasshopper.",
+    fact:"Wide-mouthed hunters trade crushing power for catch area." },
+  hook:{ badge:"Hook & Talons", color:"var(--alert)", img:"images/birds/bald-eagle.png",
+    cap:"Bald Eagle — hooked beak for tearing, feet built for seizing",
+    text:"Birds of prey carry a <b>sharp hooked beak</b> for tearing meat, and strong feet with <b>curved talons</b> for seizing and killing prey.",
+    birds:"On the 2026 list: <b>Bald Eagle</b>, <b>Red-Shouldered Hawk</b>, and all three owls. The eagle takes fish, waterbirds and carrion; the hawk drops onto frogs and snakes; owls swallow prey whole — then cough up a pellet.",
+    fact:"Two hawks + three owls = five raptors on the list. Only two of them are not owls: the eagle and the hawk." },
+};
+
+const NESTS = [
+  { id:"chickadee", group:"cavity", name:"Carolina Chickadee", emoji:"⚫", img:"images/bird-nests/carolina-chickadee.png",
+    pill:"Cavity · hair-lined", cap:"Carolina Chickadee — a cavity lined with hair and fibers",
+    text:"It uses a hole in a tree — digging one in soft wood or taking an empty one — and lines it softly with <b>hair or plant fibers</b>.",
+    fact:"A ready-made cavity plus a soft lining is the whole recipe: eggs below, warmth inside." },
+  { id:"titmouse", group:"cavity", name:"Tufted Titmouse", emoji:"🎩", img:"images/bird-nests/tufted-titmouse.png",
+    pill:"Cavity · borrowed", cap:"Tufted Titmouse — squatting in a borrowed woodpecker hole",
+    text:"A titmouse <b>cannot dig its own nest hole</b> — it needs a ready-made one: an old woodpecker hole, a natural cavity, or a nest box.",
+    fact:"It often lines the nest with <b>soft hair or fur</b> — cushioning the eggs and keeping chicks warm." },
+  { id:"bluebird", group:"cavity", name:"Eastern Bluebird", emoji:"💙", img:"images/bird-nests/eastern-bluebird.png",
+    pill:"Cavity · nest box lover", cap:"Eastern Bluebird — pale blue eggs inside a cavity or box",
+    text:"Bluebirds nest in holes and readily move into <b>nest boxes</b> — a Georgia conservation success story.",
+    fact:"The eggs are <b>pale blue</b>, laid inside the cavity or box." },
+  { id:"wren", group:"cavity", name:"House Wren", emoji:"🪶", img:"images/bird-nests/house-wren.png",
+    pill:"Cavity · twig-stuffed", cap:"House Wren — stuffing a box with small sticks and twigs",
+    text:"A House Wren will fill a nest box, an old can, or even a boot with <b>small sticks and twigs</b> — then add a soft lining.",
+    fact:"The twig stuffing is the wren's signature: a cavity filled before the eggs arrive." },
+  { id:"barnowl", group:"cavity", name:"Barn Owl", emoji:"🌙", img:"images/bird-nests/barn-owl.png",
+    pill:"Cavity · almost no nest", cap:"Barn Owl — eggs on a bare ledge in a barn loft or box",
+    text:"Barn owls make <b>very little nest</b>: hollow trees, barn lofts and nest boxes, with almost no building material.",
+    fact:"Also roosts in barns, silos and church steeples — open country hunting, dark quiet nests." },
+  { id:"robin", group:"cup", name:"American Robin", emoji:"🐦", img:"images/bird-nests/american-robin.png",
+    pill:"Cup · mud-reinforced", cap:"American Robin — grass cup with a middle layer of mud",
+    text:"The female robin shapes a cup of grass and twigs and strengthens it with a <b>middle layer of mud</b>, then lines it with soft dry grass.",
+    fact:"The eggs are <b>bright blue</b> — among the most recognizable in the backyard." },
+  { id:"thrasher", group:"cup", name:"Brown Thrasher", emoji:"⭐", img:"images/bird-nests/brown-thrasher.png",
+    pill:"Cup · thorny hideout", cap:"Brown Thrasher — bulky twig nest low in a thorny shrub",
+    text:"A bulky nest of twigs placed <b>low in a thorny shrub or small tree</b>, or on the ground — the thorns keep predators away.",
+    fact:"Georgia's state bird builds its nursery behind a security hedge." },
+  { id:"ghowl", group:"stick", name:"Great Horned Owl", emoji:"🟡", img:"images/bird-nests/great-horned-owl.png",
+    pill:"Stick nest · hijacked", cap:"Great Horned Owl — using an old hawk or crow stick nest",
+    text:"Great Horned Owls <b>do not build nests</b> — they take over old stick nests made by hawks, crows or herons.",
+    fact:"Borrowed real estate, upgraded for owls." },
+  { id:"eagle", group:"stick", name:"Bald Eagle", emoji:"🦅", img:"images/bird-nests/bald-eagle.png",
+    pill:"Stick nest · growing", cap:"Bald Eagle — an enormous stick nest that grows every year",
+    text:"A huge stick nest <b>high in a tall tree near water</b>, reused year after year — each season adds more sticks, so it grows enormous.",
+    fact:"Some eagle nests reach <b>5 to 6 feet across</b>." },
+  { id:"swallow", group:"mud", name:"Barn Swallow", emoji:"💨", img:"images/bird-nests/barn-swallow.png",
+    pill:"Mud cup · two builders", cap:"Barn Swallow — a mud cup shaped under a barn eave",
+    text:"<b>Both</b> the male and the female carry mud to shape the cup on a beam, ledge or bridge — the famous mud-cup nest.",
+    fact:"Summer nurseries under bridges and barn eaves across Georgia." },
+  { id:"dove", group:"platform", name:"Mourning Dove", emoji:"🕊", img:"images/bird-nests/mourning-dove.png",
+    pill:"Platform · flimsy on purpose", cap:"Mourning Dove — a thin, loose platform of twigs and grass",
+    text:"A <b>thin, loose platform</b> of twigs and grass with little lining — a simple nest for <b>two eggs</b>.",
+    fact:"Flimsy as it looks, it works — and both parents later feed chicks crop milk." },
+];
+
+/* ---------------- generic explorer factory ---------------- */
+function makeExplorer(opts){
+  const img = document.getElementById(opts.img),
+        caption = document.getElementById(opts.caption),
+        panel = document.getElementById(opts.panel),
+        badge = document.getElementById(opts.badge),
+        chips = document.getElementById(opts.chips);
+  let cur = null;
+  function show(item){
+    cur = item.id;
+    img.src = item.img; img.alt = item.name;
+    caption.textContent = item.cap;
+    badge.textContent = item.pill;
+    panel.style.setProperty("--xpc", opts.colorFor ? opts.colorFor(item) : "var(--accent)");
+    panel.classList.add("glow");
+    panel.innerHTML =
+      `<h3>${item.emoji} ${item.name}</h3><span class="fact-pill">${item.pill}</span>` +
+      `<p>${item.text}</p><p class="bird-fact">${item.fact}</p>` +
+      `<p class="hint">${opts.hint}</p>`;
+    for (const c of chips.children) c.classList.toggle("on", c.dataset.id === item.id);
+  }
+  function render(list){
+    chips.innerHTML = "";
+    for (const item of list){
+      const b = document.createElement("button");
+      b.className = "chip"; b.dataset.id = item.id; b.textContent = item.name;
+      b.addEventListener("click", () => show(item));
+      chips.appendChild(b);
+    }
+    show(list[0]);
+  }
+  return { render, show };
+}
+
+/* ---------------- field guide ---------------- */
+makeExplorer({
+  img:"fgImg", caption:"fgCaption", panel:"fgPanel", badge:"fgBadge", chips:"fgChips",
+  hint:"Tap another bird to compare field marks.",
+  colorFor(){ return "var(--leaf)"; },
+}).render(BIRDS);
+
+/* ---------------- owls ---------------- */
+makeExplorer({
+  img:"owImg", caption:"owCaption", panel:"owPanel", badge:"owBadge", chips:"owChips",
+  hint:"Three owls, three night-hunting strategies.",
+  colorFor(){ return "var(--berry)"; },
+}).render(OWLS);
+
+/* ---------------- beak lab ---------------- */
+const bkImg = document.getElementById("bkImg"),
+      bkCaption = document.getElementById("bkCaption"),
+      bkPanel = document.getElementById("bkPanel"),
+      bkBadge = document.getElementById("bkBadge"),
+      bkTools = document.getElementById("bkTools");
+function showTool(key){
+  const t = BEAK_TOOLS[key];
+  bkImg.src = t.img; bkImg.alt = t.cap;
+  bkCaption.textContent = t.cap;
+  bkBadge.textContent = t.badge;
+  bkPanel.style.setProperty("--xpc", t.color);
+  bkPanel.classList.add("glow");
+  bkPanel.innerHTML =
+    `<h3>${t.badge}</h3><span class="fact-pill">Feeding tool</span>` +
+    `<p>${t.text}</p><p class="bird-fact">${t.birds}</p><p class="hint">${t.fact}</p>`;
+  for (const b of bkTools.children) b.classList.toggle("on", b.dataset.t === key);
+}
+for (const b of bkTools.children){
+  b.addEventListener("click", () => showTool(b.dataset.t));
+}
+showTool("cracker");
+
+/* ---------------- nest lab ---------------- */
+let nsFilter = "all";
+const nsExplorer = makeExplorer({
+  img:"nsImg", caption:"nsCaption", panel:"nsPanel", badge:"nsBadge", chips:"nsChips",
+  hint:"Filter by nest type, or tap another builder.",
+  colorFor(item){
+    return { cavity:"var(--sky)", cup:"var(--leaf)", stick:"var(--bark)",
+             mud:"var(--sun)", platform:"var(--berry)" }[item.group] || "var(--accent)";
+  },
+});
+const nsFilters = document.getElementById("nsFilters");
+function renderNests(){
+  nsExplorer.render(NESTS.filter(n => nsFilter === "all" || n.group === nsFilter));
+}
+for (const f of nsFilters.children){
+  f.addEventListener("click", () => {
+    nsFilter = f.dataset.f;
+    for (const o of nsFilters.children) o.classList.toggle("on", o === f);
+    renderNests();
+  });
+}
+renderNests();
+
+/* ---------------- call lab ---------------- */
+const callAudio = new Audio();
+let callCard = null;
+function setPlaying(card, on){
+  card.classList.toggle("playing", on);
+  card.querySelector(".call-btn .ic").textContent = on ? "⏸" : "▶";
+}
+for (const card of document.querySelectorAll(".call-card")){
+  const btn = card.querySelector(".call-btn");
+  btn.addEventListener("click", () => {
+    if (callCard === card){
+      if (callAudio.paused){ callAudio.play(); setPlaying(card, true); }
+      else { callAudio.pause(); setPlaying(card, false); }
+      return;
+    }
+    callAudio.pause();
+    if (callCard) setPlaying(callCard, false);
+    callCard = card;
+    callAudio.src = `audio/birds/${card.dataset.slug}.m4a`;
+    callAudio.play();
+    setPlaying(card, true);
+  });
+}
+callAudio.addEventListener("ended", () => { if (callCard) setPlaying(callCard, false); });
+callAudio.addEventListener("pause", () => { if (callCard && !callAudio.ended) setPlaying(callCard, false); });
+
+/* ---------------- reveal on scroll ---------------- */
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting){ e.target.classList.add("visible"); io.unobserve(e.target); }
+}, { threshold:.08 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>

@@ -292,6 +292,65 @@ CATEGORIES = {
   "horizon, distant eucalyptus and pine line, mud with fiddler crab burrows. "
   "Photorealistic landscape photograph. Tidal daylight, soft estuary haze."),
 ],
+# Nest lab re-roll (Robb 2026-12-29): each image must show the bird WITH its
+# nest or eggs — the nest type is the ID feature being taught.
+"bird-nests": [
+ ("nest-carolina-chickadee",
+  "Photograph of a Carolina Chickadee — solid black cap and bib, white cheeks — perched "
+  "at the dark entrance of a round tree cavity in a dead pine trunk, a glimpse of soft "
+  "hair and fiber nest lining visible inside the hole. "
+  "Photorealistic wildlife photograph. Forest daylight."),
+ ("nest-tufted-titmouse",
+  "Photograph of a Tufted Titmouse — tall pointed crest, black forehead patch — perched "
+  "on the edge of an old woodpecker hole in a dead oak trunk, soft hair nest lining "
+  "peeking out of the cavity. "
+  "Photorealistic wildlife photograph. Dappled woodland light."),
+ ("nest-eastern-bluebird",
+  "Photograph of an Eastern Bluebird — blue upperparts, rusty breast — standing in a "
+  "wooden nest box mounted on a post, a cluster of pale blue eggs visible in the straw "
+  "lining at the bottom of the box. "
+  "Photorealistic wildlife photograph. Open meadow light."),
+ ("nest-house-wren",
+  "Photograph of a tiny plain brown House Wren with barred wings and cocked tail at the "
+  "entrance of a wooden nest box stuffed with small sticks and twigs piled at the hole, "
+  "a few twigs protruding outward. "
+  "Photorealistic wildlife photograph. Natural daylight."),
+ ("nest-barn-owl",
+  "Photograph of a Barn Owl — white heart-shaped face, dark eyes — standing on a bare "
+  "flat wooden ledge in a dim barn loft, two or three white eggs resting directly on the "
+  "bare surface with no nest material. "
+  "Photorealistic wildlife photograph. Soft dim barn light."),
+ ("nest-american-robin",
+  "Photograph of an American Robin — orange breast — beside its cup nest of grass and "
+  "twigs built in a fork of a small tree, a visible smooth mud band under the grass cup "
+  "rim, three bright blue eggs inside. "
+  "Photorealistic wildlife photograph. Spring daylight."),
+ ("nest-brown-thrasher",
+  "Photograph of a Brown Thrasher — rufous streaked breast, yellow eye — standing on a "
+  "bulky nest of twisted twigs built low in a dense thorny blackberry shrub near the "
+  "ground, brown eggs inside the cup. "
+  "Photorealistic wildlife photograph. Dappled thicket light."),
+ ("nest-great-horned-owl",
+  "Photograph of a Great Horned Owl — ear tufts, yellow eyes — standing on a large old "
+  "stick platform nest of dry twigs high in a conifer tree, the abandoned hawk nest "
+  "structure clearly visible, one or two white eggs in the twig mass. "
+  "Photorealistic wildlife photograph. Dusk forest light."),
+ ("nest-bald-eagle",
+  "Photograph of a Bald Eagle — white head, yellow hooked beak — standing in an enormous "
+  "flat platform nest of thick sticks piled high in a tall dead tree near water, a "
+  "greenish-white egg and nesting greens visible in the deep stick mass. "
+  "Photorealistic wildlife photograph. Bright daylight, lake background."),
+ ("nest-barn-swallow",
+  "Photograph of a Barn Swallow — glossy blue, rusty throat, forked tail — carrying a "
+  "ball of mud in its beak, flying toward its neat cup-shaped nest made entirely of mud "
+  "attached under a wooden bridge beam, a second swallow visible on the nest. "
+  "Photorealistic wildlife photograph. Bright daylight."),
+ ("nest-mourning-dove",
+  "Photograph of a Mourning Dove — slender pale grey-brown, long pointed tail — sitting "
+  "on a very thin flimsy platform nest of sparse scattered twigs and grass on a horizontal "
+  "branch, exactly two white eggs resting on the loose twig platform. "
+  "Photorealistic wildlife photograph. Soft sky background."),
+],
 }
 
 

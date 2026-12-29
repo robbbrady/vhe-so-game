@@ -12,7 +12,8 @@
    "reviewStatus": "partial",
    "studyGuide": "template",
    "studyPages": {
-    "Plants": "study-pages/plants.html"
+    "Plants": "study-pages/plants.html",
+    "Birds": "study-pages/birds.html"
    },
    "theme": {
     "light": {

@@ -1,0 +1,72 @@
+{
+  "generated": "2026-12-29",
+  "review": "Montage strips reviewed 2026-12-29 against nest-type ID features (cavity/cup/stick/mud/platform) and species field marks. All 11 slugs passed; no re-rolls needed.",
+  "picks": {
+    "nest-carolina-chickadee": {
+      "winner": "c1",
+      "final": "carolina-chickadee.png",
+      "verdict": "PASS",
+      "note": "black bib + white cheeks at cavity entrance, fluffy nest lining visible; c2/c3 darker, bird inside hole"
+    },
+    "nest-tufted-titmouse": {
+      "winner": "c3",
+      "final": "tufted-titmouse.png",
+      "verdict": "PASS",
+      "note": "gray crest + fluff-lined cavity clearly visible; good light"
+    },
+    "nest-eastern-bluebird": {
+      "winner": "c3",
+      "final": "eastern-bluebird.png",
+      "verdict": "PASS",
+      "note": "blue bird + distinct pale-blue eggs (4-5, correct clutch size) in nest box"
+    },
+    "nest-house-wren": {
+      "winner": "c1",
+      "final": "house-wren.png",
+      "verdict": "PASS",
+      "note": "barred-winged wren + protruding twig/stick nest most distinct \u2014 teaches the sticks-nest ID feature"
+    },
+    "nest-barn-owl": {
+      "winner": "c1",
+      "final": "barn-owl.png",
+      "verdict": "PASS",
+      "note": "heart-face + white underparts, 2 white eggs on bare ledge, brightest exposure"
+    },
+    "nest-american-robin": {
+      "winner": "c3",
+      "final": "american-robin.png",
+      "verdict": "PASS",
+      "note": "most prominent gray mud band around cup \u2014 the robin ID feature; robin beside nest"
+    },
+    "nest-brown-thrasher": {
+      "winner": "c1",
+      "final": "brown-thrasher.png",
+      "verdict": "PASS",
+      "note": "heavily streaked breast + rufous tail + reddish eggs in leafy cup"
+    },
+    "nest-great-horned-owl": {
+      "winner": "c1",
+      "final": "great-horned-owl.png",
+      "verdict": "PASS",
+      "note": "ear tufts + yellow eyes, eggs visible in massive stick platform"
+    },
+    "nest-bald-eagle": {
+      "winner": "c2",
+      "final": "bald-eagle.png",
+      "verdict": "PASS",
+      "note": "full massive stick nest + egg + water backdrop \u2014 teaches nest scale/size"
+    },
+    "nest-barn-swallow": {
+      "winner": "c1",
+      "final": "barn-swallow.png",
+      "verdict": "PASS",
+      "note": "bird in flight carrying mud ball beside finished mud cup on barn wall"
+    },
+    "nest-mourning-dove": {
+      "winner": "c2",
+      "final": "mourning-dove.png",
+      "verdict": "PASS",
+      "note": "flimsy platform of sparse twigs + exactly two white eggs (clutch-size check passes)"
+    }
+  }
+}

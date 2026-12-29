@@ -24,10 +24,13 @@ Read `CURRENT_STATE.md` first. It is the handoff between sessions.
   memory-only; all persistence is device-local localStorage.
 - Question content: correct answer listed FIRST in source data; researched
   questions keep their source URL and review flag.
-- No licensed images, no audio assets, no runtime network calls. Art is
+- No licensed images, no runtime network calls. Art is
   emoji/CSS/SVG or **locally generated images** (AI-generated via the session
   image tool, or public-domain with recorded source+license), stored in the
   repo with provenance (amended 2026-12-28, Robb).
+- Audio: bird-call recordings only, from CC BY-NC-SA sources (xeno-canto /
+  Cornell Lab), stored in the repo with per-clip source URL, recording ID,
+  and attribution recorded in a genlog (amended 2026-12-29, Robb).
 
 ## Commands
 
