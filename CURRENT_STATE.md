@@ -232,8 +232,22 @@ Integration (Robb approved 2026-12-29): manifest `studyPages` gains
 Gates: `node --check` clean, 19 image refs all on disk, all interactions
 browser-tested, verified embedded in-app as Guest (Mammals row → embed
 iframe), zero console errors. NOT pushed.
-Next: Reptiles & Amphibians (36 q, 13 pre-picked winners in
-`images/reptiles-amphibians/`).
+**Reptiles & Amphibians page COMPLETE — approved & integrated 2026-12-29.**
+`study-pages/reptiles-amphibians.html`: Field Guide (12-species explorer),
+Two Families (comparison panels + metamorphosis stepper), Snake Lab (3 pit
+vipers + kingsnake ally), Amphibian Corner (4 species), Tortoise Town
+(keystone + anole/skink/snapper), Big Ideas — zero questions, no audio.
+All 13 pre-picked winners used; `copperhead-jack` is the baby-copperhead
+caudal-lure shot, not a 13th species. Grounding note: bank says 3 venomous
+snakes (all pit vipers); the sourced UGA fact's 4th (eastern coral snake) is
+not on the 2026 list — taught the three only (kickoff doc records it).
+Integration (Robb approved 2026-12-29): manifest `studyPages` gains
+`"Reptiles & Amphibians"` (check.py: "4 embedded study page(s)"). Verified
+in-app as Guest, zero console errors. NOT pushed.
+**Push parked by Robb (2026-12-29):** commits go live as one push after the
+Backyard Biologist lane finishes (Insects, Ecoregions, Putting It Together).
+Next: Insects & Arachnids (32 q, 7 pre-picked winners in
+`images/insects/`).
 **Date:** 2026-12-29
 
 ## Study-page rebuild conventions (Robb-approved 2026-12-28)

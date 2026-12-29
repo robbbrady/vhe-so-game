@@ -14,7 +14,8 @@
    "studyPages": {
     "Plants": "study-pages/plants.html",
     "Birds": "study-pages/birds.html",
-    "Mammals": "study-pages/mammals.html"
+    "Mammals": "study-pages/mammals.html",
+    "Reptiles & Amphibians": "study-pages/reptiles-amphibians.html"
    },
    "theme": {
     "light": {

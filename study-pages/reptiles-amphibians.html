@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>Reptiles &amp; Amphibians — Backyard Biologist Guide</title>
+<style>
+  :root{
+    --bg:#0c1410;
+    --bg2:#122019;
+    --card:rgba(255,255,255,.05);
+    --stroke:rgba(255,255,255,.12);
+    --sun:#e8b64c;
+    --leaf:#5fb36f;
+    --deep:#2f6b3a;
+    --sky:#6fb7d9;
+    --berry:#c084fc;
+    --alert:#f87171;
+    --bark:#c9a876;
+    --accent:#5fb36f;
+    --text:#e6efe6;
+    --muted:#9db3a2;
+    --radius:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;
+  }
+  /* ---------- animated background ---------- */
+  .bg-orbs{position:fixed;inset:0;z-index:-1;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3;animation:drift 26s ease-in-out infinite alternate}
+  .orb.o1{width:520px;height:520px;background:#1d4a2a;top:-140px;left:-120px}
+  .orb.o2{width:480px;height:480px;background:#3a2c14;bottom:-120px;right:-100px;animation-delay:-8s}
+  .orb.o3{width:380px;height:380px;background:#14352a;top:40%;left:55%;animation-delay:-16s}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,-50px) scale(1.15)}}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 6vw;background:rgba(12,20,16,.78);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--stroke);
+  }
+  .logo{font-weight:800;font-size:1.25rem;letter-spacing:.5px}
+  .logo span{background:linear-gradient(90deg,var(--sun),var(--leaf),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav ul{display:flex;gap:18px;list-style:none;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;font-size:.92rem;transition:color .2s}
+  nav a:hover{color:#fff}
+
+  /* ---------- hero ---------- */
+  header{
+    min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:70px 6vw 50px;position:relative;
+  }
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:4px;font-size:.8rem;color:var(--sun);
+    border:1px solid var(--stroke);padding:6px 18px;border-radius:99px;background:var(--card);
+  }
+  h1{
+    font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;line-height:1.1;margin:26px 0 14px;
+    background:linear-gradient(120deg,#fff 20%,var(--sun) 50%,var(--leaf) 78%,var(--sky));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .subtitle{max-width:640px;color:var(--muted);font-size:1.1rem}
+  .hero-btns{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+  .btn{
+    padding:13px 30px;border-radius:99px;font-weight:700;text-decoration:none;font-size:1rem;
+    transition:transform .2s,box-shadow .2s;cursor:pointer;border:none;display:inline-block;
+  }
+  .btn.primary{background:linear-gradient(90deg,var(--sun),var(--leaf));color:#0c1410;box-shadow:0 8px 30px rgba(95,179,111,.35)}
+  .btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--stroke)}
+  .btn:hover{transform:translateY(-3px) scale(1.03)}
+  .float-leaf{position:absolute;pointer-events:none;user-select:none;animation:floaty 9s ease-in-out infinite;opacity:.85}
+  .fl1{top:16%;left:9%;font-size:2.4rem}
+  .fl2{top:60%;left:13%;font-size:1.8rem;animation-delay:-3s}
+  .fl3{top:22%;right:10%;font-size:2rem;animation-delay:-5s}
+  .fl4{top:66%;right:14%;font-size:1.6rem;animation-delay:-7s}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-24px) rotate(6deg)}}
+
+  /* ---------- sections ---------- */
+  section{padding:80px 6vw;max-width:1200px;margin:0 auto}
+  .section-tag{color:var(--accent);text-transform:uppercase;letter-spacing:3px;font-size:.78rem;font-weight:700}
+  h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:850;margin:8px 0 10px}
+  .lead{color:var(--muted);max-width:760px;margin-bottom:34px}
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ---------- explorer (stage + panel + chips) ---------- */
+  .explorer{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}
+  @media(max-width:900px){.explorer{grid-template-columns:1fr}}
+  .explorer-left{display:flex;flex-direction:column;min-width:0}
+  .photo-stage{
+    position:relative;border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    min-height:440px;background:linear-gradient(180deg,#0a120d 0%,#0c1410 60%,#122019 100%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .photo-stage img{width:100%;height:100%;max-height:560px;object-fit:cover;display:block}
+  .stage-caption{
+    position:absolute;left:0;right:0;bottom:0;padding:10px 18px;font-size:.82rem;color:var(--muted);
+    background:linear-gradient(180deg,transparent,rgba(7,12,9,.88));text-align:center;pointer-events:none;
+  }
+  .stage-badge{position:absolute;top:10px;left:12px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--xpc,var(--sun));background:rgba(12,20,16,.72);border:1px solid var(--stroke);border-radius:999px;padding:4px 12px}
+  .info-panel{
+    background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;min-height:440px;transition:border-color .3s,box-shadow .3s;
+  }
+  .info-panel.glow{border-color:var(--xpc,var(--accent));box-shadow:0 0 34px -12px var(--xpc,var(--accent))}
+  .info-panel h3{font-size:1.5rem;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+  .fact-pill{
+    font-size:.7rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);
+    border:1px solid var(--stroke);padding:4px 12px;border-radius:99px;margin:10px 0 14px;
+    display:inline-block;width:fit-content;
+  }
+  .info-panel p{color:var(--muted);margin-bottom:10px}
+  .info-panel .herp-fact{color:#d3e2d3;background:rgba(255,255,255,.04);border-left:3px solid var(--xpc,var(--accent));padding:10px 14px;border-radius:0 10px 10px 0;margin-top:6px}
+  .info-panel .herp-fact b{color:#fff}
+  .info-panel .hint{margin-top:auto;padding-top:18px;font-size:.85rem;color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+  .chip{
+    padding:8px 15px;border-radius:99px;background:var(--card);border:1px solid var(--stroke);
+    font-size:.84rem;cursor:pointer;color:var(--muted);transition:all .2s;font-family:inherit;
+  }
+  .chip:hover{color:#fff;border-color:var(--xpc,var(--accent));transform:translateY(-2px)}
+  .chip.on{color:#fff;border-color:var(--xpc,var(--accent));background:color-mix(in srgb,var(--xpc,var(--accent)) 18%,transparent);box-shadow:0 0 14px -4px var(--xpc,var(--accent))}
+
+  /* ---------- photo cards ---------- */
+  .fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .photo-card{
+    background:linear-gradient(160deg,rgba(47,107,58,.22),rgba(12,20,16,.4));
+    border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    transition:transform .25s,border-color .25s;display:flex;flex-direction:column;
+  }
+  .photo-card:hover{transform:translateY(-5px);border-color:var(--xpc,var(--leaf))}
+  .photo-card img{width:100%;height:170px;object-fit:cover;display:block}
+  .photo-card .pc-body{padding:18px 20px 20px}
+  .photo-card .big{font-size:1.6rem;margin-bottom:6px;display:block}
+  .photo-card h3{font-size:1.05rem;margin-bottom:6px}
+  .photo-card p{color:var(--muted);font-size:.92rem}
+  .photo-card.txt .pc-body .big{font-size:2rem}
+
+  /* ---------- compare panels ---------- */
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:760px){.vs{grid-template-columns:1fr}}
+  .vs .side{
+    background:linear-gradient(160deg,rgba(47,107,58,.22),rgba(12,20,16,.4));
+    border:1px solid var(--stroke);border-radius:var(--radius);padding:24px;
+  }
+  .vs .side h3{font-size:1.3rem;margin-bottom:4px}
+  .vs .side .who{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+  .vs .side ul{list-style:none}
+  .vs .side li{padding:9px 0;border-top:1px dashed var(--stroke);color:var(--muted);font-size:.94rem}
+  .vs .side li b{color:var(--text)}
+  .vs .side.rep{border-top:3px solid var(--sun)}
+  .vs .side.amp{border-top:3px solid var(--sky)}
+
+  /* ---------- metamorphosis stepper ---------- */
+  .stepper{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+  .step{
+    flex:1;min-width:150px;background:var(--card);border:1px solid var(--stroke);border-radius:16px;
+    padding:16px;cursor:pointer;font-family:inherit;color:var(--muted);text-align:left;transition:all .25s;
+  }
+  .step:hover{border-color:var(--xpc,var(--sky));transform:translateY(-2px)}
+  .step.on{border-color:var(--xpc,var(--sky));background:color-mix(in srgb,var(--xpc,var(--sky)) 14%,transparent);box-shadow:0 0 18px -6px var(--xpc,var(--sky));color:var(--text)}
+  .step .s-num{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+  .step .s-emoji{font-size:1.9rem;display:block;margin:6px 0}
+  .step .s-name{font-weight:800;display:block}
+  .step .s-text{font-size:.82rem;margin-top:6px;display:none}
+  .step.on .s-text{display:block;color:var(--muted)}
+
+  /* ---------- sign lab ---------- */
+  .toolkit{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .tk-card{
+    background:var(--card);border:1px solid var(--stroke);border-radius:18px;padding:20px;
+    cursor:pointer;transition:border-color .25s;
+  }
+  .tk-card:hover{border-color:var(--xpc,var(--sun))}
+  .tk-card img{float:left;width:104px;height:104px;object-fit:cover;border-radius:12px;margin:0 14px 8px 0}
+  .tk-card h3{font-size:1.02rem;margin-bottom:4px}
+  .tk-card p{color:var(--muted);font-size:.9rem}
+  .tk-card .tk-a{clear:both;max-height:0;overflow:hidden;transition:max-height .4s ease,margin .4s ease;color:var(--muted);font-size:.9rem}
+  .tk-card.open .tk-a{max-height:220px;margin-top:12px}
+  .tk-card .tap{font-size:.8rem;color:var(--accent);margin-top:10px;display:block}
+  .tk-card.open .tap{display:none}
+
+  footer{
+    text-align:center;padding:46px 6vw;color:var(--muted);font-size:.9rem;
+    border-top:1px solid var(--stroke);
+  }
+  footer b{color:var(--text)}
+  @media (prefers-reduced-motion: reduce){
+    .orb,.float-leaf{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<nav>
+  <div class="logo">🦎 <span>Reptiles &amp; Amphibians</span></div>
+  <ul>
+    <li><a href="#guide">Field Guide</a></li>
+    <li><a href="#families">Two Families</a></li>
+    <li><a href="#snakes">Snake Lab</a></li>
+    <li><a href="#amphibians">Amphibians</a></li>
+    <li><a href="#tortoise">Tortoise</a></li>
+    <li><a href="#ideas">Big Ideas</a></li>
+  </ul>
+</nav>
+
+<header>
+  <span class="float-leaf fl1">🐍</span>
+  <span class="float-leaf fl2">🐸</span>
+  <span class="float-leaf fl3">🐢</span>
+  <span class="float-leaf fl4">🦎</span>
+  <span class="eyebrow">Backyard Biologist · Georgia 2026 List</span>
+  <h1>Reptiles &amp; Amphibians</h1>
+  <p class="subtitle">Twelve animals on the 2026 list — eight reptiles and four
+  amphibians — from the keystone Gopher Tortoise to three pit vipers and the
+  kingsnake that eats them. Two body plans, one head-shape check, and a whole
+  toolkit of survival tricks.</p>
+  <div class="hero-btns">
+    <a class="btn primary" href="#guide">Enter the Field Guide</a>
+    <a class="btn ghost" href="#ideas">Big Ideas</a>
+  </div>
+</header>
+
+<!-- ================= FIELD GUIDE ================= -->
+<section id="guide" class="reveal">
+  <span class="section-tag">The 2026 list</span>
+  <h2>🔭 Backyard Field Guide</h2>
+  <p class="lead">Twelve species — <b>eight reptiles</b> and <b>four
+  amphibians</b>. Tap an animal for its field marks and the behavior that gives
+  it away.</p>
+  <div class="explorer">
+    <div class="explorer-left">
+      <div class="photo-stage" id="fgStage">
+        <span class="stage-badge" id="fgBadge">Species</span>
+        <img id="fgImg" src="images/reptiles-amphibians/eastern-kingsnake.png" alt="Reptile or amphibian species">
+        <div class="stage-caption" id="fgCaption">Eastern Kingsnake — black-and-white chain pattern, rounded head</div>
+      </div>
+      <div class="chips" id="fgChips" role="group" aria-label="Species"></div>
+    </div>
+    <aside class="info-panel" id="fgPanel" aria-live="polite"></aside>
+  </div>
+</section>
+
+<!-- ================= TWO FAMILIES ================= -->
+<section id="families" class="reveal">
+  <span class="section-tag">Reptile vs amphibian</span>
+  <h2>⚖️ Two Ways to Be a Cold-Blooded Vertebrate</h2>
+  <p class="lead">Reptiles and amphibians share one thing — cold blood — and
+  differ in almost everything else. Skin, eggs, and first breaths tell the two
+  families apart.</p>
+  <div class="vs">
+    <div class="side rep">
+      <h3>🦎 Reptiles — 8 on the list</h3>
+      <p class="who">Kingsnake · Copperhead · Cottonmouth · Timber Rattlesnake · Gopher Tortoise · Green Anole · Five-Lined Skink · Snapping Turtle</p>
+      <ul>
+        <li><b>Dry, scaly skin</b> that keeps water out</li>
+        <li><b>Leathery eggs laid on land</b></li>
+        <li><b>Lungs for life</b> — no gill stage</li>
+      </ul>
+    </div>
+    <div class="side amp">
+      <h3>🐸 Amphibians — 4 on the list</h3>
+      <p class="who">American Toad · Eastern Narrow Mouth Toad · Southern Leopard Frog · Marbled Salamander</p>
+      <ul>
+        <li><b>Moist, smooth skin</b> they can breathe through</li>
+        <li><b>Jelly-covered eggs in water</b></li>
+        <li><b>Gilled larvae</b> that metamorphose into land adults</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:44px">🐣 Metamorphosis — the Southern Leopard Frog's life story</h3>
+  <div class="stepper" id="metaSteps" role="group" aria-label="Frog life cycle stages" style="--xpc:var(--sky)">
+    <button class="step on" data-s="0"><span class="s-num">Stage 1</span><span class="s-emoji">🥚</span><span class="s-name">Egg in water</span><span class="s-text">Jelly-covered eggs laid in water — no shell to hold a pocket of air.</span></button>
+    <button class="step" data-s="1"><span class="s-num">Stage 2</span><span class="s-emoji">🐠</span><span class="s-name">Tadpole</span><span class="s-text">Hatches as a tadpole with gills and a tail — a water-dweller built for gills.</span></button>
+    <button class="step" data-s="2"><span class="s-num">Stage 3</span><span class="s-emoji">🦵</span><span class="s-name">Legs grow, tail absorbed</span><span class="s-text">Back legs, then front legs — while the tail and gills are absorbed into the body.</span></button>
+    <button class="step" data-s="3"><span class="s-num">Stage 4</span><span class="s-emoji">🐸</span><span class="s-name">Air-breathing adult</span><span class="s-text">A frog that breathes air with lungs — still tied to moisture by its permeable skin.</span></button>
+  </div>
+  <p class="lead" style="margin:0 0 34px" id="metaNote">Tap through the four stages — that transformation is <b>metamorphosis</b>, and it's why amphibians need water (or very damp ground) even as adults.</p>
+
+  <div class="fact-grid" style="margin-top:10px">
+    <div class="photo-card txt" style="--xpc:var(--bark)"><div class="pc-body"><span class="big">🐸</span>
+      <h3>Toad or frog?</h3>
+      <p><b>Toads:</b> dry bumpy warty skin, shorter back legs, short hops or
+      walking — and they can live far from water. <b>Frogs:</b> smooth moist
+      skin, long powerful legs for long leaps, and they stay near water.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--sky)"><div class="pc-body"><span class="big">🔢</span>
+      <h3>The 8 + 4 split</h3>
+      <p>The 2026 list holds <b>12</b> reptiles and amphibians: <b>eight are
+      reptiles</b> (all the snakes, tortoise, anole and skink) and
+      <b>four are amphibians</b> — two toads, a frog and a salamander.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--berry)"><div class="pc-body"><span class="big">🌧️</span>
+      <h3>One amphibian skips the pond</h3>
+      <p>The <b>Marbled Salamander</b> breeds on <b>land in fall</b>: the
+      female lays eggs in a dry depression and guards them until autumn or
+      winter rain floods the spot and they hatch.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= SNAKE LAB ================= -->
+<section id="snakes" class="reveal">
+  <span class="section-tag">Venomous snakes</span>
+  <h2>🐍 The Snake Lab</h2>
+  <p class="lead">The 2026 list carries <b>three venomous snakes — and all
+  three are pit vipers</b>: Copperhead, Cottonmouth and Timber Rattlesnake.
+  They share a head checklist. And the yard's best ally against them is a
+  harmless snake: the Eastern Kingsnake.</p>
+  <div class="explorer">
+    <div class="explorer-left">
+      <div class="photo-stage" id="skStage">
+        <span class="stage-badge" id="skBadge">Snake</span>
+        <img id="skImg" src="images/reptiles-amphibians/copperhead.png" alt="Snake species">
+        <div class="stage-caption" id="skCaption">Copperhead — hourglass crossbands, narrow on top and wide on the sides</div>
+      </div>
+      <div class="chips" id="skChips" role="group" aria-label="Snake species"></div>
+    </div>
+    <aside class="info-panel" id="skPanel" aria-live="polite"></aside>
+  </div>
+
+  <div class="fact-grid" style="margin-top:34px">
+    <div class="photo-card" style="--xpc:var(--alert)"><img src="images/reptiles-amphibians/copperhead-jack.png" alt="Baby copperhead wiggling its yellow tail tip" loading="lazy">
+      <div class="pc-body"><h3>The worm trick</h3>
+      <p> Baby Copperheads have a <b>bright yellow tail tip</b> they wiggle
+      like a worm — <b>luring frogs and lizards</b> close enough to strike.
+      Young copperheads eat mostly frogs and lizards.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--sun)"><div class="pc-body"><span class="big">🔺</span>
+      <h3>The pit-viper checklist</h3>
+      <p>Wide <b>triangular head</b> broader than the neck · <b>vertical
+      cat-like pupils</b> · a <b>heat-sensing pit</b> between each eye and
+      nostril · thick heavy body. Harmless look-alikes like the kingsnake have
+      <b>rounded heads and round pupils</b>.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--leaf)"><div class="pc-body"><span class="big">🛡️</span>
+      <h3>The kingsnake's day job</h3>
+      <p>The Eastern Kingsnake is <b>non-venomous and resistant to other
+      snakes' venom</b> — it eats Copperheads and rattlesnakes. That makes it
+      the best snake to have in your yard. Constrictor: it squeezes the rodents
+      and lizards it eats too.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= AMPHIBIANS ================= -->
+<section id="amphibians" class="reveal">
+  <span class="section-tag">The four amphibians</span>
+  <h2>💧 Amphibian Corner</h2>
+  <p class="lead">Two toads, a frog and a salamander — each with one trick or
+  field mark worth memorizing. (No audio here — but two of these four
+  <i>call</i> loudly enough to find by ear.)</p>
+  <div class="explorer">
+    <div class="explorer-left">
+      <div class="photo-stage" id="amStage">
+        <span class="stage-badge" id="amBadge">Amphibian</span>
+        <img id="amImg" src="images/reptiles-amphibians/american-toad.png" alt="Amphibian species">
+        <div class="stage-caption" id="amCaption">American Toad — dry warty skin, swollen gland behind each eye</div>
+      </div>
+      <div class="chips" id="amChips" role="group" aria-label="Amphibian species"></div>
+    </div>
+    <aside class="info-panel" id="amPanel" aria-live="polite"></aside>
+  </div>
+
+  <div class="fact-grid" style="margin-top:34px">
+    <div class="photo-card txt" style="--xpc:var(--bark)"><div class="pc-body"><span class="big">🤧</span>
+      <h3>Toad poison 101</h3>
+      <p>The swollen lumps behind an American Toad's eyes are <b>parotoid
+      glands</b> — they release a bad-tasting toxin that makes predators spit
+      the toad out. <b>Wash your hands</b> after touching a toad.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--sky)"><div class="pc-body"><span class="big">🐑</span>
+      <h3>The sheep-sound toad</h3>
+      <p>The Eastern Narrow Mouth Toad's call is a long, nasal, high-pitched
+      <b>"waaaah" — like a bleating sheep</b>. Males call from the water with
+      just their snouts out.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--deep)"><div class="pc-body"><span class="big">🦶</span>
+      <h3>Why the pointed snout?</h3>
+      <p>The Eastern Narrow Mouth Toad's <b>narrow pointed head</b> lets it
+      squeeze into tight burrows and crevices to feed on <b>ants and
+      termites</b>.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= TORTOISE & FRIENDS ================= -->
+<section id="tortoise" class="reveal">
+  <span class="section-tag">Gopher Tortoise &amp; keystones</span>
+  <h2>🐢 The Tortoise Who Builds a Town</h2>
+  <p class="lead">Georgia's state reptile is also her most famous engineer.
+  Tap each card to see what the Gopher Tortoise does for the whole sandy
+  Southeast — then meet three more reptile specialists.</p>
+  <div class="fact-grid">
+    <div class="photo-card" style="--xpc:var(--sun)"><img src="images/reptiles-amphibians/gopher-tortoise.png" alt="Gopher Tortoise" loading="lazy">
+      <div class="pc-body"><h3>The keystone species</h3>
+      <p>Its deep burrows shelter <b>more than 300 other kinds of animals</b>
+      — snakes, frogs, insects, mammals, even gopher frogs, indigo snakes and
+      burrowing owls. Remove the tortoise, and all of those species lose their
+      home.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--leaf)"><div class="pc-body"><span class="big">🏜️</span>
+      <h3>State reptile, state protected</h3>
+      <p>The Gopher Tortoise is <b>Georgia's state reptile</b> and
+      <b>state-protected</b>. It needs <b>deep sandy well-drained soil</b> to
+      dig in plus <b>open sunny ground</b> for basking and nesting — the
+      Coastal Plain sandhills. And it's a herbivore: grasses and low-growing
+      plants.</p></div></div>
+    <div class="photo-card" style="--xpc:var(--leaf)"><img src="images/reptiles-amphibians/green-anole.png" alt="Green Anole" loading="lazy">
+      <div class="pc-body"><h3>The color-changing neighbor</h3>
+      <p>Green Anoles shift <b>from green to brown</b> with temperature,
+      stress and surroundings — and males flash a <b>pink throat fan called a
+      dewlap</b> to display.</p></div></div>
+    <div class="photo-card" style="--xpc:var(--berry)"><img src="images/reptiles-amphibians/five-lined-skink.png" alt="Southeastern Five-Lined Skink" loading="lazy">
+      <div class="pc-body"><h3>The tail that escapes</h3>
+      <p>Grab a Five-Lined Skink's tail and it <b>drops it</b> — the detached
+      tail keeps wriggling to distract the predator while the skink escapes,
+      then grows a new one. That's <b>autotomy</b>. Young skinks even have a
+      <b>bright blue tail</b> believed to draw the strike away from the body.</p></div></div>
+    <div class="photo-card" style="--xpc:var(--bark)"><img src="images/reptiles-amphibians/common-snapping-turtle.png" alt="Common Snapping Turtle" loading="lazy">
+      <div class="pc-body"><h3>The turtle that can't hide</h3>
+      <p>A Common Snapping Turtle <b>can't pull fully inside its shell</b> —
+      so it defends itself with a <b>long fast-striking neck and powerful
+      bite</b>. Calm and docile in water; cornered on land it strikes. Never
+      pick one up. It's an omnivore: fish, frogs, insects, carrion, water
+      plants.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--alert)"><div class="pc-body"><span class="big">🦡</span>
+      <h3>Who eats a rattlesnake?</h3>
+      <p>The <b>Eastern Kingsnake</b> — rattlesnakes are on its menu (Bobcats,
+      coyotes and hawks take them too). A Timber Rattlesnake is an <b>ambush
+      hunter</b>: it bites, lets go, and tracks the prey by scent. Its rattle
+      is loose rings of <b>keratin — the same material as your fingernails</b>;
+      newborns have a single "button."</p></div></div>
+  </div>
+</section>
+
+<!-- ================= BIG IDEAS ================= -->
+<section id="ideas" class="reveal">
+  <span class="section-tag">Big ideas</span>
+  <h2>💡 Six Things Worth Remembering</h2>
+  <div class="fact-grid">
+    <div class="photo-card txt"><div class="pc-body"><span class="big">⚖️</span>
+      <h3>Two body plans</h3>
+      <p>Reptiles: <b>dry scaly skin, leathery eggs on land, lungs for
+      life</b>. Amphibians: <b>moist smooth skin, jelly eggs in water, gilled
+      larvae</b> that metamorphose. The 2026 list splits <b>8 reptiles + 4
+      amphibians</b>.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🔺</span>
+      <h3>The pit-viper checklist</h3>
+      <p>Three venomous snakes on the list, <b>all pit vipers</b>: triangular
+      head, vertical pupils, heat-sensing pits. Rounded head + round pupils =
+      harmless.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🐍</span>
+      <h3>Three venomous, three stories</h3>
+      <p>Copperhead: <b>hourglass bands</b>, live young, babies lure prey with
+      a yellow tail tip. Cottonmouth: <b>gapes white</b>, semi-aquatic, rarely
+      climbs. Rattlesnake: <b>black tail</b>, keratin rattle, ambush-then-scent
+      hunt.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🛡️</span>
+      <h3>The yard's snake ally</h3>
+      <p>The Eastern Kingsnake is <b>non-venomous, venom-resistant, and eats
+      copperheads and rattlesnakes</b> — constricting them, then its other
+      prey. Best snake in the yard, by a mile.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🐢</span>
+      <h3>One tortoise, 300+ species</h3>
+      <p>The Gopher Tortoise is a <b>keystone species</b> — state reptile,
+      state protected — because its burrows in deep sandy soil shelter
+      <b>more than 300 other kinds of animals</b>.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🎭</span>
+      <h3>Survival trick box</h3>
+      <p>Skink drops its tail (<b>autotomy</b>) · baby copperhead wiggles a
+      <b>worm-tail lure</b> · toad glands brew <b>bad-tasting poison</b> ·
+      cottonmouth <b>gapes</b> white · snapping turtle strikes from a long
+      neck. Different tricks, same goal: survive the strike.</p></div></div>
+  </div>
+</section>
+
+<footer>
+  <b>Backyard Biologist study page</b> · Georgia Science Olympiad 2026 event list ·
+  content grounded in the official GAESO event materials.<br>
+  All photographs are AI-generated locally (ComfyUI) and stored in this repo —
+  no licensed images, no network calls.
+</footer>
+
+<script>
+/* ---------------- field guide data (12 species) ---------------- */
+const SPECIES = [
+  { id:"kingsnake", name:"Eastern Kingsnake", emoji:"🐍", img:"images/reptiles-amphibians/eastern-kingsnake.png",
+    pill:"Reptile · harmless constrictor", cap:"Eastern Kingsnake — black-and-white chain pattern, rounded head",
+    text:"A harmless snake with a <b>chain-like black-and-white band pattern</b> and a <b>rounded head with round pupils</b> — the opposite of a pit viper's triangle.",
+    fact:"<b>Non-venomous and resistant to other snakes' venom</b> — it eats Copperheads and rattlesnakes, which makes it the best snake to have in your yard. It's a constrictor: it coils and squeezes the rodents and lizards it eats. It <b>lays eggs</b> in rotting logs or burrows in early summer." },
+  { id:"copperhead", name:"Copperhead", emoji:"🟤", img:"images/reptiles-amphibians/copperhead.png",
+    pill:"Reptile · pit viper", cap:"Copperhead — dark hourglass crossbands, narrow on top and wide on the sides",
+    text:"A light brown body with <b>dark hourglass-shaped crossbands</b> — narrow across the spine, wide on the sides. The chain-like lines belong to the harmless kingsnake.",
+    fact:"A pit viper: triangular head, vertical pupils, heat-sensing pits. It <b>gives birth to live young</b> in late summer (kingsnakes lay eggs). Babies have a <b>bright yellow tail tip</b> they wiggle like a worm to lure frogs and lizards close." },
+  { id:"cottonmouth", name:"Cottonmouth", emoji:"🌊", img:"images/reptiles-amphibians/cottonmouth.png",
+    pill:"Reptile · pit viper", cap:"Cottonmouth — heavy-bodied semi-aquatic viper of swamps and wetlands",
+    text:"A thick heavy-bodied semi-aquatic viper of <b>swamps, river floodplains and wetlands</b> — on the list it ranges the <b>Southeastern Plains and Southern Coastal Plains</b>, hunting frogs, fish and small animals.",
+    fact:"Cornered, it often <b>stands its ground and gapes</b>, showing the white lining of its mouth — the source of the name (water moccasin). It <b>rarely climbs</b>: a snake basking on a branch over water is more likely a harmless watersnake, which also flees underwater faster." },
+  { id:"rattler", name:"Timber Rattlesnake", emoji:"🔔", img:"images/reptiles-amphibians/timber-rattlesnake.png",
+    pill:"Reptile · pit viper", cap:"Timber Rattlesnake — heavy body ending in a black tail and rattle",
+    text:"A heavy-bodied pit viper whose <b>solid black tail</b> is the giveaway even before you hear the rattle — a set of loose <b>keratin rings</b>, the same material as your fingernails.",
+    fact:"Newborns have just one small <b>'button.'</b> An <b>ambush hunter</b>: it waits hidden, strikes a squirrel or mouse, lets go so it isn't hurt, then <b>tracks the prey by scent</b> until it dies. The kingsnake (and bobcats, coyotes, hawks) eat them too." },
+  { id:"tortoise", name:"Gopher Tortoise", emoji:"🐢", img:"images/reptiles-amphibians/gopher-tortoise.png",
+    pill:"Reptile · keystone species", cap:"Gopher Tortoise — stout tortoise of sandy, open, sunny ground",
+    text:"<b>Georgia's state reptile</b> and a <b>state-protected</b> species. Needs <b>deep sandy well-drained soil</b> to burrow plus <b>open sunny ground</b> for basking and nesting — the Coastal Plain sandhills.",
+    fact:"A <b>keystone species</b>: its hand-dug burrows shelter <b>more than 300 other kinds of animals</b> — snakes, frogs, insects, mammals, gopher frogs, indigo snakes, burrowing owls. A herbivore, grazing grasses and low-growing plants." },
+  { id:"anole", name:"Green Anole", emoji:"🦎", img:"images/reptiles-amphibians/green-anole.png",
+    pill:"Reptile · color changer", cap:"Green Anole — small lizard that shifts green to brown",
+    text:"A small tree lizard that can <b>change from green to brown</b> depending on temperature, stress and surroundings.",
+    fact:"Males <b>flash a pink throat fan called a dewlap</b> to display — a quick pink flash in the hedge is an anole announcing itself." },
+  { id:"skink", name:"Southeastern Five-Lined Skink", emoji:"✨", img:"images/reptiles-amphibians/five-lined-skink.png",
+    pill:"Reptile · tail dropper", cap:"Southeastern Five-Lined Skink — sleek lizard; young ones wear a blue tail",
+    text:"A sleek lizard with five pale stripes. If a predator grabs its tail it <b>drops the tail</b>, which keeps wriggling to distract the predator while the skink escapes — then grows a new one. That's <b>autotomy</b>.",
+    fact:"Young skinks have a <b>bright blue tail</b> believed to draw a predator's strike to the tail instead of the body. The blue fades in adults." },
+  { id:"snapper", name:"Common Snapping Turtle", emoji:"🐢", img:"images/reptiles-amphibians/common-snapping-turtle.png",
+    pill:"Reptile · long-necked biter", cap:"Common Snapping Turtle — huge head, pointed beak, ridged tail",
+    text:"A big aquatic turtle with a <b>huge head and pointed beak</b> that <b>cannot pull fully inside its shell</b> — so it defends itself with a <b>long fast-striking neck and a powerful bite</b>.",
+    fact:"An <b>omnivore</b>: fish, frogs, insects, carrion and water plants. Docile in water but <b>strikes aggressively when cornered on land</b> — never pick one up." },
+  { id:"amtoad", name:"American Toad", emoji:"🐸", img:"images/reptiles-amphibians/american-toad.png",
+    pill:"Amphibian · poison glands", cap:"American Toad — dry warty skin, swollen gland behind each eye",
+    text:"<b>Dry, bumpy warty skin</b>, shorter legs for short hops, and a life that can take it <b>far from water</b>. The swollen lumps behind each eye are <b>parotoid glands</b>.",
+    fact:"The glands release a <b>bad-tasting poison</b> that makes predators spit the toad out — <b>wash your hands</b> after touching a toad." },
+  { id:"nmt", name:"Eastern Narrow Mouth Toad", emoji:"📢", img:"images/reptiles-amphibians/eastern-narrow-mouth-toad.png",
+    pill:"Amphibian · the sheep-sound toad", cap:"Eastern Narrow Mouth Toad — narrow pointed snout, tiny body",
+    text:"A tiny toad with a <b>narrow pointed snout</b> that lets it <b>squeeze into tight burrows and crevices</b> to feed on ants and termites.",
+    fact:"Males call from the water with just their snouts out — a long, nasal, high-pitched <b>'waaaah' like a bleating sheep</b>." },
+  { id:"leopardfrog", name:"Southern Leopard Frog", emoji:"🟢", img:"images/reptiles-amphibians/southern-leopard-frog.png",
+    pill:"Amphibian · spotted leaper", cap:"Southern Leopard Frog — large round dark spots, pale jaw stripe",
+    text:"Identified by <b>large round dark spots</b> on its back and a <b>pale stripe along the jaw</b>. Smooth moist skin, long legs for long leaps, and it stays near water.",
+    fact:"Its call is a <b>chuckling croak</b>. It often wanders far from water — especially on rainy nights. Its life story is the classic <b>metamorphosis</b>: egg → gilled tadpole → legs grow, tail absorbed → air-breathing adult." },
+  { id:"marblesal", name:"Marbled Salamander", emoji:"🌑", img:"images/reptiles-amphibians/marbled-salamander.png",
+    pill:"Amphibian · the fall breeder", cap:"Marbled Salamander — black body with white or silvery bands",
+    text:"<b>Black with white or silvery bands.</b> Adults spend most of life <b>underground or under logs</b>, hidden on land, coming out on rainy nights.",
+    fact:"Breeding is unusual: it happens <b>on land in fall</b>. The female lays eggs in a dry depression and <b>guards them</b> until autumn or winter rain floods the spot — and they hatch. Adults travel to wet places on rainy fall nights." },
+];
+
+/* ---------------- snake lab data ---------------- */
+const SNAKES = [
+  { id:"copperhead", name:"Copperhead", emoji:"🟤", img:"images/reptiles-amphibians/copperhead.png",
+    pill:"Pit viper · hourglass bands", cap:"Copperhead — hourglass crossbands, narrow on top and wide on the sides",
+    text:"Light brown body, <b>dark hourglass-shaped crossbands</b> — narrow across the back, wide on the sides. Not chain-like: that's the kingsnake.",
+    fact:"<b>Gives birth to live young</b> in late summer. Babies carry a <b>bright yellow tail tip</b> and wiggle it like a worm to lure frogs and lizards into strike range." },
+  { id:"cottonmouth", name:"Cottonmouth", emoji:"🌊", img:"images/reptiles-amphibians/cottonmouth.png",
+    pill:"Pit viper · the white mouth", cap:"Cottonmouth — semi-aquatic viper that gapes to show white",
+    text:"Semi-aquatic — found in <b>swamps, river floodplains and wetlands</b> of the Southeastern Plains and Southern Coastal Plains, hunting frogs, fish and small animals.",
+    fact:"Cornered, it <b>stands its ground and gapes</b>, flashing the white inside its mouth — the name's origin. It <b>rarely climbs</b>; a snake on a branch over the water is likely a harmless watersnake." },
+  { id:"rattler", name:"Timber Rattlesnake", emoji:"🔔", img:"images/reptiles-amphibians/timber-rattlesnake.png",
+    pill:"Pit viper · the black tail", cap:"Timber Rattlesnake — solid black tail tipped by the rattle",
+    text:"A <b>solid black tail</b> is the giveaway even before the rattle sounds. The rattle is loose rings of <b>keratin — like fingernails</b>; newborns have one 'button.'",
+    fact:"An <b>ambush hunter</b>: waits hidden, strikes, lets go so it isn't hurt, then <b>follows the prey's scent trail</b>. Its predators include the venom-resistant Eastern Kingsnake." },
+  { id:"kingsnake", name:"Eastern Kingsnake", emoji:"🐍", img:"images/reptiles-amphibians/eastern-kingsnake.png",
+    pill:"Harmless · the yard's ally", cap:"Eastern Kingsnake — chain pattern, rounded head, round pupils",
+    text:"<b>Chain-like bands</b>, a <b>rounded head</b> and <b>round pupils</b> — every mark that says harmless next to a pit viper's triangle and slits.",
+    fact:"<b>Non-venomous and venom-resistant</b> — it eats Copperheads and rattlesnakes. Constricts its other prey (rodents, lizards) and <b>lays eggs</b> in logs or burrows in early summer. The best snake to have in your yard." },
+];
+
+/* ---------------- amphibian lab data ---------------- */
+const AMPH = [
+  { id:"amtoad", name:"American Toad", emoji:"🐸", img:"images/reptiles-amphibians/american-toad.png",
+    pill:"Dry warty skin", cap:"American Toad — parotoid glands behind each eye",
+    text:"<b>Dry bumpy warty skin</b>, short legs, short hops — and it can live <b>far from water</b>, unlike frogs.",
+    fact:"The lumps behind the eyes are <b>parotoid glands</b> releasing bad-tasting poison — predators spit it out. <b>Wash your hands</b> after touching a toad." },
+  { id:"nmt", name:"Eastern Narrow Mouth Toad", emoji:"📢", img:"images/reptiles-amphibians/eastern-narrow-mouth-toad.png",
+    pill:"Pointed snout · ant hunter", cap:"Eastern Narrow Mouth Toad — narrow pointed head",
+    text:"Its <b>narrow pointed snout</b> squeezes into tight burrows and crevices where it feeds on <b>ants and termites</b>.",
+    fact:"The call: a long, nasal, high-pitched <b>'waaaah' like a bleating sheep</b> — males call from the water, snouts out." },
+  { id:"leopardfrog", name:"Southern Leopard Frog", emoji:"🟢", img:"images/reptiles-amphibians/southern-leopard-frog.png",
+    pill:"Round spots · jaw stripe", cap:"Southern Leopard Frog — large round dark spots on the back",
+    text:"<b>Large round dark spots</b> on the back and a <b>pale stripe on the jaw</b> — the two field marks. Smooth moist skin, long leaping legs, near water.",
+    fact:"Its call is a <b>chuckling croak</b>; it wanders far from water on rainy nights. Classic <b>metamorphosis</b>: egg → gilled tadpole → legs grow while tail and gills are absorbed → air-breathing adult." },
+  { id:"marblesal", name:"Marbled Salamander", emoji:"🌑", img:"images/reptiles-amphibians/marbled-salamander.png",
+    pill:"Bands · fall breeder", cap:"Marbled Salamander — black with white or silvery bands",
+    text:"<b>Black with white or silvery bands</b>. Lives hidden <b>underground or under logs</b>, emerging on rainy nights.",
+    fact:"Breeds <b>on land in fall</b>: eggs laid in a dry depression, guarded by the female until <b>autumn or winter rain floods the spot</b> and they hatch — the reverse of the usual spring-pond plan." },
+];
+
+/* ---------------- generic explorer factory ---------------- */
+function makeExplorer(opts){
+  const img = document.getElementById(opts.img),
+        caption = document.getElementById(opts.caption),
+        panel = document.getElementById(opts.panel),
+        badge = document.getElementById(opts.badge),
+        chips = document.getElementById(opts.chips);
+  let cur = null;
+  function show(item){
+    cur = item.id;
+    img.src = item.img; img.alt = item.name;
+    caption.textContent = item.cap;
+    badge.textContent = item.pill;
+    panel.style.setProperty("--xpc", opts.colorFor ? opts.colorFor(item) : "var(--accent)");
+    panel.classList.add("glow");
+    panel.innerHTML =
+      `<h3>${item.emoji} ${item.name}</h3><span class="fact-pill">${item.pill}</span>` +
+      `<p>${item.text}</p><p class="herp-fact">${item.fact}</p>` +
+      `<p class="hint">${opts.hint}</p>`;
+    for (const c of chips.children) c.classList.toggle("on", c.dataset.id === item.id);
+  }
+  function render(list){
+    chips.innerHTML = "";
+    for (const item of list){
+      const b = document.createElement("button");
+      b.className = "chip"; b.dataset.id = item.id; b.textContent = item.name;
+      b.addEventListener("click", () => show(item));
+      chips.appendChild(b);
+    }
+    show(list[0]);
+  }
+  return { render, show };
+}
+
+/* ---------------- field guide ---------------- */
+makeExplorer({
+  img:"fgImg", caption:"fgCaption", panel:"fgPanel", badge:"fgBadge", chips:"fgChips",
+  hint:"Tap another species — reptiles first, then the four amphibians.",
+  colorFor(item){ return item.pill.startsWith("Amphibian") ? "var(--sky)" : "var(--sun)"; },
+}).render(SPECIES);
+
+/* ---------------- snake lab ---------------- */
+makeExplorer({
+  img:"skImg", caption:"skCaption", panel:"skPanel", badge:"skBadge", chips:"skChips",
+  hint:"Three pit vipers, one harmless ally.",
+  colorFor(item){ return item.pill.startsWith("Harmless") ? "var(--leaf)" : "var(--alert)"; },
+}).render(SNAKES);
+
+/* ---------------- amphibian lab ---------------- */
+makeExplorer({
+  img:"amImg", caption:"amCaption", panel:"amPanel", badge:"amBadge", chips:"amChips",
+  hint:"Four amphibians, four field marks.",
+  colorFor(){ return "var(--sky)"; },
+}).render(AMPH);
+
+/* ---------------- metamorphosis stepper ---------------- */
+const META_NOTES = [
+  "Stage 1 — <b>egg in water</b>: jelly-covered, no shell. That's the amphibian signature: eggs need water.",
+  "Stage 2 — <b>tadpole</b>: gills and a tail, swimming and grazing. A fish-like beginning on a frog's body.",
+  "Stage 3 — <b>transformation</b>: back legs, then front legs, while the tail and gills are <b>absorbed</b> — the body rebuilds itself.",
+  "Stage 4 — <b>adult frog</b>: lungs for air, but skin that still needs moisture. Metamorphosis complete — tap a stage to review.",
+];
+const metaSteps = document.getElementById("metaSteps");
+const metaNote = document.getElementById("metaNote");
+for (const s of metaSteps.children){
+  s.addEventListener("click", () => {
+    for (const o of metaSteps.children) o.classList.toggle("on", o === s);
+    metaNote.innerHTML = META_NOTES[+s.dataset.s];
+  });
+}
+
+/* ---------------- reveal on scroll ---------------- */
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting){ e.target.classList.add("visible"); io.unobserve(e.target); }
+}, { threshold:.08 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
