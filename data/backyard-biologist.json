@@ -935,12 +935,12 @@
   "topic": "Mammal ID & adaptations",
   "question": "Which member of the dog family on the list can climb trees?",
   "choices": [
-   "Red Fox",
    "Grey Fox",
+   "Red Fox",
    "Coyote",
    "None of them"
   ],
-  "answerIndex": 1,
+  "answerIndex": 0,
   "explanation": "Grey Fox. It has curved semi-retractable claws and is the only North American canine that regularly climbs trees.",
   "source": "victoria"
  },

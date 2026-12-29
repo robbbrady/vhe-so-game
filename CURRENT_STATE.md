@@ -224,9 +224,9 @@ feature and downscaled to 640px square** (the full-width banner was cropping
 the prints so claw marks didn't read) and the cards restyled with small
 top-left thumbnails. Content note: the page follows the bank's own
 explanation that the **Grey Fox** climbs trees — the bank's "which dog-family
-member climbs" question lists Red Fox first in `choices` (data bug flagged to
-Robb for a later data chunk, not absorbed silently; see
-`docs/chunks/07b-mammals-kickoff.md`).
+member climbs" question (v063) listed Red Fox first; **fixed 2026-12-29
+(Robb approved the fix):** Grey Fox moved to `choices[0]`, `answerIndex: 0`,
+check.py clean.
 Integration (Robb approved 2026-12-29): manifest `studyPages` gains
 `"Mammals": "study-pages/mammals.html"` (check.py: "3 embedded study page(s)").
 Gates: `node --check` clean, 19 image refs all on disk, all interactions
