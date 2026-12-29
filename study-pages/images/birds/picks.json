@@ -1,0 +1,65 @@
+{
+ "_note": "Birds batch selection verdicts (2026-12-29, pre-gen while Robb away). winner = candidate suffix (c1/c2/c3). No prior set exists for this category — winner becomes the final image when the Birds page is built and reviewed by Robb. Each slug judged against the ID feature its prompt names.",
+ "picks": {
+  "american-robin": {
+   "winner": "c2",
+   "reason": "Warm orange-red breast, dark brown-grey back, white belly, white eye-line, upright thrush posture — c2 is the largest, cleanest full-body read. c1/c3 pass but smaller in frame."
+  },
+  "barn-swallow": {
+   "winner": "c1",
+   "reason": "Glossy steel-blue upperparts, rusty face and throat, and the long deeply forked tail with streamers, at the mud-cup nest under the barn eave. c2 shows inaccurate white wing patches; c3's spread wings obscure the fork."
+  },
+  "barn-owl": {
+   "winner": "c2",
+   "reason": "The moon-face test: pure white heart-shaped facial disc seen frontally, dark eyes (not yellow), golden-tawny upperparts, no ear tufts. c3 has a text watermark artifact bottom-right (disqualified); c1 is a raked side view."
+  },
+  "barred-owl": {
+   "winner": "c1",
+   "reason": "Dark eyes + pale face with concentric rings + dense barring on chest and belly + round head with no ear tufts — c1 shows all four frontally. c3's eyes read pale brown, less diagnostic."
+  },
+  "blue-jay": {
+   "winner": "c1",
+   "reason": "Raised blue crest, white-underparts, dark necklace stripe, and blue-and-white barred wings/tail all readable at once in a crisp profile. c3 close second; c2's necklace and barring read weaker."
+  },
+  "brown-thrasher": {
+   "winner": "c1",
+   "reason": "Rich rufous-brown above, buffy breast heavily streaked with dark, long folded tail, bright yellow eye — c1 is the complete field read in one profile. c3 close; c2's plumage reads scuffed."
+  },
+  "carolina-chickadee": {
+   "winner": "c1",
+   "reason": "Solid black cap and black throat bib, bright white cheeks, grey back, white belly — c1's clean profile shows the cap/bib/cheek trio unobstructed. c3 close; c2's bib is partly hidden by the head turn."
+  },
+  "eastern-bluebird": {
+   "winner": "c2",
+   "reason": "Brilliant blue upperparts, rusty-orange cheeks and breast, white belly on a fence post — c2 is the largest, most saturated textbook view. c1 is too small in frame; c3's rusty wash over-extends."
+  },
+  "great-horned-owl": {
+   "winner": "c1",
+   "reason": "Prominent ear tufts + staring bright yellow eyes + heavy yellow beak + mottled grey-brown plumage at dusk — c1's frontal glare delivers the stare best. c2/c3 pass with slightly softer tufts."
+  },
+  "house-wren": {
+   "winner": "c1",
+   "reason": "Tiny plain brown bird with finely barred wings/tail, tail cocked upward, faint eyebrow stripe, slender slightly curved bill — c1 captures the wren's signature tail-cock posture most sharply."
+  },
+  "mourning-dove": {
+   "winner": "c3",
+   "reason": "Small head, long pointed tail, dark bill, and the tiny black spots on the side of the neck on a wire. c1 has a yellow-green underwash (wrong); c2's bill reads pink-red instead of dark."
+  },
+  "northern-mockingbird": {
+   "winner": "c1",
+   "reason": "The white-wing-flash test: bold white patches on the black-and-white wing, plus white edge flashes on the long tail, slender grey posture. c1's patches are boldest; c2 close with the white tail tip."
+  },
+  "bald-eagle": {
+   "winner": "c2",
+   "reason": "Unmistakable white head against dark brown body + huge pale-yellow hooked beak + fierce gaze. c2 shows the massive bill most prominently in a clean profile. c1 close; c3's head is creamier and bill smaller."
+  },
+  "red-shouldered-hawk": {
+   "winner": "c3",
+   "reason": "Three-part test: rusty-red barring across the breast + rufous shoulders + black-and-white checkered flight feathers, with red eye. c3 is the only candidate showing the full checker pattern plus a complete body on the branch."
+  },
+  "tufted-titmouse": {
+   "winner": "c2",
+   "reason": "Tall pointed crest, small black forecrown patch above the bill, white face, pale peach flanks — c2 shows the crest at maximum height with the black patch clearly visible. c1/c3's patches are fainter."
+  }
+ }
+}
