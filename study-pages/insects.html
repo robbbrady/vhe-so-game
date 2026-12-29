@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>Insects &amp; Arachnids — Backyard Biologist Guide</title>
+<style>
+  :root{
+    --bg:#0c1410;
+    --bg2:#122019;
+    --card:rgba(255,255,255,.05);
+    --stroke:rgba(255,255,255,.12);
+    --sun:#e8b64c;
+    --leaf:#5fb36f;
+    --deep:#2f6b3a;
+    --sky:#6fb7d9;
+    --berry:#c084fc;
+    --alert:#f87171;
+    --bark:#c9a876;
+    --accent:#5fb36f;
+    --text:#e6efe6;
+    --muted:#9db3a2;
+    --radius:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;
+  }
+  /* ---------- animated background ---------- */
+  .bg-orbs{position:fixed;inset:0;z-index:-1;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3;animation:drift 26s ease-in-out infinite alternate}
+  .orb.o1{width:520px;height:520px;background:#1d4a2a;top:-140px;left:-120px}
+  .orb.o2{width:480px;height:480px;background:#3a2c14;bottom:-120px;right:-100px;animation-delay:-8s}
+  .orb.o3{width:380px;height:380px;background:#14352a;top:40%;left:55%;animation-delay:-16s}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,-50px) scale(1.15)}}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 6vw;background:rgba(12,20,16,.78);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--stroke);
+  }
+  .logo{font-weight:800;font-size:1.25rem;letter-spacing:.5px}
+  .logo span{background:linear-gradient(90deg,var(--sun),var(--leaf),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav ul{display:flex;gap:18px;list-style:none;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;font-size:.92rem;transition:color .2s}
+  nav a:hover{color:#fff}
+
+  /* ---------- hero ---------- */
+  header{
+    min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:70px 6vw 50px;position:relative;
+  }
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:4px;font-size:.8rem;color:var(--sun);
+    border:1px solid var(--stroke);padding:6px 18px;border-radius:99px;background:var(--card);
+  }
+  h1{
+    font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;line-height:1.1;margin:26px 0 14px;
+    background:linear-gradient(120deg,#fff 20%,var(--sun) 50%,var(--leaf) 78%,var(--sky));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .subtitle{max-width:640px;color:var(--muted);font-size:1.1rem}
+  .hero-btns{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+  .btn{
+    padding:13px 30px;border-radius:99px;font-weight:700;text-decoration:none;font-size:1rem;
+    transition:transform .2s,box-shadow .2s;cursor:pointer;border:none;display:inline-block;
+  }
+  .btn.primary{background:linear-gradient(90deg,var(--sun),var(--leaf));color:#0c1410;box-shadow:0 8px 30px rgba(95,179,111,.35)}
+  .btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--stroke)}
+  .btn:hover{transform:translateY(-3px) scale(1.03)}
+  .float-leaf{position:absolute;pointer-events:none;user-select:none;animation:floaty 9s ease-in-out infinite;opacity:.85}
+  .fl1{top:16%;left:9%;font-size:2.4rem}
+  .fl2{top:60%;left:13%;font-size:1.8rem;animation-delay:-3s}
+  .fl3{top:22%;right:10%;font-size:2rem;animation-delay:-5s}
+  .fl4{top:66%;right:14%;font-size:1.6rem;animation-delay:-7s}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-24px) rotate(6deg)}}
+
+  /* ---------- sections ---------- */
+  section{padding:80px 6vw;max-width:1200px;margin:0 auto}
+  .section-tag{color:var(--accent);text-transform:uppercase;letter-spacing:3px;font-size:.78rem;font-weight:700}
+  h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:850;margin:8px 0 10px}
+  .lead{color:var(--muted);max-width:760px;margin-bottom:34px}
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ---------- explorer (stage + panel + chips) ---------- */
+  .explorer{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}
+  @media(max-width:900px){.explorer{grid-template-columns:1fr}}
+  .explorer-left{display:flex;flex-direction:column;min-width:0}
+  .photo-stage{
+    position:relative;border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    min-height:440px;background:linear-gradient(180deg,#0a120d 0%,#0c1410 60%,#122019 100%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .photo-stage img{width:100%;height:100%;max-height:560px;object-fit:cover;display:block}
+  .stage-caption{
+    position:absolute;left:0;right:0;bottom:0;padding:10px 18px;font-size:.82rem;color:var(--muted);
+    background:linear-gradient(180deg,transparent,rgba(7,12,9,.88));text-align:center;pointer-events:none;
+  }
+  .stage-badge{position:absolute;top:10px;left:12px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--xpc,var(--sun));background:rgba(12,20,16,.72);border:1px solid var(--stroke);border-radius:999px;padding:4px 12px}
+  .info-panel{
+    background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;min-height:440px;transition:border-color .3s,box-shadow .3s;
+  }
+  .info-panel.glow{border-color:var(--xpc,var(--accent));box-shadow:0 0 34px -12px var(--xpc,var(--accent))}
+  .info-panel h3{font-size:1.5rem;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+  .fact-pill{
+    font-size:.7rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);
+    border:1px solid var(--stroke);padding:4px 12px;border-radius:99px;margin:10px 0 14px;
+    display:inline-block;width:fit-content;
+  }
+  .info-panel p{color:var(--muted);margin-bottom:10px}
+  .info-panel .herp-fact{color:#d3e2d3;background:rgba(255,255,255,.04);border-left:3px solid var(--xpc,var(--accent));padding:10px 14px;border-radius:0 10px 10px 0;margin-top:6px}
+  .info-panel .herp-fact b{color:#fff}
+  .info-panel .hint{margin-top:auto;padding-top:18px;font-size:.85rem;color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+  .chip{
+    padding:8px 15px;border-radius:99px;background:var(--card);border:1px solid var(--stroke);
+    font-size:.84rem;cursor:pointer;color:var(--muted);transition:all .2s;font-family:inherit;
+  }
+  .chip:hover{color:#fff;border-color:var(--xpc,var(--accent));transform:translateY(-2px)}
+  .chip.on{color:#fff;border-color:var(--xpc,var(--accent));background:color-mix(in srgb,var(--xpc,var(--accent)) 18%,transparent);box-shadow:0 0 14px -4px var(--xpc,var(--accent))}
+
+  /* ---------- photo cards ---------- */
+  .fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .photo-card{
+    background:linear-gradient(160deg,rgba(47,107,58,.22),rgba(12,20,16,.4));
+    border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    transition:transform .25s,border-color .25s;display:flex;flex-direction:column;
+  }
+  .photo-card:hover{transform:translateY(-5px);border-color:var(--xpc,var(--leaf))}
+  .photo-card img{width:100%;height:170px;object-fit:cover;display:block}
+  .photo-card .pc-body{padding:18px 20px 20px}
+  .photo-card .big{font-size:1.6rem;margin-bottom:6px;display:block}
+  .photo-card h3{font-size:1.05rem;margin-bottom:6px}
+  .photo-card p{color:var(--muted);font-size:.92rem}
+  .photo-card.txt .pc-body .big{font-size:2rem}
+
+  /* ---------- compare panels ---------- */
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:760px){.vs{grid-template-columns:1fr}}
+  .vs .side{
+    background:linear-gradient(160deg,rgba(47,107,58,.22),rgba(12,20,16,.4));
+    border:1px solid var(--stroke);border-radius:var(--radius);padding:24px;
+  }
+  .vs .side h3{font-size:1.3rem;margin-bottom:4px}
+  .vs .side .who{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+  .vs .side ul{list-style:none}
+  .vs .side li{padding:9px 0;border-top:1px dashed var(--stroke);color:var(--muted);font-size:.94rem}
+  .vs .side li b{color:var(--text)}
+  .vs .side.ins{border-top:3px solid var(--sun)}
+  .vs .side.ara{border-top:3px solid var(--berry)}
+
+  /* ---------- life-cycle stepper ---------- */
+  .stepper{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+  .step{
+    flex:1;min-width:150px;background:var(--card);border:1px solid var(--stroke);border-radius:16px;
+    padding:16px;cursor:pointer;font-family:inherit;color:var(--muted);text-align:left;transition:all .25s;
+  }
+  .step:hover{border-color:var(--xpc,var(--sky));transform:translateY(-2px)}
+  .step.on{border-color:var(--xpc,var(--sky));background:color-mix(in srgb,var(--xpc,var(--sky)) 14%,transparent);box-shadow:0 0 18px -6px var(--xpc,var(--sky));color:var(--text)}
+  .step .s-num{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+  .step .s-emoji{font-size:1.9rem;display:block;margin:6px 0}
+  .step .s-name{font-weight:800;display:block}
+  .step .s-text{font-size:.82rem;margin-top:6px;display:none}
+  .step.on .s-text{display:block;color:var(--muted)}
+
+  /* ---------- 3-body-part counter ---------- */
+  .counter-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:6px 0 4px}
+  .leg-dot{
+    width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:.85rem;border:2px solid var(--sun);color:var(--sun);
+    transition:all .3s;user-select:none;
+  }
+  .leg-dot.ara{border-color:var(--berry);color:var(--berry)}
+  .leg-dot.dim{opacity:.25;transform:scale(.8)}
+  .counter-note{font-size:.88rem;color:var(--muted)}
+
+  footer{
+    text-align:center;padding:46px 6vw;color:var(--muted);font-size:.9rem;
+    border-top:1px solid var(--stroke);
+  }
+  footer b{color:var(--text)}
+  @media (prefers-reduced-motion: reduce){
+    .orb,.float-leaf{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<nav>
+  <div class="logo">🦋 <span>Insects &amp; Arachnids</span></div>
+  <ul>
+    <li><a href="#guide">Field Guide</a></li>
+    <li><a href="#families">Two Families</a></li>
+    <li><a href="#cycles">Life Cycles</a></li>
+    <li><a href="#pollinators">Pollinators</a></li>
+    <li><a href="#safety">Watch Out</a></li>
+    <li><a href="#ideas">Big Ideas</a></li>
+  </ul>
+</nav>
+
+<header>
+  <span class="float-leaf fl1">🦋</span>
+  <span class="float-leaf fl2">🐝</span>
+  <span class="float-leaf fl3">🕷️</span>
+  <span class="float-leaf fl4">🪲</span>
+  <span class="eyebrow">Backyard Biologist · Georgia 2026 List</span>
+  <h1>Insects &amp; Arachnids</h1>
+  <p class="subtitle">Seven animals on the 2026 list — but only five are true
+  insects. Meet the migrating Monarch, the buzz-pollinating Bumblebee, a
+  beetle with a one-year record, and the two arachnids that crash the party:
+  a black widow and a lone-star tick.</p>
+  <div class="hero-btns">
+    <a class="btn primary" href="#guide">Enter the Field Guide</a>
+    <a class="btn ghost" href="#ideas">Big Ideas</a>
+  </div>
+</header>
+
+<!-- ================= FIELD GUIDE ================= -->
+<section id="guide" class="reveal">
+  <span class="section-tag">The 2026 list</span>
+  <h2>🔭 Backyard Field Guide</h2>
+  <p class="lead">Seven animals — <b>five true insects</b> and <b>two
+  arachnids</b>. Tap an animal for its field marks and the story that makes
+  it memorable.</p>
+  <div class="explorer">
+    <div class="explorer-left">
+      <div class="photo-stage" id="fgStage">
+        <span class="stage-badge" id="fgBadge">Animal</span>
+        <img id="fgImg" src="images/insects/monarch.png" alt="Insect or arachnid species">
+        <div class="stage-caption" id="fgCaption">Monarch — orange wings with black veins and white-spotted borders</div>
+      </div>
+      <div class="chips" id="fgChips" role="group" aria-label="Species"></div>
+    </div>
+    <aside class="info-panel" id="fgPanel" aria-live="polite"></aside>
+  </div>
+</section>
+
+<!-- ================= TWO FAMILIES ================= -->
+<section id="families" class="reveal">
+  <span class="section-tag">Insect vs arachnid</span>
+  <h2>🕷️ Two of These Seven Are Not Insects</h2>
+  <p class="lead">The Black Widow is a spider and the Lone Star Tick is a
+  tick — both <b>arachnids</b>. The count test and the body-map test tell
+  them apart from the five true insects every time.</p>
+  <div class="vs">
+    <div class="side ins">
+      <h3>🐜 Insects — 5 on the list</h3>
+      <p class="who">Monarch · American Bumblebee · Eastern Hercules Beetle · Puss Caterpillar · Carpenter Ant</p>
+      <ul>
+        <li><b>3 body parts</b> — head, thorax, abdomen</li>
+        <li><b>6 legs</b></li>
+        <li><b>Antennae</b> — usually wings too</li>
+      </ul>
+    </div>
+    <div class="side ara">
+      <h3>🕷️ Arachnids — 2 on the list</h3>
+      <p class="who">Black Widow (a spider) · Lone Star Tick</p>
+      <ul>
+        <li><b>2 body sections</b> — a spider shows 2; a tick's two sections fuse into one</li>
+        <li><b>8 legs</b></li>
+        <li><b>No antennae, no wings</b></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:44px">🔢 The leg test — tap to count</h3>
+  <p class="lead" style="margin-bottom:14px">Tap the toggle: six legs says
+  insect, eight says arachnid.</p>
+  <div class="counter-row" id="legRow">
+    <span class="leg-dot">1</span><span class="leg-dot">2</span><span class="leg-dot">3</span><span class="leg-dot">4</span><span class="leg-dot">5</span><span class="leg-dot">6</span><span class="leg-dot dim">7</span><span class="leg-dot dim">8</span>
+    <button class="btn ghost" id="legToggle" style="padding:9px 22px;font-size:.9rem">Show an arachnid (8)</button>
+  </div>
+  <p class="counter-note" id="legNote">Currently: <b>insect</b> — 3 body parts, 6 legs, antennae, usually wings.</p>
+
+  <div class="fact-grid" style="margin-top:34px">
+    <div class="photo-card txt" style="--xpc:var(--bark)"><div class="pc-body"><span class="big">🪲</span>
+      <h3>Beetles wear armor</h3>
+      <p>The Eastern Hercules Beetle is a beetle — beetles have <b>hardened
+      front wings</b> that shield the flight wings folded underneath. One of
+      the largest insects in North America.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--berry)"><div class="pc-body"><span class="big">🕸️</span>
+      <h3>Spiders and ticks</h3>
+      <p>The Black Widow is a <b>spider</b> (two body sections, 8 legs). The
+      Lone Star Tick's two sections <b>fuse into one</b> — same arachnid plan,
+      different silhouette.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--leaf)"><div class="pc-body"><span class="big">🐜</span>
+      <h3>The ant on the list</h3>
+      <p>The Carpenter Ant is a <b>true insect</b>: 3 body parts, 6 legs,
+      elbowed antennae — it just happens to be big enough to notice chewing
+      wood in the eaves.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= LIFE CYCLES ================= -->
+<section id="cycles" class="reveal">
+  <span class="section-tag">Metamorphosis &amp; life cycles</span>
+  <h2>🐛 The Four-Stage Makeover</h2>
+  <p class="lead">A life cycle with all four stages — egg to larva to pupa to
+  adult — is called <b>complete metamorphosis</b>. All five true insects on
+  the 2026 list go through it. Tap through the Monarch's version:</p>
+  <div class="stepper" id="metaSteps" role="group" aria-label="Monarch life cycle stages" style="--xpc:var(--sun)">
+    <button class="step on" data-s="0"><span class="s-num">Stage 1</span><span class="s-emoji">🥚</span><span class="s-name">Egg</span><span class="s-text">Laid on milkweed — the caterpillar's only food plant.</span></button>
+    <button class="step" data-s="1"><span class="s-num">Stage 2</span><span class="s-emoji">🐛</span><span class="s-name">Larva (caterpillar)</span><span class="s-text">Eats milkweed nonstop; the plant's toxins build up in its body and make the Monarch poisonous to predators.</span></button>
+    <button class="step" data-s="2"><span class="s-num">Stage 3</span><span class="s-emoji">🔮</span><span class="s-name">Pupa (chrysalis)</span><span class="s-text">The famous jade chrysalis with gold spots — the body completely rebuilds inside.</span></button>
+    <button class="step" data-s="3"><span class="s-num">Stage 4</span><span class="s-emoji">🦋</span><span class="s-name">Adult</span><span class="s-text">A winged nectar feeder — and half the list can make this trip: Monarchs migrate.</span></button>
+  </div>
+  <p class="lead" style="margin:0 0 34px" id="metaNote">Stage 1 — <b>egg on milkweed</b>: complete metamorphosis means all four stages, egg → larva → pupa → adult.</p>
+
+  <div class="fact-grid">
+    <div class="photo-card" style="--xpc:var(--leaf)"><img src="images/insects/puss-caterpillar.png" alt="Puss Caterpillar" loading="lazy">
+      <div class="pc-body"><h3>The caterpillar that stings</h3>
+      <p>The Puss Caterpillar (Southern Flannel Moth larva) is covered in
+      <b>soft hairy tufts hiding venomous spines</b> — contact causes an
+      intense sting. Its name gives it away: it looks like a tuft of fur, and
+      touching it is a bad idea.</p></div></div>
+    <div class="photo-card" style="--xpc:var(--bark)"><img src="images/insects/carpenter-ant.png" alt="Carpenter Ant" loading="lazy">
+      <div class="pc-body"><h3>The Carpenter Ant's woodworking</h3>
+      <p>Carpenter Ants <b>chew galleries in wood</b> to nest — but they eat
+      <b>no wood</b>: they don't digest it like termites do. They just excavate
+      it. The sawdust-like pile of wood shavings (frass) outside is the sign.</p></div></div>
+    <div class="photo-card" style="--xpc:var(--sun)"><img src="images/insects/hercules-beetle.png" alt="Eastern Hercules Beetle" loading="lazy">
+      <div class="pc-body"><h3>The long life of a Hercules</h3>
+      <p>Whole Eastern Hercules Beetle life cycle: <b>larval stage about a
+      year, whole cycle roughly 1–1.5 years</b>. (Some sources say three —
+      the exam's bank answer is the shorter figure.) Larvae live inside
+      <b>decaying hardwood</b>, acting as <b>decomposers</b>: they break dead
+      wood down and return its nutrients to the soil.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= POLLINATORS ================= -->
+<section id="pollinators" class="reveal">
+  <span class="section-tag">Pollinators &amp; bees</span>
+  <h2>🐝 Pollinator Corner</h2>
+  <p class="lead">The American Bumblebee is the pollinator on the 2026 list —
+  and it has one trick almost no other pollinator has: <b>buzz
+  pollination</b>.</p>
+  <div class="explorer">
+    <div class="explorer-left">
+      <div class="photo-stage" id="ppStage">
+        <span class="stage-badge" id="ppBadge">Pollinator</span>
+        <img id="ppImg" src="images/insects/monarch.png" alt="Pollinator species">
+        <div class="stage-caption" id="ppCaption">Monarch — nectar feeder and the list's famous migrant</div>
+      </div>
+      <div class="chips" id="ppChips" role="group" aria-label="Pollinators"></div>
+    </div>
+    <aside class="info-panel" id="ppPanel" aria-live="polite"></aside>
+  </div>
+
+  <div class="fact-grid" style="margin-top:34px">
+    <div class="photo-card txt" style="--xpc:var(--sun)"><div class="pc-body"><span class="big">🎵</span>
+      <h3>Buzz pollination</h3>
+      <p>The American Bumblebee <b>grabs a flower and vibrates its flight
+      muscles</b> at a special frequency, shaking pollen out of pores that
+      most pollinators can't reach — that's how tomatoes, blueberries and
+      some natives get pollinated.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--sky)"><div class="pc-body"><span class="big">💃</span>
+      <h3>The waggle dance (bonus fact)</h3>
+      <p>Honeybees aren't on the 2026 list, but their famous <b>waggle
+      dance</b> is worth knowing: a returning bee waggles to point hive-mates
+      toward food — the angle copies the sun's angle, the waggle length
+      copies the distance.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--leaf)"><div class="pc-body"><span class="big">🦋</span>
+      <h3>Monarch: poisonous and migrating</h3>
+      <p>The Monarch caterpillar eats <b>only milkweed</b> — the toxins build
+      up and make the Monarch <b>poisonous to predators</b> (that orange is a
+      "don't eat me" sign). Fall-generation Monarchs delay mating and live
+      about <b>8 months</b> to make the migration; summer Monarchs live just
+      <b>2–4 weeks</b>.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= SAFETY & STATUS ================= -->
+<section id="safety" class="reveal">
+  <span class="section-tag">Insect ID, safety &amp; status</span>
+  <h2>⚠️ Respect the Locals</h2>
+  <p class="lead">Two of the seven need caution — and one needs your
+  advocacy. Field marks for each:</p>
+  <div class="fact-grid">
+    <div class="photo-card" style="--xpc:var(--alert)"><img src="images/insects/black-widow.png" alt="Black Widow spider" loading="lazy">
+      <div class="pc-body"><h3>Black Widow — the red hourglass</h3>
+      <p>A glossy black spider with a <b>red hourglass mark on the underside
+      of the abdomen</b> (females). Its venom is powerful but <b>bites are
+      rare</b> — widows bite only when pressed, like against a glove or bare
+      skin in a woodpile. Watch with eyes, not hands.</p></div></div>
+    <div class="photo-card" style="--xpc:var(--berry)"><img src="images/insects/lone-star-tick.png" alt="Lone Star Tick" loading="lazy">
+      <div class="pc-body"><h3>Lone Star Tick — the white dot</h3>
+      <p>Female Lone Star Ticks carry a single <b>white spot ("lone star") on
+      the back</b>. Found in leaf litter and tall grass — check yourself and
+      the kids after woods time. An arachnid: <b>8 legs, no
+      antennae</b>.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--sun)"><div class="pc-body"><span class="big">🦋</span>
+      <h3>Monarch status — the honest answer</h3>
+      <p><b>Not federally protected — yet.</b> In December 2024 the U.S. Fish
+      and Wildlife Service <b>proposed</b> listing the Monarch as threatened
+      under the Endangered Species Act, but <b>no final rule has been
+      issued</b>. It remains a well-known declining species and a flagship for
+      pollinator conservation — planting milkweed helps.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= BIG IDEAS ================= -->
+<section id="ideas" class="reveal">
+  <span class="section-tag">Big ideas</span>
+  <h2>💡 Six Things Worth Remembering</h2>
+  <div class="fact-grid">
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🕷️</span>
+      <h3>5 insects + 2 arachnids</h3>
+      <p>Seven on the list: Monarch, Bumblebee, Hercules Beetle, Puss
+      Caterpillar, Carpenter Ant — plus the <b>Black Widow</b> (spider) and
+      <b>Lone Star Tick</b>, both arachnids.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🔢</span>
+      <h3>The count test</h3>
+      <p>Insect: <b>3 body parts, 6 legs, antennae</b>. Arachnid: <b>2 body
+      sections, 8 legs, no antennae or wings</b>. A spider shows 2 sections;
+      a tick's fuse into 1.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🐛</span>
+      <h3>Complete metamorphosis</h3>
+      <p><b>Egg → larva → pupa → adult</b> — all four stages. All five true
+      insects on the list go through it.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🦋</span>
+      <h3>Milkweed = poison shield</h3>
+      <p>Monarch caterpillars eat <b>only milkweed</b>; its toxins make the
+      adult <b>poisonous to predators</b>. Fall Monarchs live ~<b>8
+      months</b> (migrants); summer Monarchs <b>2–4 weeks</b>.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🎵</span>
+      <h3>Buzz pollination</h3>
+      <p>The American Bumblebee <b>vibrates flowers</b> to shake out pollen
+      others can't reach — tomatoes, blueberries and more. Honeybees
+      (bonus): the <b>waggle dance</b> maps food by sun-angle and distance.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">⚠️</span>
+      <h3>Safety &amp; status</h3>
+      <p>Black Widow: <b>red hourglass</b>, bites rare. Lone Star Tick:
+      <b>white back spot</b>, check after woods. Monarch: <b>proposed</b>
+      threatened (Dec 2024), <b>no final rule</b> — not federally protected
+      yet. Hercules Beetle cycle: larva ~1 yr, whole cycle ~1–1.5 yrs,
+      decomposers of dead hardwood.</p></div></div>
+  </div>
+</section>
+
+<footer>
+  <b>Backyard Biologist study page</b> · Georgia Science Olympiad 2026 event list ·
+  content grounded in the official GAESO event materials.<br>
+  All photographs are AI-generated locally (ComfyUI) and stored in this repo —
+  no licensed images, no network calls.
+</footer>
+
+<script>
+/* ---------------- field guide data (7 animals) ---------------- */
+const SPECIES = [
+  { id:"monarch", name:"Monarch", emoji:"🦋", img:"images/insects/monarch.png",
+    pill:"Insect · the migrant", cap:"Monarch — orange wings with black veins and white-spotted borders",
+    text:"Orange wings striped with <b>black veins</b> and bordered with white-spotted black. The caterpillar's only food is <b>milkweed</b>.",
+    fact:"Milkweed toxins build up in the body and make the Monarch <b>poisonous to predators</b> — the orange is a warning sign. <b>Fall-generation</b> Monarchs delay mating and live about <b>8 months</b> (the migrants); summer Monarchs live only <b>2–4 weeks</b>. Status: USFWS <b>proposed</b> threatened listing in Dec 2024 — <b>no final rule</b>, so NOT federally protected yet." },
+  { id:"bumblebee", name:"American Bumblebee", emoji:"🐝", img:"images/insects/bumblebee.png",
+    pill:"Insect · buzz pollinator", cap:"American Bumblebee — fuzzy, bold yellow-and-black bands",
+    text:"A big, fuzzy bee with bold yellow-and-black bands. The pollinator on the 2026 list — famous for <b>buzz pollination</b>.",
+    fact:"It <b>grabs a flower and vibrates its flight muscles</b> at a special frequency, shaking pollen out of pores that most pollinators can't reach — the trick that pollinates tomatoes, blueberries and some native plants." },
+  { id:"hercules", name:"Eastern Hercules Beetle", emoji:"🪲", img:"images/insects/hercules-beetle.png",
+    pill:"Insect · the giant", cap:"Eastern Hercules Beetle — huge armored beetle with a thoracic horn",
+    text:"One of North America's largest insects. Larvae live inside <b>decaying hardwood</b>, acting as <b>decomposers</b> — breaking dead wood down and returning its nutrients to the soil.",
+    fact:"Whole life cycle: <b>larval stage about a year, egg-to-adult roughly 1–1.5 years</b>. (Many sources, including the binder page, say three years — the exam bank's answer is the shorter figure; recorded here so the caution travels with the fact.)" },
+  { id:"puss", name:"Puss Caterpillar", emoji:"🐛", img:"images/insects/puss-caterpillar.png",
+    pill:"Insect · the stinger", cap:"Puss Caterpillar — soft fuzzy tufts hiding venomous spines",
+    text:"The Southern Flannel Moth's larva: a soft, fuzzy caterpillar whose <b>hairy tufts hide venomous spines</b>. Contact causes an intense sting.",
+    fact:"Look but never touch — the fluff is a warning. It's a larva, so it goes through <b>complete metamorphosis</b> like every true insect on this list." },
+  { id:"carpenter", name:"Carpenter Ant", emoji:"🐜", img:"images/insects/carpenter-ant.png",
+    pill:"Insect · the excavator", cap:"Carpenter Ant — large ant chewing galleries in wood",
+    text:"A large ant that <b>chews galleries in wood</b> to nest — but eats <b>no wood</b>. It excavates; termites digest. The sawdust-like shavings (frass) outside are the sign.",
+    fact:"A <b>true insect</b>: 3 body parts, 6 legs, elbowed antennae. It just happens to be big enough to notice in the eaves of a house." },
+  { id:"widow", name:"Black Widow", emoji:"🕷️", img:"images/insects/black-widow.png",
+    pill:"Arachnid · not an insect", cap:"Black Widow — glossy black spider with a red hourglass below",
+    text:"A <b>spider — an arachnid, not an insect</b>: 2 body sections, 8 legs, no antennae or wings. The female's field mark is the <b>red hourglass on the underside of the abdomen</b>.",
+    fact:"Its venom is powerful but <b>bites are rare</b> — widows bite only when pressed (a glove, bare skin in a woodpile). Watch with eyes, not hands." },
+  { id:"tick", name:"Lone Star Tick", emoji:"🩸", img:"images/insects/lone-star-tick.png",
+    pill:"Arachnid · not an insect", cap:"Lone Star Tick — female with one white spot on the back",
+    text:"An <b>arachnid, not an insect</b> — its two body sections <b>fuse into one</b>. The female carries a single <b>white spot (\"lone star\") on the back</b>.",
+    fact:"Found in leaf litter and tall grass. Check yourself and the kids after woods time — 8 legs and no antennae is the tell that separates it from any insect." },
+];
+
+/* ---------------- pollinator data ---------------- */
+const POLL = [
+  { id:"bumblebee", name:"American Bumblebee", emoji:"🐝", img:"images/insects/bumblebee.png",
+    pill:"Buzz pollinator", cap:"American Bumblebee — vibrates flowers to release pollen",
+    text:"The pollinator on the 2026 list. Its superpower: <b>buzz pollination</b> — grabbing a flower and <b>vibrating flight muscles</b> at a special frequency to shake pollen from pores others can't reach.",
+    fact:"That buzz pollinates <b>tomatoes, blueberries</b> and some native plants — flowers whose pollen sits inside pores, not on top." },
+  { id:"monarch", name:"Monarch", emoji:"🦋", img:"images/insects/monarch.png",
+    pill:"Nectar feeder · migrant", cap:"Monarch — milkweed-raised, poison-shielded nectar feeder",
+    text:"Adults are <b>nectar feeders</b>; caterpillars eat <b>only milkweed</b>, and the toxins build up to make the Monarch <b>poisonous to predators</b>.",
+    fact:"<b>Fall generation: ~8 months</b> (delays mating, makes the migration). <b>Summer generation: 2–4 weeks</b>. Proposed-threatened (Dec 2024) — <b>no final rule</b>." },
+];
+
+/* ---------------- generic explorer factory ---------------- */
+function makeExplorer(opts){
+  const img = document.getElementById(opts.img),
+        caption = document.getElementById(opts.caption),
+        panel = document.getElementById(opts.panel),
+        badge = document.getElementById(opts.badge),
+        chips = document.getElementById(opts.chips);
+  let cur = null;
+  function show(item){
+    cur = item.id;
+    img.src = item.img; img.alt = item.name;
+    caption.textContent = item.cap;
+    badge.textContent = item.pill;
+    panel.style.setProperty("--xpc", opts.colorFor ? opts.colorFor(item) : "var(--accent)");
+    panel.classList.add("glow");
+    panel.innerHTML =
+      `<h3>${item.emoji} ${item.name}</h3><span class="fact-pill">${item.pill}</span>` +
+      `<p>${item.text}</p><p class="herp-fact">${item.fact}</p>` +
+      `<p class="hint">${opts.hint}</p>`;
+    for (const c of chips.children) c.classList.toggle("on", c.dataset.id === item.id);
+  }
+  function render(list){
+    chips.innerHTML = "";
+    for (const item of list){
+      const b = document.createElement("button");
+      b.className = "chip"; b.dataset.id = item.id; b.textContent = item.name;
+      b.addEventListener("click", () => show(item));
+      chips.appendChild(b);
+    }
+    show(list[0]);
+  }
+  return { render, show };
+}
+
+/* ---------------- field guide ---------------- */
+makeExplorer({
+  img:"fgImg", caption:"fgCaption", panel:"fgPanel", badge:"fgBadge", chips:"fgChips",
+  hint:"Five insects first — then the two arachnids.",
+  colorFor(item){ return item.pill.startsWith("Arachnid") ? "var(--berry)" : "var(--sun)"; },
+}).render(SPECIES);
+
+/* ---------------- pollinators ---------------- */
+makeExplorer({
+  img:"ppImg", caption:"ppCaption", panel:"ppPanel", badge:"ppBadge", chips:"ppChips",
+  hint:"Two pollinators on the list — and one bonus bee fact.",
+  colorFor(){ return "var(--sun)"; },
+}).render(POLL);
+
+/* ---------------- life-cycle stepper ---------------- */
+const META_NOTES = [
+  "Stage 1 — <b>egg</b>: complete metamorphosis means all four stages, egg → larva → pupa → adult. All five true insects on the list do it.",
+  "Stage 2 — <b>larva</b>: the caterpillar eats <b>only milkweed</b>, and the plant's toxins build up in its body — the Monarch becomes poisonous to predators.",
+  "Stage 3 — <b>pupa</b>: the famous jade chrysalis with gold spots. Inside, the body completely rebuilds itself.",
+  "Stage 4 — <b>adult</b>: a winged nectar feeder. Fall-generation Monarchs live ~<b>8 months</b> and migrate; summer Monarchs live only 2–4 weeks.",
+];
+const metaSteps = document.getElementById("metaSteps");
+const metaNote = document.getElementById("metaNote");
+for (const s of metaSteps.children){
+  s.addEventListener("click", () => {
+    for (const o of metaSteps.children) o.classList.toggle("on", o === s);
+    metaNote.innerHTML = META_NOTES[+s.dataset.s];
+  });
+}
+
+/* ---------------- leg test toggle ---------------- */
+const legToggle = document.getElementById("legToggle");
+const legNote = document.getElementById("legNote");
+let arach = false;
+legToggle.addEventListener("click", () => {
+  arach = !arach;
+  const dots = document.querySelectorAll("#legRow .leg-dot");
+  dots.forEach((d, i) => {
+    d.classList.toggle("dim", arach ? i >= 8 : i >= 6);
+    d.classList.toggle("ara", arach);
+  });
+  legToggle.textContent = arach ? "Show an insect (6)" : "Show an arachnid (8)";
+  legNote.innerHTML = arach
+    ? "Currently: <b>arachnid</b> — 8 legs, no antennae, no wings; a spider shows 2 body sections, a tick's fuse into one."
+    : "Currently: <b>insect</b> — 3 body parts, 6 legs, antennae, usually wings.";
+});
+
+/* ---------------- reveal on scroll ---------------- */
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting){ e.target.classList.add("visible"); io.unobserve(e.target); }
+}, { threshold:.08 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>

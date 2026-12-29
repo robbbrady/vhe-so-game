@@ -195,45 +195,6 @@
   "generated": "2026-12-28 23:53"
  },
  {
-  "slug": "black-widow",
-  "candidate": 1,
-  "prompt": "Close macro photograph of a female Southern Black Widow spider in her messy tangle cobweb: glossy jet-black bulbous body with a vivid RED HOURGLASS marking on the underside of the abdomen, long spindly black legs. Photorealistic wildlife field-guide photograph. Warm light.",
-  "negative_prompt": "text, watermark, cartoon, illustration, blurry, deformed, extra limbs",
-  "seed": 527349107,
-  "recipe": "comfyui-omni-8step-turbo (8 steps, cfg 1.0, er_sde/simple, turbo LoRA)",
-  "engine": "comfyui-omni-qwen-image-2.1-v0.2-fp8+turbo-lora",
-  "prompt_id": "5b8e323e-33d0-49cf-9795-8194fe339557",
-  "seconds": 346,
-  "bytes": 1945088,
-  "generated": "2026-12-28 23:58"
- },
- {
-  "slug": "black-widow",
-  "candidate": 2,
-  "prompt": "Close macro photograph of a female Southern Black Widow spider in her messy tangle cobweb: glossy jet-black bulbous body with a vivid RED HOURGLASS marking on the underside of the abdomen, long spindly black legs. Photorealistic wildlife field-guide photograph. Warm light.",
-  "negative_prompt": "text, watermark, cartoon, illustration, blurry, deformed, extra limbs",
-  "seed": 18071381,
-  "recipe": "comfyui-omni-8step-turbo (8 steps, cfg 1.0, er_sde/simple, turbo LoRA)",
-  "engine": "comfyui-omni-qwen-image-2.1-v0.2-fp8+turbo-lora",
-  "prompt_id": "ca02d644-26a6-451e-921e-abd2fbae3dc8",
-  "seconds": 352,
-  "bytes": 1928668,
-  "generated": "2026-12-29 00:04"
- },
- {
-  "slug": "black-widow",
-  "candidate": 3,
-  "prompt": "Close macro photograph of a female Southern Black Widow spider in her messy tangle cobweb: glossy jet-black bulbous body with a vivid RED HOURGLASS marking on the underside of the abdomen, long spindly black legs. Photorealistic wildlife field-guide photograph. Warm light.",
-  "negative_prompt": "text, watermark, cartoon, illustration, blurry, deformed, extra limbs",
-  "seed": 1200321659,
-  "recipe": "comfyui-omni-8step-turbo (8 steps, cfg 1.0, er_sde/simple, turbo LoRA)",
-  "engine": "comfyui-omni-qwen-image-2.1-v0.2-fp8+turbo-lora",
-  "prompt_id": "e5e0a722-e846-4f79-86e1-f81fb5d65b94",
-  "seconds": 355,
-  "bytes": 1881274,
-  "generated": "2026-12-29 00:10"
- },
- {
   "slug": "lone-star-tick",
   "candidate": 1,
   "prompt": "Extreme macro photograph of a female Lone Star Tick on a blade of grass: small oval arachnid, reddish-brown body with ONE single bright WHITE spot (the lone star) on the back shield, eight legs. Photorealistic wildlife field-guide photograph. Shallow depth of field, meadow light.",
@@ -271,5 +232,44 @@
   "seconds": 277,
   "bytes": 1572033,
   "generated": "2026-12-29 00:24"
+ },
+ {
+  "slug": "black-widow",
+  "candidate": 1,
+  "prompt": "Close macro photograph of a female Southern Black Widow spider in her messy tangle cobweb, photographed from BELOW \u2014 the spider hangs upside-down so her belly faces the camera: glossy jet-black bulbous body, and on the UNDERSIDE of the abdomen (facing the viewer) a vivid bright RED HOURGLASS marking \u2014 two red triangles meeting point to point \u2014 plus long spindly black legs. Photorealistic wildlife field-guide photograph. Warm light.",
+  "negative_prompt": "text, watermark, cartoon, illustration, blurry, deformed, extra limbs",
+  "seed": 1896707395,
+  "recipe": "comfyui-omni-8step-turbo (8 steps, cfg 1.0, er_sde/simple, turbo LoRA)",
+  "engine": "comfyui-omni-qwen-image-2.1-v0.2-fp8+turbo-lora",
+  "prompt_id": "578e0adb-acac-44aa-93fb-6f20fd32727a",
+  "seconds": 132,
+  "bytes": 1941881,
+  "generated": "2026-12-29 13:02"
+ },
+ {
+  "slug": "black-widow",
+  "candidate": 2,
+  "prompt": "Close macro photograph of a female Southern Black Widow spider in her messy tangle cobweb, photographed from BELOW \u2014 the spider hangs upside-down so her belly faces the camera: glossy jet-black bulbous body, and on the UNDERSIDE of the abdomen (facing the viewer) a vivid bright RED HOURGLASS marking \u2014 two red triangles meeting point to point \u2014 plus long spindly black legs. Photorealistic wildlife field-guide photograph. Warm light.",
+  "negative_prompt": "text, watermark, cartoon, illustration, blurry, deformed, extra limbs",
+  "seed": 1322261594,
+  "recipe": "comfyui-omni-8step-turbo (8 steps, cfg 1.0, er_sde/simple, turbo LoRA)",
+  "engine": "comfyui-omni-qwen-image-2.1-v0.2-fp8+turbo-lora",
+  "prompt_id": "c3872da4-ee5b-4a90-919d-ae05452ad44d",
+  "seconds": 108,
+  "bytes": 1877904,
+  "generated": "2026-12-29 13:03"
+ },
+ {
+  "slug": "black-widow",
+  "candidate": 3,
+  "prompt": "Close macro photograph of a female Southern Black Widow spider in her messy tangle cobweb, photographed from BELOW \u2014 the spider hangs upside-down so her belly faces the camera: glossy jet-black bulbous body, and on the UNDERSIDE of the abdomen (facing the viewer) a vivid bright RED HOURGLASS marking \u2014 two red triangles meeting point to point \u2014 plus long spindly black legs. Photorealistic wildlife field-guide photograph. Warm light.",
+  "negative_prompt": "text, watermark, cartoon, illustration, blurry, deformed, extra limbs",
+  "seed": 1933519079,
+  "recipe": "comfyui-omni-8step-turbo (8 steps, cfg 1.0, er_sde/simple, turbo LoRA)",
+  "engine": "comfyui-omni-qwen-image-2.1-v0.2-fp8+turbo-lora",
+  "prompt_id": "9fad0d68-620b-42ba-aecc-2e447cb49307",
+  "seconds": 102,
+  "bytes": 1820948,
+  "generated": "2026-12-29 13:05"
  }
 ]

@@ -15,7 +15,8 @@
     "Plants": "study-pages/plants.html",
     "Birds": "study-pages/birds.html",
     "Mammals": "study-pages/mammals.html",
-    "Reptiles & Amphibians": "study-pages/reptiles-amphibians.html"
+    "Reptiles & Amphibians": "study-pages/reptiles-amphibians.html",
+    "Insects & Arachnids": "study-pages/insects.html"
    },
    "theme": {
     "light": {

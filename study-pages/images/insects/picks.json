@@ -1,13 +1,13 @@
 {
- "_note": "Insects batch selection verdicts (2026-12-28, pre-gen while Robb away). winner = candidate suffix (c1/c2/c3). No prior set exists for this category — winner becomes the final image when the Insects & Arachnids page is built and reviewed by Robb. Each slug judged against the ID feature its prompt names.",
+ "_note": "Insects batch selection verdicts (2026-12-28, pre-gen while Robb away). winner = candidate suffix (c1/c2/c3). No prior set exists for this category \u2014 winner becomes the final image when the Insects & Arachnids page is built and reviewed by Robb. Each slug judged against the ID feature its prompt names.",
  "picks": {
   "monarch": {
    "winner": "c1",
-   "reason": "All 3 pass (orange, thick black veins, black border with white dots, no extra postmedian line = not a viceroy). c1 is the cleanest full-wing dorsal view, perched on milkweed — the host plant is a teaching bonus. c2/c3 fine but slightly busier."
+   "reason": "All 3 pass (orange, thick black veins, black border with white dots, no extra postmedian line = not a viceroy). c1 is the cleanest full-wing dorsal view, perched on milkweed \u2014 the host plant is a teaching bonus. c2/c3 fine but slightly busier."
   },
   "bumblebee": {
    "winner": "c2",
-   "reason": "The plump-fuzzy test: very round body, dense fur, yellow-tawny collar + bands + tail. c2 shows all of it in a landing pose with motion-blurred wings as prompted — the fuzz texture and banding read best. c1 (rear view) and c3 (flight) also pass."
+   "reason": "The plump-fuzzy test: very round body, dense fur, yellow-tawny collar + bands + tail. c2 shows all of it in a landing pose with motion-blurred wings as prompted \u2014 the fuzz texture and banding read best. c1 (rear view) and c3 (flight) also pass."
   },
   "hercules-beetle": {
    "winner": "c3",
@@ -19,15 +19,15 @@
   },
   "carpenter-ant": {
    "winner": "c1",
-   "reason": "Big shiny black ants + elbowed antennae + wood-shaving frass pile. c1 has three complete ants, a distinct frass pile, and the excavated wood groove visible — the full carpenter-ant story in one frame. c2 cluttered at edges; c3's ant is partly hidden behind chips."
+   "reason": "Big shiny black ants + elbowed antennae + wood-shaving frass pile. c1 has three complete ants, a distinct frass pile, and the excavated wood groove visible \u2014 the full carpenter-ant story in one frame. c2 cluttered at edges; c3's ant is partly hidden behind chips."
   },
   "black-widow": {
    "winner": "c2",
-   "reason": "The hourglass test: c2 is the ONLY candidate whose red marking actually forms an hourglass (two lobes) on a glossy black body in a messy tangle web. c1 and c3 draw the marking as loose blobs/rows — misleading for the ID feature."
+   "reason": "RE-ROLLED 2026-12-29: first set drew the red marking on the TOP of the abdomen \u2014 contradicts the underside ID feature the page teaches. New prompt demanded a from-below view; all 3 candidates now show the ventral marking. c2 is the cleanest textbook hourglass: two red triangles meeting point-to-point on a glossy black body in a tangle web. c1 (jagged double lobes) and c3 (bowtie) pass less cleanly."
   },
   "lone-star-tick": {
    "winner": "c1",
-   "reason": "The single-white-spot test: c1 shows the accurate female pattern — reddish-brown body, dark anterior scutum, ONE bright white spot. c2 inverts it (white shield with spot reads wrong); c3 draws TWO white spots — wrong species signal, disqualified."
+   "reason": "The single-white-spot test: c1 shows the accurate female pattern \u2014 reddish-brown body, dark anterior scutum, ONE bright white spot. c2 inverts it (white shield with spot reads wrong); c3 draws TWO white spots \u2014 wrong species signal, disqualified."
   }
  }
 }

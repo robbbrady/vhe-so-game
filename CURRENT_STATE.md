@@ -246,8 +246,18 @@ Integration (Robb approved 2026-12-29): manifest `studyPages` gains
 in-app as Guest, zero console errors. NOT pushed.
 **Push parked by Robb (2026-12-29):** commits go live as one push after the
 Backyard Biologist lane finishes (Insects, Ecoregions, Putting It Together).
-Next: Insects & Arachnids (32 q, 7 pre-picked winners in
-`images/insects/`).
+**Insects & Arachnids page COMPLETE — approved & integrated 2026-12-29.**
+`study-pages/insects.html`: Field Guide (7 animals), Two Families (comparison
++ leg-count toggle), Life Cycles (Monarch metamorphosis stepper), Pollinators
+(buzz pollination + waggle-dance bonus), Watch Out (widow/tick/Monarch
+status), Big Ideas — zero questions, no audio. All 7 winners used;
+**black-widow re-rolled** (first set drew the hourglass dorsally — page
+teaches underside; from-below prompt, winner c2; recorded in kickoff doc +
+`picks.json`). Hercules Beetle cycle at the bank's figure with the
+three-years caution attached. Integration (Robb approved 2026-12-29):
+manifest `studyPages` gains `"Insects & Arachnids"` (check.py: "5 embedded
+study page(s)"). Verified in-app as Guest, zero console errors. NOT pushed.
+Next: Ecoregions (25 q, 6 landscape images in `images/ecoregions/`).
 **Date:** 2026-12-29
 
 ## Study-page rebuild conventions (Robb-approved 2026-12-28)

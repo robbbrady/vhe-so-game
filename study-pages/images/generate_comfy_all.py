@@ -251,8 +251,10 @@ CATEGORIES = {
   "Photorealistic wildlife field-guide photograph. Bright light."),
  ("black-widow",
   "Close macro photograph of a female Southern Black Widow spider in her messy tangle "
-  "cobweb: glossy jet-black bulbous body with a vivid RED HOURGLASS marking on the "
-  "underside of the abdomen, long spindly black legs. "
+  "cobweb, photographed from BELOW — the spider hangs upside-down so her belly faces the "
+  "camera: glossy jet-black bulbous body, and on the UNDERSIDE of the abdomen (facing the "
+  "viewer) a vivid bright RED HOURGLASS marking — two red triangles meeting point to point "
+  "— plus long spindly black legs. "
   "Photorealistic wildlife field-guide photograph. Warm light."),
  ("lone-star-tick",
   "Extreme macro photograph of a female Lone Star Tick on a blade of grass: small "
