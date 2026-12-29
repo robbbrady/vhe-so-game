@@ -290,10 +290,12 @@ bank questions covered; 19 images all reused winners (no new slugs).
 Self-caught fix: chains stack vertically under 900px so no step hides.
 Integration (Robb approved 2026-12-29): manifest `studyPages` gains
 `"Putting It Together"` (check.py: "7 embedded study page(s)", exit 0).
-Verified in-app as Guest, zero console errors. NOT pushed.
-**Now: lane done — 18 local commits queued unpushed (`c1d5940` SSN
-rebuild through this commit, incl. the v063 data fix and image-batch
-docs). Push is Robb's call to make it live.**
+Verified in-app as Guest, zero console errors.
+**Now: lane done. Housekeeping (Robb approved 2026-12-29): README.md +
+LICENSE (CC BY-NC-SA 4.0, whole repo — the 15 committed bird recordings are
+CC BY-NC-SA and can't be relicensed MIT; attribution stays in
+`study-pages/audio/birds/genlog.json`). All queued commits pushed to
+`robbbrady/vhe-so-game` — site live at https://robbbrady.github.io/vhe-so-game/.**
 **Date:** 2026-12-29
 
 ## Study-page rebuild conventions (Robb-approved 2026-12-28)
