@@ -1,0 +1,57 @@
+{
+ "_note": "Reptiles & Amphibians batch selection verdicts (2026-12-28, pre-gen while Robb away). winner = candidate suffix (c1/c2/c3). No prior set exists for this category — winner becomes the final image when the Reptiles & Amphibians page is built and reviewed by Robb. Each slug judged against the ID feature its prompt names.",
+ "picks": {
+  "american-toad": {
+   "winner": "c2",
+   "reason": "The parotoid-gland test: dry warty skin + prominent swollen gland behind the eye. c2 shows the glands most prominently with a clean full-body view. c1/c3 pass but read smaller."
+  },
+  "common-snapping-turtle": {
+   "winner": "c1",
+   "reason": "Huge head + sharp pointed beak + ridged tail. c1's open mouth displays the beak directly, with the triangular-scaled tail and algae-flecked shell all visible. c2 is a top-down view; c3's snout reads rounded, less snapping-turtle."
+  },
+  "copperhead": {
+   "winner": "c3",
+   "reason": "The hourglass test: crossbands narrow at the spine, wide at the sides + copper-red eyes + dark posteye mask. c3 shows the complete coiled body with raised head — mask, red eyes, and true hourglass bands all readable at once. c2's head is nearly as good."
+  },
+  "copperhead-jack": {
+   "winner": "c2",
+   "reason": "Caudal luring: SHORT bright lemon tip on the tail end, wiggled near the head. c2 has correct proportions (only the last segments yellow) with the tail arched over the body toward the head. c1's yellow segment is too long; c3's tip forks into an unnatural Y."
+  },
+  "cottonmouth": {
+   "winner": "c1",
+   "reason": "The white-mouth test: c1's gape shows the bright WHITE lining most dramatically on a heavy dark body coiled on a log at dark water. c2's mouth reads pink and its banding is too light; c3's gape is smaller."
+  },
+  "eastern-kingsnake": {
+   "winner": "c3",
+   "reason": "Glossy black + clean white-and-yellow chain-like crossbands wrapping the body. c3 has the clearest visible black head plus the most complete, glossy chain pattern around the coil (rodent included per the prompt's optional detail). c1's head is tucked."
+  },
+  "eastern-narrow-mouth-toad": {
+   "winner": "c1",
+   "reason": "The pointed-snout test: snout like a bird's head + inflated throat + warty tan skin on damp litter. c1's profile shows the point most cleanly with a translucent call sac. c3 close; c2's snout over-extends into a beak-like horn."
+  },
+  "five-lined-skink": {
+   "winner": "c2",
+   "reason": "Juvenile blue-tail test: bronze striped body + ELECTRIC blue tail. c2 is the cleanest full-body view with the brightest, most instructional blue tail curving through leaf litter. c1/c3 pass but at angles."
+  },
+  "gopher-tortoise": {
+   "winner": "c2",
+   "reason": "Keystone-digger test: tall rounded shell + elephant-like scaled forelimbs + burrow entrance. c2 frames the dark burrow mouth with the excavated soil fan and both shoveling forelimbs planted — the ecosystem-engineer story in one frame. c1 close second."
+  },
+  "green-anole": {
+   "winner": "c1",
+   "reason": "The dewlap test: bright green body + fully extended coral-pink throat fan. c1 is the textbook display posture on a weathered fence (as prompted), dewlap at maximum spread. c2/c3 pass on wood."
+  },
+  "marbled-salamander": {
+   "winner": "c3",
+   "reason": "The bold silver band: c3 shows the widest, most continuous silvery-white band across the back behind the head on a stout black body — the exact field mark. c1/c2's bands break into blotches."
+  },
+  "southern-leopard-frog": {
+   "winner": "c1",
+   "reason": "The halo-spot test: round dark spots each ringed by a light halo + banded powerful hind legs. c1's spots have the clearest pale halos and shows the full frog including the banded legs. c3 close."
+  },
+  "timber-rattlesnake": {
+   "winner": "c3",
+   "reason": "Three-part test: segmented rattle + dark crown chevron + crossbands fading in the center. c3 shows all three — clearest raised head (crown mark visible), full rattle, and center-fading bands on rocky ground. c1 hides the head; c2's head is small."
+  }
+ }
+}
