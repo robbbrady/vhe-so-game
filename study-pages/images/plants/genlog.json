@@ -1,0 +1,302 @@
+[
+ {
+  "slug": "black-walnut-leaf",
+  "prompt": "Close-up photograph of one long Black Walnut compound leaf on a branch: a single central stalk carrying seventeen smooth oval dark-green leaflets arranged in pairs along the stalk with one leaflet at the tip. Photorealistic botanical field-guide photograph. Bright natural light, blurred woodland background.",
+  "recipe": {
+   "steps": 8,
+   "guidance_scale": 1.0
+  },
+  "negative_prompt": "text, watermark, cartoon, illustration, blurry",
+  "seconds": 48,
+  "bytes": 1292028,
+  "generated": "2026-12-28 16:10"
+ },
+ {
+  "slug": "blackberry-fruit",
+  "prompt": "Macro photograph of a ripe blackberry on the bush: a bumpy aggregate fruit made of many tiny glossy juicy drupelets clustered together, deep purple-black with a few red unripe ones beside it, green compound leaves behind. Photorealistic botanical field-guide photograph. Bright sunlight, blurred green background.",
+  "recipe": {
+   "steps": 8,
+   "guidance_scale": 1.0
+  },
+  "negative_prompt": "text, watermark, cartoon, illustration, blurry, single smooth berry",
+  "seconds": 50,
+  "bytes": 1175419,
+  "generated": "2026-12-28 16:11"
+ },
+ {
+  "slug": "green-ash-branch",
+  "prompt": "Close-up photograph of a Green Ash twig showing opposite leaf arrangement: pairs of leaves facing each other directly across the stem, each leaf pinnately compound with seven smooth oval leaflets. Photorealistic botanical field-guide photograph. Bright natural light, blurred forest background.",
+  "recipe": {
+   "steps": 8,
+   "guidance_scale": 1.0
+  },
+  "negative_prompt": "text, watermark, cartoon, illustration, blurry, alternate leaves",
+  "seconds": 53,
+  "bytes": 1238877,
+  "generated": "2026-12-28 16:13"
+ },
+ {
+  "slug": "trumpet-creeper-flowers",
+  "prompt": "Photograph of Trumpet Creeper vine flowers: clusters of bright orange-red trumpet-shaped tubular flowers flaring at the mouth, on a woody vine with green compound leaves. Photorealistic botanical field-guide photograph. Bright sunlight, blurred warm background.",
+  "recipe": {
+   "steps": 8,
+   "guidance_scale": 1.0
+  },
+  "negative_prompt": "text, watermark, cartoon, illustration, blurry",
+  "seconds": 47,
+  "bytes": 1332986,
+  "generated": "2026-12-28 16:14"
+ },
+ {
+  "slug": "trumpet-creeper-pods",
+  "prompt": "Close-up photograph of long slender bean-like seed pods hanging from a Trumpet Creeper vine, brown elongated capsules splitting open to reveal flat winged seeds, compound leaves behind. Photorealistic botanical field-guide photograph. Bright daylight, blurred background.",
+  "recipe": {
+   "steps": 8,
+   "guidance_scale": 1.0
+  },
+  "negative_prompt": "text, watermark, cartoon, illustration, blurry",
+  "seconds": 45,
+  "bytes": 1238273,
+  "generated": "2026-12-28 16:14"
+ },
+ {
+  "slug": "tulip-poplar-flower",
+  "prompt": "Photograph of a Yellow Poplar Tulip Poplar flower on a branch: a single upright cup-shaped tulip-like flower with yellow-green petals edged in orange, before the leaves unfold. Photorealistic botanical field-guide photograph. Spring daylight, blurred tree background.",
+  "recipe": {
+   "steps": 8,
+   "guidance_scale": 1.0
+  },
+  "negative_prompt": "text, watermark, cartoon, illustration, blurry, fully open petals",
+  "seconds": 49,
+  "bytes": 987170,
+  "generated": "2026-12-28 16:16"
+ },
+ {
+  "slug": "red-mulberry-leaf",
+  "prompt": "Close-up photograph of Red Mulberry leaves on a twig: heart-shaped leaves with finely toothed edges and pointed tips, some slightly lobed, bright green. Photorealistic botanical field-guide photograph. Bright natural light, blurred background.",
+  "recipe": {
+   "steps": 8,
+   "guidance_scale": 1.0
+  },
+  "negative_prompt": "text, watermark, cartoon, illustration, blurry",
+  "seconds": 50,
+  "bytes": 1139464,
+  "generated": "2026-12-28 16:17"
+ },
+ {
+  "slug": "red-mulberry-fruit",
+  "prompt": "Macro photograph of Red Mulberry fruit on a small branch: elongated bumpy mulberry-like fruits ripening from red to deep purple-black, clustered among heart-shaped green leaves. Photorealistic botanical field-guide photograph. Bright daylight, blurred background.",
+  "recipe": {
+   "steps": 8,
+   "guidance_scale": 1.0
+  },
+  "negative_prompt": "text, watermark, cartoon, illustration, blurry, round cherry-like fruit",
+  "seconds": 48,
+  "bytes": 1326468,
+  "generated": "2026-12-28 16:18"
+ },
+ {
+  "slug": "red-cedar-branch",
+  "prompt": "Close-up photograph of an Eastern Red Cedar branch: sprays of tiny olive-green scale-like foliage overlapping like braid, dotted with small round blue waxy berry-like cones with a pale dusty bloom. Photorealistic botanical field-guide photograph. Bright winter daylight, blurred background.",
+  "recipe": {
+   "steps": 8,
+   "guidance_scale": 1.0
+  },
+  "negative_prompt": "text, watermark, cartoon, illustration, blurry, needles",
+  "seconds": 65,
+  "bytes": 1651299,
+  "generated": "2026-12-28 16:21"
+ },
+ {
+  "slug": "pokeweed",
+  "prompt": "Photograph of a tall American Pokeweed plant: a thick upright magenta reddish-purple stem with large oval green leaves and drooping clusters of glossy purple-black berries. Photorealistic botanical field-guide photograph. Summer daylight, blurred field background.",
+  "recipe": {
+   "steps": 8,
+   "guidance_scale": 1.0
+  },
+  "negative_prompt": "text, watermark, cartoon, illustration, blurry, tree, woody trunk",
+  "seconds": 49,
+  "bytes": 1427020,
+  "generated": "2026-12-28 16:22"
+ },
+ {
+  "slug": "japanese-honeysuckle",
+  "prompt": "Close-up photograph of Japanese Honeysuckle vine: twining stem with pairs of fragrant tubular two-lipped flowers white fading to yellow, opposite oval leaves, small black berries. Photorealistic botanical field-guide photograph. Bright daylight, blurred background.",
+  "recipe": {
+   "steps": 8,
+   "guidance_scale": 1.0
+  },
+  "negative_prompt": "text, watermark, cartoon, illustration, blurry, pink flowers",
+  "seconds": 48,
+  "bytes": 1260951,
+  "generated": "2026-12-28 16:22"
+ },
+ {
+  "slug": "coral-honeysuckle",
+  "prompt": "Close-up photograph of native Coral Honeysuckle: slender tubes of coral-pink flowers with flared sticky red-tipped lobes, on a low native vine with small blue-green leaves. Photorealistic botanical field-guide photograph. Bright daylight, blurred background.",
+  "recipe": {
+   "steps": 8,
+   "guidance_scale": 1.0
+  },
+  "negative_prompt": "text, watermark, cartoon, illustration, blurry, white yellow flowers",
+  "seconds": 47,
+  "bytes": 1132641,
+  "generated": "2026-12-28 16:23"
+ },
+ {
+  "slug": "kudzu",
+  "prompt": "Photograph of invasive Kudzu vine blanketing a tree: a massive tangle of thick vines draped over branches, huge three-part compound leaves, spikes of fuzzy purple pea-like flowers. Photorealistic botanical field-guide photograph. Late summer daylight.",
+  "recipe": {
+   "steps": 8,
+   "guidance_scale": 1.0
+  },
+  "negative_prompt": "text, watermark, cartoon, illustration, blurry",
+  "seconds": 48,
+  "bytes": 2334517,
+  "generated": "2026-12-28 16:24"
+ },
+ {
+  "slug": "black-cherry-bark",
+  "prompt": "Close-up photograph of Black Cherry trunk bark: dark reddish-brown bark peeling into papery scales that look like burnt potato chips, exposing rusty orange inner bark. Photorealistic botanical field-guide photograph. Natural daylight, blurred forest background.",
+  "recipe": {
+   "steps": 8,
+   "guidance_scale": 1.0
+  },
+  "negative_prompt": "text, watermark, cartoon, illustration, blurry",
+  "seconds": 49,
+  "bytes": 1817461,
+  "generated": "2026-12-28 16:25"
+ },
+ {
+  "slug": "muscadine",
+  "prompt": "Photograph of a native Muscadine grape vine: clusters of large thick-skinned round purple-bronze grapes hanging among big round toothed leaves, curling tendrils visible. Photorealistic botanical field-guide photograph. Late summer daylight, blurred vineyard background.",
+  "recipe": {
+   "steps": 8,
+   "guidance_scale": 1.0
+  },
+  "negative_prompt": "text, watermark, cartoon, illustration, blurry, thin-skinned bunch grapes",
+  "seconds": 51,
+  "bytes": 1414344,
+  "generated": "2026-12-28 16:26"
+ },
+ {
+  "slug": "walnut-husked-nut",
+  "prompt": "Photograph of Black Walnut nuts on a branch: large round yellow-green balls with russet speckles hanging among long pinnate compound leaves, one cracked open showing the deeply ridged brown nut shell inside. Photorealistic botanical field-guide photograph. Autumn daylight, blurred background.",
+  "recipe": {
+   "steps": 8,
+   "guidance_scale": 1.0
+  },
+  "negative_prompt": "text, watermark, cartoon, illustration, blurry, smooth walnut shell",
+  "seconds": 54,
+  "bytes": 1432427,
+  "generated": "2026-12-28 16:26"
+ },
+ {
+  "slug": "sycamore-seed-ball",
+  "prompt": "Photograph of an American Sycamore branch in winter: dark fuzzy spherical seed balls dangling from long thin strings like ornaments on a bare limb, mottled cream and olive bark behind. Photorealistic botanical field-guide photograph. Winter daylight, pale sky background.",
+  "recipe": {
+   "steps": 8,
+   "guidance_scale": 1.0
+  },
+  "negative_prompt": "text, watermark, cartoon, illustration, blurry, leaves",
+  "seconds": 49,
+  "bytes": 1404805,
+  "generated": "2026-12-28 16:27"
+ },
+ {
+  "slug": "dogwood-bracts",
+  "prompt": "Close-up photograph of a Flowering Dogwood branch in spring: four showy white petal-like bracts surrounding a tiny cluster of greenish-white true flowers in the center, opposite branching. Photorealistic botanical field-guide photograph. Bright spring light, blurred background.",
+  "recipe": {
+   "steps": 8,
+   "guidance_scale": 1.0
+  },
+  "negative_prompt": "text, watermark, cartoon, illustration, blurry, fully petal flower",
+  "seconds": 50,
+  "bytes": 984780,
+  "generated": "2026-12-28 16:28"
+ },
+ {
+  "slug": "emerald-ash-borer",
+  "prompt": "Macro photograph of an emerald ash borer adult on ash bark: a small metallic emerald-green beetle about one centimeter long, coppery under-tail, on flaking gray ash trunk bark with tiny D-shaped exit holes. Photorealistic botanical field-guide photograph. Bright daylight, sharp focus.",
+  "recipe": {
+   "steps": 8,
+   "guidance_scale": 1.0
+  },
+  "negative_prompt": "text, watermark, cartoon, illustration, blurry, longhorn beetle",
+  "seconds": 49,
+  "bytes": 1869858,
+  "generated": "2026-12-28 16:29"
+ },
+ {
+  "slug": "cedar-waxwing",
+  "prompt": "Photograph of a Cedar Waxwing perched among Eastern Red Cedar branches: a sleek crest-topped brown bird with a yellow-banded tail tip and waxy red wing tips, eating small blue waxy cedar berries. Photorealistic botanical field-guide photograph. Winter daylight, soft blurred background.",
+  "recipe": {
+   "steps": 8,
+   "guidance_scale": 1.0
+  },
+  "negative_prompt": "text, watermark, cartoon, illustration, blurry",
+  "seconds": 50,
+  "bytes": 1646192,
+  "generated": "2026-12-28 16:30"
+ },
+ {
+  "slug": "red-maple-blossoms",
+  "prompt": "Photograph of a Red Maple in late winter before leaves: bare gray twigs studded with small dangling clusters of deep red flowers against a soft sky. Photorealistic botanical field-guide photograph. Late winter daylight, blurred background.",
+  "recipe": {
+   "steps": 8,
+   "guidance_scale": 1.0
+  },
+  "negative_prompt": "text, watermark, cartoon, illustration, blurry, leaves, foliage",
+  "seconds": 51,
+  "bytes": 1336217,
+  "generated": "2026-12-28 16:31"
+ },
+ {
+  "slug": "blackberry-cane",
+  "prompt": "Photograph of a blackberry cane: an arching thorny stem covered with small curved prickles, carrying compound leaves with three to five toothed leaflets each, a few white flowers and ripening berries. Photorealistic botanical field-guide photograph. Bright daylight, blurred brush background.",
+  "recipe": {
+   "steps": 35,
+   "guidance_scale": 5.0
+  },
+  "negative_prompt": "text, watermark, cartoon, illustration, blurry",
+  "seconds": 377,
+  "bytes": 1409373,
+  "generated": "2026-12-28 16:39"
+ },
+ {
+  "slug": "tulip-poplar-leaf",
+  "prompt": "Photograph of a single Yellow Poplar Tulip Poplar leaf held against the sky: the distinctive four-lobed leaf with a flat squared-off tip as if cut with scissors, smooth margins, bright green. Photorealistic botanical field-guide photograph. Sunny day, soft blue sky background.",
+  "recipe": {
+   "steps": 35,
+   "guidance_scale": 5.0
+  },
+  "negative_prompt": "text, watermark, cartoon, illustration, blurry, maple-like deeply divided leaf",
+  "seconds": 366,
+  "bytes": 1039331,
+  "generated": "2026-12-28 16:45"
+ },
+ {
+  "slug": "red-oak-leaf",
+  "prompt": "Close-up photograph of a Southern Red Oak leaf: an oblong leaf with shallow rounded lobes, each lobe tooth tipped with a tiny stiff bristle, glossy green above. Photorealistic botanical field-guide photograph. Bright natural light, blurred oak-leaf litter background.",
+  "recipe": {
+   "steps": 35,
+   "guidance_scale": 5.0
+  },
+  "negative_prompt": "text, watermark, cartoon, illustration, blurry, white oak round lobes",
+  "seconds": 367,
+  "bytes": 1673402,
+  "generated": "2026-12-28 16:51"
+ },
+ {
+  "slug": "red-oak-acorn",
+  "prompt": "Photograph of a Southern Red Oak acorn resting on an oak leaf: a round sweet acorn sitting in a shallow saucer-like cap of a brown burr, oblong red oak leaf beside it. Photorealistic botanical field-guide photograph. Autumn daylight, blurred background.",
+  "recipe": {
+   "steps": 35,
+   "guidance_scale": 5.0
+  },
+  "negative_prompt": "text, watermark, cartoon, illustration, blurry, deep saucer cap",
+  "seconds": 368,
+  "bytes": 1465228,
+  "generated": "2026-12-28 16:57"
+ }
+]

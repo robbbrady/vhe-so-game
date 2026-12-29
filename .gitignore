@@ -2,3 +2,10 @@
 __pycache__/
 *.pyc
 .claude/
+
+# Image re-roll working artifacts — kept locally, not committed (public repo).
+# Provenance for shipped images lives in genlog.json / genlog-comfy.json / picks.json.
+study-pages/images/plants/candidates/
+study-pages/images/plants/montages/
+study-pages/images/plants/old-drawthings/
+study-pages/images/plants/old-muscadine/

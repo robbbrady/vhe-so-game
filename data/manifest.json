@@ -11,6 +11,9 @@
    "questions": 237,
    "reviewStatus": "partial",
    "studyGuide": "template",
+   "studyPages": {
+    "Plants": "study-pages/plants.html"
+   },
    "theme": {
     "light": {
      "--bg": "#f6f8f4",

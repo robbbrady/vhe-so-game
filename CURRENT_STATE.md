@@ -1,15 +1,285 @@
 # Current State
 
+> **Big picture:** `PLAN.md` §0 "Project objectives" (restated by Robb
+> 2026-12-28) is the never-lose-the-forest section — the 3 objectives, the
+> GAESO PDF coverage rule, and the PDF→categories→questions+study-pages model.
+> Read it before any work in this project.
+
 **Chunk:** 07 done + committed (2026-12-27). Template study pages shipped — one
 per category in both subjects (15 pages): key facts with named https sources,
 topic-grouped flip cards from the question bank, a 5-question no-write mini
 quiz, mastery badge, and "Practice this category". Progress rows now open the
 study page instead of launching practice directly. **Phase C exit gate passed —
 v1 is complete.**
-**Next:** paused before chunk 08. Robb is reviewing the study-page format for
-improvements (new session) — chunk 08 (Weather or Not) stays undrafted until
-that review concludes. Nothing else is started.
-**Date:** 2026-12-27
+**Now:** Study-page rebuild (Robb-led session, 2026-12-28) — standalone
+CellScope-style interactive learning pages, one per category, built in
+`study-pages/`, each reviewed by Robb before integration into the app.
+**Baselines pulled (2026-12-28):** all official event materials are now in
+`baseline data/` from https://www.georgiascienceteacher.org/GAESO/ —
+Backyard Biologist (2026, the only version on the site), Weather or Not,
+Disease Detectives, Data Crunchers, Deep Blue Sea, No Bones About It (2027
+PDFs), and Rock Hound (**published as a .docx, not a PDF** — "REVISED 2027").
+SSN re-downloaded and sha256-verified byte-identical to the existing copy.
+Directory stays untracked like the SSN PDF (reference convention: out of the
+repo); commit decision is Robb's.
+**Work order (Robb, 2026-12-28):** finish the interactive study pages for the
+two live subjects (Starry Starry Night first in Robb's category order, then
+Backyard Biologist) **before** starting chunks 08–13 for the six new events.
+**Approved:** `study-pages/constellations.html` (Sky Explorer: 18 PDF
+constellations with redrawn star maps, click-a-star info panels, season
+filter; Seasonal Sky; Star-Hopping Lab; Big Ideas — zero questions) and
+`study-pages/stars-deep-sky.html` (Observatory explorer: 6 PDF named stars +
+nebula M42 / spiral galaxy M31 / open cluster M45 / globular cluster M13 /
+comet as drawn SVG scenes with clickable parts + group filter; Starlight
+spectrum; Stellar Lives stepper; Deep-Sky Field Guide — zero questions). Both
+approved by Robb 2026-12-28; PLAN.md Progress Log carries the rows. Neither
+page is integrated into the app yet (integration comes after the SSN set).
+**Approved:** `study-pages/earth-moon-sun.html` (Orbit Theater with spin/orbit
+SMIL toggles + terminator hotspots, Moon Phase Machine with 8-position orbit
+view + ▶ Play-the-cycle, Eclipse Lab with solar/lunar/5°-tilt modes, Seasons
+Machine with 4 positions + January-closest trap, 6 Big Ideas cards — zero
+questions). Approved by Robb 2026-12-28.
+**Approved:** `study-pages/planets.html` (Lineup Lab: by-distance log-scaled
+orbit line + by-size largest→smallest flip, clickable planet discs/chips with
+drawn portraits + year/day/moons stat grids; Extremes Board: 9 record cards
+with champion portraits and why-it-won panels; 6 Big Ideas cards incl.
+giveaway-features planet-ID row — zero questions). Covers all 30 bank
+questions (order & size 9, extremes 11, planet ID 10). Verified: `node --check`
+clean, data validation (8 planets ordered, AU monotonic, 9 valid records),
+browser pass with zero console errors; three SVG attr-quoting bugs and a
+size-mode label overlap found and fixed during verification. **Robb approved
+2026-12-28**; PLAN.md Progress Log carries the row.
+**Moons approved 2026-12-28** — PLAN.md row logged. Then Robb raised the
+PDF-coverage check: **Space Missions is not in the GAESO SSN Directions 2027
+PDF**, so per his guiding objective (now written into PLAN.md §0 as "The PDF
+gate"): no category, no questions, no study page for anything not in the PDFs;
+outside-PDF content is allowed only to explain PDF content. Applied:
+Space Missions removed — 40 bank questions + 4 study facts archived to
+`data/archive/space-missions-removed-2026-12-28.json`, manifest 214→174,
+`tools/check.py` baseline updated to 174/7 with a comment citing the gate.
+Remaining 7 categories audited topic-by-topic against the PDF: all grounded
+(explicit bullets or "members of the solar system"); out-of-PDF details
+(myths, mission names, extremes) stay only as explanation on study pages.
+Gates: `python3 tools/check.py` + `node --check app.js` pass (411 questions
+total). No Space Missions study page.
+**SSN page set COMPLETE — all 7 pages built and approved 2026-12-28:**
+`study-pages/constellations.html`, `stars-deep-sky.html`, `earth-moon-sun.html`,
+`planets.html`, `small-bodies.html`, `moons.html`, `celestial-sphere.html`.
+The last one, **Celestial Sphere** (approved 2026-12-28): Sky Dome explorer
+(7 hotspots + chips — zenith, nadir, horizon, meridian, NCP/Polaris, celestial
+equator, ecliptic), Sky Clock (▶ star-trail animation around Polaris + Earth
+inset), Polaris & Latitude (3 modes — 90°/≈33°/0°, height = latitude with
+sight line + angle arc), Ecliptic Road (23.5° tilt, equinoxes, 12 zodiac
+dots), 6 Big Ideas. Zero questions; covers all 14 bank questions + the
+explicit PDF bullet. Verified like the others (zero console errors; trail-dot
+`insertBefore` crash + two label collisions fixed during verification).
+PLAN.md Progress Log carries all seven rows.
+
+**SSN integration APPROVED 2026-12-28 (Option A):** the 7 approved pages are
+embedded in-app as the category study pages — `studyPages` map in the SSN
+manifest entry, `embedPage()` iframe branch in `renderStudy()` (replace
+semantics: mapped categories skip facts/flip cards/mini quiz; unmapped keep
+the chunk-07 template — Backyard unchanged), `.embed` styles, and
+`check_study_pages()` validation in check.py (negative-tested). Verified
+in-app as Guest: all 7 load, interactions work inside the frame, Practice
+preselects, Backyard still template, localStorage byte-identical, zero console
+errors. PLAN.md Progress Log carries the row.
+
+**Backyard Biologist lane = chunk 07b** (`docs/chunks/07b.md`): 7 categories,
+Plants first. Robb's direction (2026-12-28): keep the rich SSN interactive
+theme, swap the palette to Backyard greens (manifest accents `#2f6b3a` light /
+`#5fb36f` dark), use **real lifelike images** (image policy in conventions
+above). Per the locked work order, Backyard pages come before chunks 08–13.
+The uncommitted explorer work below stays in the tree as reference.
+
+**Plants page + image set COMPLETE — approved & integrated 2026-12-28.**
+`study-pages/plants.html` (Leaf Lab, Seed Scatter Lab, Wild Neighbors,
+poison-ivy Danger interactive, Evergreen vs Deciduous, Invasive vs Native,
+Bark ID, Big Ideas — zero questions, 29 images). Image pipeline history:
+Draw Things set (29/29 quality-gated, `genlog.json`) → **full ComfyUI
+re-roll** (`generate_comfy.py`, chatrlabs Qwen-Image-2.1-Omni FP8 + turbo
+LoRA, 8-step recipe from `~/ComfyUI`; 29 slugs × 3 candidates, resumable,
+provenance `genlog-comfy.json`) → montage-strip review, verdicts in
+`picks.json`. **Result: 27 ComfyUI winners swapped in, 2 kept Draw Things**
+(loblolly-pine — current shows exactly 3 needles/sheath, candidates failed
+the count; red-oak-acorn — current nut correctly seated in cap). Corrections
+found by the gate: red-oak-leaf current misdrew bristle tips as giant
+chestnut-like spines (fixed); muscadine drew dense European-style bunches
+(old + v1 candidates) → re-rolled with a loose-cluster prompt override
+(OVERRIDES in `generate_comfy.py`; old candidates in
+`candidates/old-muscadine/`) → v2 c3 wins. Reversibility: Draw Things
+originals in `old-drawthings/`. Working artifacts (`candidates/`, `montages/`,
+`old-drawthings/`, `old-muscadine/` — ~270M) are in `.gitignore` — local only;
+the repo carries the 29 final images + `genlog.json` / `genlog-comfy.json` /
+`picks.json`. Gates: `node --check` + `check.py` exit 0, 29/29 valid PNGs,
+image-reference audit clean, browser pass zero console errors (the "broken
+images" flags were lazy-load artifacts — forced reloads all 200 OK).
+Integration (Robb approved 2026-12-28): manifest `studyPages` map gains
+`"Plants": "study-pages/plants.html"` (check.py: "1 embedded study page(s)");
+verified in-app as Guest — Plants row embeds (chip clicks work inside the
+frame, no template leak, Back works), Birds still template, zero console
+errors. **Next: Birds (45 q) — next category in bank order.**
+**Date:** 2026-12-28
+
+## Study-page rebuild conventions (Robb-approved 2026-12-28)
+
+- Source of truth for content: `baseline data/Starry Starry Night Directions
+  2027.pdf` (extracted test list: 18 constellations + named stars, planets,
+  Moon phases, Sun/eclipses, spiral galaxy / nebula / star cluster / comet,
+  Part II concepts) cross-checked against the question-bank topics per
+  category (`data/starry-starry-night.json`).
+- Style benchmark: `~/Workspace/Opencode/html1test/index3.html` (CellScope).
+  Robb approved the constellations page as "much more like index3" — reuse
+  its design language: dark `#0b1120` theme, animated orbs, sticky nav, hero
+  with gradient headline, interactive stage + live info panel with color
+  identity flowing from the picked object, chips as accessible alternatives,
+  reveal-on-scroll, `prefers-reduced-motion` support.
+- **No questions on study pages** — pure learning ("textbook but interactive");
+  questions live only in the quiz.
+- **Images (Robb, 2026-12-28):** real lifelike imagery is allowed — the
+  AGENTS.md invariant was amended the same day (no licensed images, no
+  runtime network calls still stand). Art = emoji/CSS/SVG **or locally
+  generated images**, stored in the repo under `study-pages/images/` with
+  provenance. Mechanism: the session's built-in `tools.generate_image`
+  (Robb's bar: lifelike quality comparable to his local Draw Things; a Draw
+  Things MCP wrapper was considered and declined as more moving parts).
+  **Quality gate:** every generated image is visually verified against the
+  fact it teaches — exact ID features (leaflet counts, needle bundles, lobe
+  tips, bark patterns) must be right — and regenerated if misleading.
+- Standalone single-file HTML per category in `study-pages/`; integration into
+  the app happens only after Robb approves each page.
+- Verify each page before handing off: `node --check` on extracted JS, data
+  index validation, in-app browser pass with zero console errors.
+
+> **Review verdict detail (reason captured 2026-12-28):** acceptable = Planets lineup,
+> Stars & Deep-Sky, Moons, Sky Lab (Earth, Moon & Sun). Rejected = Celestial Sphere,
+> Constellations, Small Bodies & Dwarf Planets, Space Missions, and all 7
+> backyard explorers. **Robb's reason:** "all of the above but mainly did not
+> have the visual interactive content I wanted — it should be like the index3
+> for the cells." The rebuilt standalone pages (`study-pages/constellations.html`,
+> `stars-deep-sky.html`) were reviewed as looking good — that is the bar.
+> Benchmark reference: `~/Workspace/Opencode/html1test/index3.html`.
+
+## Sky Lab iteration (pre-chunk 08 — awaiting Robb review, uncommitted)
+
+Modeled on `~/Workspace/Opencode/html1test/index3.html` (CellScope): clickable
+SVG scenes with hotspot glow + live info panel, chips as accessible alternative.
+
+- `study-explorer.js` (new, ~550 lines) — registers explorers per
+  `"<subjectId>:<category>"` on `window.VHSOExplorers`. Only
+  `starry-starry-night:Earth, Moon & Sun` is registered ("Sky Lab"). Pure view:
+  reads study facts + category questions, zero storage access (Guest invariant
+  safe by construction), emoji/CSS/SVG art only. Five stations:
+  1. **Orbit Explorer** — sun/earth/moon/orbit hotspots; panels quote study
+     facts (8.3-min light, tidal locking, 365¼-day orbit) + question
+     explanations.
+  2. **Moon Phase Machine** — 8 clickable orbit positions (sunlit halves face
+     the Sun, top-down view), big "seen from Earth" moon drawn via elliptical
+     terminator paths, emoji chip row, ▶ Play-the-cycle (1.1s/phase, pauseable;
+     timer cleared on re-entry via `mount._xplTimer`).
+  3. **Eclipse Lab** — solar / lunar / 5°-tilt-miss scenes with shadow cones;
+     coppery Full-Moon rendering.
+  4. **Seasons Machine** — 4 clickable Earth positions, axis always parallel
+     (23.5° fixed direction), per-hemisphere emoji, the January-closest trap
+     called out.
+  5. **Spin & Orbit** — CSS spin (1 day) + SMIL `animateMotion` orbit (1 year),
+     leap-day note; both degrade to text under `prefers-reduced-motion`.
+  Every station surfaces its question-bank chips ("🎯 …") that smooth-scroll to
+  the matching flip card and flash it (`.fc.flash`, 1.8s).
+- `app.js` — `renderStudy()` mounts the explorer above key facts when one is
+  registered AND study facts have loaded (explorer needs facts; facts fetch is
+  lazy, so first render is facts-only then re-renders — same cached-payload
+  pattern as the chunk-07 fix). Flip cards now carry `id="fc-<qid>"`; the
+  facts+cards card carries `id="study-cards"` (jump target).
+- `index.html` — `<script src="study-explorer.js">` before `app.js`.
+- `style.css` — `.xpl` block: stage/panel/hotspot/glow/flash styles using theme
+  variables only (`--card`, `--line`, `--accent`, `--muted`), stage art on a
+  fixed dark `#0b1120` (space scenes are always "night"), reduced-motion kills
+  glow/spin/hover transitions, `max-width: 640px` bumps SVG label sizes
+  (viewBox units) for phone legibility.
+
+Verified (in-app browser, :8000, Guest): all five stations render with correct
+hotspots/chips; Moon/tidally-locking, Full-Moon/29.5-day, lunar-eclipse and Dec-
+solstice panels all populated from the right facts/questions; zero console
+errors; flip-card jump landed on `fc-r055` with flash + smooth scroll; Spin and
+Orbit buttons update the note text. `node --check` clean on both JS files;
+`python3 tools/check.py` exit 0.
+
+Color pass (Robb review round 1 — "make the colors flow better and standout
+more, like the CellScope examples"), done same day:
+- **Per-part color identity**: every station sets `--xpc` on its card to the
+  selected part's color (sun gold `#ffc83c`, earth blue `#5b9dff`, moon silver
+  `#cfd6e4`, orbit violet `#b892ff`; phases warm-gold waxing / cool-blue waning;
+  eclipse amber/copper/violet; seasons orange/green/ice-blue/teal). CSS carries
+  it into the panel border + glow, station-card border tint, selection ring,
+  active chip (tinted bg + border + glow via `color-mix`), and the selected-
+  hotspot drop-shadow — the CellScope "color flows from the picked part" effect.
+  All uses have `var(--xpc, fallback)` so light mode never breaks contrast
+  (text colors stay variable-driven; only borders/glows/rings are colored).
+- **Stage atmosphere**: flat `#0b1120` replaced with layered radial gradients
+  (violet top-right, blue bottom-left, deep vignette).
+- **Art richness**: Sun gets a corona ring + white core highlight + warmer
+  gradient; Earth gets an atmosphere ring + brighter land + sheen; Moon craters
+  get highlight rims; starfields now sprinkle gold/blue/violet stars, ~18%
+  twinkle (`xpl-tw`, staggered delays, killed under reduced-motion).
+- Re-verified in-browser after the pass: Earth-blue and Full-Moon-gold and
+  lunar-copper and Dec-ice-blue all flow through chip/card/panel; zero console
+  errors; `node --check` clean on both JS files.
+
+Known polish items (deliberately not done, for Robb's review round):
+- Phone/tablet widths + dark mode + reduced motion: structural only — no
+  emulation tooling in-app (same limitation as chunks 02/06/07); Robb's
+  real-device spot-check pending. SVG labels get a ≤640px size bump but that is
+  untested on a real phone.
+- Seasons Machine: the Sep-equinox label (y=377) sits close under the caption
+  (y=392) — slightly tight, readable, could nudge.
+- Georgia Ecoregions map is stylized, not survey-accurate: six diagonal bands
+  clipped to a simplified state outline (stage label says "Stylized map").
+- Insects & Arachnids: the "Insect vs Arachnid" and "Metamorphosis" spot labels
+  nearly touch at phone widths — readable, could shorten a label.
+- Not committed. Chunk 08 still undrafted.
+
+## Category-explorer rollout (pre-chunk 08 — reviewed 2026-12-28: mostly
+## rejected, verdict at top of file; uncommitted)
+
+After Sky Lab approval, the spot-explorer pattern was rolled out to the other
+14 categories (7 per subject). Content/rendering split per one-responsibility:
+
+- `study-explorer.js` (engine, ~700 lines) — Sky Lab stations unchanged, plus a
+  generic spot-explorer template: `spotSvg` supports three spot kinds (emoji
+  hotspot, `orb` solid planet disc with optional gradient glow + ring, `poly`
+  filled region with optional clipPath), `spotPanel` (body + factRe fact block +
+  topic/qid question chips), `spotStation` (day or starfield stage, `before`/
+  `after` SVG hooks for defs and outlines, dashed `links` between spots),
+  `regSpots(sid, cat, cfg)` exposed as `window.VHSOExplorerKit`. The card's
+  `title`/`blurb` carry the heading; per-spot `--xpc` color identity works
+  exactly as in Sky Lab (panel border/glow, card border, `.sel-ring`/
+  `.sel-poly`, `.chip.on`, hotspot drop-shadow).
+- `explorer-data.js` (new, content) — 14 `regSpots` configs, nothing else.
+  Every `factRe` was validated against the study JSONs and every `topics` entry
+  against the question banks by a one-off vm-stub script: all facts match, all
+  topics exist, and every bank topic is covered by at least one spot (no
+  question chip unreachable). Two special scenes: **Planets** = orb lineup with
+  scaled radii, sun-gradient glow via `before` defs, Saturn ring, staggered
+  labels; **Georgia Ecoregions** = six clipped polygon bands NW→SE over a
+  stylized state outline (`before` clipPath, `after` outline stroke), Piedmont
+  pre-selected.
+- `style.css` — added `.spotemoji`, `.bitemoji`, `.sel-poly` (xpc-colored,
+  opacity 0→1 when selected), `.stage.day` daylight gradient + dark labels for
+  the backyard scenes, and a ≤640px `.spotemoji` bump.
+- `index.html` — `<script src="explorer-data.js">` between
+  `study-explorer.js` and `app.js`.
+
+Verified (in-app browser, :8000, Guest): programmatic sweep clicked into all 15
+study pages (8 starry + 7 backyard) — every explorer mounts with selected
+part, populated panel and chips; spot-checks: Stars & Deep-Sky galaxy-violet
+flow (`--xpc #c084fc` through panel/chip/card), Planets sun-gold first pick,
+Georgia map Piedmont red-clay outline. Zero console errors throughout.
+`node --check` clean on all three JS files; `python3 tools/check.py` exit 0
+(451 questions); grep confirms zero storage/network references in both
+explorer files (Guest zero-writes safe by construction). Two visual nits found
+and fixed during verification: Neptune label clipped at viewBox edge (moved
+x 606→596), App. Plateau / Ridge & Valley labels collided (staggered y).
 
 ## What exists
 
@@ -23,6 +293,9 @@ that review concludes. Nothing else is started.
 - `docs/chunks/05.md` + `05-kickoff.md` — chunk-05 contract (done) and kickoff.
 - `docs/chunks/06.md` + `06-kickoff.md` — chunk-06 contract (done) and kickoff.
 - `docs/chunks/07.md` + `07-kickoff.md` — chunk-07 contract (done) and kickoff.
+- `study-explorer.js` (uncommitted) — explorer engine: Sky Lab stations + spot
+  template + `VHSOExplorerKit` (see rollout section).
+- `explorer-data.js` (uncommitted) — the 14 category explorer configs.
 - `index.html` — shell: header (`#back`, `#app-title`, `#app-sub`, `#tabs` with
   Quiz / Progress and Study), `<main id="app">`, `<div id="bg">`, neutral
   `theme-color` meta, inline `data:,` favicon (suppresses a 404 console error).
@@ -367,6 +640,12 @@ Notes for chunk 08:
 
 ## Conventions in force
 
+- **Visual/interactive benchmark:** `~/Workspace/Opencode/html1test/index3.html`
+  (CellScope plant/animal cell explorer) is the reference for visual and
+  interactive output on study pages — clickable hotspot SVG scenes with color
+  identity that flows from the picked part (ring → card border → panel glow →
+  chip), rich emoji/CSS/SVG art, accessible chip alternatives. Match its feel
+  when building or polishing explorer categories.
 - Vanilla HTML/CSS/JS, no framework, no build step; questions are flat JSON
   (`id, category, topic, question, choices[4], answerIndex, explanation, source, url?`).
 - All localStorage keys are `vhso_*`-prefixed and schema-versioned (`.v1`),

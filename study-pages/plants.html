@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>Plants — Backyard Biologist Guide</title>
+<style>
+  :root{
+    --bg:#0c1410;
+    --bg2:#122019;
+    --card:rgba(255,255,255,.05);
+    --stroke:rgba(255,255,255,.12);
+    --sun:#e8b64c;
+    --leaf:#5fb36f;
+    --deep:#2f6b3a;
+    --sky:#6fb7d9;
+    --berry:#c084fc;
+    --alert:#f87171;
+    --bark:#c9a876;
+    --accent:#5fb36f;
+    --text:#e6efe6;
+    --muted:#9db3a2;
+    --radius:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;
+  }
+  /* ---------- animated background ---------- */
+  .bg-orbs{position:fixed;inset:0;z-index:-1;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3;animation:drift 26s ease-in-out infinite alternate}
+  .orb.o1{width:520px;height:520px;background:#1d4a2a;top:-140px;left:-120px}
+  .orb.o2{width:480px;height:480px;background:#3a2c14;bottom:-120px;right:-100px;animation-delay:-8s}
+  .orb.o3{width:380px;height:380px;background:#14352a;top:40%;left:55%;animation-delay:-16s}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,-50px) scale(1.15)}}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 6vw;background:rgba(12,20,16,.78);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--stroke);
+  }
+  .logo{font-weight:800;font-size:1.25rem;letter-spacing:.5px}
+  .logo span{background:linear-gradient(90deg,var(--sun),var(--leaf),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav ul{display:flex;gap:18px;list-style:none;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;font-size:.92rem;transition:color .2s}
+  nav a:hover{color:#fff}
+
+  /* ---------- hero ---------- */
+  header{
+    min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:70px 6vw 50px;position:relative;
+  }
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:4px;font-size:.8rem;color:var(--sun);
+    border:1px solid var(--stroke);padding:6px 18px;border-radius:99px;background:var(--card);
+  }
+  h1{
+    font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;line-height:1.1;margin:26px 0 14px;
+    background:linear-gradient(120deg,#fff 20%,var(--sun) 50%,var(--leaf) 78%,var(--sky));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .subtitle{max-width:640px;color:var(--muted);font-size:1.1rem}
+  .hero-btns{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+  .btn{
+    padding:13px 30px;border-radius:99px;font-weight:700;text-decoration:none;font-size:1rem;
+    transition:transform .2s,box-shadow .2s;cursor:pointer;border:none;display:inline-block;
+  }
+  .btn.primary{background:linear-gradient(90deg,var(--sun),var(--leaf));color:#0c1410;box-shadow:0 8px 30px rgba(95,179,111,.35)}
+  .btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--stroke)}
+  .btn:hover{transform:translateY(-3px) scale(1.03)}
+  .float-leaf{position:absolute;pointer-events:none;user-select:none;animation:floaty 9s ease-in-out infinite;opacity:.85}
+  .fl1{top:16%;left:9%;font-size:2.4rem}
+  .fl2{top:60%;left:13%;font-size:1.8rem;animation-delay:-3s}
+  .fl3{top:22%;right:10%;font-size:2rem;animation-delay:-5s}
+  .fl4{top:66%;right:14%;font-size:1.6rem;animation-delay:-7s}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-24px) rotate(6deg)}}
+
+  /* ---------- sections ---------- */
+  section{padding:80px 6vw;max-width:1200px;margin:0 auto}
+  .section-tag{color:var(--accent);text-transform:uppercase;letter-spacing:3px;font-size:.78rem;font-weight:700}
+  h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:850;margin:8px 0 10px}
+  .lead{color:var(--muted);max-width:760px;margin-bottom:34px}
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ---------- explorer (stage + panel + chips) ---------- */
+  .explorer{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}
+  @media(max-width:900px){.explorer{grid-template-columns:1fr}}
+  .photo-stage{
+    position:relative;border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    min-height:440px;background:linear-gradient(180deg,#0a120d 0%,#0c1410 60%,#122019 100%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .photo-stage img{width:100%;height:100%;max-height:560px;object-fit:cover;display:block}
+  .stage-caption{
+    position:absolute;left:0;right:0;bottom:0;padding:10px 18px;font-size:.82rem;color:var(--muted);
+    background:linear-gradient(180deg,transparent,rgba(7,12,9,.88));text-align:center;pointer-events:none;
+  }
+  .stage-badge{position:absolute;top:10px;left:12px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--xpc,var(--sun));background:rgba(12,20,16,.72);border:1px solid var(--stroke);border-radius:999px;padding:4px 12px}
+  .info-panel{
+    background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;min-height:440px;transition:border-color .3s,box-shadow .3s;
+  }
+  .info-panel.glow{border-color:var(--xpc,var(--accent));box-shadow:0 0 34px -12px var(--xpc,var(--accent))}
+  .info-panel h3{font-size:1.5rem;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+  .fact-pill{
+    font-size:.7rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);
+    border:1px solid var(--stroke);padding:4px 12px;border-radius:99px;margin:10px 0 14px;
+    display:inline-block;width:fit-content;
+  }
+  .info-panel p{color:var(--muted);margin-bottom:10px}
+  .info-panel .plant-fact{color:#d3e2d3;background:rgba(255,255,255,.04);border-left:3px solid var(--xpc,var(--accent));padding:10px 14px;border-radius:0 10px 10px 0;margin-top:6px}
+  .info-panel .plant-fact b{color:#fff}
+  .info-panel .hint{margin-top:auto;padding-top:18px;font-size:.85rem;color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+  .chip{
+    padding:8px 15px;border-radius:99px;background:var(--card);border:1px solid var(--stroke);
+    font-size:.84rem;cursor:pointer;color:var(--muted);transition:all .2s;font-family:inherit;
+  }
+  .chip:hover{color:#fff;border-color:var(--xpc,var(--accent));transform:translateY(-2px)}
+  .chip.on{color:#fff;border-color:var(--xpc,var(--accent));background:color-mix(in srgb,var(--xpc,var(--accent)) 18%,transparent);box-shadow:0 0 14px -4px var(--xpc,var(--accent))}
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+  .sf{
+    padding:7px 18px;border-radius:99px;border:1px solid var(--stroke);background:var(--card);
+    color:var(--muted);font-weight:700;cursor:pointer;font-size:.88rem;transition:all .2s;font-family:inherit;
+  }
+  .sf:hover{color:#fff;border-color:var(--accent)}
+  .sf.on{background:linear-gradient(90deg,#1d4a2a,#14352a);color:#c9e8cf;border-color:var(--leaf)}
+
+  /* ---------- photo cards ---------- */
+  .fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .photo-card{
+    background:linear-gradient(160deg,rgba(47,107,58,.22),rgba(12,20,16,.4));
+    border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    transition:transform .25s,border-color .25s;display:flex;flex-direction:column;
+  }
+  .photo-card:hover{transform:translateY(-5px);border-color:var(--xpc,var(--leaf))}
+  .photo-card img{width:100%;height:170px;object-fit:cover;display:block}
+  .photo-card .pc-body{padding:18px 20px 20px}
+  .photo-card .big{font-size:1.6rem;margin-bottom:6px;display:block}
+  .photo-card h3{font-size:1.05rem;margin-bottom:6px}
+  .photo-card p{color:var(--muted);font-size:.92rem}
+  .photo-card.txt .pc-body .big{font-size:2rem}
+
+  /* ---------- leaves-of-three counter ---------- */
+  .counter-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px}
+  .leaflet{
+    width:54px;height:54px;border-radius:50% 50% 50% 8px;border:1px solid var(--stroke);
+    background:var(--card);color:var(--muted);font-size:1.5rem;cursor:pointer;transition:all .25s;font-family:inherit;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .leaflet:hover{transform:translateY(-3px);border-color:var(--leaf)}
+  .leaflet.on{background:rgba(95,179,111,.22);border-color:var(--leaf);box-shadow:0 0 16px -4px var(--leaf)}
+  .counter-msg{font-weight:700;color:var(--sun);min-height:1.6em}
+
+  /* ---------- compare ---------- */
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:760px){.vs{grid-template-columns:1fr}}
+  .vs .photo-card.nat:hover{border-color:var(--leaf)}
+  .vs .photo-card.inv:hover{border-color:var(--alert)}
+
+  footer{
+    text-align:center;padding:46px 6vw;color:var(--muted);font-size:.9rem;
+    border-top:1px solid var(--stroke);
+  }
+  footer b{color:var(--text)}
+  @media (prefers-reduced-motion: reduce){
+    .orb,.float-leaf{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<nav>
+  <div class="logo">🌿 <span>Plants</span></div>
+  <ul>
+    <li><a href="#leaves">Leaves</a></li>
+    <li><a href="#seeds">Seeds &amp; Fruit</a></li>
+    <li><a href="#wildlife">Wild Neighbors</a></li>
+    <li><a href="#danger">Danger</a></li>
+    <li><a href="#seasons">Evergreen?</a></li>
+    <li><a href="#invasive">Invasive?</a></li>
+    <li><a href="#bark">Bark</a></li>
+    <li><a href="#ideas">Big Ideas</a></li>
+  </ul>
+</nav>
+
+<header>
+  <span class="float-leaf fl1">🍃</span>
+  <span class="float-leaf fl2">🌰</span>
+  <span class="float-leaf fl3">🌸</span>
+  <span class="float-leaf fl4">🍇</span>
+  <span class="eyebrow">Backyard Biologist · Georgia 2026 List</span>
+  <h1>Plants of the Backyard</h1>
+  <p class="subtitle">Plants make their own food from sunlight, water and carbon dioxide —
+  which is why they sit at the base of almost every food chain. Learn to read leaves,
+  fruits, bark and blooms, and you can name the backyard's working cast.</p>
+  <div class="hero-btns">
+    <a class="btn primary" href="#leaves">Enter the Leaf Lab</a>
+    <a class="btn ghost" href="#ideas">Big Ideas</a>
+  </div>
+</header>
+
+<!-- ================= LEAF LAB ================= -->
+<section id="leaves" class="reveal">
+  <span class="section-tag">Leaf types &amp; arrangement</span>
+  <h2>🍃 Leaf Lab</h2>
+  <p class="lead">A <b>simple leaf</b> has one undivided blade. A <b>compound leaf</b> has its
+  blade split into separate leaflets — but all the leaflets ride one stalk, so the whole
+  thing is still <b>one leaf</b>. Tap a specimen to see which is which.</p>
+  <div class="explorer">
+    <div class="photo-stage" id="lfStage">
+      <span class="stage-badge" id="lfBadge">Specimen</span>
+      <img id="lfImg" src="images/plants/black-walnut-leaf.png" alt="Leaf specimen">
+      <div class="stage-caption" id="lfCaption">Black Walnut — compound leaf, many leaflets on one stalk</div>
+    </div>
+    <aside class="info-panel" id="lfPanel" aria-live="polite"></aside>
+  </div>
+  <div class="chips" id="lfChips" role="group" aria-label="Leaf specimens"></div>
+
+  <div class="fact-grid" style="margin-top:34px">
+    <div class="photo-card txt"><div class="pc-body">
+      <span class="big">☝️</span>
+      <h3>The rule of six</h3>
+      <p>Six plants on the 2026 list have <b>compound</b> leaves: the trees
+      <b>Black Walnut, Green Ash and Red Hickory</b>, plus the vines and shrubs
+      <b>Trumpet Creeper, Blackberry and Eastern Poison Ivy</b>. Everything else on
+      the list is simple (or scale-like, like Red Cedar).</p>
+    </div></div>
+    <div class="photo-card txt"><div class="pc-body">
+      <span class="big">↔️</span>
+      <h3>Opposite leaves</h3>
+      <p>Most trees grow leaves alternate, staggered up the stem. But five plants on
+      the list grow leaves in <b>opposite pairs</b> facing each other across the stem:
+      <b>Red Maple, Green Ash, Flowering Dogwood, Honeysuckle and Trumpet Creeper</b>.
+      Green Ash is compound <i>and</i> opposite — a double clue.</p>
+    </div></div>
+    <div class="photo-card txt"><div class="pc-body">
+      <span class="big">🐿️</span>
+      <h3>Leaf shapes to know</h3>
+      <p><b>Tulip Poplar</b>: four lobes with a flat, squared-off tip "as if cut with
+      scissors". <b>Red Mulberry</b>: heart-shaped with toothed edges.
+      <b>Southern Red Oak</b>: lobes ending in tiny <b>bristles</b>.
+      <b>Red Cedar</b>: mature branches wear tiny overlapping <b>scales</b>, not needles.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= SEED & FRUIT LAB ================= -->
+<section id="seeds" class="reveal">
+  <span class="section-tag">Fruits, seeds &amp; dispersal</span>
+  <h2>🌰 Seed Scatter Lab</h2>
+  <p class="lead">Seeds travel everywhere: some ride the wind, some float on water, and some
+  hitch a ride on animals or cling to fur. A seed that lands far from its parent has a better
+  chance of growing. Filter by travel style, then tap each seed or fruit.</p>
+  <div class="filters" id="sdFilters" role="group" aria-label="Dispersal filters">
+    <button class="sf on" data-f="all">All</button>
+    <button class="sf" data-f="wind">🌬 Ride the wind</button>
+    <button class="sf" data-f="animal">🐦 Hitch a ride</button>
+  </div>
+  <div class="explorer">
+    <div class="photo-stage" id="sdStage">
+      <span class="stage-badge" id="sdBadge">Seed</span>
+      <img id="sdImg" src="images/plants/maple-samaras.png" alt="Seed or fruit">
+      <div class="stage-caption" id="sdCaption">Maple samaras — papery wings spin like helicopter blades</div>
+    </div>
+    <aside class="info-panel" id="sdPanel" aria-live="polite"></aside>
+  </div>
+  <div class="chips" id="sdChips" role="group" aria-label="Seeds and fruits"></div>
+
+  <div class="fact-grid" style="margin-top:34px">
+    <div class="photo-card txt"><div class="pc-body">
+      <span class="big">🫐</span>
+      <h3>The "berry" that isn't</h3>
+      <p>The blue "berries" of the <b>Eastern Red Cedar</b> are really small fleshy
+      <b>cones</b> — and a blackberry isn't one big berry either: it's a crowd of
+      <b>many tiny juicy fruits (drupelets)</b> stuck together.</p>
+    </div></div>
+    <div class="photo-card" style="--xpc:var(--sun)"><img src="images/plants/tulip-poplar-flower.png" alt="Yellow Poplar cup-shaped tulip-like flower" loading="lazy">
+      <div class="pc-body"><h3>Named for its look</h3>
+      <p><b>Yellow Poplar</b> is also called <b>Tulip Poplar</b>: its large
+      cup-shaped flowers look like tulips, and its four-lobed leaf is
+      unmistakable.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body">
+      <span class="big">⏳</span>
+      <h3>Slow and two-year</h3>
+      <p>A <b>Southern Red Oak acorn</b> takes <b>two growing seasons</b> to mature —
+      it stays on the tree through its first summer. And a blackberry cane lives
+      two years: leaves in year one, flowers and fruit in year two, <b>then it dies</b>.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= WILD NEIGHBORS ================= -->
+<section id="wildlife" class="reveal">
+  <span class="section-tag">Plants &amp; wildlife links</span>
+  <h2>🐦 Wild Neighbors</h2>
+  <p class="lead">Every plant here is feeding, housing or defending something. These are the
+  backyard's trade relationships.</p>
+  <div class="fact-grid">
+    <div class="photo-card" style="--xpc:var(--sun)"><img src="images/plants/dogwood-bracts.png" alt="Flowering Dogwood bracts" loading="lazy">
+      <div class="pc-body"><h3>Dogwood's white "petals"</h3>
+      <p>The showy white parts of a <b>Flowering Dogwood</b> are really <b>bracts</b> —
+      leaf-like parts framing a tiny cluster of true flowers in the middle.</p></div></div>
+    <div class="photo-card" style="--xpc:var(--alert)"><img src="images/plants/trumpet-creeper-flowers.png" alt="Trumpet Creeper orange flowers" loading="lazy">
+      <div class="pc-body"><h3>Orange trumpets = hummingbird station</h3>
+      <p><b>Trumpet Creeper</b>'s bright orange tube-shaped flowers are shaped exactly
+      for its pollinator: the <b>hummingbird</b>, with its long beak and hovering flight.</p></div></div>
+    <div class="photo-card" style="--xpc:var(--bark)"><img src="images/plants/red-oak-acorn.png" alt="Southern Red Oak acorn" loading="lazy">
+      <div class="pc-body"><h3>Mast: the fat crop</h3>
+      <p><b>Oaks and hickories</b> anchor the whole food web: acorns and hickory nuts
+      are a <b>high-fat food crop (mast)</b> that animals eat to build fat for winter.
+      The <b>Southern Red Oak</b> produces the acorns.</p></div></div>
+    <div class="photo-card" style="--xpc:var(--leaf)"><img src="images/plants/cedar-waxwing.png" alt="Cedar Waxwing on Eastern Red Cedar" loading="lazy">
+      <div class="pc-body"><h3>Waxwings and the cedar</h3>
+      <p>The blue waxy cones of <b>Eastern Red Cedar</b> are a favorite winter food of
+      the <b>Cedar Waxwing</b> — the bird is named for eating them.</p></div></div>
+    <div class="photo-card" style="--xpc:var(--berry)"><img src="images/plants/emerald-ash-borer.png" alt="Emerald ash borer beetle" loading="lazy">
+      <div class="pc-body"><h3>The beetle that threatens ash</h3>
+      <p><b>Green Ash</b> trees are in danger across the US because of the
+      <b>emerald ash borer</b>, a tiny metallic-green beetle that kills the trees
+      from the inside.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--berry)"><div class="pc-body">
+      <span class="big">🧪</span>
+      <h3>Walnut: soil chemistry</h3>
+      <p><b>Black Walnut</b> releases <b>juglone</b>, a chemical that stops many other
+      plants growing nearby. That competition-by-chemical warfare is called
+      <b>allelopathy</b>.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--leaf)"><div class="pc-body">
+      <span class="big">🌱</span>
+      <h3>Four vines, not trees</h3>
+      <p>Plants on the list that climb as <b>vines</b>: <b>Eastern Poison Ivy,
+      Honeysuckle, Muscadine and Trumpet Creeper</b>. Muscadine holds on with
+      <b>curling tendrils</b> — thin threads that grab whatever they touch.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= DANGER ================= -->
+<section id="danger" class="reveal">
+  <span class="section-tag">Poison ivy &amp; dangerous plants</span>
+  <h2>⚠️ Look, Don't Touch</h2>
+  <p class="lead">Three plants on the list can hurt people — two by touch, one by taste.
+  Learn their faces and they're harmless.</p>
+  <div class="fact-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+    <div class="photo-card" style="--xpc:var(--alert)"><img src="images/plants/poison-ivy.png" alt="Eastern Poison Ivy — three leaflets" loading="lazy">
+      <div class="pc-body"><h3>Eastern Poison Ivy</h3>
+      <p>Every part produces <b>urushiol</b>, the oil that causes a blistering rash —
+      even after the leaves drop. Its dull white berries are still eaten by
+      <b>songbirds and woodpeckers</b>, who are immune.</p>
+      <div class="counter-row" id="ivyCounter">
+        <button class="leaflet" aria-label="leaflet 1">🍃</button>
+        <button class="leaflet" aria-label="leaflet 2">🍃</button>
+        <button class="leaflet" aria-label="leaflet 3">🍃</button>
+        <span class="counter-msg" id="ivyMsg"></span>
+      </div></div></div>
+    <div class="photo-card" style="--xpc:var(--berry)"><img src="images/plants/pokeweed.png" alt="American Pokeweed with purple stem" loading="lazy">
+      <div class="pc-body"><h3>American Pokeweed</h3>
+      <p>Not a tree, though it can reach 4–10 feet: a tall herb with
+      <b>purple to reddish-burgundy stems</b>. <b>Roots, stems, leaves and berries
+      are all poisonous</b> if eaten.</p></div></div>
+    <div class="photo-card" style="--xpc:var(--bark)"><img src="images/plants/black-cherry-bark.png" alt="Black Cherry burnt potato chip bark" loading="lazy">
+      <div class="pc-body"><h3>Black Cherry</h3>
+      <p>Its <b>leaves and seeds contain cyanide</b> — enough to make livestock and
+      pets sick. The bark itself is a friend: those flakes look exactly like
+      <b>burnt potato chips</b>.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= SEASONS ================= -->
+<section id="seasons" class="reveal">
+  <span class="section-tag">Evergreen vs deciduous</span>
+  <h2>🌲 Keeping or Dropping?</h2>
+  <p class="lead">Forests come in two flavors: <b>deciduous</b> trees drop every leaf in fall
+  and grow a new set in spring; <b>evergreens</b> keep their needles or scales year-round.</p>
+  <div class="vs">
+    <div class="photo-card nat" style="--xpc:var(--leaf)"><img src="images/plants/loblolly-pine.png" alt="Loblolly pine — bundle of three needles" loading="lazy">
+      <div class="pc-body"><h3>Evergreen: Loblolly Pine &amp; Red Cedar</h3>
+      <p>The two truly evergreen plants on the 2026 list: <b>Loblolly Pine</b> and
+      <b>Eastern Red Cedar</b>. Loblolly's soft needles grow in bundles of
+      <b>exactly three</b>; Red Cedar wears tiny overlapping scales even in January.</p></div></div>
+    <div class="photo-card inv" style="--xpc:var(--sun)"><img src="images/plants/red-maple-blossoms.png" alt="Red Maple red flowers before leaves" loading="lazy">
+      <div class="pc-body"><h3>Deciduous: the bare-twig trick</h3>
+      <p><b>Deciduous</b> means dropping all leaves each fall. The <b>Red Maple</b>
+      shows the strategy in reverse: it opens small <b>red flowers in late winter,
+      before its leaves appear</b>, on bare gray twigs.</p></div></div>
+  </div>
+  <div class="fact-grid" style="margin-top:20px">
+    <div class="photo-card txt"><div class="pc-body">
+      <span class="big">🍂</span>
+      <h3>The in-between: semi-evergreen</h3>
+      <p><b>Honeysuckle</b> in Georgia is best described as <b>semi-evergreen</b> —
+      it often keeps its leaves through a mild winter, then flushes new growth in spring.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= INVASIVE ================= -->
+<section id="invasive" class="reveal">
+  <span class="section-tag">Invasive &amp; native plants</span>
+  <h2>🚨 Guest or Neighbor?</h2>
+  <p class="lead">An invasive plant is a non-native that spreads without its natural
+  controls, outcompeting natives for sunlight, water and space — so the animals that
+  depend on native plants lose their food and habitat. One plant on the 2026 list can be
+  invasive: <b>Honeysuckle</b>. Two very different honeysuckles:</p>
+  <div class="vs">
+    <div class="photo-card inv" style="--xpc:var(--alert)"><img src="images/plants/japanese-honeysuckle.png" alt="Japanese Honeysuckle" loading="lazy">
+      <div class="pc-body"><h3>Japanese Honeysuckle — invasive</h3>
+      <p><b>Non-native</b> and one of Georgia's worst invasives: a twinning vine that
+      smotheres shrubs and trees. White-to-yellow tubular flowers, black berries.</p></div></div>
+    <div class="photo-card nat" style="--xpc:var(--leaf)"><img src="images/plants/coral-honeysuckle.png" alt="Coral Honeysuckle" loading="lazy">
+      <div class="pc-body"><h3>Coral Honeysuckle — native</h3>
+      <p>The <b>native</b> look-alike: coral-pink tubes, and it's
+      <b>hummingbird-pollinated</b>. A good backyard neighbor — it spreads by
+      runners instead of smothering the canopy.</p></div></div>
+  </div>
+  <div class="fact-grid" style="margin-top:20px">
+    <div class="photo-card" style="--xpc:var(--berry)"><img src="images/plants/kudzu.png" alt="Kudzu blanketing a tree" loading="lazy">
+      <div class="pc-body"><h3>Kudzu: the other famous blanker</h3>
+      <p><b>Kudzu</b> is an invasive vine from Asia, promoted in the early 1900s for
+      erosion control. Today it blankets trees across the Southeast — one of the
+      fastest-spreading invasive plants in North America.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= BARK ================= -->
+<section id="bark" class="reveal">
+  <span class="section-tag">Bark &amp; tree identification</span>
+  <h2>🪵 Read the Bark</h2>
+  <p class="lead">In winter, bark is the tree's face. Two patterns on the 2026 list are
+  impossible to mistake once you've seen them.</p>
+  <div class="vs">
+    <div class="photo-card" style="--xpc:var(--bark)"><img src="images/plants/sycamore-bark.png" alt="American Sycamore exfoliating bark mosaic" loading="lazy">
+      <div class="pc-body"><h3>American Sycamore</h3>
+      <p>Bark peels off in patches, leaving a <b>white-and-cream camouflage mosaic</b>
+      of creamy, olive and tan plates — like a puzzle that sheds its outer pieces.</p></div></div>
+    <div class="photo-card" style="--xpc:var(--alert)"><img src="images/plants/black-cherry-bark.png" alt="Black Cherry burnt potato chip bark" loading="lazy">
+      <div class="pc-body"><h3>Black Cherry</h3>
+      <p><b>"Burnt potato chip" bark</b>: dark reddish-brown plates curling and flaking
+      at the edges, exactly like a chip that fell in the pan too long.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= BIG IDEAS ================= -->
+<section id="ideas" class="reveal">
+  <span class="section-tag">Big ideas</span>
+  <h2>💡 Six Things Worth Remembering</h2>
+  <div class="fact-grid">
+    <div class="photo-card txt"><div class="pc-body"><span class="big">☀️</span>
+      <h3>Plants feed the food chain</h3>
+      <p>Sunlight + water + carbon dioxide → sugars, with oxygen released. Almost every
+      food chain starts here.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">3️⃣</span>
+      <h3>Leaves of three, let it be</h3>
+      <p>Poison ivy's famous trio is really <b>three leaflets of one compound leaf</b> —
+      the rhyme works because the pattern is exact.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🌬</span>
+      <h3>Seeds travel far</h3>
+      <p>Wind (maple samaras, sycamore fluff), animals (berries, acorns, nuts) and
+      mechanical ejectors. Farther from parent = better odds.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">6️⃣</span>
+      <h3>Six compound leaves</h3>
+      <p>Walnut, Green Ash, Red Hickory, Trumpet Creeper, Blackberry, Poison Ivy —
+      one stalk, many leaflets, still a single leaf.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🚫</span>
+      <h3>Invasives crowd out natives</h3>
+      <p>Non-native sprawlers like Japanese Honeysuckle and kudzu take sunlight, water
+      and space — and the wildlife that needs natives loses its pantry.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🌲</span>
+      <h3>Two ways to wear leaves</h3>
+      <p>Deciduous: drop everything, rebuild in spring. Evergreen: keep the wardrobe —
+      pine needles in threes, cedar scales year-round.</p></div></div>
+  </div>
+</section>
+
+<footer>
+  <b>Backyard Biologist study page</b> · Georgia Science Olympiad 2026 event list ·
+  content grounded in the official GAESO event materials.<br>
+  All photographs are AI-generated locally (Draw Things) and stored in this repo —
+  no licensed images, no network calls.
+</footer>
+
+<script>
+/* ---------------- data ---------------- */
+const LEAF_SPECIMENS = [
+  { id:"walnut", name:"Black Walnut", emoji:"🌰", img:"images/plants/black-walnut-leaf.png",
+    pill:"Compound · pinnate", cap:"Black Walnut — compound leaf, many leaflets on one stalk",
+    text:"One long stalk carries 15 to 23 separate leaflets in pairs along the stalk. It looks like many leaves — it is exactly one compound leaf.",
+    fact:"Look for the <b>long single stalk</b>: if the 'leaflets' all ride one stem, it's compound." },
+  { id:"ash", name:"Green Ash", emoji:"🍃", img:"images/plants/green-ash-branch.png",
+    pill:"Compound · opposite", cap:"Green Ash — compound leaflets in opposite pairs across the stem",
+    text:"Green Ash is a double clue: its leaflets are compound <b>and</b> arranged in opposite pairs facing each other directly across the stem.",
+    fact:"Opposite + compound together narrows the 2026 list to <b>Green Ash and Trumpet Creeper</b>. Beware: the emerald ash borer is killing ash across the US." },
+  { id:"blackberry", name:"Blackberry", emoji:"🫐", img:"images/plants/blackberry-cane.png",
+    pill:"Compound · thorny cane", cap:"Blackberry — thorny cane with compound leaves of 3 to 5 leaflets",
+    text:"A thorny shrub with compound leaves of <b>3 to 5 leaflets</b>. Its berries feed birds, bears and foxes.",
+    fact:"The cane lives two years: leaves in year one, flowers and fruit in year two, <b>then it dies</b>." },
+  { id:"poisonivy", name:"Eastern Poison Ivy", emoji:"⚠️", img:"images/plants/poison-ivy.png",
+    pill:"Compound · leaves of three", cap:"Eastern Poison Ivy — three leaflets, one compound leaf",
+    text:"The famous trio — a larger terminal leaflet on its own stalk plus two side leaflets — is <b>three leaflets of ONE compound leaf</b>, not three leaves.",
+    fact:"Every part produces <b>urushiol</b>, the oil that causes a blistering rash — even after leaf drop. Rhyme: <b>'Leaves of three, let it be.'</b>" },
+  { id:"tulippoplar", name:"Yellow (Tulip) Poplar", emoji:"🌷", img:"images/plants/tulip-poplar-leaf.png",
+    pill:"Simple · four lobes", cap:"Yellow Poplar — four lobes, flat squared-off tip",
+    text:"A simple leaf with an unmistakable shape: <b>four lobes and a flat, squared-off tip</b>, as if the top were cut with scissors.",
+    fact:"Same tree, two names: its cup-shaped flowers look like <b>tulips</b>, so it's called Tulip Poplar too." },
+  { id:"mulberry", name:"Red Mulberry", emoji:"❤️", img:"images/plants/red-mulberry-leaf.png",
+    pill:"Simple · heart-shaped", cap:"Red Mulberry — heart-shaped leaf with toothed edges",
+    text:"A simple leaf best described as <b>heart-shaped with toothed edges</b> and a pointed tip.",
+    fact:"Its fruit looks like a blackberry and ripens <b>red to dark purple</b> in summer." },
+  { id:"redoak", name:"Southern Red Oak", emoji:"🍂", img:"images/plants/red-oak-leaf.png",
+    pill:"Simple · bristle-tipped", cap:"Southern Red Oak — lobes tipped with tiny bristles",
+    text:"Oblong leaf with shallow lobes, and each lobe tooth ends in a <b>tiny stiff bristle</b> — the red oak family handshake.",
+    fact:"It produces the <b>acorn</b>, and its acorns take <b>two growing seasons</b> to mature." },
+  { id:"redcedar", name:"Eastern Red Cedar", emoji:"🌲", img:"images/plants/red-cedar-branch.png",
+    pill:"Scale-like · evergreen", cap:"Eastern Red Cedar — tiny overlapping scale leaves",
+    text:"Mature branches aren't needle-covered at all: they wear <b>tiny overlapping scales</b> like braids. Truly evergreen.",
+    fact:"The blue 'berries' are really <b>cones</b> — a favorite winter food of Cedar Waxwings." },
+];
+
+const SEED_ITEMS = [
+  { id:"samara", group:"wind", name:"Maple Samara", emoji:"🚁", img:"images/plants/maple-samaras.png",
+    pill:"Wind · helicopter", cap:"Maple samara pair — papery wings spin like helicopter blades",
+    text:"A maple seed is called a <b>samara</b>. Its papery wing spins like a helicopter rotor so the wind carries it away.",
+    fact:"Pairs spread in a V on reddish stalks — two wings per seed unit." },
+  { id:"sycamore", group:"wind", name:"Sycamore Seed Ball", emoji:"☁️", img:"images/plants/sycamore-seed-ball.png",
+    pill:"Wind · downy tufts", cap:"Sycamore seed balls dangling from the branch like ornaments",
+    text:"The seed ball hangs from the branch <b>like an ornament</b>. In spring the seeds fly off the fuzzy ball on <b>tiny downy tufts</b> and ride the wind.",
+    fact:"Same tree as the camouflage bark — cream, olive and tan mosaic." },
+  { id:"tccreeper", group:"wind", name:"Trumpet Creeper Pods", emoji:"🫘", img:"images/plants/trumpet-creeper-pods.png",
+    pill:"Wind · winged seeds", cap:"Trumpet Creeper — long bean-like pods splitting to free winged seeds",
+    text:"After the orange flowers fade, Trumpet Creeper makes a <b>long bean-like pod</b> that splits open to free <b>winged seeds</b> the wind can catch.",
+    fact:"The flowers that came before were built for hummingbirds." },
+  { id:"blackberry", group:"animal", name:"Blackberry", emoji:"🫐", img:"images/plants/blackberry-fruit.png",
+    pill:"Animal · eat & drop", cap:"Blackberry — many tiny drupelets stuck together",
+    text:"Not one big berry: a blackberry is <b>many tiny juicy fruits (drupelets)</b> stuck together. Birds, bears and foxes eat the canes' crop and spread the seeds.",
+    fact:"Thorny cane, 3–5 leaflets, fruit in the cane's second year." },
+  { id:"mulberry", group:"animal", name:"Red Mulberry", emoji:"❤️", img:"images/plants/red-mulberry-fruit.png",
+    pill:"Animal · eat & drop", cap:"Red Mulberry fruit ripening from red to dark purple",
+    text:"Fruit that looks like a blackberry, ripening <b>red to dark purple</b>. Songbirds clean the branches — and plant the seeds.",
+    fact:"Heart-shaped leaves give the tree its other clue." },
+  { id:"muscadine", group:"animal", name:"Muscadine", emoji:"🍇", img:"images/plants/muscadine.png",
+    pill:"Animal · thick-skinned & sweet", cap:"Muscadine — thick-skinned sweet grapes on a native vine",
+    text:"A <b>native Georgia vine</b> with thick-skinned, sweet, edible grapes — a backyard snack that wildlife claims first.",
+    fact:"It climbs with <b>curling tendrils</b> that grab any support." },
+  { id:"acorn", group:"animal", name:"Red Oak Acorn", emoji:"🌰", img:"images/plants/red-oak-acorn.png",
+    pill:"Animal · cache & forget", cap:"Southern Red Oak acorn in its shallow saucer cap",
+    text:"Acorns are part of the <b>mast</b> — the high-fat crop animals eat to build winter fat. Oaks and hickories anchor the whole food web.",
+    fact:"Southern Red Oak acorns need <b>two growing seasons</b> to mature." },
+  { id:"walnut", group:"animal", name:"Black Walnut", emoji:"🥜", img:"images/plants/walnut-husked-nut.png",
+    pill:"Animal · husk & nut", cap:"Black Walnut — yellow-green husk around the ridged nut",
+    text:"The nut wears a <b>fleshy yellow-green husk</b> that stains skin and clothes. Once husked, the ridged nut is a high-fat cache target.",
+    fact:"The tree also releases <b>juglone</b> to stunt neighbors — allelopathy." },
+  { id:"cedarcakes", group:"animal", name:"Red Cedar 'Berries'", emoji:"🔵", img:"images/plants/red-cedar-branch.png",
+    pill:"Animal · the berry myth", cap:"Eastern Red Cedar — blue waxy cones birds love",
+    text:"The blue 'berries' on an Eastern Red Cedar are really <b>cones</b> — waxy, blue-bloomed, and a favorite winter food of <b>Cedar Waxwings</b>.",
+    fact:"Same branch wears tiny scale leaves — an evergreen in January." },
+];
+
+/* ---------------- leaf lab ---------------- */
+const lfImg = document.getElementById("lfImg"),
+      lfCaption = document.getElementById("lfCaption"),
+      lfPanel = document.getElementById("lfPanel"),
+      lfBadge = document.getElementById("lfBadge"),
+      lfChips = document.getElementById("lfChips");
+let lfCur = null;
+function showLeaf(s){
+  lfCur = s.id;
+  lfImg.src = s.img; lfImg.alt = s.name;
+  lfCaption.textContent = s.cap;
+  lfBadge.textContent = s.pill;
+  lfPanel.style.setProperty("--xpc", "var(--leaf)");
+  lfPanel.classList.add("glow");
+  lfPanel.innerHTML =
+    `<h3>${s.emoji} ${s.name}</h3><span class="fact-pill">${s.pill}</span>` +
+    `<p>${s.text}</p><p class="plant-fact">${s.fact}</p>` +
+    `<p class="hint">Tap another specimen to compare.</p>`;
+  for (const c of lfChips.children) c.classList.toggle("on", c.dataset.id === s.id);
+}
+for (const s of LEAF_SPECIMENS){
+  const b = document.createElement("button");
+  b.className = "chip"; b.dataset.id = s.id; b.textContent = s.name;
+  b.addEventListener("click", () => showLeaf(s));
+  lfChips.appendChild(b);
+}
+showLeaf(LEAF_SPECIMENS[0]);
+
+/* ---------------- seed lab ---------------- */
+const sdImg = document.getElementById("sdImg"),
+      sdCaption = document.getElementById("sdCaption"),
+      sdPanel = document.getElementById("sdPanel"),
+      sdBadge = document.getElementById("sdBadge"),
+      sdChips = document.getElementById("sdChips"),
+      sdFilters = document.getElementById("sdFilters");
+let sdFilter = "all";
+function visibleSeeds(){ return SEED_ITEMS.filter(s => sdFilter === "all" || s.group === sdFilter); }
+function showSeed(s){
+  sdImg.src = s.img; sdImg.alt = s.name;
+  sdCaption.textContent = s.cap;
+  sdBadge.textContent = s.pill;
+  sdPanel.style.setProperty("--xpc", s.group === "wind" ? "var(--sky)" : "var(--bark)");
+  sdPanel.classList.add("glow");
+  sdPanel.innerHTML =
+    `<h3>${s.emoji} ${s.name}</h3><span class="fact-pill">${s.group === "wind" ? "Rides the wind" : "Hitches a ride"}</span>` +
+    `<p>${s.text}</p><p class="plant-fact">${s.fact}</p>` +
+    `<p class="hint">Filter by travel style, or tap another seed.</p>`;
+  for (const c of sdChips.children) c.classList.toggle("on", c.dataset.id === s.id);
+}
+function renderSeedChips(){
+  sdChips.innerHTML = "";
+  for (const s of visibleSeeds()){
+    const b = document.createElement("button");
+    b.className = "chip"; b.dataset.id = s.id; b.textContent = s.name;
+    b.addEventListener("click", () => showSeed(s));
+    sdChips.appendChild(b);
+  }
+  showSeed(visibleSeeds()[0]);
+}
+for (const f of sdFilters.children){
+  f.addEventListener("click", () => {
+    sdFilter = f.dataset.f;
+    for (const o of sdFilters.children) o.classList.toggle("on", o === f);
+    renderSeedChips();
+  });
+}
+renderSeedChips();
+
+/* ---------------- leaves-of-three counter ---------------- */
+const ivyBtns = [...document.querySelectorAll("#ivyCounter .leaflet")];
+const ivyMsg = document.getElementById("ivyMsg");
+for (const b of ivyBtns){
+  b.addEventListener("click", () => {
+    b.classList.add("on");
+    const n = ivyBtns.filter(x => x.classList.contains("on")).length;
+    ivyMsg.textContent = n === 1 ? "One leaflet…" : n === 2 ? "Two leaflets…"
+      : n === 3 ? "Leaves of three — let it be! ⚠️" : "";
+  });
+}
+
+/* ---------------- reveal on scroll ---------------- */
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting){ e.target.classList.add("visible"); io.unobserve(e.target); }
+}, { threshold:.08 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
