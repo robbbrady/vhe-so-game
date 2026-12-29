@@ -296,6 +296,18 @@ LICENSE (CC BY-NC-SA 4.0, whole repo — the 15 committed bird recordings are
 CC BY-NC-SA and can't be relicensed MIT; attribution stays in
 `study-pages/audio/birds/genlog.json`). All queued commits pushed to
 `robbbrady/vhe-so-game` — site live at https://robbbrady.github.io/vhe-so-game/.**
+**Now: app-shell UI pass (Robb's phone review, 2026-12-29) — done, approved,
+pushed.** In-subject tabs are now **Study · Quiz · Progress**. Study tab =
+plain category tile grid (emoji icon + name, no progress data — Robb's call);
+each tile opens the same study page the Progress "By category" rows link to
+(verified: Plants → `study-pages/plants.html` from both tabs). Progress keeps
+stats/advice/mastery rows/review/data tools. Inside a subject the header shows
+the icon + name big in the accent color ("🦉 Backyard Biologist"); picker cards
+got subject icons + larger titles. New manifest fields: `icon` (per subject),
+`categoryIcons` (per category) — data-driven like `studyPages`. Gates:
+`node --check` clean, `check.py` exit 0, phone-width browser pass in both
+subjects, zero console errors. **Next open work: chunks 08–13 (six new
+events).**
 **Date:** 2026-12-29
 
 ## Study-page rebuild conventions (Robb-approved 2026-12-28)

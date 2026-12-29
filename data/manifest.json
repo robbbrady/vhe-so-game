@@ -6,6 +6,7 @@
   {
    "id": "backyard-biologist",
    "title": "Backyard Biologist",
+   "icon": "🦉",
    "subtitle": "Georgia Science Olympiad 2026",
    "data": "data/backyard-biologist.json",
    "questions": 237,
@@ -19,6 +20,15 @@
     "Insects & Arachnids": "study-pages/insects.html",
     "Georgia Ecoregions": "study-pages/ecoregions.html",
     "Putting It Together": "study-pages/putting-it-together.html"
+   },
+   "categoryIcons": {
+    "Plants": "🌿",
+    "Birds": "🐦",
+    "Mammals": "🦊",
+    "Reptiles & Amphibians": "🐢",
+    "Insects & Arachnids": "🐝",
+    "Georgia Ecoregions": "🗺️",
+    "Putting It Together": "🧩"
    },
    "theme": {
     "light": {
@@ -143,6 +153,7 @@
   {
    "id": "starry-starry-night",
    "title": "Starry, Starry Night",
+   "icon": "🔭",
    "subtitle": "Georgia Science Olympiad 2026",
    "data": "data/starry-starry-night.json",
    "questions": 174,
@@ -156,6 +167,15 @@
     "Small Bodies & Dwarf Planets": "study-pages/small-bodies.html",
     "Moons": "study-pages/moons.html",
     "Celestial Sphere": "study-pages/celestial-sphere.html"
+   },
+   "categoryIcons": {
+    "Constellations": "✨",
+    "Stars & Deep-Sky": "🌌",
+    "Earth, Moon & Sun": "🌍",
+    "Planets": "🪐",
+    "Small Bodies & Dwarf Planets": "☄️",
+    "Moons": "🌙",
+    "Celestial Sphere": "🧭"
    },
    "theme": {
     "light": {

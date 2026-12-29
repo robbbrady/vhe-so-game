@@ -259,3 +259,18 @@ input.select { width: auto; flex: 1 1 120px; }
 .embed { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #0b1120; }
 .embed iframe { display: block; width: 100%; height: 85vh; min-height: 480px; border: 0; }
 @media (max-width: 640px) { .embed iframe { height: 80vh; min-height: 420px; } }
+
+/* ---------- three-tab shell (2026-12-29): subject header, picker icons,
+   Study-tab category tiles ---------- */
+h1.h1-subj { font-size: 1.6rem; line-height: 1.2; color: var(--accent); }
+.subj-head { display: flex; align-items: center; gap: 10px; }
+.subj-ico { font-size: 1.8rem; line-height: 1; }
+.subj-title { font-size: 1.25rem; }
+.catgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.cat-tile { display: flex; flex-direction: column; align-items: stretch; gap: 8px; text-align: left;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px;
+  font: inherit; color: inherit; cursor: pointer; }
+.cat-tile:hover { border-color: var(--accent); }
+.ct-ico { align-self: flex-start; font-size: 1.9rem; line-height: 1; padding: 8px 10px; border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
+.ct-name { font-weight: 700; font-size: .95rem; min-width: 0; }

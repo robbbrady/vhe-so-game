@@ -25,6 +25,7 @@
   var tabsNav = document.getElementById("tabs");
   var backBtn = document.getElementById("back");
   var subEl = document.getElementById("app-sub");
+  var titleEl = document.getElementById("app-title");
   var themeMeta = document.querySelector('meta[name="theme-color"]');
   var darkMQ = window.matchMedia("(prefers-color-scheme: dark)");
   var themeStyle = null;
@@ -758,7 +759,9 @@
         style: "--acc-light:" + accL + ";--acc-dark:" + accD,
         onclick: function () { enterSubject(meta.id); }
       }, [
-        el("span", { class: "subj-title", text: meta.title }),
+        el("span", { class: "subj-head" }, [
+          el("span", { class: "subj-ico", text: meta.icon || "📚" }),
+          el("span", { class: "subj-title", text: meta.title })]),
         el("span", { class: "subj-sub muted", text: meta.subtitle }),
         el("span", { class: "subj-meta small muted",
           text: (count == null ? "" : count + " questions · ") + masteryLabel(meta.id) })
@@ -795,7 +798,10 @@
     setBackground(meta.background);
     backBtn.hidden = false;
     tabsNav.hidden = false;
-    subEl.textContent = meta.title + " · " + meta.subtitle;
+    // the subject name owns the header inside a subject: icon + title, big and in the accent color
+    titleEl.textContent = (meta.icon ? meta.icon + " " : "") + meta.title;
+    titleEl.classList.add("h1-subj");
+    subEl.textContent = meta.subtitle;
     history.replaceState(null, "", location.pathname + "?subject=" + sid);
     app.textContent = "Loading questions…";
     fetch(meta.data, { cache: "no-cache" })
@@ -822,6 +828,8 @@
     bg.innerHTML = "";
     backBtn.hidden = true;
     tabsNav.hidden = true;
+    titleEl.textContent = (manifest && manifest.app && manifest.app.title) || "SO Prep";
+    titleEl.classList.remove("h1-subj");
     subEl.textContent = PICKER_SUB;
     history.replaceState(null, "", location.pathname);
     syncThemeColor();
@@ -1156,15 +1164,17 @@
       el("div", { class: "stat" }, [el("b", { text: seen + "/" + ctx.questions.length }), el("span", { text: "questions seen" })])
     ])]));
 
-    var cats = group(function (q) { return q.category; });
-    var topics = group(function (q) { return q.topic; });
-
     app.appendChild(adviceCard("What to study next"));
 
-    // by category — mastery-colored, clickable (chunk 07: rows open the study page)
-    var cc = el("div", { class: "card" }, [el("h2", { text: "By category", style: "margin-top:0" }),
-      el("p", { class: "small muted catlegend", text: "Colors show where you stand: not started · learning (under 70%) · getting there (70–89%) · strong (90%+). Tap a category to open its study page." })]);
+    // by category — mastery-colored, clickable (chunk 07: rows open the study
+    // page). Stays in the Progress tab (2026-12-29, Robb): the Study tab shows
+    // a plain category list with no progress data; both tabs link to the same
+    // study pages.
+    var cats = group(function (q) { return q.category; });
+    var cc = null;
     cats.sort(function (a, b) { return ctx.categories.indexOf(a.name) - ctx.categories.indexOf(b.name); }).forEach(function (c) {
+      cc = cc || el("div", { class: "card" }, [el("h2", { text: "By category", style: "margin-top:0" }),
+        el("p", { class: "small muted catlegend", text: "Colors show where you stand: not started · learning (under 70%) · getting there (70–89%) · strong (90%+). Tap a category to open its study page." })]);
       var lvl = masteryLevel(c.name);
       var stat = (lvl.acc == null ? "" : lvl.acc + "% · ") + c.seen + "/" + c.total + " seen";
       cc.appendChild(el("button", {
@@ -1178,7 +1188,7 @@
           el("span", { class: "muted", text: stat })]),
         barEl(lvl.key, lvl.acc)]));
     });
-    app.appendChild(cc);
+    if (cc) app.appendChild(cc);
 
     // missed questions
     var missed = ctx.questions.filter(function (q) { var p = ctx.progress[q.id]; return p && p.w > 0 && p.w >= p.c; })
@@ -1236,11 +1246,13 @@
   }
 
 
-  // ---------- study view (chunk 07) ----------
-  // A third view (ctx.view === "study" + ctx.studyCat), opened from a progress row.
-  // Opening a page never touches the session; "Practice this category" is the only
-  // recording path and calls practiceCategory() unchanged. The mini quiz keeps all
-  // its state in ctx.mini — zero writes to progress/rewards/session stores.
+  // ---------- study view (chunk 07; three-tab shell, 2026-12-29) ----------
+  // ctx.view === "study" is the Study tab: with ctx.studyCat null it lists the
+  // subject's categories as visual tiles (renderStudyHome); with a category set
+  // it shows that category's page. Opening a page never touches the session;
+  // "Practice this category" is the only recording path and calls
+  // practiceCategory() unchanged. The mini quiz keeps all its state in ctx.mini —
+  // zero writes to progress/rewards/session stores.
   function openStudyPage(name) {
     ctx.studyCat = name;
     ctx.mini = null;                 // fresh 5-question sample each time the page opens
@@ -1354,10 +1366,35 @@
         el("iframe", { title: name + " — interactive study guide", src: file, loading: "lazy" })])]);
   }
 
+  // The Study tab's landing: a plain list of the subject's categories — icon +
+  // name only, no progress data (2026-12-29, Robb). Mastery lives in the
+  // Progress tab; tapping a tile opens the same study page the Progress rows
+  // link to.
+  function renderStudyHome() {
+    var cats = group(function (q) { return q.category; });
+    cats.sort(function (a, b) { return ctx.categories.indexOf(a.name) - ctx.categories.indexOf(b.name); });
+    var icons = ctx.meta.categoryIcons || {};
+    app.appendChild(el("div", { class: "card" }, [
+      el("h2", { text: "What do you want to study?", style: "margin-top:0" }),
+      el("p", { class: "small muted catlegend", text: "Tap a category to open its interactive guide." })]));
+    var grid = el("div", { class: "catgrid" });
+    cats.forEach(function (c) {
+      grid.appendChild(el("button", {
+        class: "cat-tile",
+        "aria-label": c.name + ". Open study page",
+        onclick: function () { openStudyPage(c.name); }
+      }, [
+        el("span", { class: "ct-ico", text: icons[c.name] || "📖" }),
+        el("span", { class: "ct-name", text: c.name })]));
+    });
+    app.appendChild(grid);
+  }
+
   function renderStudy() {
     var name = ctx.studyCat;
-    if (!name || ctx.categories.indexOf(name) < 0) { setView("progress"); return; }
-    app.appendChild(el("button", { class: "back", text: "← Back to progress", onclick: function () { setView("progress"); } }));
+    if (!name || ctx.categories.indexOf(name) < 0) { renderStudyHome(); return; }
+    app.appendChild(el("button", { class: "back", text: "← All categories", onclick: function () {
+      ctx.studyCat = null; setView("study"); } }));
 
     // header: mastery badge (same chip word/color + bar as the progress row) + practice launch
     var lvl = masteryLevel(name);
@@ -1429,16 +1466,21 @@
   // ---------- shell ----------
   function setView(v) { if (!ctx) return; ctx.view = v; render(); }
   function render() {
+    document.getElementById("tab-study").classList.toggle("active", ctx.view === "study");
     document.getElementById("tab-quiz").classList.toggle("active", ctx.view === "quiz");
-    // the study page lives under the Progress and Study tab (chunk 07 decision 1)
-    document.getElementById("tab-progress").classList.toggle("active", ctx.view === "progress" || ctx.view === "study");
+    document.getElementById("tab-progress").classList.toggle("active", ctx.view === "progress");
     app.textContent = "";
     if (ctx.view === "quiz") renderQuiz();
     else if (ctx.view === "study") renderStudy();
     else renderProgress();
   }
   Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) {
-    b.addEventListener("click", function () { setView(b.getAttribute("data-view")); });
+    b.addEventListener("click", function () {
+      var v = b.getAttribute("data-view");
+      // the Study tab always lands on the category list, even from inside a page
+      if (ctx && v === "study") ctx.studyCat = null;
+      setView(v);
+    });
   });
   backBtn.addEventListener("click", showPicker);
 
