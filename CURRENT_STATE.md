@@ -123,35 +123,55 @@ integration) and `fbca9d8` (Plants page + re-roll + integration). NOT pushed
 (public Pages repo — push is Robb's call). `study-pages/images/samples/` is
 orphaned (no page references it) — deletion awaiting Robb.
 
-**IN FLIGHT (Robb away ~6–7 h, 2026-12-28): pre-generate ALL remaining
-Backyard image categories via ComfyUI before any page building.** His plan:
+**Pre-gen batch COMPLETE (Robb away ~6–7 h, 2026-12-28→29): all remaining
+Backyard image categories generated + pre-picked via ComfyUI.** His plan:
 generate + pick the whole catalog now, then build pages + insert images when
 he's back. Catalog derived from the official 2026 list in
 `baseline data/Backyard Biologist Event Description NEW 2026.pdf` (extracted:
 15 birds, 13 mammals, 7 insects, 12 reptiles/amphibians + copperhead-jack =
 13, 6 ecoregions; Putting It Together reuses other categories' images):
-**54 slugs × 3 candidates = 162 renders**. Script:
+**54 slugs × 3 candidates = 162 renders — all rendered, all strips reviewed,
+all verdicts committed.** Script:
 `study-pages/images/generate_comfy_all.py` (`--cat <name>` per category,
 `--slugs a,b` filter; same 8-step recipe; per-category
 `images/<cat>/genlog-comfy.json` provenance; resumable; candidates in
 `images/<cat>/candidates/`; gitignored via `images/*/candidates|montages/`).
-Five background shells launched (one per category, server serializes):
-sh_2bfd53395001xBoQp6aJdQX3ZM birds, ...002s7h5pj9LPQPVBv mammals,
-...fe002zFtAqy4zm807hk reptiles-amphibians, ...fe001edeza5vtQDrvm3 insects,
-...fe003KnNUJSqCtRK0KB ecoregions. Smoke test passed: american-robin ×3 all
-excellent. `montage.py` now takes `--dir <catdir>`.
-**Resume procedure when jobs complete:** build strips per category
-(`~/ComfyUI/venv/bin/python study-pages/images/plants/montage.py --dir
-study-pages/images/<cat>`), review every strip against the slug's ID feature
-(the generator's prompt names the checkable feature — e.g. barn owl = dark
-eyes + white heart face; lone star tick = one white spot), record verdicts in
-`images/<cat>/picks.json` (same shape as plants picks.json: winner c1/c2/c3
-or null, with reason), flag any slug needing a prompt-override re-roll
-(muscadine pattern: OVERRIDES-style corrected prompt, park old candidates).
-Do NOT promote winners to final filenames yet — pages don't exist; insertion
-happens per page build with Robb reviewing.
-**Next after images: Birds page (45 q), then the remaining 5 categories.**
-**Date:** 2026-12-28
+`montage.py` takes `--dir <catdir>`.
+
+**Verdicts — per-category `images/<cat>/picks.json` (all committed, docs-only):**
+- Ecoregions (`dcd19bf`): 6/6, no re-rolls. blue-ridge c3, ridge-and-valley c1,
+  piedmont c2, southeastern-plains c2, southwestern-appalachians c1,
+  southern-coastal-plains c1.
+- Insects (`8877119`): 7/7. monarch c1, bumblebee c2, hercules-beetle c3,
+  puss-caterpillar c2, carpenter-ant c1, black-widow c2 (only true hourglass —
+  c1/c3 blob markings failed the gate), lone-star-tick c1 (c3 drew TWO white
+  spots — disqualified; the count gate caught it).
+- Reptiles-amphibians (`3408eac`): 13/13. american-toad c2, common-snapping-turtle
+  c1, copperhead c3, copperhead-jack c2 (only correct short yellow tail tip),
+  cottonmouth c1, eastern-kingsnake c3, eastern-narrow-mouth-toad c1,
+  five-lined-skink c2, gopher-tortoise c2, green-anole c1, marbled-salamander c3,
+  southern-leopard-frog c1, timber-rattlesnake c3.
+- Mammals (`b294bcc`): 13/13. armadillo c1, beaver c3, black-bear c1, bobcat c1,
+  coyote c1, eastern-chipmunk c3 (both pouches visibly stuffed), grey-fox c2,
+  mole c1, opossum c1, raccoon c2, red-fox c2, vole c2, white-tailed-deer c2
+  (alarm tail raised).
+- Birds (`a863607`): 15/15. american-robin c2, bald-eagle c2, barn-owl c2
+  (c3 had a text watermark artifact bottom-right — disqualified), barn-swallow c1,
+  barred-owl c1, blue-jay c1, brown-thrasher c1, carolina-chickadee c1,
+  eastern-bluebird c2, great-horned-owl c1, house-wren c1, mourning-dove c3
+  (c1 yellow underwash, c2 pink bill — both wrong), northern-mockingbird c1,
+  red-shouldered-hawk c3, tufted-titmouse c2.
+
+**No prompt-override re-rolls needed** — every slug has a winner that passes
+its prompt's named ID feature (the gate caught marking/count errors on
+black-widow + lone-star-tick, but a same-set sibling won in both cases).
+Winners are NOT promoted to final filenames — insertion happens per page
+build with Robb reviewing.
+
+**Next when Robb is back: build pages per category (Birds page first, 45 q),
+then the remaining 5** — SSN design language, greens palette, zero questions,
+insert winner images, per-page Robb review + manifest `studyPages` entry.
+**Date:** 2026-12-29
 
 ## Study-page rebuild conventions (Robb-approved 2026-12-28)
 
