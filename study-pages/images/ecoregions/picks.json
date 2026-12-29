@@ -1,0 +1,29 @@
+{
+ "_note": "Ecoregions batch selection verdicts (2026-12-28, pre-gen while Robb away). winner = candidate suffix (c1/c2/c3). No prior set exists for this category — winner becomes the final image when the Georgia Ecoregions page is built and reviewed by Robb. Each slug judged against the ID feature its prompt names.",
+ "picks": {
+  "blue-ridge": {
+   "winner": "c3",
+   "reason": "All 3 show layered blue-hazed forested ridges. c3 adds the summit viewpoint structure — Brasstown Bald has an actual summit observation deck, so it is the most faithful to the prompt and still reads unmistakably Blue Ridge. c1 is the prettier pure-atmosphere shot, kept as runner-up."
+  },
+  "ridge-and-valley": {
+   "winner": "c1",
+   "reason": "The corduroy test: long parallel forested ridges in neat diagonal rows with valleys between. c1 has the cleanest, most regular ridge-and-valley fabric — it looks like the metaphor itself. c2 close second."
+  },
+  "piedmont": {
+   "winner": "c2",
+   "reason": "Prompt asks for red-clay rolling hills + old-field/forest patchwork + creek cutting through a fall-line ledge. c2 is the only candidate with ALL of it: reddish hills, patchwork, and a creek tumbling over rock. c1 has the patchwork but no water; c3 reads as generic wooded valley."
+  },
+  "southeastern-plains": {
+   "winner": "c2",
+   "reason": "Open longleaf canopy over a wiregrass carpet on sandy ground to the horizon — c2 matches the prompt literally and the open flatwoods canopy reads clearly. c1 (eroded white-sand hills) and c3 (golden snags) also pass; c2 has the most instructive composition."
+  },
+  "southwestern-appalachians": {
+   "winner": "c1",
+   "reason": "The distinguishing feature is the FLAT-TOPPED plateau ridge (Lookout/Chattanooga style). c1 shows the horizontal sandstone mesa with waterfall and cove stream — exactly right. c2's cliffs are too vertical and c3's rounded rock reads like granite dome, not plateau."
+  },
+  "southern-coastal-plains": {
+   "winner": "c1",
+   "reason": "Vast cordgrass marsh to the horizon with winding tidal creeks AND fiddler-crab burrowed mud in the foreground — c1 delivers every prompt element at once. c2/c3 are similar but weaker on either expanse, creek clarity, or burrows."
+  }
+ }
+}
