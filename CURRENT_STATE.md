@@ -258,6 +258,26 @@ three-years caution attached. Integration (Robb approved 2026-12-29):
 manifest `studyPages` gains `"Insects & Arachnids"` (check.py: "5 embedded
 study page(s)"). Verified in-app as Guest, zero console errors. NOT pushed.
 Next: Ecoregions (25 q, 6 landscape images in `images/ecoregions/`).
+
+**Georgia Ecoregions page COMPLETE — approved & integrated 2026-12-29.**
+`study-pages/ecoregions.html`: One State, Six Landscapes (north-to-south
+tour strip + 6-region photo explorer + **schematic Georgia SVG map** above
+the tour buttons — Robb's one review request: clicking a tour button shades
+the matching zone and lights its anchor city; zones/cities directly
+clickable, dashed Fall Line, Okefenokee marker; in-session geometry fixes:
+Atlanta re-zoned into Piedmont, Okefenokee moved to its true southern
+position, label de-collision), Two Soils (sand-vs-clay: longleaf+fire,
+farms, tortoise burrows vs red-clay hardwoods), Who Lives in All Six? (12
+generalist chips + coyote-generalist-vs-bear-specialist), Big Ideas — zero
+questions, no audio. All 6 pre-picked winners promoted to final filenames.
+Bank category name is **"Georgia Ecoregions"** (not "Ecoregions") —
+manifest entry matches. Integration (Robb approved 2026-12-29): manifest
+`studyPages` gains `"Georgia Ecoregions"` (check.py: "6 embedded study
+page(s)", exit 0). Verified in-app as Guest — "0/25 seen" row embeds the
+page, map + all four sections render inside the frame, zero console errors.
+NOT pushed. Next: **Putting It Together** (14 q, reuses other categories'
+images — no slugs of its own). After it the Backyard lane is done → push
+for Robb to make live (his call).
 **Date:** 2026-12-29
 
 ## Study-page rebuild conventions (Robb-approved 2026-12-28)

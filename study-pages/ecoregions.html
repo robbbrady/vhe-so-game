@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>Georgia Ecoregions — Backyard Biologist Guide</title>
+<style>
+  :root{
+    --bg:#0c1410;
+    --bg2:#122019;
+    --card:rgba(255,255,255,.05);
+    --stroke:rgba(255,255,255,.12);
+    --sun:#e8b64c;
+    --leaf:#5fb36f;
+    --deep:#2f6b3a;
+    --sky:#6fb7d9;
+    --berry:#c084fc;
+    --alert:#f87171;
+    --bark:#c9a876;
+    --clay:#d97757;
+    --sand:#e5c97a;
+    --accent:#5fb36f;
+    --text:#e6efe6;
+    --muted:#9db3a2;
+    --radius:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;
+  }
+  /* ---------- animated background ---------- */
+  .bg-orbs{position:fixed;inset:0;z-index:-1;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3;animation:drift 26s ease-in-out infinite alternate}
+  .orb.o1{width:520px;height:520px;background:#1d4a2a;top:-140px;left:-120px}
+  .orb.o2{width:480px;height:480px;background:#3a2c14;bottom:-120px;right:-100px;animation-delay:-8s}
+  .orb.o3{width:380px;height:380px;background:#14352a;top:40%;left:55%;animation-delay:-16s}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,-50px) scale(1.15)}}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 6vw;background:rgba(12,20,16,.78);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--stroke);
+  }
+  .logo{font-weight:800;font-size:1.25rem;letter-spacing:.5px}
+  .logo span{background:linear-gradient(90deg,var(--sun),var(--leaf),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav ul{display:flex;gap:18px;list-style:none;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;font-size:.92rem;transition:color .2s}
+  nav a:hover{color:#fff}
+
+  /* ---------- hero ---------- */
+  header{
+    min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:70px 6vw 50px;position:relative;
+  }
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:4px;font-size:.8rem;color:var(--sun);
+    border:1px solid var(--stroke);padding:6px 18px;border-radius:99px;background:var(--card);
+  }
+  h1{
+    font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;line-height:1.1;margin:26px 0 14px;
+    background:linear-gradient(120deg,#fff 20%,var(--sun) 50%,var(--leaf) 78%,var(--sky));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .subtitle{max-width:640px;color:var(--muted);font-size:1.1rem}
+  .hero-btns{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+  .btn{
+    padding:13px 30px;border-radius:99px;font-weight:700;text-decoration:none;font-size:1rem;
+    transition:transform .2s,box-shadow .2s;cursor:pointer;border:none;display:inline-block;
+  }
+  .btn.primary{background:linear-gradient(90deg,var(--sun),var(--leaf));color:#0c1410;box-shadow:0 8px 30px rgba(95,179,111,.35)}
+  .btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--stroke)}
+  .btn:hover{transform:translateY(-3px) scale(1.03)}
+  .float-leaf{position:absolute;pointer-events:none;user-select:none;animation:floaty 9s ease-in-out infinite;opacity:.85}
+  .fl1{top:16%;left:9%;font-size:2.4rem}
+  .fl2{top:60%;left:13%;font-size:1.8rem;animation-delay:-3s}
+  .fl3{top:22%;right:10%;font-size:2rem;animation-delay:-5s}
+  .fl4{top:66%;right:14%;font-size:1.6rem;animation-delay:-7s}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-24px) rotate(6deg)}}
+
+  /* ---------- sections ---------- */
+  section{padding:80px 6vw;max-width:1200px;margin:0 auto}
+  .section-tag{color:var(--accent);text-transform:uppercase;letter-spacing:3px;font-size:.78rem;font-weight:700}
+  h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:850;margin:8px 0 10px}
+  .lead{color:var(--muted);max-width:760px;margin-bottom:34px}
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ---------- explorer (stage + panel + chips) ---------- */
+  .explorer{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}
+  @media(max-width:900px){.explorer{grid-template-columns:1fr}}
+  .explorer-left{display:flex;flex-direction:column;min-width:0}
+  .photo-stage{
+    position:relative;border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    min-height:440px;background:linear-gradient(180deg,#0a120d 0%,#0c1410 60%,#122019 100%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .photo-stage img{width:100%;height:100%;max-height:560px;object-fit:cover;display:block}
+  .stage-caption{
+    position:absolute;left:0;right:0;bottom:0;padding:10px 18px;font-size:.82rem;color:var(--muted);
+    background:linear-gradient(180deg,transparent,rgba(7,12,9,.88));text-align:center;pointer-events:none;
+  }
+  .stage-badge{position:absolute;top:10px;left:12px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--xpc,var(--sun));background:rgba(12,20,16,.72);border:1px solid var(--stroke);border-radius:999px;padding:4px 12px}
+  .info-panel{
+    background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;min-height:440px;transition:border-color .3s,box-shadow .3s;
+  }
+  .info-panel.glow{border-color:var(--xpc,var(--accent));box-shadow:0 0 34px -12px var(--xpc,var(--accent))}
+  .info-panel h3{font-size:1.5rem;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+  .fact-pill{
+    font-size:.7rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);
+    border:1px solid var(--stroke);padding:4px 12px;border-radius:99px;margin:10px 0 14px;
+    display:inline-block;width:fit-content;
+  }
+  .info-panel p{color:var(--muted);margin-bottom:10px}
+  .info-panel .herp-fact{color:#d3e2d3;background:rgba(255,255,255,.04);border-left:3px solid var(--xpc,var(--accent));padding:10px 14px;border-radius:0 10px 10px 0;margin-top:6px}
+  .info-panel .herp-fact b{color:#fff}
+  .info-panel .hint{margin-top:auto;padding-top:18px;font-size:.85rem;color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+  .chip{
+    padding:8px 15px;border-radius:99px;background:var(--card);border:1px solid var(--stroke);
+    font-size:.84rem;cursor:pointer;color:var(--muted);transition:all .2s;font-family:inherit;
+  }
+  .chip:hover{color:#fff;border-color:var(--xpc,var(--accent));transform:translateY(-2px)}
+  .chip.on{color:#fff;border-color:var(--xpc,var(--accent));background:color-mix(in srgb,var(--xpc,var(--accent)) 18%,transparent);box-shadow:0 0 14px -4px var(--xpc,var(--accent))}
+
+  /* ---------- photo cards ---------- */
+  .fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .photo-card{
+    background:linear-gradient(160deg,rgba(47,107,58,.22),rgba(12,20,16,.4));
+    border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    transition:transform .25s,border-color .25s;display:flex;flex-direction:column;
+  }
+  .photo-card:hover{transform:translateY(-5px);border-color:var(--xpc,var(--leaf))}
+  .photo-card img{width:100%;height:170px;object-fit:cover;display:block}
+  .photo-card .pc-body{padding:18px 20px 20px}
+  .photo-card .big{font-size:1.6rem;margin-bottom:6px;display:block}
+  .photo-card h3{font-size:1.05rem;margin-bottom:6px}
+  .photo-card p{color:var(--muted);font-size:.92rem}
+  .photo-card.txt .pc-body .big{font-size:2rem}
+  .pc-region{
+    display:inline-block;font-size:.68rem;text-transform:uppercase;letter-spacing:2px;
+    border:1px solid var(--stroke);border-radius:99px;padding:3px 10px;margin-bottom:8px;color:var(--xpc,var(--accent));
+  }
+
+  /* ---------- compare panels ---------- */
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:760px){.vs{grid-template-columns:1fr}}
+  .vs .side{
+    background:linear-gradient(160deg,rgba(47,107,58,.22),rgba(12,20,16,.4));
+    border:1px solid var(--stroke);border-radius:var(--radius);padding:24px;
+  }
+  .vs .side h3{font-size:1.3rem;margin-bottom:4px}
+  .vs .side .who{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+  .vs .side ul{list-style:none}
+  .vs .side li{padding:9px 0;border-top:1px dashed var(--stroke);color:var(--muted);font-size:.94rem}
+  .vs .side li b{color:var(--text)}
+  .vs .side.sandy{border-top:3px solid var(--sand)}
+  .vs .side.clay{border-top:3px solid var(--clay)}
+
+  /* ---------- north-to-south strip ---------- */
+  .strip{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+
+  /* ---------- Georgia ecoregion map ---------- */
+  .ga-map-wrap{display:flex;flex-direction:column;align-items:center;margin-bottom:30px}
+  .ga-map{width:min(430px,92%);height:auto}
+  .map-outline{stroke:var(--stroke);stroke-width:2;fill:rgba(255,255,255,.03)}
+  .map-zone{opacity:.2;stroke:rgba(255,255,255,.22);stroke-width:.7;transition:opacity .35s;cursor:pointer}
+  .map-zone:hover{opacity:.3}
+  .map-zone.on{opacity:.6}
+  .map-city circle{fill:#fff;stroke:#0c1410;stroke-width:1.5;transition:all .3s}
+  .map-city.on circle{stroke-width:3.5}
+  .map-city text{fill:var(--muted);font-size:13px;font-weight:600;paint-order:stroke;stroke:rgba(12,20,16,.85);stroke-width:3px;transition:fill .3s}
+  .map-city.on text{fill:#fff}
+  .map-fallline{stroke:var(--text);stroke-width:1.5;stroke-dasharray:6 5;opacity:.45}
+  .map-falltext{fill:var(--muted);font-size:11px;letter-spacing:1.5px;paint-order:stroke;stroke:rgba(12,20,16,.85);stroke-width:3px}
+  .map-mark circle{fill:var(--sand);stroke:#0c1410;stroke-width:1.5}
+  .map-mark text{fill:var(--muted);font-size:11px;font-style:italic;paint-order:stroke;stroke:rgba(12,20,16,.85);stroke-width:3px}
+  .map-cap{font-size:.82rem;color:var(--muted);margin-top:10px;text-align:center}
+  .strip-item{
+    flex:1;min-width:140px;background:var(--card);border:1px solid var(--stroke);border-radius:16px;
+    padding:14px;cursor:pointer;font-family:inherit;color:var(--muted);text-align:center;transition:all .25s;
+  }
+  .strip-item:hover{border-color:var(--xpc,var(--leaf));transform:translateY(-2px)}
+  .strip-item.on{border-color:var(--xpc,var(--leaf));background:color-mix(in srgb,var(--xpc,var(--leaf)) 14%,transparent);box-shadow:0 0 18px -6px var(--xpc,var(--leaf));color:var(--text)}
+  .strip-item .st-emoji{font-size:1.7rem;display:block;margin-bottom:4px}
+  .strip-item .st-name{font-weight:800;font-size:.86rem;display:block}
+  .strip-note{font-size:.9rem;color:var(--muted);margin:10px 0 30px;min-height:1.4em}
+  .strip-note b{color:var(--text)}
+
+  /* ---------- everywhere chips ---------- */
+  .every-grid{display:flex;flex-wrap:wrap;gap:9px;margin:6px 0 22px}
+  .every-chip{
+    padding:8px 15px;border-radius:99px;background:var(--card);border:1px solid var(--stroke);
+    font-size:.88rem;color:var(--text);
+  }
+  .every-chip em{color:var(--muted);font-style:normal;font-size:.78rem}
+
+  footer{
+    text-align:center;padding:46px 6vw;color:var(--muted);font-size:.9rem;
+    border-top:1px solid var(--stroke);
+  }
+  footer b{color:var(--text)}
+  @media (prefers-reduced-motion: reduce){
+    .orb,.float-leaf{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<nav>
+  <div class="logo">🗺️ <span>Georgia Ecoregions</span></div>
+  <ul>
+    <li><a href="#regions">Six Regions</a></li>
+    <li><a href="#soils">Two Soils</a></li>
+    <li><a href="#everywhere">All Six</a></li>
+    <li><a href="#ideas">Big Ideas</a></li>
+  </ul>
+</nav>
+
+<header>
+  <span class="float-leaf fl1">⛰️</span>
+  <span class="float-leaf fl2">🌾</span>
+  <span class="float-leaf fl3">🌲</span>
+  <span class="float-leaf fl4">🏝️</span>
+  <span class="eyebrow">Backyard Biologist · Georgia 2026 List</span>
+  <h1>Georgia Ecoregions</h1>
+  <p class="subtitle">Six regions of land — from Brasstown Bald's mountains to
+  the Sea Islands' lowest ground. Scientists sort them by landforms, soils,
+  water and natural communities… and the soil turns out to be the answer to
+  almost every "why does this animal live here?"</p>
+  <div class="hero-btns">
+    <a class="btn primary" href="#regions">Tour the Six</a>
+    <a class="btn ghost" href="#ideas">Big Ideas</a>
+  </div>
+</header>
+
+<!-- ================= SIX REGIONS ================= -->
+<section id="regions" class="reveal">
+  <span class="section-tag">The six ecoregions</span>
+  <h2>🗺️ One State, Six Landscapes</h2>
+  <p class="lead">Georgia's list names six ecoregions. Tap an icon for the
+  north-to-south tour — the map shades that region — or jump straight to a
+  region below. (You can also tap a zone or city right on the map.)</p>
+
+  <div class="ga-map-wrap">
+    <svg class="ga-map" viewBox="0 0 400 470" role="group" aria-label="Schematic map of Georgia with its six ecoregions">
+      <defs>
+        <clipPath id="gaClip">
+          <path d="M20,25 L165,20 L205,55 L243,125 L255,165 L300,195 L315,245 L358,305 L350,330 L315,430 L55,430 L48,370 L58,300 L40,230 L32,120 Z"/>
+        </clipPath>
+      </defs>
+      <path class="map-outline" d="M20,25 L165,20 L205,55 L243,125 L255,165 L300,195 L315,245 L358,305 L350,330 L315,430 L55,430 L48,370 L58,300 L40,230 L32,120 Z"/>
+      <g clip-path="url(#gaClip)">
+        <path class="map-zone" data-region="southwestern-appalachians" style="fill:var(--sun)" d="M20,20 L60,20 L48,80 L20,95 Z"/>
+        <path class="map-zone" data-region="ridge-and-valley" style="fill:var(--leaf)" d="M60,20 L124,20 L150,120 L20,150 L20,95 L48,80 Z"/>
+        <path class="map-zone" data-region="blue-ridge" style="fill:var(--sky)" d="M124,20 L165,20 L205,55 L243,125 L255,165 L190,190 L150,120 Z"/>
+        <path class="map-zone" data-region="piedmont" style="fill:var(--berry)" d="M20,150 L150,120 L190,190 L255,165 L300,195 L185,240 L46,268 Z"/>
+        <path class="map-zone" data-region="southeastern-plains" style="fill:var(--bark)" d="M46,268 L185,240 L205,330 L230,430 L55,430 L48,370 L58,300 Z"/>
+        <path class="map-zone" data-region="southern-coastal-plains" style="fill:var(--sand)" d="M185,240 L300,195 L315,245 L358,305 L350,330 L315,430 L230,430 L205,330 Z"/>
+        <line class="map-fallline" x1="46" y1="268" x2="300" y2="195"/>
+        <text class="map-falltext" x="128" y="258">FALL LINE</text>
+        <g class="map-mark"><circle cx="268" cy="404" r="4"/><text x="244" y="424">Okefenokee</text></g>
+      </g>
+      <path class="map-outline" fill="none" d="M20,25 L165,20 L205,55 L243,125 L255,165 L300,195 L315,245 L358,305 L350,330 L315,430 L55,430 L48,370 L58,300 L40,230 L32,120 Z"/>
+      <g class="map-city" data-region="southwestern-appalachians"><circle cx="53" cy="48" r="5"/><text x="61" y="52">Dalton</text></g>
+      <g class="map-city" data-region="ridge-and-valley"><circle cx="33" cy="94" r="5"/><text x="41" y="98">Rome</text></g>
+      <g class="map-city" data-region="blue-ridge"><circle cx="143" cy="65" r="5"/><text x="151" y="69">Dahlonega</text></g>
+      <g class="map-city" data-region="piedmont"><circle cx="112" cy="144" r="6"/><text x="120" y="148">Atlanta</text></g>
+      <g class="map-city" data-region="southeastern-plains"><circle cx="175" cy="420" r="5"/><text x="183" y="424">Valdosta</text></g>
+      <g class="map-city" data-region="southern-coastal-plains"><circle cx="246" cy="384" r="5"/><text x="254" y="388">Waycross</text></g>
+    </svg>
+    <p class="map-cap">Schematic map — shapes are rough, positions are real.
+    Dashed line: the <b>Fall Line</b>, the Piedmont's southern edge.</p>
+  </div>
+
+  <div class="strip" id="ecoStrip" role="group" aria-label="Ecoregion tour, north to south">
+    <button class="strip-item on" data-s="0" style="--xpc:var(--sky)"><span class="st-emoji">⛰️</span><span class="st-name">Blue Ridge</span></button>
+    <button class="strip-item" data-s="1" style="--xpc:var(--leaf)"><span class="st-emoji">🌊</span><span class="st-name">Ridge &amp; Valley</span></button>
+    <button class="strip-item" data-s="2" style="--xpc:var(--berry)"><span class="st-emoji">🏞️</span><span class="st-name">Piedmont</span></button>
+    <button class="strip-item" data-s="3" style="--xpc:var(--bark)"><span class="st-emoji">🥜</span><span class="st-name">Southeastern Plains</span></button>
+    <button class="strip-item" data-s="4" style="--xpc:var(--sun)"><span class="st-emoji">🪨</span><span class="st-name">SW Appalachians</span></button>
+    <button class="strip-item" data-s="5" style="--xpc:var(--sand)"><span class="st-emoji">🏝️</span><span class="st-name">Southern Coastal Plains</span></button>
+  </div>
+  <p class="strip-note" id="stripNote"><b>Blue Ridge</b> — Georgia's oldest and highest mountains, worn round by hundreds of millions of years. Brasstown Bald, the state roof at 4,784 feet, rises here.</p>
+
+  <div class="explorer" style="margin-top:26px">
+    <div class="explorer-left">
+      <div class="photo-stage" id="erStage">
+        <span class="stage-badge" id="erBadge">Ecoregion</span>
+        <img id="erImg" src="images/ecoregions/blue-ridge.png" alt="Georgia ecoregion landscape">
+        <div class="stage-caption" id="erCaption">Blue Ridge — steep forested slopes and fast cool streams</div>
+      </div>
+      <div class="chips" id="erChips" role="group" aria-label="Ecoregions"></div>
+    </div>
+    <aside class="info-panel" id="erPanel" aria-live="polite"></aside>
+  </div>
+
+  <div class="fact-grid" style="margin-top:34px">
+    <div class="photo-card txt" style="--xpc:var(--berry)"><div class="pc-body"><span class="pc-region">Piedmont</span><span class="big">🍑</span>
+      <h3>"Foot of the mountain"</h3>
+      <p>Piedmont means <b>'foot of the mountain'</b> — rolling hills between
+      the mountains to the northwest and the flatter coastal plain. It's
+      <b>Atlanta's ecoregion</b>: red clay (red from iron weathered out of
+      ancient rocks) and rolling hills. Much of it was cotton farmland long
+      ago — today it's <b>pine and hardwood woods, pasture and growing
+      cities</b>.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--leaf)"><div class="pc-body"><span class="pc-region">Ridge &amp; Valley</span><span class="big">〰️</span>
+      <h3>Named for its shape</h3>
+      <p><b>Long narrow parallel ridges separated by wide flat valleys</b> —
+      a wave-like pattern across northwest Georgia. The valleys have fertile
+      <b>limestone and shale soils</b> for farms and towns; the steep ridges
+      stay forested. Many <b>springs and caves</b>.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--sun)"><div class="pc-body"><span class="pc-region">SW Appalachians</span><span class="big">🪨</span>
+      <h3>The far Northwest corner</h3>
+      <p>Covers only Georgia's <b>far northwest corner</b> — Lookout Mountain
+      and Sand Mountain are <b>flat-topped plateaus</b> there. Shady moist
+      ravines grow <b>Yellow Poplar with beech and sugar maple</b>; the drier
+      mountaintops favor <b>oaks and shortleaf pine</b>.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--bark)"><div class="pc-body"><span class="pc-region">Southeastern Plains</span><span class="big">🥜</span>
+      <h3>Farmland, Sand Hills &amp; sinkholes</h3>
+      <p>Broad gently rolling land with sandy soils — <b>peanuts, cotton,
+      soybeans and pecans</b>. On the dry sandy <b>Sand Hills</b>,
+      <b>longleaf pine and turkey oak</b> dominate. Water dissolves limestone
+      underground on the <b>Dougherty Plain</b>, making <b>sinkholes, springs
+      and limesink ponds</b>. It lies just south of the Piedmont, past the
+      <b>Fall Line</b>.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--sand)"><div class="pc-body"><span class="pc-region">Southern Coastal Plains</span><span class="big">🏝️</span>
+      <h3>The lowest ground</h3>
+      <p>Georgia's <b>lowest land</b>: barrier islands, the Sea Islands and
+      <b>tidal marshes</b> — live oak and palmetto on the islands. The
+      <b>Okefenokee Swamp</b> (tea-colored water from plant material, peat
+      beds) lies in this flat swampy lowland. Salt marshes and beaches here
+      too — and it's <b>Gopher Tortoise country</b>.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--sky)"><div class="pc-body"><span class="pc-region">Blue Ridge</span><span class="big">💧</span>
+      <h3>Mountains &amp; fast streams</h3>
+      <p><b>Rugged mountains with cool, clear, fast-flowing streams</b> —
+      steep forested slopes feed high-gradient streams with cold water.
+      <b>Brasstown Bald</b>, Georgia's highest point at <b>4,784 feet</b>, is
+      here: the state's oldest and highest mountains, worn round and clothed
+      in forest.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= TWO SOILS ================= -->
+<section id="soils" class="reveal">
+  <span class="section-tag">Soil &amp; ecoregion species</span>
+  <h2>🪱 Two Soils, Two Worlds</h2>
+  <p class="lead">Soil is usually <b>the answer</b> to why a species lives
+  where it does. Georgia's two big soil stories — sand vs clay — decide which
+  forests, farms and animals win.</p>
+  <div class="vs">
+    <div class="side sandy">
+      <h3>🏖️ Sand — Coastal Plain &amp; Plains</h3>
+      <p class="who">Sandy, low-nutrient, drains fast</p>
+      <ul>
+        <li><b>Drought-tolerant trees:</b> longleaf pine &amp; turkey oak on the Sand Hills — longleaf is built for poor, fast-draining ground <b>and the fires</b> that sweep through it</li>
+        <li><b>Farms:</b> peanuts, cotton, soybeans, pecans</li>
+        <li><b>Burrows:</b> the Gopher Tortoise can dig long burrows in deep sandy well-drained soil — that's why it lives only in Georgia's <b>two southern ecoregions</b></li>
+      </ul>
+    </div>
+    <div class="side clay">
+      <h3>🧱 Red clay — Piedmont</h3>
+      <p class="who">Heavy, holds water, red from iron</p>
+      <ul>
+        <li><b>Mixed hardwood forests</b> suit heavy water-holding clay</li>
+        <li><b>No tortoise burrows:</b> Piedmont clay can't be dug — too heavy, too wet</li>
+        <li><b>Once the crop belt:</b> much of the Piedmont was cotton and crop land long ago; today it's woodland, pasture and fast-growing suburbs</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="fact-grid" style="margin-top:34px">
+    <div class="photo-card txt" style="--xpc:var(--sand)"><div class="pc-body"><span class="big">🐢</span>
+      <h3>Why the tortoise stays south</h3>
+      <p>The Gopher Tortoise needs <b>deep sandy well-drained soil</b> to dig
+      long burrows and <b>open sunny ground</b> to bask and nest. Piedmont
+      clay and the rocky mountains farther north can't provide either — so
+      it's found only in the <b>Southeastern and Southern Coastal Plains</b>.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--leaf)"><div class="pc-body"><span class="big">🌲</span>
+      <h3>Longleaf, built for fire</h3>
+      <p>Longleaf pine dominates dry sandy ground — and <b>tolerates the
+      fires</b> that sweep through it, which most competitors cannot. Fire and
+      poor soil together keep the Sand Hills pine-and-turkey-oak country.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--berry)"><div class="pc-body"><span class="big">🕳️</span>
+      <h3>The plain that sinks</h3>
+      <p>On the <b>Dougherty Plain</b> (southwest Georgia, part of the
+      Southeastern Plains), water slowly <b>dissolves limestone
+      underground</b> — making <b>sinkholes, springs and limesink
+      ponds</b>.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= ALL SIX ================= -->
+<section id="everywhere" class="reveal">
+  <span class="section-tag">Generalists &amp; specialists</span>
+  <h2>🌍 Who Lives in All Six?</h2>
+  <p class="lead">Some animals are <b>generalists</b> — they thrive anywhere
+  in Georgia. Others are <b>specialists</b> whose needs pin them to a few
+  places. Soil, elevation and climate decide which is which.</p>
+
+  <h3 style="margin-bottom:10px">✅ The all-six generalists — any three from the 2026 list</h3>
+  <div class="every-grid">
+    <span class="every-chip">🐺 Coyote</span>
+    <span class="every-chip">🦝 Raccoon</span>
+    <span class="every-chip">🐈 Bobcat</span>
+    <span class="every-chip">🐀 Opossum</span>
+    <span class="every-chip">🦔 Mole</span>
+    <span class="every-chip">🦊 Grey Fox</span>
+    <span class="every-chip">🐦 American Robin</span>
+    <span class="every-chip">🐦‍⬛ Blue Jay</span>
+    <span class="every-chip">🐦 Barn Swallow</span>
+    <span class="every-chip">🍁 Red Maple</span>
+    <span class="every-chip">🫐 Blackberry</span>
+    <span class="every-chip">🦋 Monarch Butterfly</span>
+  </div>
+
+  <div class="fact-grid">
+    <div class="photo-card txt" style="--xpc:var(--bark)"><div class="pc-body"><span class="big">🐺</span>
+      <h3>Coyote vs Black Bear</h3>
+      <p>A <b>Coyote is a generalist</b>: eats almost anything, needs little
+      space, tolerates people and cities — all six ecoregions. A <b>Black
+      Bear is a specialist</b>: large unbroken forest, heavy mast crops
+      (acorns, hickory nuts), water, den sites, and few people.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--alert)"><div class="pc-body"><span class="big">🐻</span>
+      <h3>Bears: only three areas</h3>
+      <p>Georgia has just <b>three</b> places a Black Bear can live: the
+      <b>north Georgia mountains</b>, the <b>Ocmulgee River corridor</b> in
+      central Georgia, and the <b>Okefenokee Swamp</b>. The Atlanta metro
+      area is <b>NOT</b> one — too many people. A Raccoon needs none of that,
+      so it thrives even in cities.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--leaf)"><div class="pc-body"><span class="big">🧭</span>
+      <h3>The rule behind the map</h3>
+      <p>Scientists divide land into ecoregions by <b>shared landforms,
+      soils, water and natural communities</b>. When asked why a species
+      lives where it does, the answer is usually <b>soil</b>.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= BIG IDEAS ================= -->
+<section id="ideas" class="reveal">
+  <span class="section-tag">Big ideas</span>
+  <h2>💡 Six Things Worth Remembering</h2>
+  <div class="fact-grid">
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🗺️</span>
+      <h3>The six names</h3>
+      <p><b>Blue Ridge, Ridge and Valley, Piedmont, Southeastern Plains,
+      Southwestern Appalachians, Southern Coastal Plains</b> — sorted by
+      landforms, soils, water and natural communities.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🧱</span>
+      <h3>Soil is the answer</h3>
+      <p>Sandy fast-draining ground (south) → pines, farms, tortoise burrows.
+      Heavy red clay (Piedmont) → mixed hardwoods. <b>Soil usually explains
+      why a species lives where it does.</b></p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">⛰️</span>
+      <h3>Three geography anchors</h3>
+      <p><b>Brasstown Bald</b> (4,784 ft) → Blue Ridge. <b>Lookout &amp; Sand
+      Mountains</b> → SW Appalachians. <b>Okefenokee + Sea Islands</b> →
+      Southern Coastal Plains (Georgia's lowest ground).</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🏞️</span>
+      <h3>Piedmont &amp; the Fall Line</h3>
+      <p>Piedmont = <b>'foot of the mountain'</b>, Atlanta's red-clay
+      ecoregion between mountains and coastal plain. The <b>Fall Line</b> is
+      its southern edge — below it, flatter, sandier Southeastern Plains.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🐺</span>
+      <h3>Generalists vs specialists</h3>
+      <p>Coyote/Raccoon/Bobcat: <b>all six ecoregions</b>. Black Bear needs
+      big forest + mast + few people → <b>only 3 areas</b> (N Georgia
+      mountains, Ocmulgee corridor, Okefenokee).</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">〰️</span>
+      <h3>Ridges, valleys &amp; sinkholes</h3>
+      <p>Ridge &amp; Valley: <b>parallel ridges + flat limestone valleys</b>
+      (farms in valleys, forest on ridges, caves and springs). Dougherty
+      Plain: dissolved limestone makes <b>sinkholes &amp; limesink
+      ponds</b>.</p></div></div>
+  </div>
+</section>
+
+<footer>
+  <b>Backyard Biologist study page</b> · Georgia Science Olympiad 2026 event list ·
+  content grounded in the official GAESO event materials.<br>
+  All photographs are AI-generated locally (ComfyUI) and stored in this repo —
+  no licensed images, no network calls.
+</footer>
+
+<script>
+/* ---------------- ecoregion data (six regions) ---------------- */
+const REGIONS = [
+  { id:"blue-ridge", name:"Blue Ridge", emoji:"⛰️", img:"images/ecoregions/blue-ridge.png", color:"var(--sky)",
+    pill:"Mountains · the roof of Georgia", cap:"Blue Ridge — steep forested slopes and fast cool streams",
+    text:"Georgia's <b>oldest and highest mountains</b>, worn round by hundreds of millions of years and clothed in forest. <b>Rugged mountains with cool, clear, fast-flowing streams</b> — steep slopes feed high-gradient streams with cold water.",
+    fact:"<b>Brasstown Bald</b>, Georgia's highest point, rises here — the state roof at <b>4,784 feet</b>." },
+  { id:"ridge-and-valley", name:"Ridge and Valley", emoji:"🌊", img:"images/ecoregions/ridge-and-valley.png", color:"var(--leaf)",
+    pill:"Parallel ridges · wave pattern", cap:"Ridge and Valley — long narrow parallel ridges and wide flat valleys",
+    text:"Named for its shape: <b>long narrow parallel ridges separated by wide flat valleys</b> — a wave-like pattern running southwest to northeast across northwest Georgia.",
+    fact:"The valleys have fertile <b>limestone and shale soils</b> — most farms and towns sit there, while the steep ridges stay forested. The region also has many <b>springs and caves</b>." },
+  { id:"piedmont", name:"Piedmont", emoji:"🏞️", img:"images/ecoregions/piedmont.png", color:"var(--berry)",
+    pill:"Red clay · Atlanta's home", cap:"Piedmont — rolling hills over red clay",
+    text:"<b>'Foot of the mountain'</b> — rolling hills between the mountains to the northwest and the flatter coastal plain. It's <b>Atlanta's ecoregion</b>: <b>red clay</b> (red from iron weathered out of ancient rocks).",
+    fact:"Much of it was cotton and crop land long ago. Today the Piedmont is <b>pine and hardwood woods, pasture and fast-growing cities</b>. The <b>Fall Line</b> is its southern edge." },
+  { id:"southeastern-plains", name:"Southeastern Plains", emoji:"🥜", img:"images/ecoregions/southeastern-plains.png", color:"var(--bark)",
+    pill:"Sandy farmland · south of the Fall Line", cap:"Southeastern Plains — broad gently rolling sandy land",
+    text:"Just south of the Piedmont, past the Fall Line: <b>flatter and sandier</b>. Broad gently rolling land with sandy soils — good for <b>peanuts, cotton, soybeans and pecans</b>.",
+    fact:"On the dry sandy <b>Sand Hills</b>, <b>longleaf pine and turkey oak</b> dominate. On the <b>Dougherty Plain</b>, water dissolves limestone underground, making <b>sinkholes, springs and limesink ponds</b>." },
+  { id:"southwestern-appalachians", name:"Southwestern Appalachians", emoji:"🪨", img:"images/ecoregions/southwestern-appalachians.png", color:"var(--sun)",
+    pill:"Far NW corner · flat-topped plateaus", cap:"Southwestern Appalachians — flat-topped plateaus of the far northwest corner",
+    text:"Covers only Georgia's <b>far northwest corner</b>. <b>Lookout Mountain and Sand Mountain</b> are <b>flat-topped plateaus</b> there.",
+    fact:"Shady moist ravines grow <b>Yellow Poplar with beech and sugar maple</b>; the drier mountaintops favor <b>oaks and shortleaf pine</b> — two forests, one corner." },
+  { id:"southern-coastal-plains", name:"Southern Coastal Plains", emoji:"🏝️", img:"images/ecoregions/southern-coastal-plains.png", color:"var(--sand)",
+    pill:"Lowest ground · islands & swamp", cap:"Southern Coastal Plains — flat lowland of marshes, islands and swamp",
+    text:"Georgia's <b>lowest land</b>: barrier islands, the Sea Islands and <b>tidal marshes</b> — <b>live oak and palmetto</b> grow on the islands. Also <b>salt marshes and beaches</b>.",
+    fact:"The <b>Okefenokee Swamp</b> lies in this flat swampy lowland — <b>tea-colored water</b> from plant material and <b>peat beds</b>. Sandy ground here makes it <b>Gopher Tortoise country</b> (also: Bald Eagle, Cottonmouth, Loblolly Pine)." },
+];
+
+/* ---------------- north-to-south tour notes ---------------- */
+const TOUR_NOTES = [
+  "<b>Blue Ridge</b> — Georgia's oldest and highest mountains, worn round by hundreds of millions of years. Brasstown Bald, the state roof at 4,784 feet, rises here.",
+  "<b>Ridge and Valley</b> — northwest Georgia's wave pattern: long narrow parallel ridges with wide flat limestone valleys between them. Farms in the valleys, forest on the ridges.",
+  "<b>Piedmont</b> — 'foot of the mountain': rolling red-clay hills, Atlanta's home, stretching from the Fall Line back toward the mountains.",
+  "<b>Southeastern Plains</b> — past the Fall Line the land flattens and turns sandy: peanut-and-cotton farmland, Sand Hills pine barrens, and the sinkhole-studded Dougherty Plain.",
+  "<b>Southwestern Appalachians</b> — Georgia's far northwest corner only: the flat-topped plateaus of Lookout and Sand Mountains.",
+  "<b>Southern Coastal Plains</b> — the lowest ground: Sea Islands, tidal marshes, and the tea-colored Okefenokee Swamp. Gopher Tortoise country.",
+];
+
+/* ---------------- generic explorer factory ---------------- */
+function makeExplorer(opts){
+  const img = document.getElementById(opts.img),
+        caption = document.getElementById(opts.caption),
+        panel = document.getElementById(opts.panel),
+        badge = document.getElementById(opts.badge),
+        chips = document.getElementById(opts.chips);
+  let cur = null;
+  function show(item){
+    cur = item.id;
+    img.src = item.img; img.alt = item.name;
+    caption.textContent = item.cap;
+    badge.textContent = item.pill;
+    panel.style.setProperty("--xpc", opts.colorFor ? opts.colorFor(item) : (item.color || "var(--accent)"));
+    panel.classList.add("glow");
+    panel.innerHTML =
+      `<h3>${item.emoji} ${item.name}</h3><span class="fact-pill">${item.pill}</span>` +
+      `<p>${item.text}</p><p class="herp-fact">${item.fact}</p>` +
+      `<p class="hint">${opts.hint}</p>`;
+    for (const c of chips.children) c.classList.toggle("on", c.dataset.id === item.id);
+  }
+  function render(list){
+    chips.innerHTML = "";
+    for (const item of list){
+      const b = document.createElement("button");
+      b.className = "chip"; b.dataset.id = item.id; b.textContent = item.name;
+      b.addEventListener("click", () => show(item));
+      chips.appendChild(b);
+    }
+    show(list[0]);
+  }
+  return { render, show };
+}
+
+/* ---------------- regions explorer ---------------- */
+const erExplorer = makeExplorer({
+  img:"erImg", caption:"erCaption", panel:"erPanel", badge:"erBadge", chips:"erChips",
+  hint:"Tap a region — the tour above walks north to south.",
+  colorFor(item){ return item.color; },
+});
+erExplorer.render(REGIONS);
+
+/* ---------------- map sync ---------------- */
+function syncMap(regionId){
+  document.querySelectorAll(".map-zone").forEach(z => z.classList.toggle("on", z.dataset.region === regionId));
+  document.querySelectorAll(".map-city").forEach(c => c.classList.toggle("on", c.dataset.region === regionId));
+}
+
+/* ---------------- north-to-south tour ---------------- */
+const strip = document.getElementById("ecoStrip");
+const stripNote = document.getElementById("stripNote");
+function selectRegion(i){
+  for (const o of strip.children) o.classList.toggle("on", o === strip.children[i]);
+  stripNote.innerHTML = TOUR_NOTES[i];
+  erExplorer.show(REGIONS[i]);
+  syncMap(REGIONS[i].id);
+}
+for (let i = 0; i < strip.children.length; i++){
+  strip.children[i].addEventListener("click", () => selectRegion(i));
+}
+
+/* map zones + cities select their region too */
+for (const el of document.querySelectorAll(".map-zone, .map-city")){
+  el.addEventListener("click", () => {
+    const i = REGIONS.findIndex(r => r.id === el.dataset.region);
+    if (i >= 0) selectRegion(i);
+  });
+}
+/* explorer chips keep the map in sync */
+document.getElementById("erChips").addEventListener("click", e => {
+  const id = e.target.dataset && e.target.dataset.id;
+  if (id) syncMap(id);
+});
+
+syncMap("blue-ridge");
+
+/* ---------------- reveal on scroll ---------------- */
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting){ e.target.classList.add("visible"); io.unobserve(e.target); }
+}, { threshold:.08 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
