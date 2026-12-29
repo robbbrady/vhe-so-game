@@ -8,7 +8,14 @@ Uses the ComfyUI venv (has Pillow): ~/ComfyUI/venv/bin/python montage.py
 import pathlib, sys
 from PIL import Image, ImageDraw
 
-HERE = pathlib.Path(__file__).parent
+# Optional --dir <path> to build strips for another category folder
+# (e.g. ../birds); defaults to this script's own directory (plants).
+_args = sys.argv[1:]
+BASE = pathlib.Path(__file__).parent
+if _args and _args[0] == "--dir":
+    BASE = pathlib.Path(_args[1])
+    _args = _args[2:]
+HERE = BASE
 CAND = HERE / "candidates"
 OUT = HERE / "montages"
 W = 640
@@ -35,7 +42,7 @@ def strip(slug):
 
 def main():
     OUT.mkdir(exist_ok=True)
-    slugs = sys.argv[1:] or sorted({f.name.rsplit("-c", 1)[0] for f in CAND.glob("*-c?.png")})
+    slugs = _args or sorted({f.name.rsplit("-c", 1)[0] for f in CAND.glob("*-c?.png")})
     for slug in slugs:
         p = strip(slug)
         print(f"{slug}: {'OK' if p else 'MISSING candidates'}")
