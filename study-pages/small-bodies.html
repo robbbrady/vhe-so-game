@@ -94,6 +94,7 @@
   .sf.on{background:linear-gradient(90deg,#1e3a8a,#0c4a6e);color:#bfdbfe;border-color:var(--blue)}
   .explorer{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}
   @media(max-width:900px){.explorer{grid-template-columns:1fr}}
+  .explorer-left{display:flex;flex-direction:column;min-width:0}
   .sky-stage{
     position:relative;border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
     min-height:480px;background:
@@ -224,13 +225,15 @@
   between Mars and Jupiter, the <b>Kuiper Belt</b> beyond Neptune, and the <b>Oort Cloud</b> —
   a huge spherical shell wrapped around the whole solar system. Tap a zone to light it up.</p>
   <div class="explorer">
-    <div class="sky-stage" id="mapStage">
-      <svg id="mapSvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Solar system zone map"></svg>
-      <div class="stage-caption" id="mapCaption"></div>
+    <div class="explorer-left">
+      <div class="sky-stage" id="mapStage">
+        <svg id="mapSvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Solar system zone map"></svg>
+        <div class="stage-caption" id="mapCaption"></div>
+      </div>
+      <div class="chips" id="mapChips" role="group" aria-label="Zones"></div>
     </div>
     <aside class="info-panel" id="mapPanel" aria-live="polite"></aside>
   </div>
-  <div class="chips" id="mapChips" role="group" aria-label="Zones"></div>
 </section>
 
 <section id="dwarfs" class="reveal">
@@ -240,13 +243,15 @@
   orbit</b> of other debris, and that one miss demotes it. Meet all five, including the one
   kicked out of planet status in 2006 and the one shaped like a spinning football.</p>
   <div class="explorer">
-    <div class="sky-stage" id="dwStage">
-      <svg id="dwSvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Dwarf planet lineup"></svg>
-      <div class="stage-caption" id="dwCaption"></div>
+    <div class="explorer-left">
+      <div class="sky-stage" id="dwStage">
+        <svg id="dwSvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Dwarf planet lineup"></svg>
+        <div class="stage-caption" id="dwCaption"></div>
+      </div>
+      <div class="chips" id="dwChips" role="group" aria-label="Dwarf planets"></div>
     </div>
     <aside class="info-panel" id="dwPanel" aria-live="polite"></aside>
   </div>
-  <div class="chips" id="dwChips" role="group" aria-label="Dwarf planets"></div>
 </section>
 
 <section id="comet" class="reveal">

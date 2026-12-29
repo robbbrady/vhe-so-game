@@ -94,6 +94,7 @@
   .sf.on{background:linear-gradient(90deg,#1e3a8a,#0c4a6e);color:#bfdbfe;border-color:var(--blue)}
   .explorer{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}
   @media(max-width:900px){.explorer{grid-template-columns:1fr}}
+  .explorer-left{display:flex;flex-direction:column;min-width:0}
   .sky-stage{
     position:relative;border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
     min-height:480px;background:
@@ -221,13 +222,15 @@
   <div class="season-filters" id="groupFilters" role="group" aria-label="Filter objects"></div>
 
   <div class="explorer">
-    <div class="sky-stage" id="skyStage">
-      <svg id="skySvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Deep-sky object scene"></svg>
-      <div class="stage-caption" id="stageCaption"></div>
+    <div class="explorer-left">
+      <div class="sky-stage" id="skyStage">
+        <svg id="skySvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Deep-sky object scene"></svg>
+        <div class="stage-caption" id="stageCaption"></div>
+      </div>
+      <div class="chips" id="objChips" role="group" aria-label="Stars and deep-sky objects"></div>
     </div>
     <aside class="info-panel" id="infoPanel" aria-live="polite"></aside>
   </div>
-  <div class="chips" id="objChips" role="group" aria-label="Stars and deep-sky objects"></div>
 </section>
 
 <section id="starlight" class="reveal">
@@ -264,13 +267,15 @@
   life — one stage at a time.</p>
   <div class="season-filters" id="lifePath" role="group" aria-label="Choose a star type"></div>
   <div class="explorer">
-    <div class="sky-stage">
-      <svg id="lifeSvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Stellar life stage scene"></svg>
-      <div class="stage-caption" id="lifeCaption"></div>
+    <div class="explorer-left">
+      <div class="sky-stage">
+        <svg id="lifeSvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Stellar life stage scene"></svg>
+        <div class="stage-caption" id="lifeCaption"></div>
+      </div>
+      <div class="chips" id="stageChips" role="group" aria-label="Life stages"></div>
     </div>
     <aside class="info-panel" id="lifePanel" aria-live="polite"></aside>
   </div>
-  <div class="chips" id="stageChips" role="group" aria-label="Life stages"></div>
 </section>
 
 <section id="guide" class="reveal">

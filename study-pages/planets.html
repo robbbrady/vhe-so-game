@@ -94,6 +94,7 @@
   .sf.on{background:linear-gradient(90deg,#1e3a8a,#0c4a6e);color:#bfdbfe;border-color:var(--blue)}
   .explorer{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}
   @media(max-width:900px){.explorer{grid-template-columns:1fr}}
+  .explorer-left{display:flex;flex-direction:column;min-width:0}
   .sky-stage{
     position:relative;border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
     min-height:480px;background:
@@ -206,13 +207,15 @@
   portrait, stats, and story.</p>
   <div class="ctl-row" id="lineupModes" role="group" aria-label="Lineup modes"></div>
   <div class="explorer" style="margin-top:16px">
-    <div class="sky-stage" id="lineupStage">
-      <svg id="lineupSvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Planet lineup scene"></svg>
-      <div class="stage-caption" id="lineupCaption"></div>
+    <div class="explorer-left">
+      <div class="sky-stage" id="lineupStage">
+        <svg id="lineupSvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Planet lineup scene"></svg>
+        <div class="stage-caption" id="lineupCaption"></div>
+      </div>
+      <div class="chips" id="lineupChips" role="group" aria-label="Planets"></div>
     </div>
     <aside class="info-panel" id="lineupPanel" aria-live="polite"></aside>
   </div>
-  <div class="chips" id="lineupChips" role="group" aria-label="Planets"></div>
 </section>
 
 <section id="extremes" class="reveal">

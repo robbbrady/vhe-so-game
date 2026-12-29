@@ -90,6 +90,7 @@
   /* ---------- explorer (stage + panel + chips) ---------- */
   .explorer{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}
   @media(max-width:900px){.explorer{grid-template-columns:1fr}}
+  .explorer-left{display:flex;flex-direction:column;min-width:0}
   .photo-stage{
     position:relative;border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
     min-height:440px;background:linear-gradient(180deg,#0a120d 0%,#0c1410 60%,#122019 100%);
@@ -215,14 +216,16 @@
   blade split into separate leaflets — but all the leaflets ride one stalk, so the whole
   thing is still <b>one leaf</b>. Tap a specimen to see which is which.</p>
   <div class="explorer">
-    <div class="photo-stage" id="lfStage">
-      <span class="stage-badge" id="lfBadge">Specimen</span>
-      <img id="lfImg" src="images/plants/black-walnut-leaf.png" alt="Leaf specimen">
-      <div class="stage-caption" id="lfCaption">Black Walnut — compound leaf, many leaflets on one stalk</div>
+    <div class="explorer-left">
+      <div class="photo-stage" id="lfStage">
+        <span class="stage-badge" id="lfBadge">Specimen</span>
+        <img id="lfImg" src="images/plants/black-walnut-leaf.png" alt="Leaf specimen">
+        <div class="stage-caption" id="lfCaption">Black Walnut — compound leaf, many leaflets on one stalk</div>
+      </div>
+      <div class="chips" id="lfChips" role="group" aria-label="Leaf specimens"></div>
     </div>
     <aside class="info-panel" id="lfPanel" aria-live="polite"></aside>
   </div>
-  <div class="chips" id="lfChips" role="group" aria-label="Leaf specimens"></div>
 
   <div class="fact-grid" style="margin-top:34px">
     <div class="photo-card txt"><div class="pc-body">
@@ -265,14 +268,16 @@
     <button class="sf" data-f="animal">🐦 Hitch a ride</button>
   </div>
   <div class="explorer">
-    <div class="photo-stage" id="sdStage">
-      <span class="stage-badge" id="sdBadge">Seed</span>
-      <img id="sdImg" src="images/plants/maple-samaras.png" alt="Seed or fruit">
-      <div class="stage-caption" id="sdCaption">Maple samaras — papery wings spin like helicopter blades</div>
+    <div class="explorer-left">
+      <div class="photo-stage" id="sdStage">
+        <span class="stage-badge" id="sdBadge">Seed</span>
+        <img id="sdImg" src="images/plants/maple-samaras.png" alt="Seed or fruit">
+        <div class="stage-caption" id="sdCaption">Maple samaras — papery wings spin like helicopter blades</div>
+      </div>
+      <div class="chips" id="sdChips" role="group" aria-label="Seeds and fruits"></div>
     </div>
     <aside class="info-panel" id="sdPanel" aria-live="polite"></aside>
   </div>
-  <div class="chips" id="sdChips" role="group" aria-label="Seeds and fruits"></div>
 
   <div class="fact-grid" style="margin-top:34px">
     <div class="photo-card txt"><div class="pc-body">

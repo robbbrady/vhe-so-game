@@ -94,6 +94,7 @@
   .sf.on{background:linear-gradient(90deg,#1e3a8a,#0c4a6e);color:#bfdbfe;border-color:var(--blue)}
   .explorer{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}
   @media(max-width:900px){.explorer{grid-template-columns:1fr}}
+  .explorer-left{display:flex;flex-direction:column;min-width:0}
   .sky-stage{
     position:relative;border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
     min-height:480px;background:
@@ -215,13 +216,15 @@
   amounts of that lit half as the Moon orbits us. Pick a phase (or press play) and watch the
   orbit view on the left line up with the Moon as seen from Earth on the right.</p>
   <div class="explorer">
-    <div class="sky-stage" id="phaseStage">
-      <svg id="phaseSvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Moon phases: orbit view and view from Earth"></svg>
-      <div class="stage-caption" id="phaseCaption"></div>
+    <div class="explorer-left">
+      <div class="sky-stage" id="phaseStage">
+        <svg id="phaseSvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Moon phases: orbit view and view from Earth"></svg>
+        <div class="stage-caption" id="phaseCaption"></div>
+      </div>
+      <div class="chips" id="phaseChips" role="group" aria-label="Moon phases"></div>
     </div>
     <aside class="info-panel" id="phasePanel" aria-live="polite"></aside>
   </div>
-  <div class="chips" id="phaseChips" role="group" aria-label="Moon phases"></div>
 </section>
 
 <section id="eclipses" class="reveal">
@@ -246,13 +249,15 @@
   space. Click each position in the orbit to see which hemisphere is leaning toward the Sun,
   and why "closest to the Sun in January" doesn't mean summer.</p>
   <div class="explorer">
-    <div class="sky-stage" id="seasonStage">
-      <svg id="seasonSvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Earth's four seasonal positions around the Sun"></svg>
-      <div class="stage-caption" id="seasonCaption"></div>
+    <div class="explorer-left">
+      <div class="sky-stage" id="seasonStage">
+        <svg id="seasonSvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Earth's four seasonal positions around the Sun"></svg>
+        <div class="stage-caption" id="seasonCaption"></div>
+      </div>
+      <div class="chips" id="seasonChips" role="group" aria-label="Seasonal positions"></div>
     </div>
     <aside class="info-panel" id="seasonPanel" aria-live="polite"></aside>
   </div>
-  <div class="chips" id="seasonChips" role="group" aria-label="Seasonal positions"></div>
 </section>
 
 <section id="ideas" class="reveal">

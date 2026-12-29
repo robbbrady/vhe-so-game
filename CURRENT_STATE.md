@@ -314,6 +314,14 @@ Progress tab highlighted (`ctx.studyFrom` records the origin in
 `openStudyPage(name, from)`), and its back button reads "← Back to
 progress" and returns there; Study-tile opens behave as before. Verified at
 phone width both directions; `node --check` clean, `check.py` exit 0.
+**Now: study-page chip relocation (Robb's phone review, 2026-12-29) —
+done, approved.** The Birds-era layout (selection chips between the visual
+stage and the definition panel) was missing on Plants and all 7 Starry
+Night pages — 13 chip groups moved into a new `.explorer-left` wrapper
+(identical CSS to the Birds pages; chip IDs/ARIA untouched, so no JS
+changed). Browser-verified every group: geometry, panel updates, selection
+moves; div-balance asserted on all 8 files. `node --check` clean,
+`check.py` exit 0. **Next open work: chunks 08–13 (six new events).**
 **Date:** 2026-12-29
 
 ## Study-page rebuild conventions (Robb-approved 2026-12-28)

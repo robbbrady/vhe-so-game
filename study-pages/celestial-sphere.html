@@ -94,6 +94,7 @@
   .sf.on{background:linear-gradient(90deg,#1e3a8a,#0c4a6e);color:#bfdbfe;border-color:var(--blue)}
   .explorer{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}
   @media(max-width:900px){.explorer{grid-template-columns:1fr}}
+  .explorer-left{display:flex;flex-direction:column;min-width:0}
   .sky-stage{
     position:relative;border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
     min-height:480px;background:
@@ -210,13 +211,15 @@
   the horizon, the meridian, the poles — to learn its name and what it's for. The chips below do
   the same thing if you'd rather tap a list.</p>
   <div class="explorer" style="margin-top:16px">
-    <div class="sky-stage" id="dmStage">
-      <svg id="dmSvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Celestial sphere dome scene"></svg>
-      <div class="stage-caption" id="dmCaption"></div>
+    <div class="explorer-left">
+      <div class="sky-stage" id="dmStage">
+        <svg id="dmSvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Celestial sphere dome scene"></svg>
+        <div class="stage-caption" id="dmCaption"></div>
+      </div>
+      <div class="chips" id="dmChips" role="group" aria-label="Sky dome terms"></div>
     </div>
     <aside class="info-panel" id="dmPanel" aria-live="polite"></aside>
   </div>
-  <div class="chips" id="dmChips" role="group" aria-label="Sky dome terms"></div>
 </section>
 
 <section id="clock" class="reveal">
@@ -259,13 +262,15 @@
   seasons). The zodiac constellations like Taurus and Leo sit right along this road, and the Moon
   and planets never stray far from it.</p>
   <div class="explorer" style="margin-top:16px">
-    <div class="sky-stage" id="ecStage">
-      <svg id="ecSvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Ecliptic and zodiac constellations"></svg>
-      <div class="stage-caption" id="ecCaption"></div>
+    <div class="explorer-left">
+      <div class="sky-stage" id="ecStage">
+        <svg id="ecSvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Ecliptic and zodiac constellations"></svg>
+        <div class="stage-caption" id="ecCaption"></div>
+      </div>
+      <div class="chips" id="ecChips" role="group" aria-label="Ecliptic terms"></div>
     </div>
     <aside class="info-panel" id="ecPanel" aria-live="polite"></aside>
   </div>
-  <div class="chips" id="ecChips" role="group" aria-label="Ecliptic terms"></div>
 </section>
 
 <section id="ideas" class="reveal">

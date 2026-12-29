@@ -94,6 +94,7 @@
   .sf.on{background:linear-gradient(90deg,#1e3a8a,#0c4a6e);color:#bfdbfe;border-color:var(--blue)}
   .explorer{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}
   @media(max-width:900px){.explorer{grid-template-columns:1fr}}
+  .explorer-left{display:flex;flex-direction:column;min-width:0}
   .sky-stage{
     position:relative;border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
     min-height:480px;background:
@@ -216,13 +217,15 @@
   <div class="season-filters" id="seasonFilters" role="group" aria-label="Filter constellations by season"></div>
 
   <div class="explorer">
-    <div class="sky-stage" id="skyStage">
-      <svg id="skySvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Constellation star map"></svg>
-      <div class="stage-caption" id="stageCaption"></div>
+    <div class="explorer-left">
+      <div class="sky-stage" id="skyStage">
+        <svg id="skySvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Constellation star map"></svg>
+        <div class="stage-caption" id="stageCaption"></div>
+      </div>
+      <div class="chips" id="constChips" role="group" aria-label="Constellations"></div>
     </div>
     <aside class="info-panel" id="infoPanel" aria-live="polite"></aside>
   </div>
-  <div class="chips" id="constChips" role="group" aria-label="Constellations"></div>
 </section>
 
 <section id="seasons" class="reveal">
