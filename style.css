@@ -180,3 +180,82 @@ input.select { width: auto; flex: 1 1 120px; }
 .flip-hint { margin-top: auto; align-self: flex-end; }
 .flip-ans { font-weight: 700; color: var(--good); }
 @media (prefers-reduced-motion: reduce) { .fc .inner { transition: none; } }
+
+/* ---------- study explorer (interactive category pages, "Sky Lab") ----------
+ * Color flow: each station sets --xpc on its card to the selected part's color
+ * (sun gold, earth blue, eclipse copper, season hues…); the panel border/glow,
+ * selection ring, active chip and selected-hotspot glow all read it, so the
+ * picked part's color carries through the whole station (CellScope pattern).
+ * --xpc always has a fallback so nothing breaks before the first pick. */
+.xpl h2 { margin-top: 24px; }
+.xpl .xpl-card { border-width: 2px;
+  border-color: color-mix(in srgb, var(--xpc, var(--line)) 30%, var(--line));
+  transition: border-color .25s; }
+.xpl .stage { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); margin-top: 10px;
+  background:
+    radial-gradient(55% 45% at 88% 4%, rgba(140, 100, 255, .16), transparent 70%),
+    radial-gradient(45% 40% at 6% 96%, rgba(56, 96, 220, .2), transparent 70%),
+    radial-gradient(130% 100% at 50% 0%, #111936 0%, #0b1120 55%, #060a15 100%); }
+.xpl .stage svg { display: block; width: 100%; height: auto; }
+.xpl .panel { margin-top: 10px; border-radius: 12px; padding: 12px; background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--xpc, var(--accent)) 55%, var(--line));
+  box-shadow: 0 0 24px -8px color-mix(in srgb, var(--xpc, var(--accent)) 55%, transparent);
+  transition: border-color .25s, box-shadow .25s; }
+.xpl .panel h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.xpl .panel p { margin: 6px 0; }
+.xpl .panel .chiprow, .xpl .chiprow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.xpl .chip.on { background: color-mix(in srgb, var(--xpc, var(--accent)) 16%, var(--card));
+  border-color: var(--xpc, var(--accent)); color: var(--text);
+  box-shadow: 0 0 14px -2px color-mix(in srgb, var(--xpc, var(--accent)) 55%, transparent); }
+.xpl .factline { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; }
+.xpl .src { font-size: .8rem; color: var(--muted); }
+.xpl .src a { color: var(--accent); }
+.xpl .qchip { border-style: dashed; font-size: .8rem; min-height: 36px; padding: 6px 12px; text-align: left; }
+.xpl .bigmoon { display: flex; justify-content: center; padding: 4px 0; }
+.xpl .sel-ring { stroke: var(--xpc, var(--accent)); opacity: 0; }
+.xpl .hotspot.selected .sel-ring, .xpl g.selected > .sel-ring { opacity: 1; }
+.xpl .slabel { font: 600 13px system-ui, sans-serif; fill: #fff; pointer-events: none;
+  paint-order: stroke; stroke: rgba(0, 0, 0, .6); stroke-width: 3px; }
+.xpl .semoji { font-size: 19px; pointer-events: none; }
+.xpl .spotemoji { font-size: 26px; pointer-events: none; }
+.xpl .bitemoji { font-size: 22px; pointer-events: none; }
+.xpl .sel-poly { stroke: var(--xpc, var(--accent)); opacity: 0; transition: opacity .2s; }
+.xpl g.selected > .sel-poly { opacity: 1; }
+.xpl .stage.day { background:
+    radial-gradient(60% 50% at 15% 0%, rgba(255, 214, 106, .35), transparent 70%),
+    radial-gradient(50% 45% at 90% 100%, rgba(64, 145, 92, .22), transparent 70%),
+    linear-gradient(180deg, #aee1f9 0%, #cdeccb 62%, #b7d9a8 100%); }
+.xpl .stage.day .slabel { fill: #14261c; stroke: rgba(255, 255, 255, .75); }
+.xpl [data-part] { cursor: pointer; transition: filter .2s; }
+.xpl [data-part]:hover { filter: brightness(1.25) drop-shadow(0 0 8px rgba(255, 255, 255, .5)); }
+.xpl [data-part].selected { filter: brightness(1.15)
+  drop-shadow(0 0 10px color-mix(in srgb, var(--xpc, #fff) 70%, transparent)); }
+.xpl [data-part]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.fc.flash { outline: 3px solid var(--accent); outline-offset: 2px; }
+@keyframes xpl-pulse { 0%, 100% { opacity: .55; } 50% { opacity: .95; } }
+.xpl .glow { animation: xpl-pulse 3.5s ease-in-out infinite; }
+@keyframes xpl-tw { 0%, 100% { opacity: 1; } 50% { opacity: .15; } }
+.xpl .tw { animation: xpl-tw 3s ease-in-out infinite; }
+@keyframes xpl-spin { to { transform: rotate(360deg); } }
+.xpl .spinning { animation: xpl-spin 2.4s ease-in-out; transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) {
+  .xpl .glow { animation: none; }
+  .xpl .tw { animation: none; }
+  .xpl .spinning { animation: none; }
+  .xpl [data-part] { transition: none; }
+  .xpl .panel { transition: none; }
+}
+/* phone widths: the SVG scales down with its viewBox, so bump label text
+   sizes to keep them legible (units here are viewBox units, not CSS px) */
+@media (max-width: 640px) {
+  .xpl .slabel { font-size: 18px; }
+  .xpl .semoji { font-size: 26px; }
+  .xpl .spotemoji { font-size: 34px; }
+  .xpl .stage { border-radius: 10px; }
+}
+/* embedded approved standalone study pages (study-page rebuild, PLAN.md §0 obj 3).
+   The pages are dark-themed and scroll inside the frame (fixed height on purpose:
+   their heroes use vh, so auto-growing the frame would loop). */
+.embed { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #0b1120; }
+.embed iframe { display: block; width: 100%; height: 85vh; min-height: 480px; border: 0; }
+@media (max-width: 640px) { .embed iframe { height: 80vh; min-height: 420px; } }

@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Star Maps — Moons Guide</title>
+<style>
+  :root{
+    --bg:#0b1120;
+    --bg2:#101a33;
+    --card:rgba(255,255,255,.05);
+    --stroke:rgba(255,255,255,.12);
+    --gold:#f2b632;
+    --blue:#5b9dff;
+    --violet:#a78bfa;
+    --red:#f87171;
+    --teal:#2dd4bf;
+    --accent:#38bdf8;
+    --text:#e2e8f0;
+    --muted:#94a3b8;
+    --radius:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;
+  }
+  /* ---------- animated background ---------- */
+  .bg-orbs{position:fixed;inset:0;z-index:-1;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3;animation:drift 26s ease-in-out infinite alternate}
+  .orb.o1{width:520px;height:520px;background:#1e3a8a;top:-140px;left:-120px}
+  .orb.o2{width:480px;height:480px;background:#581c87;bottom:-120px;right:-100px;animation-delay:-8s}
+  .orb.o3{width:380px;height:380px;background:#0c4a6e;top:40%;left:55%;animation-delay:-16s}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,-50px) scale(1.15)}}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 6vw;background:rgba(11,17,32,.75);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--stroke);
+  }
+  .logo{font-weight:800;font-size:1.25rem;letter-spacing:.5px}
+  .logo span{background:linear-gradient(90deg,var(--gold),var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav ul{display:flex;gap:22px;list-style:none;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;font-size:.95rem;transition:color .2s}
+  nav a:hover{color:#fff}
+
+  /* ---------- hero ---------- */
+  header{
+    min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:70px 6vw 50px;position:relative;
+  }
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:4px;font-size:.8rem;color:var(--gold);
+    border:1px solid var(--stroke);padding:6px 18px;border-radius:99px;background:var(--card);
+  }
+  h1{
+    font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;line-height:1.1;margin:26px 0 14px;
+    background:linear-gradient(120deg,#fff 20%,var(--gold) 55%,var(--blue) 80%,var(--violet));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .subtitle{max-width:640px;color:var(--muted);font-size:1.1rem}
+  .hero-btns{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+  .btn{
+    padding:13px 30px;border-radius:99px;font-weight:700;text-decoration:none;font-size:1rem;
+    transition:transform .2s,box-shadow .2s;cursor:pointer;border:none;display:inline-block;
+  }
+  .btn.primary{background:linear-gradient(90deg,var(--gold),var(--blue));color:#0b1120;box-shadow:0 8px 30px rgba(56,189,248,.35)}
+  .btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--stroke)}
+  .btn:hover{transform:translateY(-3px) scale(1.03)}
+  .float-star{position:absolute;pointer-events:none;user-select:none;animation:floaty 9s ease-in-out infinite;opacity:.85}
+  .fs1{top:16%;left:9%;font-size:2.4rem}
+  .fs2{top:60%;left:13%;font-size:1.8rem;animation-delay:-3s}
+  .fs3{top:22%;right:10%;font-size:2rem;animation-delay:-5s}
+  .fs4{top:66%;right:14%;font-size:1.6rem;animation-delay:-7s}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-24px) rotate(6deg)}}
+
+  /* ---------- sections ---------- */
+  section{padding:80px 6vw;max-width:1200px;margin:0 auto}
+  .section-tag{color:var(--accent);text-transform:uppercase;letter-spacing:3px;font-size:.78rem;font-weight:700}
+  h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:850;margin:8px 0 10px}
+  .lead{color:var(--muted);max-width:720px;margin-bottom:34px}
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ---------- sky explorer ---------- */
+  .season-filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+  .sf{
+    padding:7px 18px;border-radius:99px;border:1px solid var(--stroke);background:var(--card);
+    color:var(--muted);font-weight:700;cursor:pointer;font-size:.88rem;transition:all .2s;
+  }
+  .sf:hover{color:#fff;border-color:var(--accent)}
+  .sf.on{background:linear-gradient(90deg,#1e3a8a,#0c4a6e);color:#bfdbfe;border-color:var(--blue)}
+  .explorer{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}
+  @media(max-width:900px){.explorer{grid-template-columns:1fr}}
+  .sky-stage{
+    position:relative;border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    min-height:480px;background:
+      radial-gradient(1000px 500px at 80% -10%,rgba(88,28,135,.35),transparent 60%),
+      radial-gradient(800px 500px at 10% 110%,rgba(30,58,138,.45),transparent 60%),
+      linear-gradient(180deg,#070c1a 0%,#0b1120 60%,#101a33 100%);
+    display:flex;align-items:center;justify-content:center;padding:18px;
+  }
+  .sky-stage svg{width:100%;height:auto;max-height:560px}
+  .tw{animation:twinkle 3.4s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+  .hotstar{cursor:pointer;transition:filter .2s}
+  .hotstar:hover{filter:brightness(1.5) drop-shadow(0 0 10px rgba(255,255,255,.6))}
+  .hotstar.selected{filter:brightness(1.6) drop-shadow(0 0 14px rgba(255,255,255,.8))}
+  .star-label{font:600 12px "Segoe UI",sans-serif;fill:#e2e8f0;pointer-events:none;paint-order:stroke;stroke:rgba(0,0,0,.6);stroke-width:3px}
+  .sky-label{font:700 2.6px "Segoe UI",sans-serif;fill:#e2e8f0;pointer-events:none;paint-order:stroke;stroke:rgba(0,0,0,.65);stroke-width:.6px;letter-spacing:.03px}
+  .stage-caption{
+    position:absolute;left:0;right:0;bottom:0;padding:10px 18px;font-size:.82rem;color:var(--muted);
+    background:linear-gradient(180deg,transparent,rgba(7,12,26,.85));text-align:center;pointer-events:none;
+  }
+  .info-panel{
+    background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;min-height:480px;transition:border-color .3s,box-shadow .3s;
+  }
+  .info-panel.glow{border-color:var(--xpc,var(--accent));box-shadow:0 0 34px -12px var(--xpc,var(--accent))}
+  .info-panel h3{font-size:1.5rem;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+  .fact-pill{
+    font-size:.7rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);
+    border:1px solid var(--stroke);padding:4px 12px;border-radius:99px;margin:10px 0 14px;
+    display:inline-block;width:fit-content;
+  }
+  .info-panel p{color:var(--muted);margin-bottom:10px}
+  .info-panel .star-fact{color:#cbd5e1;background:rgba(255,255,255,.04);border-left:3px solid var(--xpc,var(--accent));padding:10px 14px;border-radius:0 10px 10px 0;margin-top:6px}
+  .info-panel .star-fact b{color:#fff}
+  .info-panel .hint{margin-top:auto;padding-top:18px;font-size:.85rem;color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+  .chip{
+    padding:8px 15px;border-radius:99px;background:var(--card);border:1px solid var(--stroke);
+    font-size:.84rem;cursor:pointer;color:var(--muted);transition:all .2s;
+  }
+  .chip:hover{color:#fff;border-color:var(--accent);transform:translateY(-2px)}
+  .chip.on{color:#fff;border-color:var(--xpc,var(--accent));background:color-mix(in srgb,var(--xpc,var(--accent)) 18%,transparent);box-shadow:0 0 14px -4px var(--xpc,var(--accent))}
+
+  /* ---------- moons widgets ---------- */
+  .ctl-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
+  .spin-slow{transform-box:fill-box;transform-origin:center;animation:spinslow 42s linear infinite}
+  @keyframes spinslow{to{transform:rotate(360deg)}}
+  #partSlot .star-fact{margin-top:10px}
+
+  /* ---------- fact strip ---------- */
+  .fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .fact-card{
+    background:linear-gradient(160deg,rgba(30,58,138,.25),rgba(11,17,32,.4));
+    border:1px solid var(--stroke);border-radius:var(--radius);padding:24px;transition:transform .25s,border-color .25s;
+  }
+  .fact-card:hover{transform:translateY(-5px);border-color:var(--violet)}
+  .fact-card .big{font-size:2.2rem;margin-bottom:8px;display:block}
+  .fact-card h3{font-size:1.05rem;margin-bottom:6px}
+  .fact-card p{color:var(--muted);font-size:.92rem}
+
+  footer{
+    text-align:center;padding:46px 6vw;color:var(--muted);font-size:.9rem;
+    border-top:1px solid var(--stroke);
+  }
+  footer b{color:var(--text)}
+  @media (prefers-reduced-motion: reduce){
+    .orb,.float-star,.tw,.spin-slow{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+  /* ---------- moons extras ---------- */
+  .rule-row{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid var(--stroke);border-radius:10px;padding:7px 10px;margin-top:6px;font-size:.85rem;color:var(--muted)}
+  .rule-row b{color:#fff}
+  .rule-row .mark{font-size:1rem}
+  .rule-row.miss{border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.08)}
+  .stage-badge{position:absolute;top:10px;left:12px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--xpc,var(--gold));background:rgba(11,17,32,.72);border:1px solid var(--stroke);border-radius:999px;padding:4px 12px}
+  .orbit-arrow{fill:none;stroke-width:.7;stroke-linecap:round}
+  .fact-card.on{border-color:var(--xpc,var(--accent));box-shadow:0 0 18px -6px var(--xpc,var(--accent));transform:translateY(-3px)}
+  .fact-slot{margin-top:10px;border-top:1px dashed var(--stroke);padding-top:8px}
+</style>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+<nav>
+  <div class="logo">🔭 Star<span>Maps</span></div>
+  <ul>
+    <li><a href="#family">Moon Families</a></li>
+    <li><a href="#records">Records</a></li>
+    <li><a href="#orbits">Odd Orbits</a></li>
+    <li><a href="#worlds">Ocean Worlds</a></li>
+    <li><a href="#ideas">Big Ideas</a></li>
+  </ul>
+</nav>
+
+<header>
+  <span class="float-star fs1">🌙</span><span class="float-star fs2">✨</span>
+  <span class="float-star fs3">🪐</span><span class="float-star fs4">💫</span>
+  <div class="eyebrow">Starry, Starry Night · Study Guide</div>
+  <h1>Hundreds of Moons, Five Stars</h1>
+  <p class="subtitle">Moons orbit planets the way planets orbit the Sun — and there are hundreds
+  of them, with Saturn leading the count by a wide margin. Meet the five that the test loves:
+  the volcanic one, the one hiding an ocean, the biggest one (bigger than Mercury!), the Death
+  Star, and the moon that orbits backward. Plus two potato-shaped rocks with a doom loop.</p>
+  <div class="hero-btns">
+    <a class="btn primary" href="#family">🌙 Explore the Moon Families</a>
+    <a class="btn ghost" href="#orbits">🌀 See the Weird Orbits</a>
+  </div>
+</header>
+
+<section id="family" class="reveal">
+  <div class="section-tag">Interactive Scene</div>
+  <h2>Moon Families — Pick a Host Planet</h2>
+  <p class="lead">Every notable moon belongs to a family: Jupiter's four Galilean moons, Saturn's
+  five show-offs, Mars's two potatoes, and one captured wanderer at Neptune. Switch families and
+  click any moon for its portrait, story, and test facts.</p>
+  <div class="ctl-row" id="fmModes" role="group" aria-label="Moon families"></div>
+  <div class="explorer" style="margin-top:16px">
+    <div class="sky-stage" id="fmStage">
+      <svg id="fmSvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Moon family scene"></svg>
+      <div class="stage-caption" id="fmCaption"></div>
+    </div>
+    <aside class="info-panel" id="fmPanel" aria-live="polite"></aside>
+  </div>
+  <div class="chips" id="fmChips" role="group" aria-label="Moons"></div>
+</section>
+
+<section id="records" class="reveal">
+  <div class="section-tag">Interactive Board</div>
+  <h2>Moon Records — Who Holds Each Crown?</h2>
+  <p class="lead">Ten superlatives the test loves: the biggest moon, the only moon with its own
+  magnetic field, the only moon with a thick atmosphere, the Death Star, the sponge, the
+  two-toner, and the moon that orbits backward. Tap a record to meet its champion.</p>
+  <div class="fact-grid" id="recGrid"></div>
+  <div class="explorer" style="margin-top:22px">
+    <div class="sky-stage" id="recStage">
+      <svg id="recSvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Record champion scene"></svg>
+      <div class="stage-caption" id="recCaption"></div>
+    </div>
+    <aside class="info-panel" id="recPanel" aria-live="polite"></aside>
+  </div>
+</section>
+
+<section id="orbits" class="reveal">
+  <div class="section-tag">Interactive Scene</div>
+  <h2>Odd Orbit Lab — Fast, Backward, and Doomed</h2>
+  <p class="lead">Three moons break the rules. Phobos races around Mars three times a day while
+  slowly spiraling inward. Triton circles Neptune <b>backward</b>, opposite the planet's spin —
+  because it was captured, not born there. Watch each orbit and see what makes it odd.</p>
+  <div class="ctl-row" id="ooModes" role="group" aria-label="Odd orbits"></div>
+  <div class="explorer" style="margin-top:16px">
+    <div class="sky-stage" id="ooStage">
+      <svg id="ooSvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Odd orbit scene"></svg>
+      <div class="stage-caption" id="ooCaption"></div>
+    </div>
+    <aside class="info-panel" id="ooPanel" aria-live="polite"></aside>
+  </div>
+</section>
+
+<section id="worlds" class="reveal">
+  <div class="section-tag">Interactive Board</div>
+  <h2>Ocean Worlds &amp; Geysers — Where Scientists Want to Go</h2>
+  <p class="lead">Four moons hide secrets under their surfaces: a salty ocean under Europa's ice,
+  methane seas on Titan, geysers firing off Enceladus and Triton. Tap a world to see inside it.</p>
+  <div class="fact-grid" id="woGrid"></div>
+  <div class="explorer" style="margin-top:22px">
+    <div class="sky-stage" id="woStage">
+      <svg id="woSvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Ocean world scene"></svg>
+      <div class="stage-caption" id="woCaption"></div>
+    </div>
+    <aside class="info-panel" id="woPanel" aria-live="polite"></aside>
+  </div>
+</section>
+
+<section id="ideas" class="reveal">
+  <div class="section-tag">Big Ideas</div>
+  <h2>Six Things to Remember</h2>
+  <p class="lead">The whole category in six ideas — what moons are, the Ganymede double-crown,
+  Europa's hidden ocean, Titan's methane weather, Phobos's doom loop, and the backward moon.</p>
+  <div class="fact-grid">
+    <div class="fact-card"><span class="big">🌙</span><h3>Moons orbit planets</h3>
+      <p>Moons orbit planets the way planets orbit the Sun. There are <b>hundreds</b> in our
+      solar system — and <b>Saturn leads the count by a wide margin</b> (270+ known moons as of
+      2025).</p></div>
+    <div class="fact-card"><span class="big">👑</span><h3>Ganymede's double crown</h3>
+      <p>Jupiter's Ganymede is the <b>largest moon</b> in the solar system — bigger than the
+      planet Mercury — and it's the only moon known to generate <b>its own magnetic field</b>.
+      Two records, one moon.</p></div>
+    <div class="fact-card"><span class="big">🧊</span><h3>Europa's hidden ocean</h3>
+      <p>Europa is covered in ice — and beneath the crust may lie a <b>salty ocean with more
+      water than all of Earth's oceans</b>. NASA's <b>Europa Clipper</b> launched in October
+      2024 to study whether it could support life.</p></div>
+    <div class="fact-card"><span class="big">🌆</span><h3>Titan: methane weather</h3>
+      <p>Titan is the <b>only moon with a thick atmosphere</b> — and its lakes, rivers, and
+      rains aren't water. They're <b>liquid methane and ethane</b>, pooling at the poles.</p></div>
+    <div class="fact-card"><span class="big">🥔</span><h3>Two potatoes with a doom loop</h3>
+      <p>Mars's moons Phobos and Deimos are <b>small and lumpy, like potatoes</b>. Phobos orbits
+      Mars <b>three times a day</b> and is slowly spiraling in — it may crash into Mars or break
+      up into a ring. Deimos is smaller and smoother, with craters partly filled in.</p></div>
+    <div class="fact-card"><span class="big">🔄</span><h3>The backward moon</h3>
+      <p>Neptune's Triton orbits <b>backward</b>, opposite to Neptune's spin — scientists think
+      it was a <b>Kuiper Belt object captured by Neptune's gravity</b>. Voyager 2 spotted active
+      geysers on it in 1989.</p></div>
+  </div>
+</section>
+
+<footer>
+  <b>Star Maps</b> · a Starry, Starry Night study guide — questions live in the Quiz, learning lives here. ✨
+</footer>
+
+<script>/* ================= DATA ================= */
+var MOONS=[
+ {id:"io",name:"Io",em:"🌋",color:"#facc15",host:"jupiter",art:"io",size:"About the size of Earth's Moon",
+  story:"Io is the most volcanic place in the solar system — hundreds of volcanoes plaster its surface with sulfur globs, and plumes shoot dozens of miles above the ground. Jupiter's tidal flexing kneads its interior hot enough to keep it molten.",
+  stats:["Host: Jupiter","Record: most volcanically active"],
+  feats:["Most volcanic place in the solar system","Plumes and lava flows everywhere","Tidal flexing from Jupiter keeps it hot"]},
+ {id:"europa",name:"Europa",em:"🧊",color:"#e7e5e4",host:"jupiter",art:"europa",size:"Slightly smaller than Earth's Moon",
+  story:"Europa is a world of ice — and beneath that smooth icy crust may lie a salty ocean with more water than all of Earth's oceans combined. That makes it one of the best places to search for life beyond Earth. NASA's Europa Clipper launched in October 2024 to study whether Europa could support it.",
+  stats:["Host: Jupiter","Salty ocean under the ice"],
+  feats:["Salty ocean hiding under an icy shell","Possibly more water than all of Earth's oceans","Europa Clipper launched Oct 2024 to study habitability"]},
+ {id:"ganymede",name:"Ganymede",em:"👑",color:"#a8a29e",host:"jupiter",art:"ganymede",size:"Bigger than the planet Mercury",
+  story:"Ganymede is the largest moon in the whole solar system — bigger than Mercury itself — and it has a special feature no other known moon has: its own magnetic field. Like a small planet, it generates one from its molten interior.",
+  stats:["Host: Jupiter","Record: largest moon"],
+  feats:["Largest moon in the solar system — bigger than Mercury","The only moon with its own magnetic field"]},
+ {id:"callisto",name:"Callisto",em:"🕳️",color:"#78716c",host:"jupiter",art:"callisto",size:"About the size of Mercury",
+  story:"Callisto is so covered with craters that it is the most heavily cratered object in the solar system — an ancient, dead surface that has recorded impacts for billions of years without being resurfaced.",
+  stats:["Host: Jupiter","Record: most heavily cratered"],
+  feats:["Most heavily cratered object in the solar system","An ancient surface, unchanged for billions of years"]},
+ {id:"mimas",name:"Mimas",em:"🌑",color:"#d6d3d1",host:"saturn",art:"mimas",size:"Only ~250 miles across",
+  story:"Mimas looks like the Death Star because of its giant crater named Herschel — so huge it makes the whole small moon look like a fictional battle station. It's one of the strangest-looking worlds we know.",
+  stats:["Host: Saturn","The 'Death Star' moon"],
+  feats:["Looks like the Death Star","Giant Herschel crater takes up a huge fraction of the moon"]},
+ {id:"enceladus",name:"Enceladus",em:"💦",color:"#f8fafc",host:"saturn",art:"enceladus",size:"About 310 miles across",
+  story:"Enceladus shoots geysers of water vapor and ice into space from cracks near its south pole — evidence of a liquid underground ocean. The spray is bright enough that Enceladus reflects almost all the sunlight that hits it.",
+  stats:["Host: Saturn","Geysers at the south pole"],
+  feats:["Shoots geysers of water vapor and ice into space","One of the shiniest worlds in the solar system"]},
+ {id:"titan",name:"Titan",em:"🌆",color:"#f59e0b",host:"saturn",art:"titan",size:"Bigger than Mercury",
+  story:"Titan is the only moon with a thick atmosphere — and it rains there. Not water: liquid methane and ethane fill its lakes and seas and fall as methane rain, pooling at the poles under an orange haze.",
+  stats:["Host: Saturn","Record: only thick-atmosphere moon"],
+  feats:["The only moon with a thick atmosphere","Lakes and seas of liquid methane and ethane"]},
+ {id:"hyperion",name:"Hyperion",em:"🧽",color:"#a8a29e",host:"saturn",art:"hyperion",size:"Only ~230 miles across",
+  story:"Hyperion looks like a sponge — its surface is full of holes — and it tumbles unpredictably as it orbits. No two rotations are quite alike; it's the solar system's weirdest roller.",
+  stats:["Host: Saturn","The sponge moon"],
+  feats:["Looks like a sponge, full of holes","Tumbles unpredictably as it orbits"]},
+ {id:"iapetus",name:"Iapetus",em:"🌓",color:"#e7e5e4",host:"saturn",art:"iapetus",size:"About 900 miles across",
+  story:"Iapetus is two-toned: one side is very dark, the other bright. And running along its middle, like a mountain wall, is a tall ridge around its equator — one of the strangest features of any world.",
+  stats:["Host: Saturn","Two-toned with an equatorial ridge"],
+  feats:["One very dark side, one bright side","A tall ridge runs along its equator like a mountain wall"]},
+ {id:"phobos",name:"Phobos",em:"🥔",color:"#78716c",host:"mars",art:"phobos",size:"Only ~16 miles across",
+  story:"Phobos is one of Mars's two small, lumpy, potato-shaped moons — and it moves fast: it circles Mars three times a day. It's also slowly spiraling inward, and it may eventually crash into Mars or break up into a ring.",
+  stats:["Host: Mars","Circles Mars 3 times a day"],
+  feats:["Circles Mars three times a day","Slowly spiraling inward — may crash or break into a ring","Small and lumpy, like a potato"]},
+ {id:"deimos",name:"Deimos",em:"🥔",color:"#a8a29e",host:"mars",art:"deimos",size:"Only ~9 miles across",
+  story:"Deimos is Mars's other potato — smaller than Phobos and looking a bit smoother, with some of its craters partly filled in. It drifts slowly outward, the opposite of its bigger sibling.",
+  stats:["Host: Mars","Smoother than Phobos"],
+  feats:["Smaller than Phobos and a bit smoother","Some craters partly filled in","Also potato-shaped"]},
+ {id:"triton",name:"Triton",em:"🔄",color:"#d4a373",host:"neptune",art:"triton",size:"About 3/4 the size of Earth's Moon",
+  story:"Triton is the odd one out at Neptune: it orbits backward, opposite to the planet's spin. That's the clue that it wasn't born there — scientists think it was a Kuiper Belt object captured by Neptune's gravity. In 1989 Voyager 2 spotted active geysers on it.",
+  stats:["Host: Neptune","Orbits backward (retrograde)"],
+  feats:["Orbits backward, opposite to Neptune's spin","Likely a captured Kuiper Belt object","Voyager 2 spotted active geysers in 1989"]}
+];
+
+var RECORDS=[
+ {id:"m1",rec:"Largest moon",em:"👑",winner:"ganymede",stat:"Bigger than Mercury",
+  why:"Ganymede wins the size crown — it's bigger than the planet Mercury, the largest moon of them all."},
+ {id:"m2",rec:"Only moon with a magnetic field",em:"🧲",winner:"ganymede",stat:"Its own field",
+  why:"No other known moon generates its own magnetic field — Ganymede does, from its interior. A double crown for one moon."},
+ {id:"m3",rec:"Most volcanic",em:"🌋",winner:"io",stat:"Volcanoes everywhere",
+  why:"Io is the most volcanic place in the solar system — Jupiter's tidal flexing keeps its interior molten and its volcanoes erupting."},
+ {id:"m4",rec:"Most heavily cratered",em:"🕳️",winner:"callisto",stat:"Craters on craters",
+  why:"Callisto's surface is so saturated with impact craters that it's the most heavily cratered object in the solar system — a fossil record of the early solar system."},
+ {id:"m5",rec:"Only thick atmosphere",em:"🌆",winner:"titan",stat:"Thick orange air",
+  why:"Titan is the only moon with a thick atmosphere — so thick that methane rain falls and pools into lakes and seas at its poles."},
+ {id:"m6",rec:"The Death Star",em:"🌑",winner:"mimas",stat:"Herschel crater",
+  why:"Mimas looks like the Death Star because of its giant crater named Herschel — small moon, enormous crater, instant battle station."},
+ {id:"m7",rec:"The sponge moon",em:"🧽",winner:"hyperion",stat:"Holes + chaotic tumble",
+  why:"Hyperion is pockmarked like a sponge and tumbles unpredictably as it orbits — its rotation is genuinely chaotic."},
+ {id:"m8",rec:"Two-toned world",em:"🌓",winner:"iapetus",stat:"Dark side / bright side",
+  why:"Iapetus has one very dark side and one bright side, plus a tall ridge running along its equator like a mountain wall."},
+ {id:"m9",rec:"Orbits backward",em:"🔄",winner:"triton",stat:"Retrograde orbit",
+  why:"Triton circles Neptune opposite to the planet's spin — strong evidence it formed elsewhere and was captured, likely from the Kuiper Belt."},
+ {id:"m10",rec:"Fastest orbit",em:"⚡",winner:"phobos",stat:"3 laps per day",
+  why:"Phobos circles Mars three times a day — faster than Mars itself spins. And it's losing ground: one day it crashes or shatters into a ring."}
+];
+
+var WORLDS=[
+ {id:"europa",name:"Europa",em:"🧊",color:"#e7e5e4",tag:"The hidden ocean",
+  story:"A global icy shell hides a salty ocean that may hold more water than all of Earth's oceans. NASA's Europa Clipper launched in October 2024 to find out whether that ocean could support life.",
+  feats:["Salty ocean under an icy shell","Maybe more water than all of Earth's oceans","Europa Clipper launched October 2024"]},
+ {id:"titan",name:"Titan",em:"🌆",color:"#f59e0b",tag:"Methane seas",
+  story:"Under its thick atmosphere, Titan runs a methane weather cycle: methane rain falls, carves rivers, and fills lakes and seas — mostly near the poles. Liquid methane and ethane, not water.",
+  feats:["Only moon with a thick atmosphere","Lakes and seas of liquid methane and ethane","Methane rain cycles like Earth's water cycle"]},
+ {id:"enceladus",name:"Enceladus",em:"💦",color:"#f8fafc",tag:"The geyser moon",
+  story:"Cracks near Enceladus's south pole shoot geysers of water vapor and ice into space — feeding Saturn's outermost ring and proving there's liquid water just below the surface.",
+  feats:["Geysers of water vapor and ice","Liquid water below the icy surface"]},
+ {id:"triton",name:"Triton",em:"🔄",color:"#d4a373",tag:"The captured geyser",
+  story:"Voyager 2 flew past in 1989 and spotted active geysers on Triton — nitrogen erupting from beneath a frozen surface. Combined with its backward orbit, Triton is clearly a visitor from the Kuiper Belt.",
+  feats:["Active geysers spotted by Voyager 2 in 1989","Backward orbit → captured Kuiper Belt object"]}
+];/* ================= RENDER ================= */
+(function(){
+ "use strict";
+ var NS="http://www.w3.org/2000/svg";
+ var REDUCE=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+ function el(tag,attrs){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);return e;}
+ function txt(x,y,s,size,anchor){var t=el("text",{x:x,y:y,"class":"sky-label","text-anchor":anchor||"middle"});if(size)t.setAttribute("font-size",size);t.textContent=s;return t;}
+ function rng(seed){return function(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};}
+
+ function starfield(){
+  var rnd=rng(31),g=el("g",{});
+  for(var i=0;i<130;i++){
+   var x=rnd()*160,y=rnd()*100,r=.08+rnd()*.28;
+   var c=el("circle",{cx:x.toFixed(1),cy:y.toFixed(1),r:r.toFixed(2),
+    fill:rnd()>.85?"#c4b5fd":(rnd()>.5?"#93c5fd":"#e2e8f0"),opacity:(.2+rnd()*.4).toFixed(2)});
+   if(rnd()<.16){c.setAttribute("class","tw");c.style.animationDelay=(-rnd()*3.4).toFixed(1)+"s";}
+   g.appendChild(c);
+  }
+  return g;
+ }
+ function clear(svg){while(svg.firstChild)svg.removeChild(svg.firstChild);svg.appendChild(starfield());}
+ function bindHotspots(svg,parts,slot,onPick){
+  var gs=[];
+  parts.forEach(function(p,i){
+   var g=el("g",{"class":"hotstar",tabindex:"0",role:"button","aria-label":p.label});
+   g.appendChild(el(p.shape||"circle",p.shape==="rect"?{x:p.x-p.r[0],y:p.y-p.r[1],width:p.r[0]*2,height:p.r[1]*2,fill:"transparent"}:{cx:p.x,cy:p.y,r:p.r,fill:"transparent"}));
+   function pick(){
+    gs.forEach(function(x,j){x.classList.toggle("selected",j===i);});
+    if(slot)slot.innerHTML='<p class="star-fact"><b>'+p.label+":</b> "+p.fact+"</p>";
+    if(onPick)onPick(p);
+   }
+   g.addEventListener("click",pick);
+   g.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();pick();}});
+   svg.appendChild(g);gs.push(g);
+  });
+  return gs;
+ }
+ function xp(stage,panel,color){
+  document.documentElement.style.setProperty("--xpc",color);
+  if(stage)stage.style.setProperty("--xpc",color);
+  if(panel)panel.style.setProperty("--xpc",color);
+ }
+ function factsHTML(list){return list.map(function(f){return'<p class="star-fact">'+f+"</p>";}).join("");}
+
+ /* ---- moon portraits: drawn around (x,y) with radius r ---- */
+ function crater(g,x,y,r){g.appendChild(el("circle",{cx:x,cy:y,r:r,fill:"rgba(0,0,0,.28)"}));}
+ function drawMoon(g,id,x,y,r){
+  var m=g;
+  function C(cx,cy,cr,fill,op){m.appendChild(el("circle",{cx:cx,cy:cy,r:cr,fill:fill,opacity:op===undefined?1:op}));}
+  function L(x1,y1,x2,y2,stroke,w,op){m.appendChild(el("line",{x1:x1,y1:y1,x2:x2,y2:y2,stroke:stroke,"stroke-width":w,"stroke-linecap":"round",opacity:op===undefined?1:op}));}
+  if(id==="io"){
+   C(x,y,r,"#facc15");
+   crater(m,x-r*.35,y-r*.2,r*.28);crater(m,x+r*.3,y+r*.25,r*.22);crater(m,x+r*.1,y-r*.45,r*.16);
+   L(x-r*.15,y+r*.5,x+r*.4,y+r*.1,"#b45309",r*.14);
+   L(x,y-r,x,y-r*1.5,"#fde68a",r*.16,.8);C(x,y-r*1.55,r*.16,"#fef3c7",.9);
+  }else if(id==="europa"){
+   C(x,y,r,"#e7e5e4");
+   L(x-r*.8,y-r*.3,x+r*.7,y+r*.45,"#b45309",r*.1,.8);
+   L(x-r*.6,y+r*.5,x+r*.5,y-r*.55,"#a16207",r*.09,.7);
+   L(x-r*.3,y-r*.75,x+r*.8,y+r*.1,"#92400e",r*.08,.6);
+  }else if(id==="ganymede"){
+   C(x,y,r,"#a8a29e");
+   C(x-r*.3,y-r*.25,r*.4,"#d6d3d1",.7);C(x+r*.35,y+r*.3,r*.3,"#d6d3d1",.6);
+   crater(m,x+r*.2,y-r*.4,r*.14);crater(m,x-r*.45,y+r*.4,r*.12);crater(m,x+r*.5,y-r*.1,r*.1);
+  }else if(id==="callisto"){
+   C(x,y,r,"#57534e");
+   var rnd=rng(5);
+   for(var i=0;i<9;i++){crater(m,x+(rnd()-.5)*r*1.4,y+(rnd()-.5)*r*1.4,r*(.08+rnd()*.14));}
+  }else if(id==="mimas"){
+   C(x,y,r,"#d6d3d1");
+   m.appendChild(el("circle",{cx:x+r*.15,cy:y-r*.1,r:r*.48,fill:"none",stroke:"#57534e","stroke-width":r*.14}));
+   C(x+r*.15,y-r*.1,r*.34,"#a8a29e",.6);
+   crater(m,x-r*.5,y+r*.4,r*.1);
+  }else if(id==="enceladus"){
+   C(x,y,r,"#f8fafc");
+   L(x-r*.5,y-r*.15,x+r*.1,y+r*.05,"#7dd3fc",r*.12,.9);
+   L(x-r*.4,y+r*.3,x+r*.25,y+r*.5,"#7dd3fc",r*.1,.8);
+   m.appendChild(el("path",{d:"M "+(x-r*.1)+" "+(y+r)+" Q "+(x+r*.3)+" "+(y+r*1.8)+" "+(x+r*.1)+" "+(y+r*2.6),fill:"none",stroke:"#bae6fd","stroke-width":r*.18,opacity:.85}));
+   C(x+r*.1,y+r*2.65,r*.14,"#e0f2fe",.9);
+  }else if(id==="titan"){
+   C(x,y,r*1.35,"#fbbf24",.22);
+   C(x,y,r,"#f59e0b");
+   C(x-r*.3,y-r*.2,r*.35,"#fbbf24",.6);
+   C(x+r*.3,y+r*.35,r*.25,"#d97706",.5);
+  }else if(id==="hyperion"){
+   C(x,y,r,"#a8a29e");
+   var rnd2=rng(9);
+   for(var j=0;j<12;j++){crater(m,x+(rnd2()-.5)*r*1.5,y+(rnd2()-.5)*r*1.5,r*(.1+rnd2()*.16));}
+  }else if(id==="iapetus"){
+   C(x,y,r,"#e7e5e4");
+   m.appendChild(el("path",{d:"M "+x+" "+(y-r)+" A "+r+" "+r+" 0 0 0 "+x+" "+(y+r)+" Z",fill:"#292524",opacity:.85}));
+   L(x,y-r*.9,x,y+r*.9,"#fde68a",r*.12,.9);
+  }else if(id==="phobos"||id==="deimos"){
+   var col=id==="phobos"?"#78716c":"#a8a29e";
+   m.appendChild(el("polygon",{points:(x-r)+","+(y-r*.3)+" "+(x-r*.4)+","+(y-r)+" "+(x+r*.7)+","+(y-r*.75)+" "+(x+r)+","+(y+r*.15)+" "+(x+r*.35)+","+(y+r)+" "+(x-r*.7)+","+(y+r*.8),fill:col,stroke:"rgba(0,0,0,.4)","stroke-width":.2}));
+   crater(m,x-r*.2,y-r*.15,r*.16);
+   if(id==="deimos"){crater(m,x+r*.3,y+r*.3,r*.12);}
+  }else if(id==="triton"){
+   C(x,y,r,"#d4a373");
+   C(x-r*.3,y-r*.3,r*.3,"#f5deb3",.55);C(x+r*.35,y+r*.2,r*.25,"#f5deb3",.5);C(x,y+r*.45,r*.2,"#f5deb3",.45);
+   L(x+r*.1,y-r,x+r*.05,y-r*1.6,"#e2e8f0",r*.14,.8);C(x+r*.05,y-r*1.65,r*.12,"#f8fafc",.9);
+  }
+ }
+
+ /* host planets for family scenes */
+ function hostPlanet(g,id,x,y,r){
+  if(id==="jupiter"){
+   g.appendChild(el("circle",{cx:x,cy:y,r:r,fill:"#d97706"}));
+   g.appendChild(el("rect",{x:x-r,y:y-r*.45,width:r*2,height:r*.28,fill:"#b45309",opacity:.8,rx:r*.12}));
+   g.appendChild(el("rect",{x:x-r*.92,y:y+r*.1,width:r*1.84,height:r*.24,fill:"#fbbf24",opacity:.7,rx:r*.12}));
+   g.appendChild(el("ellipse",{cx:x+r*.35,cy:y+r*.32,rx:r*.22,ry:r*.13,fill:"#dc2626",opacity:.9}));
+  }else if(id==="saturn"){
+   g.appendChild(el("ellipse",{cx:x,cy:y,rx:r*1.9,ry:r*.5,fill:"none",stroke:"#e9d8a6","stroke-width":r*.22,opacity:.9}));
+   g.appendChild(el("circle",{cx:x,cy:y,r:r,fill:"#fbbf24"}));
+   g.appendChild(el("rect",{x:x-r,y:y-r*.3,width:r*2,height:r*.22,fill:"#d97706",opacity:.6,rx:r*.1}));
+  }else if(id==="mars"){
+   g.appendChild(el("circle",{cx:x,cy:y,r:r,fill:"#dc2626"}));
+   g.appendChild(el("ellipse",{cx:x-r*.25,cy:y-r*.15,rx:r*.35,ry:r*.22,fill:"#b91c1c",opacity:.8}));
+   g.appendChild(el("ellipse",{cx:x+r*.3,cy:y+r*.3,rx:r*.28,ry:r*.18,fill:"#991b1b",opacity:.7}));
+  }else if(id==="neptune"){
+   g.appendChild(el("circle",{cx:x,cy:y,r:r,fill:"#2563eb"}));
+   g.appendChild(el("rect",{x:x-r,y:y-r*.15,width:r*2,height:r*.2,fill:"#1d4ed8",opacity:.8,rx:r*.1}));
+   g.appendChild(el("ellipse",{cx:x+r*.2,cy:y+r*.35,rx:r*.2,ry:r*.1,fill:"#1e3a8a",opacity:.9}));
+  }
+ }
+
+ /* ================= MOON FAMILIES ================= */
+ (function(){
+  var svg=document.getElementById("fmSvg"),stage=document.getElementById("fmStage"),
+      panel=document.getElementById("fmPanel"),caption=document.getElementById("fmCaption"),
+      modes=document.getElementById("fmModes"),chips=document.getElementById("fmChips");
+  var FAMS=[
+   {id:"jupiter",name:"Jupiter's Galilean Moons",em:"🪐",host:"jupiter",hostR:15,
+    caption:"🪐 Jupiter's four Galilean moons — Io, Europa, Ganymede, Callisto",
+    moons:["io","europa","ganymede","callisto"]},
+   {id:"saturn",name:"Saturn's Five",em:"🪐",host:"saturn",hostR:12,
+    caption:"🪐 Saturn's five show-offs — Mimas, Enceladus, Titan, Hyperion, Iapetus",
+    moons:["mimas","enceladus","titan","hyperion","iapetus"]},
+   {id:"mars",name:"Mars's Two Potatoes",em:"🔴",host:"mars",hostR:10,
+    caption:"🔴 Mars's two potato-shaped moons — Phobos and Deimos",
+    moons:["phobos","deimos"]},
+   {id:"neptune",name:"Neptune's Captive",em:"🔵",host:"neptune",hostR:12,
+    caption:"🔵 Neptune's odd one out — Triton, the moon that orbits backward",
+    moons:["triton"]}
+  ];
+  var ANGLES={jupiter:[-62,-22,18,58],saturn:[-68,-34,0,34,68],mars:[-38,38],neptune:[0]};
+  var RADII={io:4.2,europa:3.6,ganymede:5.6,callisto:4.6,mimas:3.4,enceladus:3,titan:5.2,hyperion:3,iapetus:3.8,phobos:3,deimos:2.3,triton:4.8};
+  var fam=0,cur=0;
+
+  function moonById(id){for(var i=0;i<MOONS.length;i++){if(MOONS[i].id===id)return MOONS[i];}return null;}
+
+  function draw(){
+   clear(svg);
+   var f=FAMS[fam];
+   var m=moonById(f.moons[cur]);
+   xp(stage,panel,m.color);
+   var px=30,py=52;
+   hostPlanet(svg,f.host,px,py,f.hostR);
+   svg.appendChild(txt(px,py+f.hostR+6,f.host.charAt(0).toUpperCase()+f.host.slice(1),2.6));
+   var ecx=94,ecy=52,erx=52,ery=31;
+   svg.appendChild(el("ellipse",{cx:ecx,cy:ecy,rx:erx,ry:ery,fill:"none",stroke:"#64748b","stroke-width":.4,"stroke-dasharray":"1.6 2",opacity:.6}));
+   var parts=[];
+   f.moons.forEach(function(id,i){
+    var a=ANGLES[f.id][i]*Math.PI/180;
+    var mx=ecx+erx*Math.cos(a),my=ecy+ery*Math.sin(a);
+    var mm=moonById(id),sel=i===cur;
+    if(sel){svg.appendChild(el("circle",{cx:mx,cy:my,r:RADII[id]+2.4,fill:"none",stroke:mm.color,"stroke-width":.6,opacity:.9}));}
+    var g=el("g",{});
+    drawMoon(g,id,mx,my,RADII[id]);
+    svg.appendChild(g);
+    svg.appendChild(txt(mx,my+RADII[id]+4.4,mm.name,2.2));
+    parts.push({x:mx,y:my,r:RADII[id]+2.6,label:mm.name,fact:mm.feats[0],mi:i});
+   });
+   parts.push({x:px,y:py,r:f.hostR+3,label:f.host.charAt(0).toUpperCase()+f.host.slice(1),fact:"Moons orbit planets the way planets orbit the Sun — "+f.host+" has "+f.moons.length+" of the famous ones shown here."});
+   caption.textContent=f.caption;
+   panel.classList.add("glow");
+   panel.innerHTML='<h3>'+m.em+" "+m.name+'</h3>'
+    +'<span class="fact-pill">'+m.size+"</span>"
+    +"<p>"+m.story+"</p>"
+    +'<span class="fact-pill">'+m.stats[0]+"</span> <span class=\"fact-pill\">"+m.stats[1]+"</span>"
+    +factsHTML(m.feats)
+    +'<p class="hint">🔍 Click any moon in the scene, or pick another family above.</p>';
+   bindHotspots(svg,parts,null,function(part){
+    if(part.mi!==undefined){cur=part.mi;draw();}
+   });
+   renderModes();renderChips();
+  }
+  function renderModes(){
+   modes.innerHTML="";
+   FAMS.forEach(function(f,i){
+    var b=document.createElement("button");
+    b.className="sf"+(fam===i?" on":"");
+    b.textContent=f.em+" "+f.name;
+    b.setAttribute("aria-pressed",fam===i?"true":"false");
+    b.addEventListener("click",function(){fam=i;cur=0;draw();});
+    modes.appendChild(b);
+   });
+  }
+  function renderChips(){
+   chips.innerHTML="";
+   var f=FAMS[fam];
+   f.moons.forEach(function(id,i){
+    var mm=moonById(id);
+    var b=document.createElement("button");
+    b.className="chip"+(cur===i?" on":"");
+    b.textContent=mm.em+" "+mm.name;
+    b.setAttribute("aria-pressed",cur===i?"true":"false");
+    b.addEventListener("click",function(){cur=i;draw();});
+    chips.appendChild(b);
+   });
+  }
+  draw();
+ })();
+
+ /* ================= RECORDS BOARD ================= */
+ (function(){
+  var svg=document.getElementById("recSvg"),stage=document.getElementById("recStage"),
+      panel=document.getElementById("recPanel"),caption=document.getElementById("recCaption"),
+      grid=document.getElementById("recGrid");
+  var cur=0;
+
+  function moonById(id){for(var i=0;i<MOONS.length;i++){if(MOONS[i].id===id)return MOONS[i];}return null;}
+
+  grid.innerHTML=RECORDS.map(function(r,i){
+   var w=moonById(r.winner);
+   return '<div class="fact-card'+(i===cur?" on":"")+'" data-i="'+i+'" role="button" tabindex="0" aria-label="'+r.rec+' — '+w.name+'">'
+    +'<span class="big">'+r.em+"</span><h3>"+r.rec+"</h3><p><b>"+w.name+"</b> — "+r.stat+"</p></div>";
+  }).join("");
+  var cards=[].slice.call(grid.querySelectorAll(".fact-card"));
+  cards.forEach(function(c){
+   function pick(){cur=parseInt(c.getAttribute("data-i"),10);draw();}
+   c.addEventListener("click",pick);
+   c.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();pick();}});
+  });
+
+  function draw(){
+   clear(svg);
+   var r=RECORDS[cur],w=moonById(r.winner);
+   xp(stage,panel,w.color);
+   svg.appendChild(el("circle",{cx:80,cy:46,r:26,fill:w.color,opacity:.08}));
+   svg.appendChild(el("circle",{cx:80,cy:46,r:21,fill:w.color,opacity:.1}));
+   var g=el("g",{});
+   drawMoon(g,w.id,80,46,17);
+   svg.appendChild(g);
+   svg.appendChild(txt(80,76,r.em+" "+r.rec,3.2));
+   svg.appendChild(txt(80,82,w.name+" — "+r.stat,2.4));
+   caption.textContent="🏆 "+r.rec+": "+w.name+" holds the crown";
+   cards.forEach(function(c,i){c.classList.toggle("on",i===cur);});
+   panel.classList.add("glow");
+   panel.innerHTML='<h3>'+w.em+" "+w.name+'</h3>'
+    +'<span class="fact-pill">'+r.rec+"</span>"
+    +"<p>"+r.why+"</p>"+factsHTML(w.feats)
+    +'<p class="hint">🔍 Tap another record card to meet its champion.</p>';
+   bindHotspots(svg,[{x:80,y:46,r:20,label:w.name,fact:w.feats[0]}],null,null);
+  }
+  draw();
+ })();
+
+ /* ================= ODD ORBIT LAB ================= */
+ (function(){
+  var svg=document.getElementById("ooSvg"),stage=document.getElementById("ooStage"),
+      panel=document.getElementById("ooPanel"),caption=document.getElementById("ooCaption"),
+      modes=document.getElementById("ooModes");
+  var SCENES=[
+   {id:"phobos",name:"Phobos — Fast & Doomed",em:"🥔",host:"mars",color:"#78716c",
+    rx:26,ry:15,dir:1,speed:.09,r:3.2,
+    caption:"🥔 Phobos circles Mars three times a day — and it is slowly spiraling inward",
+    extra:"spiraling inward…"},
+   {id:"deimos",name:"Deimos — Slow & Drifting",em:"🥔",host:"mars",color:"#a8a29e",
+    rx:36,ry:21,dir:1,speed:.03,r:2.4,
+    caption:"🥔 Deimos orbits slower than Mars spins — and it drifts slowly outward",
+    extra:"drifting outward"},
+   {id:"triton",name:"Triton — The Backward Moon",em:"🔄",host:"neptune",color:"#d4a373",
+    rx:32,ry:19,dir:-1,speed:.045,r:4.4,
+    caption:"🔄 Triton orbits Neptune backward — opposite the planet's spin. It was captured!",
+    extra:"backward orbit"}
+  ];
+  var FACTS={
+   phobos:["Phobos circles Mars three times a day — faster than Mars itself spins.","It is slowly spiraling inward: one day it may crash into Mars or break up into a ring.","It is small and lumpy, like a potato."],
+   deimos:["Deimos is smaller than Phobos and looks a bit smoother, with some craters partly filled in.","It drifts slowly outward — the opposite of its bigger sibling.","Also small and lumpy, like a potato."],
+   triton:["Triton orbits backward, opposite to Neptune's spin — the biggest red flag in the moon family.","Scientists think it was a Kuiper Belt object captured by Neptune's gravity.","Voyager 2 spotted active geysers on Triton in 1989."]
+  };
+  var cur=0,t=0,timer=null;
+
+  function draw(){
+   clear(svg);
+   var s=SCENES[cur];
+   var m=null;for(var i=0;i<MOONS.length;i++){if(MOONS[i].id===s.id)m=MOONS[i];}
+   xp(stage,panel,m.color);
+   var px=42,py=50;
+   hostPlanet(svg,s.host,px,py,13);
+   svg.appendChild(el("ellipse",{cx:px,cy:py,rx:s.rx,ry:s.ry,fill:"none",stroke:"#64748b","stroke-width":.5,"stroke-dasharray":"1.8 2",opacity:.7}));
+   if(s.id==="triton"){
+    // planet spin arrow (forward, counterclockwise)
+    svg.appendChild(el("path",{d:"M "+(px-9)+" "+(py-16)+" A 14 14 0 0 1 "+(px+9)+" "+(py-16),fill:"none",stroke:"#60a5fa","stroke-width":.8,"stroke-linecap":"round"}));
+    svg.appendChild(el("path",{d:"M "+(px+9)+" "+(py-16)+" l 3 -1.4 l -0.6 3.2",fill:"none",stroke:"#60a5fa","stroke-width":.8,"stroke-linecap":"round"}));
+    svg.appendChild(txt(px,9,"Neptune spins this way",2.2));
+   }
+   if(s.id==="phobos"){
+    svg.appendChild(el("path",{d:"M "+(px+s.rx*.5)+" "+(py-s.ry*.7)+" A "+(s.rx*.7)+" "+(s.ry*.8)+" 0 0 1 "+(px+s.rx*.15)+" "+(py+s.ry*.85),fill:"none",stroke:"#f87171","stroke-width":.7,"stroke-dasharray":"1.4 1.8",opacity:.85}));
+    svg.appendChild(txt(118,20,s.extra,2.4));
+    svg.appendChild(txt(118,25,"may crash or break into a ring",2.1));
+   }
+   if(s.id==="deimos"){
+    svg.appendChild(el("path",{d:"M "+(px+s.rx*.7)+" "+(py-s.ry*.5)+" A "+(s.rx*.85)+" "+(s.ry*.9)+" 0 0 0 "+(px+s.rx*.95)+" "+(py+s.ry*.35),fill:"none",stroke:"#4ade80","stroke-width":.7,"stroke-dasharray":"1.4 1.8",opacity:.85}));
+    svg.appendChild(txt(122,20,s.extra,2.4));
+   }
+   if(s.id==="triton"){
+    // retrograde direction arrow on the orbit (counterclockwise — right side moving UP, opposite the spin arrow)
+    svg.appendChild(el("path",{d:"M "+(px+s.rx*.9)+" "+(py+s.ry*.5)+" A "+(s.rx*.95)+" "+(s.ry*.98)+" 0 0 0 "+(px+s.rx*.66)+" "+(py-s.ry*.74),fill:"none",stroke:"#f87171","stroke-width":.9,"stroke-linecap":"round"}));
+    svg.appendChild(el("polygon",{points:(px+s.rx*.66)+","+(py-s.ry*.74)+" "+(px+s.rx*.66+2.6)+","+(py-s.ry*.74+1.4)+" "+(px+s.rx*.66+1)+","+(py-s.ry*.74+3),fill:"#f87171"}));
+    svg.appendChild(txt(120,22,"Triton goes this way",2.3));
+    svg.appendChild(txt(120,27,"(backward!)",2.1));
+   }
+   // animated moon
+   var mg=el("g",{});
+   drawMoon(mg,s.id,0,0,s.r);
+   svg.appendChild(mg);
+   svg._ooMoon=mg;svg._ooScene=s;svg._ooCenter={x:px,y:py};
+   placeMoon();
+   caption.textContent=s.caption;
+   panel.classList.add("glow");
+   panel.innerHTML='<h3>'+m.em+" "+m.name+'</h3>'
+    +'<span class="fact-pill">'+m.size+"</span>"
+    +"<p>"+m.story+"</p>"+factsHTML(FACTS[s.id])
+    +'<p class="hint">🔍 The moon is moving — watch which way it goes compared to the planet.</p>';
+   bindHotspots(svg,[
+    {x:px,y:py,r:15,label:s.host.charAt(0).toUpperCase()+s.host.slice(1),fact:s.id==="triton"?"Neptune spins one way; its big moon Triton circles the other — that backward orbit is the evidence it was captured.":"Mars's gravity keeps its two lumpy moons close — and Phobos is losing its spiral-in race with time."},
+    {x:px+s.rx,y:py,r:6,label:"Orbit",fact:s.id==="phobos"?"Phobos completes an orbit in about 8 hours — three trips around Mars every day.":s.id==="deimos"?"Deimos takes about 30 hours per orbit — slower than Mars spins, so from the ground it rises in the west.":"Triton's orbit runs opposite to Neptune's rotation — a retrograde orbit, almost never seen for a big moon."}
+   ],null,null);
+   renderModes();
+  }
+  function placeMoon(){
+   var s=svg._ooScene;if(!s)return;
+   var c=svg._ooCenter;
+   var a=t*s.dir;
+   var x=c.x+s.rx*Math.cos(a),y=c.y+s.ry*Math.sin(a);
+   svg._ooMoon.setAttribute("transform","translate("+x.toFixed(1)+","+y.toFixed(1)+")");
+  }
+  function startAnim(){
+   if(REDUCE||timer)return;
+   timer=setInterval(function(){t+=SCENES[cur].speed;placeMoon();},60);
+  }
+  function renderModes(){
+   modes.innerHTML="";
+   SCENES.forEach(function(s,i){
+    var b=document.createElement("button");
+    b.className="sf"+(cur===i?" on":"");
+    b.textContent=s.em+" "+s.name.split(" — ")[0];
+    b.setAttribute("aria-pressed",cur===i?"true":"false");
+    b.addEventListener("click",function(){cur=i;t=0;draw();});
+    modes.appendChild(b);
+   });
+  }
+  draw();startAnim();
+ })();
+
+ /* ================= OCEAN WORLDS ================= */
+ (function(){
+  var svg=document.getElementById("woSvg"),stage=document.getElementById("woStage"),
+      panel=document.getElementById("woPanel"),caption=document.getElementById("woCaption"),
+      grid=document.getElementById("woGrid");
+  var cur=0;
+
+  grid.innerHTML=WORLDS.map(function(w,i){
+   return '<div class="fact-card'+(i===cur?" on":"")+'" data-i="'+i+'" role="button" tabindex="0" aria-label="'+w.name+' — '+w.tag+'">'
+    +'<span class="big">'+w.em+"</span><h3>"+w.name+"</h3><p>"+w.tag+"</p></div>";
+  }).join("");
+  var cards=[].slice.call(grid.querySelectorAll(".fact-card"));
+  cards.forEach(function(c){
+   function pick(){cur=parseInt(c.getAttribute("data-i"),10);draw();}
+   c.addEventListener("click",pick);
+   c.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();pick();}});
+  });
+
+  function sceneEuropa(){
+   svg.appendChild(el("rect",{x:0,y:14,width:160,height:30,fill:"#e7e5e4",opacity:.92}));
+   var rnd=rng(3);
+   for(var i=0;i<8;i++){
+    var x=rnd()*160;
+    svg.appendChild(el("line",{x1:x,y1:16,x2:x+6+rnd()*10,y2:42,stroke:"#b45309","stroke-width":.35,opacity:.7}));
+   }
+   svg.appendChild(txt(24,30,"Ice shell",2.6));
+   svg.appendChild(el("rect",{x:0,y:44,width:160,height:34,fill:"#1d4ed8"}));
+   svg.appendChild(el("path",{d:"M 0 44 Q 20 42 40 44 T 80 44 T 120 44 T 160 44",fill:"none",stroke:"#60a5fa","stroke-width":.6,opacity:.9}));
+   var rnd2=rng(6);
+   for(var j=0;j<10;j++){
+    svg.appendChild(el("circle",{cx:(rnd2()*160).toFixed(1),cy:(50+rnd2()*24).toFixed(1),r:(.3+rnd2()*.5).toFixed(2),fill:"#93c5fd",opacity:.7}));
+   }
+   svg.appendChild(txt(134,62,"Salty ocean",2.6));
+   svg.appendChild(el("rect",{x:0,y:78,width:160,height:22,fill:"#57534e"}));
+   svg.appendChild(txt(28,90,"Rocky seafloor",2.4));
+   return [
+    {x:80,y:28,r:[70,12],shape:"rect",label:"Ice shell",fact:"Europa's smooth icy crust may be miles thick — cracked in places, with reddish streaks of salt and minerals."},
+    {x:80,y:60,r:[70,15],shape:"rect",label:"Salty ocean",fact:"Beneath the ice may lie a salty ocean with more water than all of Earth's oceans combined — the best place to look for life beyond Earth."},
+    {x:80,y:88,r:[70,10],shape:"rect",label:"Rocky seafloor",fact:"If the ocean touches a rocky seafloor, chemistry could feed it — the kind of setup scientists hope might support life."}
+   ];
+  }
+  function sceneTitan(){
+   svg.appendChild(el("rect",{x:0,y:0,width:160,height:70,fill:"#f59e0b",opacity:.14}));
+   svg.appendChild(el("rect",{x:0,y:0,width:160,height:34,fill:"#fbbf24",opacity:.16}));
+   svg.appendChild(txt(80,12,"Thick atmosphere — the only moon with one",2.4));
+   var rnd=rng(8);
+   for(var i=0;i<7;i++){
+    var x=20+rnd()*120;
+    svg.appendChild(el("line",{x1:x,y1:26,x2:x-2,y2:44,stroke:"#93c5fd","stroke-width":.4,opacity:.8}));
+   }
+   svg.appendChild(txt(30,34,"methane rain",2.1,"start"));
+   svg.appendChild(el("path",{d:"M 0 70 Q 40 64 80 68 T 160 66 L 160 100 L 0 100 Z",fill:"#78350f"}));
+   svg.appendChild(el("ellipse",{cx:36,cy:80,rx:22,ry:6,fill:"#0ea5e9",opacity:.9}));
+   svg.appendChild(el("ellipse",{cx:120,cy:84,rx:26,ry:7,fill:"#0ea5e9",opacity:.9}));
+   svg.appendChild(txt(36,94,"lake",2.1));
+   svg.appendChild(txt(120,97,"sea",2.1));
+   return [
+    {x:80,y:16,r:[70,14],shape:"rect",label:"Atmosphere",fact:"Titan is the only moon with a thick atmosphere — an orange nitrogen haze thicker than Earth's."},
+    {x:52,y:36,r:[36,14],shape:"rect",label:"Methane rain",fact:"It rains on Titan — but the rain is liquid methane, falling from methane clouds like Earth's water cycle run on a different chemical."},
+    {x:78,y:82,r:[64,14],shape:"rect",label:"Lakes & seas",fact:"Lakes and seas of liquid methane and ethane pool near Titan's poles — the only other surface liquids we know of besides Earth's."}
+   ];
+  }
+  function sceneEnceladus(){
+   svg.appendChild(el("circle",{cx:60,cy:44,r:24,fill:"#f8fafc"}));
+   svg.appendChild(el("path",{d:"M 48 62 Q 52 66 56 63 M 60 66 Q 64 69 68 65",fill:"none",stroke:"#7dd3fc","stroke-width":.7}));
+   svg.appendChild(txt(60,16,"Enceladus",2.8));
+   svg.appendChild(el("path",{d:"M 58 68 Q 66 46 84 30 Q 96 18 112 12",fill:"none",stroke:"#bae6fd","stroke-width":2.4,opacity:.5,"stroke-linecap":"round"}));
+   svg.appendChild(el("path",{d:"M 60 68 Q 70 50 92 36 Q 104 28 118 24",fill:"none",stroke:"#e0f2fe","stroke-width":1.2,opacity:.8,"stroke-linecap":"round"}));
+   var rnd=rng(12);
+   for(var i=0;i<9;i++){
+    svg.appendChild(el("circle",{cx:(86+rnd()*34).toFixed(1),cy:(10+rnd()*26).toFixed(1),r:(.3+rnd()*.6).toFixed(2),fill:"#e0f2fe",opacity:.85}));
+   }
+   svg.appendChild(el("circle",{cx:60,cy:44,r:24,fill:"none",stroke:"#7dd3fc","stroke-width":.5,"stroke-dasharray":"1.4 1.8",opacity:.6}));
+   svg.appendChild(el("ellipse",{cx:60,cy:52,rx:16,ry:5,fill:"#38bdf8",opacity:.35}));
+   svg.appendChild(txt(120,58,"Geysers of water vapor",2.3,"start"));
+   svg.appendChild(txt(120,63,"and ice shoot from",2.1,"start"));
+   svg.appendChild(txt(120,68,"cracks at the south pole",2.1,"start"));
+   return [
+    {x:60,y:44,r:26,label:"Ice world",fact:"Enceladus is one of the shiniest worlds in the solar system — fresh ice covers everything."},
+    {x:60,y:52,r:[18,7],shape:"rect",label:"Underground ocean",fact:"The geyser spray proves there is liquid water just below the surface — an underground ocean fed by cracks near the south pole."},
+    {x:96,y:30,r:[36,22],shape:"rect",label:"Plume",fact:"Geysers of water vapor and ice shoot into space — some of the spray even feeds Saturn's outermost ring."}
+   ];
+  }
+  function sceneTriton(){
+   var g=el("g",{});
+   drawMoon(g,"triton",56,50,20);
+   svg.appendChild(g);
+   svg.appendChild(txt(56,16,"Triton",2.8));
+   svg.appendChild(el("path",{d:"M 60 30 Q 66 20 78 16",fill:"none",stroke:"#e2e8f0","stroke-width":1,opacity:.8,"stroke-linecap":"round"}));
+   svg.appendChild(el("circle",{cx:80,cy:15,r:1,fill:"#f8fafc"}));
+   svg.appendChild(txt(118,30,"Active geysers,",2.3,"start"));
+   svg.appendChild(txt(118,35,"spotted in 1989",2.1,"start"));
+   svg.appendChild(el("path",{d:"M 96 62 A 26 26 0 0 1 130 44",fill:"none",stroke:"#f87171","stroke-width":.8,"stroke-dasharray":"1.6 2"}));
+   svg.appendChild(el("path",{d:"M 130 44 l 3.4 .4 l -1.6 3",fill:"none",stroke:"#f87171","stroke-width":.8}));
+   svg.appendChild(txt(118,70,"orbits backward",2.3,"start"));
+   svg.appendChild(el("rect",{x:96,y:78,width:52,height:12,rx:3,fill:"rgba(11,17,32,.7)",stroke:"#64748b","stroke-width":.3}));
+   svg.appendChild(txt(122,86,"Voyager 2 · 1989",2.1));
+   return [
+    {x:56,y:50,r:22,label:"Triton",fact:"A frozen world with pinkish, cantaloupe-rind terrain — and active geysers of nitrogen erupting from beneath the surface."},
+    {x:113,y:53,r:[24,16],shape:"rect",label:"Backward orbit",fact:"Triton circles Neptune opposite to the planet's spin — strong evidence it formed elsewhere and was captured."},
+    {x:78,y:16,r:16,label:"Voyager 2",fact:"Voyager 2 flew past Triton in 1989 and spotted those active geysers — the only moons besides Earth known to erupt."}
+   ];
+  }
+  var SCENE_FN={europa:sceneEuropa,titan:sceneTitan,enceladus:sceneEnceladus,triton:sceneTriton};
+
+  function draw(){
+   var w=WORLDS[cur];
+   clear(svg);
+   xp(stage,panel,w.color);
+   var parts=SCENE_FN[w.id]();
+   caption.textContent="🌊 "+w.name+" — "+w.tag;
+   cards.forEach(function(c,i){c.classList.toggle("on",i===cur);});
+   panel.classList.add("glow");
+   panel.innerHTML='<h3>'+w.em+" "+w.name+'</h3>'
+    +'<span class="fact-pill">'+w.tag+"</span>"
+    +"<p>"+w.story+"</p>"+factsHTML(w.feats)
+    +'<div class="fact-slot" id="woSlot"><p class="hint">🔍 Click the layers and features in the scene.</p></div>';
+   bindHotspots(svg,parts,document.getElementById("woSlot"),null);
+  }
+  draw();
+ })();
+
+ /* ================= SCROLL REVEAL ================= */
+ var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target);}});
+ },{threshold:.08});
+ document.querySelectorAll(".reveal").forEach(function(r){io.observe(r);});
+})();
+</script>
+</body>
+</html>

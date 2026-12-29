@@ -20,6 +20,11 @@ Also validates the study files (chunk-07 contract):
   - 3-6 facts per category; each fact has non-empty text and source,
     and an https:// url
 
+Also validates the optional 'studyPages' map (study-page rebuild, PLAN.md §0
+objective 3): category -> standalone interactive page under study-pages/.
+Keys must be real categories; values must be simple relative .html paths
+that exist on disk. Unmapped categories keep the chunk-07 template page.
+
 Exit code 0 = all checks pass; 1 = any failure (each failure is printed).
 Extend BASELINES when a new subject lands (see PLAN.md chunks 08-13).
 """
@@ -38,7 +43,10 @@ STUDY_DIR = ROOT / "data" / "study"
 # questions, categories. New subjects add a row here at their chunk kickoff.
 BASELINES = {
     "backyard-biologist": {"questions": 237, "categories": 7},
-    "starry-starry-night": {"questions": 214, "categories": 8},
+    # 2026-12-28: Space Missions category (40 q) removed per the PDF gate in
+    # PLAN.md §0 — no basis in the GAESO SSN Directions 2027 PDF.
+    # Archived in data/archive/space-missions-removed-2026-12-28.json.
+    "starry-starry-night": {"questions": 174, "categories": 7},
 }
 
 REQUIRED_FIELDS = ["id", "category", "topic", "question", "choices",
@@ -257,6 +265,39 @@ def check_study(subject, question_categories):
     print(f"  {sid} study: {len(cats)} categories, {n_facts} facts")
 
 
+def check_study_pages(subject, question_categories):
+    """Validate the optional 'studyPages' map (study-page rebuild).
+
+    question_categories: the set of categories from the subject's question
+    file (may be None if that file could not be checked). Returns the number
+    of mapped pages.
+    """
+    sid = subject.get("id", "<no id>")
+    pages = subject.get("studyPages")
+    if pages is None:
+        return 0
+    if not isinstance(pages, dict):
+        fail(f"{sid}: 'studyPages' must be an object")
+        return 0
+    n = 0
+    for cat, rel in pages.items():
+        where = f"{sid}.studyPages[{cat!r}]"
+        if question_categories is not None and cat not in question_categories:
+            fail(f"{where}: not a category of this subject")
+            continue
+        if not (isinstance(rel, str) and rel.endswith(".html")):
+            fail(f"{where}: value must be a .html path")
+            continue
+        if ".." in rel or rel.startswith("/") or "\\" in rel or ":" in rel:
+            fail(f"{where}: '{rel}' must be a simple relative path")
+            continue
+        if not (ROOT / rel).is_file():
+            fail(f"{where}: page not found: {rel}")
+            continue
+        n += 1
+    return n
+
+
 def check_weekly():
     """Validate data/weekly/index.json and any curated files it lists (chunk 05).
 
@@ -337,6 +378,9 @@ def main():
         if result is not None:
             counts.append(result[0])
             check_study(subj, result[1])
+            n_pages = check_study_pages(subj, result[1])
+            if n_pages:
+                print(f"  {subj.get('id')}: {n_pages} embedded study page(s)")
 
     n_weekly = check_weekly()
 

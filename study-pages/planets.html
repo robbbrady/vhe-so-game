@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Star Maps — Planets Guide</title>
+<style>
+  :root{
+    --bg:#0b1120;
+    --bg2:#101a33;
+    --card:rgba(255,255,255,.05);
+    --stroke:rgba(255,255,255,.12);
+    --gold:#f2b632;
+    --blue:#5b9dff;
+    --violet:#a78bfa;
+    --red:#f87171;
+    --teal:#2dd4bf;
+    --accent:#38bdf8;
+    --text:#e2e8f0;
+    --muted:#94a3b8;
+    --radius:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;
+  }
+  /* ---------- animated background ---------- */
+  .bg-orbs{position:fixed;inset:0;z-index:-1;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3;animation:drift 26s ease-in-out infinite alternate}
+  .orb.o1{width:520px;height:520px;background:#1e3a8a;top:-140px;left:-120px}
+  .orb.o2{width:480px;height:480px;background:#581c87;bottom:-120px;right:-100px;animation-delay:-8s}
+  .orb.o3{width:380px;height:380px;background:#0c4a6e;top:40%;left:55%;animation-delay:-16s}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,-50px) scale(1.15)}}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 6vw;background:rgba(11,17,32,.75);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--stroke);
+  }
+  .logo{font-weight:800;font-size:1.25rem;letter-spacing:.5px}
+  .logo span{background:linear-gradient(90deg,var(--gold),var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav ul{display:flex;gap:22px;list-style:none;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;font-size:.95rem;transition:color .2s}
+  nav a:hover{color:#fff}
+
+  /* ---------- hero ---------- */
+  header{
+    min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:70px 6vw 50px;position:relative;
+  }
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:4px;font-size:.8rem;color:var(--gold);
+    border:1px solid var(--stroke);padding:6px 18px;border-radius:99px;background:var(--card);
+  }
+  h1{
+    font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;line-height:1.1;margin:26px 0 14px;
+    background:linear-gradient(120deg,#fff 20%,var(--gold) 55%,var(--blue) 80%,var(--violet));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .subtitle{max-width:640px;color:var(--muted);font-size:1.1rem}
+  .hero-btns{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+  .btn{
+    padding:13px 30px;border-radius:99px;font-weight:700;text-decoration:none;font-size:1rem;
+    transition:transform .2s,box-shadow .2s;cursor:pointer;border:none;display:inline-block;
+  }
+  .btn.primary{background:linear-gradient(90deg,var(--gold),var(--blue));color:#0b1120;box-shadow:0 8px 30px rgba(56,189,248,.35)}
+  .btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--stroke)}
+  .btn:hover{transform:translateY(-3px) scale(1.03)}
+  .float-star{position:absolute;pointer-events:none;user-select:none;animation:floaty 9s ease-in-out infinite;opacity:.85}
+  .fs1{top:16%;left:9%;font-size:2.4rem}
+  .fs2{top:60%;left:13%;font-size:1.8rem;animation-delay:-3s}
+  .fs3{top:22%;right:10%;font-size:2rem;animation-delay:-5s}
+  .fs4{top:66%;right:14%;font-size:1.6rem;animation-delay:-7s}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-24px) rotate(6deg)}}
+
+  /* ---------- sections ---------- */
+  section{padding:80px 6vw;max-width:1200px;margin:0 auto}
+  .section-tag{color:var(--accent);text-transform:uppercase;letter-spacing:3px;font-size:.78rem;font-weight:700}
+  h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:850;margin:8px 0 10px}
+  .lead{color:var(--muted);max-width:720px;margin-bottom:34px}
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ---------- sky explorer ---------- */
+  .season-filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+  .sf{
+    padding:7px 18px;border-radius:99px;border:1px solid var(--stroke);background:var(--card);
+    color:var(--muted);font-weight:700;cursor:pointer;font-size:.88rem;transition:all .2s;
+  }
+  .sf:hover{color:#fff;border-color:var(--accent)}
+  .sf.on{background:linear-gradient(90deg,#1e3a8a,#0c4a6e);color:#bfdbfe;border-color:var(--blue)}
+  .explorer{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}
+  @media(max-width:900px){.explorer{grid-template-columns:1fr}}
+  .sky-stage{
+    position:relative;border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    min-height:480px;background:
+      radial-gradient(1000px 500px at 80% -10%,rgba(88,28,135,.35),transparent 60%),
+      radial-gradient(800px 500px at 10% 110%,rgba(30,58,138,.45),transparent 60%),
+      linear-gradient(180deg,#070c1a 0%,#0b1120 60%,#101a33 100%);
+    display:flex;align-items:center;justify-content:center;padding:18px;
+  }
+  .sky-stage svg{width:100%;height:auto;max-height:560px}
+  .tw{animation:twinkle 3.4s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+  .hotstar{cursor:pointer;transition:filter .2s}
+  .hotstar:hover{filter:brightness(1.5) drop-shadow(0 0 10px rgba(255,255,255,.6))}
+  .hotstar.selected{filter:brightness(1.6) drop-shadow(0 0 14px rgba(255,255,255,.8))}
+  .star-label{font:600 12px "Segoe UI",sans-serif;fill:#e2e8f0;pointer-events:none;paint-order:stroke;stroke:rgba(0,0,0,.6);stroke-width:3px}
+  .sky-label{font:700 2.6px "Segoe UI",sans-serif;fill:#e2e8f0;pointer-events:none;paint-order:stroke;stroke:rgba(0,0,0,.65);stroke-width:.6px;letter-spacing:.03px}
+  .stage-caption{
+    position:absolute;left:0;right:0;bottom:0;padding:10px 18px;font-size:.82rem;color:var(--muted);
+    background:linear-gradient(180deg,transparent,rgba(7,12,26,.85));text-align:center;pointer-events:none;
+  }
+  .info-panel{
+    background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;min-height:480px;transition:border-color .3s,box-shadow .3s;
+  }
+  .info-panel.glow{border-color:var(--xpc,var(--accent));box-shadow:0 0 34px -12px var(--xpc,var(--accent))}
+  .info-panel h3{font-size:1.5rem;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+  .fact-pill{
+    font-size:.7rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);
+    border:1px solid var(--stroke);padding:4px 12px;border-radius:99px;margin:10px 0 14px;
+    display:inline-block;width:fit-content;
+  }
+  .info-panel p{color:var(--muted);margin-bottom:10px}
+  .info-panel .star-fact{color:#cbd5e1;background:rgba(255,255,255,.04);border-left:3px solid var(--xpc,var(--accent));padding:10px 14px;border-radius:0 10px 10px 0;margin-top:6px}
+  .info-panel .star-fact b{color:#fff}
+  .info-panel .hint{margin-top:auto;padding-top:18px;font-size:.85rem;color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+  .chip{
+    padding:8px 15px;border-radius:99px;background:var(--card);border:1px solid var(--stroke);
+    font-size:.84rem;cursor:pointer;color:var(--muted);transition:all .2s;
+  }
+  .chip:hover{color:#fff;border-color:var(--accent);transform:translateY(-2px)}
+  .chip.on{color:#fff;border-color:var(--xpc,var(--accent));background:color-mix(in srgb,var(--xpc,var(--accent)) 18%,transparent);box-shadow:0 0 14px -4px var(--xpc,var(--accent))}
+
+  /* ---------- planets widgets ---------- */
+  .ctl-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
+  .spin-slow{transform-box:fill-box;transform-origin:center;animation:spinslow 42s linear infinite}
+  @keyframes spinslow{to{transform:rotate(360deg)}}
+  #partSlot .star-fact{margin-top:10px}
+
+  /* ---------- fact strip ---------- */
+  .fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .fact-card{
+    background:linear-gradient(160deg,rgba(30,58,138,.25),rgba(11,17,32,.4));
+    border:1px solid var(--stroke);border-radius:var(--radius);padding:24px;transition:transform .25s,border-color .25s;
+  }
+  .fact-card:hover{transform:translateY(-5px);border-color:var(--violet)}
+  .fact-card .big{font-size:2.2rem;margin-bottom:8px;display:block}
+  .fact-card h3{font-size:1.05rem;margin-bottom:6px}
+  .fact-card p{color:var(--muted);font-size:.92rem}
+
+  footer{
+    text-align:center;padding:46px 6vw;color:var(--muted);font-size:.9rem;
+    border-top:1px solid var(--stroke);
+  }
+  footer b{color:var(--text)}
+  @media (prefers-reduced-motion: reduce){
+    .orb,.float-star,.tw,.spin-slow{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+  /* ---------- record cards + stat rows ---------- */
+  button.fact-card{cursor:pointer;font:inherit;color:var(--text);text-align:left;width:100%}
+  button.fact-card.on{border-color:var(--xpc,var(--gold));box-shadow:0 0 24px -6px var(--xpc,var(--gold))}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+  .stat-grid .st{background:rgba(255,255,255,.05);border:1px solid var(--stroke);border-radius:10px;padding:7px 10px;font-size:.82rem;color:var(--muted)}
+  .stat-grid .st b{display:block;color:#fff;font-size:.95rem}
+  .portrait-wrap{display:flex;justify-content:center;margin:14px 0 4px}
+</style>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+<nav>
+  <div class="logo">🔭 Star<span>Maps</span></div>
+  <ul>
+    <li><a href="#lineup">Lineup Lab</a></li>
+    <li><a href="#extremes">Extremes Board</a></li>
+    <li><a href="#ideas">Big Ideas</a></li>
+  </ul>
+</nav>
+
+<header>
+  <span class="float-star fs1">✨</span><span class="float-star fs2">🪐</span>
+  <span class="float-star fs3">💫</span><span class="float-star fs4">⭐</span>
+  <div class="eyebrow">Starry, Starry Night · Study Guide</div>
+  <h1>The Eight Planets</h1>
+  <p class="subtitle">One Sun, eight planets, zero do-overs. Meet the whole neighborhood in order —
+  the rocky sprinters up close and the giants out in the cold — then line them up by distance,
+  line them up by size, and collect the extreme-records board: the hottest world, the longest
+  day, the fastest winds, and more.</p>
+  <div class="hero-btns">
+    <a class="btn primary" href="#lineup">🪐 Open the Lineup Lab</a>
+    <a class="btn ghost" href="#extremes">🏆 Who Holds the Records?</a>
+  </div>
+</header>
+
+<section id="lineup" class="reveal">
+  <div class="section-tag">Interactive Scene</div>
+  <h2>Lineup Lab — By Distance, By Size</h2>
+  <p class="lead">The test loves two arrangements: planets <b>in order from the Sun</b> and
+  planets <b>arranged by size</b>. Flip between the two lineups and click any planet for its
+  portrait, stats, and story.</p>
+  <div class="ctl-row" id="lineupModes" role="group" aria-label="Lineup modes"></div>
+  <div class="explorer" style="margin-top:16px">
+    <div class="sky-stage" id="lineupStage">
+      <svg id="lineupSvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Planet lineup scene"></svg>
+      <div class="stage-caption" id="lineupCaption"></div>
+    </div>
+    <aside class="info-panel" id="lineupPanel" aria-live="polite"></aside>
+  </div>
+  <div class="chips" id="lineupChips" role="group" aria-label="Planets"></div>
+</section>
+
+<section id="extremes" class="reveal">
+  <div class="section-tag">Interactive Board</div>
+  <h2>Extremes Board — Who Holds Each Record?</h2>
+  <p class="lead">Every planet category has record-breakers, and the test loves them: the hottest
+  world, the day longer than its year, the fastest winds, the planet that could float. Tap a
+  record card to see the champion and why it won.</p>
+  <div class="fact-grid" id="recGrid"></div>
+  <div class="explorer" style="margin-top:22px">
+    <div class="sky-stage" id="recStage">
+      <svg id="recSvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Record champion scene"></svg>
+      <div class="stage-caption" id="recCaption"></div>
+    </div>
+    <aside class="info-panel" id="recPanel" aria-live="polite"></aside>
+  </div>
+</section>
+
+<section id="ideas" class="reveal">
+  <div class="section-tag">Big Ideas</div>
+  <h2>Six Things to Remember</h2>
+  <p class="lead">The whole category in six ideas — the order, the two families, why years
+  differ, Venus's weirdness, the size story, and the giveaway features that identify each
+  planet at a glance.</p>
+  <div class="fact-grid">
+    <div class="fact-card"><span class="big">🗣️</span><h3>The order, out from the Sun</h3>
+      <p>Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune. Mnemonic:
+      <b>"My Very Excellent Mother Just Served Us Nachos."</b> The test can ask for the order in
+      either direction — practice both ways.</p></div>
+    <div class="fact-card"><span class="big">🪨</span><h3>Two families</h3>
+      <p>The four inner planets (Mercury→Mars) are small and <b>rocky</b>. The four outer ones
+      are giants: Jupiter and Saturn are <b>gas giants</b> (hydrogen + helium), Uranus and
+      Neptune are <b>ice giants</b>.</p></div>
+    <div class="fact-card"><span class="big">📅</span><h3>A year is one trip around the Sun</h3>
+      <p>Farther out = longer year. Mercury laps the Sun in just <b>88 Earth days</b>; Neptune
+      takes about <b>165 Earth years</b>. Distance is destiny for year length.</p></div>
+    <div class="fact-card"><span class="big">🔥</span><h3>Venus is the weirdo</h3>
+      <p>Hottest planet (<b>870°F</b> — thick clouds trap heat, even though Mercury sits closer
+      to the Sun), slowest spin (<b>243 days</b> — its day is longer than its own year!), and
+      clouds so thick they completely hide the surface.</p></div>
+    <div class="fact-card"><span class="big">🐘</span><h3>The size story</h3>
+      <p><b>Jupiter</b> is the biggest — over 1,300 Earths could fit inside. <b>Mercury</b> is
+      the smallest. <b>Saturn</b> is so light for its size it would float in a giant bathtub.
+      Venus is nearly Earth's twin in size.</p></div>
+    <div class="fact-card"><span class="big">🔍</span><h3>Giveaway features</h3>
+      <p>Great Red Spot → Jupiter · bright ice rings → Saturn · tipped 98° on its side → Uranus ·
+      methane-blue → Neptune · rusty dust → Mars · gray craters → Mercury · thick hiding clouds →
+      Venus · liquid water → Earth.</p></div>
+  </div>
+</section>
+
+<footer>
+  <b>Star Maps</b> · a Starry, Starry Night study guide — questions live in the Quiz, learning lives here. ✨
+</footer>
+
+<script>/* ================= DATA ================= */
+const PLANETS=[
+ {id:"mercury",name:"Mercury",em:"🪨",color:"#9ca3af",order:1,au:.39,r:.38,
+  year:"88 days",day:"59 days",moons:"0",size:"smallest planet",
+  look:"Gray and cratered — much like our Moon.",
+  story:"The smallest planet and the closest to the Sun — it races around in just 88 days, the shortest year of any planet. With almost no atmosphere to hold heat, it swings from about 800°F in daylight to far below zero at night: the biggest temperature swing in the solar system.",
+  feats:["No moons at all","Biggest day–night temperature swing (~800°F)","Looks gray and cratered, like our Moon"],
+  art:"craters"},
+ {id:"venus",name:"Venus",em:"🔥",color:"#eab308",order:2,au:.72,r:.95,
+  year:"225 days",day:"243 days",moons:"0",size:"Earth's size-twin",
+  look:"Bright, wrapped in thick hiding clouds.",
+  story:"Venus stacks up the weirdest résumé: the hottest planet (about 870°F — thick clouds trap heat even though Mercury is closer), the longest spin (243 days — its day is longer than its year!), and clouds so thick they hide the surface completely. It's nearly Earth's size, which earns it the 'twist sister' nickname.",
+  feats:["Hottest planet — around 870°F","Day (243 days) is longer than its year (225 days)","No moons; thick clouds hide the surface"],
+  art:"swirls"},
+ {id:"earth",name:"Earth",em:"🌍",color:"#3b82f6",order:3,au:1,r:1,
+  year:"365¼ days",day:"24 hours",moons:"1",size:"just right for water",
+  look:"Blue oceans, white clouds, green land.",
+  story:"Our home is the only planet known to have liquid water on its surface — oceans, rivers, rain. One spin = one day (24 hours); one trip around the Sun = one year (365¼ days, hence leap day). And it has exactly one moon.",
+  feats:["Only known world with liquid water on the surface","One moon","Spin = day, orbit = year (365¼ days → leap day)"],
+  art:"earth"},
+ {id:"mars",name:"Mars",em:"🔴",color:"#dc2626",order:4,au:1.52,r:.53,
+  year:"687 days",day:"24.6 hours",moons:"2",size:"half of Earth",
+  look:"Rusty red — rusted iron in its dirt and dust.",
+  story:"The red planet gets its color from rusty iron in its dirt and dust. Mars packs two record-shape landmarks: Olympus Mons, the tallest volcano known anywhere (about 3× Everest), and Valles Marineris, a canyon system that would stretch across the whole USA. Its year runs about 687 Earth days.",
+  feats:["Olympus Mons — tallest known volcano","Valles Marineris — giant canyon system","Looks red from rusted iron dust"],
+  art:"mars"},
+ {id:"jupiter",name:"Jupiter",em:"🌀",color:"#d97706",order:5,au:5.2,r:11.2,
+  year:"11.9 years",day:"10 hours",moons:"95",size:"the giant",
+  look:"Banded storms — including the Great Red Spot.",
+  story:"The biggest planet by far — more than 1,300 Earths could fit inside — and the fastest spinner: one rotation in about 10 hours, the shortest day of any planet. Its Great Red Spot is a storm wider than Earth that has raged for centuries. Jupiter is a gas giant: mostly hydrogen and helium.",
+  feats:["Great Red Spot — a storm wider than Earth","Shortest day — about 10 hours","1,300+ Earths could fit inside"],
+  art:"bands"},
+ {id:"saturn",name:"Saturn",em:"🪐",color:"#fbbf24",order:6,au:9.5,r:9.45,
+  year:"29.4 years",day:"10.7 hours",moons:"270+",size:"the ringed one",
+  look:"Bright rings of ice and rock.",
+  story:"Saturn's bright rings are mostly chunks of ice and rock, from dust grain to house size. It's so low-density it would float in a giant bathtub — and as of 2025 it holds the most known moons of any planet (270+). Like Jupiter, it's a gas giant of hydrogen and helium.",
+  feats:["Bright rings — mostly chunks of ice and rock","Most known moons (as of 2025)","Would float in a giant bathtub — so light for its size"],
+  art:"rings"},
+ {id:"uranus",name:"Uranus",em:"🧊",color:"#67e8f9",order:7,au:19.2,r:4,
+  year:"84 years",day:"17.2 hours",moons:"28",size:"the tipped-over one",
+  look:"Pale cyan — tipped over almost 98°.",
+  story:"Uranus looks like it spins on its side because its axis is tipped almost 98° — it effectively rolls around its orbit. It's an ice giant, and one trip around the Sun takes about 84 Earth years.",
+  feats:["Tipped over almost 98° — rolls on its side","Ice giant","Year lasts about 84 Earth years"],
+  art:"tilt"},
+ {id:"neptune",name:"Neptune",em:"💙",color:"#2563eb",order:8,au:30,r:3.88,
+  year:"165 years",day:"16 hours",moons:"16",size:"the farthest one",
+  look:"Deep blue — methane gas in its air.",
+  story:"The farthest planet is a deep blue because methane gas in its air absorbs red light. It also runs the fastest winds in the solar system — over 1,200 mph — and takes about 165 Earth years to complete one trip around the Sun, the longest year of the eight.",
+  feats:["Fastest winds — over 1,200 mph","Deep blue from methane gas","Longest year — about 165 Earth years"],
+  art:"neptune"}
+];
+
+const RECORDS=[
+ {id:"r1",rec:"Hottest planet",em:"🔥",winner:"venus",stat:"≈870°F",
+  why:"Venus wins the heat crown even though Mercury sits closer to the Sun — thick clouds trap heat in a runaway greenhouse. Mercury's daytime is hot, but its heat leaks straight back out."},
+ {id:"r2",rec:"Longest day",em:"🐌",winner:"venus",stat:"243 Earth days",
+  why:"Venus spins so slowly that one rotation takes 243 Earth days — longer than its 225-day year. On Venus, a day is longer than its own year."},
+ {id:"r3",rec:"Longest year",em:"🧊",winner:"neptune",stat:"≈165 Earth years",
+  why:"Neptune orbits the farthest from the Sun, so its trip takes about 165 Earth years. It was even searched for and found by math before anyone saw it in a telescope."},
+ {id:"r4",rec:"Fastest winds",em:"🌪️",winner:"neptune",stat:"1,200+ mph",
+  why:"Neptune runs the fastest winds in the solar system — over 1,200 mph, faster than sound on Earth. A frigid, distant world with the wildest weather."},
+ {id:"r5",rec:"Most moons",em:"🌙",winner:"saturn",stat:"270+ (as of 2025)",
+  why:"Saturn holds the moon crown as of 2025 — hundreds of confirmed moons, from tiny rocks to Titan, bigger than Mercury. Jupiter has dozens too, but Saturn leads."},
+ {id:"r6",rec:"Biggest planet",em:"🐘",winner:"jupiter",stat:"1,300+ Earths inside",
+  why:"Jupiter is the heavyweight: more than 1,300 Earths could fit inside it. Its Great Red Spot alone is a storm wider than our whole planet."},
+ {id:"r7",rec:"Smallest planet",em:"🤏",winner:"mercury",stat:"about ⅓ the width of Earth",
+  why:"Mercury is the little one of the eight — smaller than Earth's Moon by some measures, and with zero moons of its own."},
+ {id:"r8",rec:"Biggest temperature swing",em:"🌡️",winner:"mercury",stat:"≈800°F day → far below zero night",
+  why:"Mercury swings from about 800°F in daylight to bitterly cold at night — the biggest day-to-night swing of any planet. Almost no atmosphere means heat can't be held."},
+ {id:"r9",rec:"Liquid water",em:"💧",winner:"earth",stat:"the only known one",
+  why:"Earth is the only planet known to have liquid water on its surface — oceans, lakes, rivers. It's the record that makes Earth unique among the eight."}
+];/* ================= RENDER ================= */
+(function(){
+"use strict";
+var NS="http://www.w3.org/2000/svg";
+var REDUCE=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function el(tag,attrs){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);return e;}
+function txt(x,y,s,size){var t=el("text",{x:x,y:y,"class":"sky-label","text-anchor":"middle"});if(size)t.setAttribute("font-size",size);t.textContent=s;return t;}
+function rng(seed){return function(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};}
+
+function starfield(){
+  var rnd=rng(13),g=el("g",{});
+  for(var i=0;i<130;i++){
+    var x=rnd()*160,y=rnd()*100,r=.08+rnd()*.28;
+    var c=el("circle",{cx:x.toFixed(1),cy:y.toFixed(1),r:r.toFixed(2),
+      fill:rnd()>.85?"#c4b5fd":(rnd()>.5?"#93c5fd":"#e2e8f0"),opacity:(.2+rnd()*.4).toFixed(2)});
+    if(rnd()<.16){c.setAttribute("class","tw");c.style.animationDelay=(-rnd()*3.4).toFixed(1)+"s";}
+    g.appendChild(c);
+  }
+  return g;
+}
+function clear(svg){while(svg.firstChild)svg.removeChild(svg.firstChild);svg.appendChild(starfield());}
+function glowDisc(svg,x,y,r,color){
+  svg.appendChild(el("circle",{cx:x,cy:y,r:r*2.2,fill:color,opacity:.08}));
+  svg.appendChild(el("circle",{cx:x,cy:y,r:r*1.5,fill:color,opacity:.15}));
+}
+function bindHotspots(svg,parts,slot,onPick){
+  var gs=[];
+  parts.forEach(function(p,i){
+    var g=el("g",{"class":"hotstar",tabindex:"0",role:"button","aria-label":p.label});
+    g.appendChild(el("circle",{cx:p.x,cy:p.y,r:p.r,fill:"transparent"}));
+    function pick(){
+      gs.forEach(function(x,j){x.classList.toggle("selected",j===i);});
+      if(slot)slot.innerHTML='<p class="star-fact"><b>'+p.label+':</b> '+p.fact+'</p>';
+      if(onPick)onPick(p);
+    }
+    g.addEventListener("click",pick);
+    g.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();pick();}});
+    svg.appendChild(g);gs.push(g);
+  });
+  return gs;
+}
+function xp(stage,panel,color){
+  document.documentElement.style.setProperty("--xpc",color);
+  stage.style.setProperty("--xpc",color);
+  panel.style.setProperty("--xpc",color);
+}
+
+/* ---------- portrait art (SVG markup string, for panels) ---------- */
+var UID=0;
+function portraitStr(p,r){
+  var cx=0,cy=0,id="p"+(++UID),c=p.color;
+  var s='<svg width="'+(r*4.6)+'" height="'+(r*4.6)+'" viewBox="'+(-r*2.3)+' '+(-r*2.3)+' '+(r*4.6)+' '+(r*4.6)+'" aria-label="'+p.name+' portrait">';
+  s+='<defs><clipPath id="'+id+'"><circle cx="0" cy="0" r="'+r+'"/></clipPath></defs>';
+  if(p.art==="rings")s+='<ellipse cx="0" cy="0" rx="'+(r*2.05)+'" ry="'+(r*.6)+'" fill="none" stroke="#e9d8a6" stroke-width="'+(r*.34)+'" opacity=".9"/>';
+  s+='<circle cx="0" cy="0" r="'+r+'" fill="'+c+'"/>';
+  s+='<g clip-path="url(#'+id+')">';
+  if(p.art==="bands"){
+    s+='<rect x="'+(-r)+'" y="'+(-r*.55)+'" width="'+(2*r)+'" height="'+(r*.3)+'" fill="#fcd34d" opacity=".55"/>';
+    s+='<rect x="'+(-r)+'" y="'+(r*.05)+'" width="'+(2*r)+'" height="'+(r*.3)+'" fill="#92400e" opacity=".5"/>';
+    s+='<rect x="'+(-r)+'" y="'+(r*.6)+'" width="'+(2*r)+'" height="'+(r*.22)+'" fill="#fcd34d" opacity=".4"/>';
+    s+='<ellipse cx="'+(r*.35)+'" cy="'+(r*.32)+'" rx="'+(r*.34)+'" ry="'+(r*.2)+'" fill="#b91c1c"/>';
+  }else if(p.art==="craters"){
+    s+='<circle cx="'+(-r*.3)+'" cy="'+(-r*.25)+'" r="'+(r*.22)+'" fill="#4b5563"/>';
+    s+='<circle cx="'+(r*.3)+'" cy="'+(r*.15)+'" r="'+(r*.16)+'" fill="#4b5563"/>';
+    s+='<circle cx="'+(-r*.05)+'" cy="'+(r*.5)+'" r="'+(r*.13)+'" fill="#4b5563"/>';
+  }else if(p.art==="swirls"){
+    s+='<path d="M '+(-r)+' '+(-r*.3)+' Q 0 '+(-r*.75)+' '+r+' '+(-r*.2)+'" fill="none" stroke="#fef3c7" stroke-width="'+(r*.18)+'" opacity=".7"/>';
+    s+='<path d="M '+(-r)+' '+(r*.35)+' Q 0 '+r*.8+' '+r+' '+(r*.25)+'" fill="none" stroke="#fef9c3" stroke-width="'+(r*.14)+'" opacity=".55"/>';
+  }else if(p.art==="earth"){
+    s+='<ellipse cx="'+(-r*.3)+'" cy="'+(-r*.15)+'" rx="'+(r*.4)+'" ry="'+(r*.28)+'" fill="#22c55e"/>';
+    s+='<ellipse cx="'+(r*.35)+'" cy="'+(r*.3)+'" rx="'+(r*.3)+'" ry="'+(r*.2)+'" fill="#16a34a"/>';
+    s+='<ellipse cx="0" cy="'+(-r*.85)+'" rx="'+(r*.5)+'" ry="'+(r*.2)+'" fill="#e0f2fe" opacity=".9"/>';
+    s+='<ellipse cx="'+(r*.2)+'" cy="'+(r*.75)+'" rx="'+(r*.4)+'" ry="'+(r*.16)+'" fill="#f8fafc" opacity=".8"/>';
+  }else if(p.art==="mars"){
+    s+='<ellipse cx="0" cy="'+(-r*.8)+'" rx="'+(r*.45)+'" ry="'+(r*.18)+'" fill="#f8fafc" opacity=".9"/>';
+    s+='<ellipse cx="'+(r*.1)+'" cy="'+(r*.1)+'" rx="'+(r*.5)+'" ry="'+(r*.22)+'" fill="#7f1d1d" opacity=".6"/>';
+    s+='<circle cx="'+(-r*.4)+'" cy="'+(r*.45)+'" r="'+(r*.15)+'" fill="#7f1d1d" opacity=".5"/>';
+  }else if(p.art==="neptune"){
+    s+='<rect x="'+(-r)+'" y="'+(-r*.2)+'" width="'+(2*r)+'" height="'+(r*.25)+'" fill="#1e3a8a" opacity=".7"/>';
+    s+='<ellipse cx="'+(-r*.2)+'" cy="'+(-r*.55)+'" rx="'+(r*.3)+'" ry="'+(r*.1)+'" fill="#93c5fd" opacity=".8"/>';
+  }else if(p.art==="tilt"){
+    s+='<rect x="'+(-r)+'" y="'+(-r*.1)+'" width="'+(2*r)+'" height="'+(r*.2)+'" fill="#a5f3fc" opacity=".5"/>';
+  }
+  s+='</g>';
+  if(p.art==="tilt")s+='<line x1="'+(-r*1.3)+'" y1="'+(r*1.05)+'" x2="'+(r*1.3)+'" y2="'+(-r*1.05)+'" stroke="#f8fafc" stroke-width="'+(r*.12)+'" stroke-linecap="round" opacity=".95"/>';
+  if(p.art==="rings")s+='<ellipse cx="0" cy="0" rx="'+(r*2.05)+'" ry="'+(r*.6)+'" fill="none" stroke="#fde68a" stroke-width="'+(r*.1)+'" opacity=".8"/>';
+  s+='<circle cx="0" cy="0" r="'+r+'" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="'+(r*.06)+'"/>';
+  return s+'</svg>';
+}
+function planetPanelHTML(p){
+  var feats=p.feats.map(function(f){return'<p class="star-fact">'+f+'</p>';}).join("");
+  return'<h3>'+p.em+' '+p.name+'</h3>'
+   +'<span class="fact-pill">Planet '+p.order+' of 8 · '+p.au+' AU from the Sun</span>'
+   +'<div class="portrait-wrap">'+portraitStr(p,17)+'</div>'
+   +'<p>'+p.story+'</p>'
+   +'<div class="stat-grid">'
+   +'<div class="st">Year (one orbit)<b>'+p.year+'</b></div>'
+   +'<div class="st">Day (one spin)<b>'+p.day+'</b></div>'
+   +'<div class="st">Known moons<b>'+p.moons+'</b></div>'
+   +'<div class="st">Size note<b>'+p.size+'</b></div>'
+   +'</div>'+feats;
+}
+
+/* ---------- planet disc on the stage ---------- */
+function discArt(svg,p,x,y,r){
+  svg.appendChild(el("circle",{cx:x,cy:y,r:r*1.6,fill:p.color,opacity:.12}));
+  if(p.art==="rings")svg.appendChild(el("ellipse",{cx:x,cy:y,rx:r*2,ry:r*.55,fill:"none",stroke:"#e9d8a6","stroke-width":r*.3,opacity:.9}));
+  svg.appendChild(el("circle",{cx:x,cy:y,r:r,fill:p.color}));
+  if(p.art==="bands"){
+    svg.appendChild(el("rect",{x:x-r,y:y-r*.4,width:2*r,height:r*.28,fill:"#fcd34d",opacity:.5}));
+    svg.appendChild(el("rect",{x:x-r,y:y+r*.1,width:2*r,height:r*.26,fill:"#92400e",opacity:.45}));
+    svg.appendChild(el("circle",{cx:x+r*.35,cy:y+r*.3,r:r*.18,fill:"#b91c1c"}));
+  }else if(p.art==="earth"){
+    svg.appendChild(el("ellipse",{cx:x-r*.25,cy:y-r*.1,rx:r*.35,ry:r*.24,fill:"#22c55e"}));
+    svg.appendChild(el("ellipse",{cx:x+r*.3,cy:y+r*.3,rx:r*.26,ry:r*.17,fill:"#16a34a"}));
+  }else if(p.art==="mars"){
+    svg.appendChild(el("ellipse",{cx:x,cy:y-r*.7,rx:r*.4,ry:r*.15,fill:"#f8fafc",opacity:.9}));
+  }else if(p.art==="craters"){
+    svg.appendChild(el("circle",{cx:x-r*.3,cy:y-r*.2,r:r*.2,fill:"#4b5563"}));
+    svg.appendChild(el("circle",{cx:x+r*.3,cy:y+r*.2,r:r*.14,fill:"#4b5563"}));
+  }else if(p.art==="swirls"){
+    svg.appendChild(el("path",{d:"M "+(x-r)+" "+(y-r*.3)+" Q "+x+" "+(y-r*.7)+" "+(x+r)+" "+(y-r*.15),fill:"none",stroke:"#fef3c7","stroke-width":r*.15,opacity:.7}));
+  }else if(p.art==="tilt"){
+    svg.appendChild(el("line",{x1:x-r*1.3,y1:y+r*1.0,x2:x+r*1.3,y2:y-r*1.0,stroke:"#f8fafc","stroke-width":r*.11,"stroke-linecap":"round",opacity:.95}));
+  }else if(p.art==="neptune"){
+    svg.appendChild(el("rect",{x:x-r,y:y-r*.15,width:2*r,height:r*.22,fill:"#1e3a8a",opacity:.65}));
+  }
+  if(p.art==="rings")svg.appendChild(el("ellipse",{cx:x,cy:y,rx:r*2,ry:r*.55,fill:"none",stroke:"#fde68a","stroke-width":r*.09,opacity:.8}));
+  svg.appendChild(el("circle",{cx:x,cy:y,r:r,fill:"none",stroke:"rgba(255,255,255,.35)","stroke-width":r*.06}));
+}
+
+/* ================= LINEUP LAB ================= */
+(function(){
+ var svg=document.getElementById("lineupSvg"),stage=document.getElementById("lineupStage"),
+     panel=document.getElementById("lineupPanel"),caption=document.getElementById("lineupCaption"),
+     modes=document.getElementById("lineupModes"),chips=document.getElementById("lineupChips");
+ var mode="distance",cur=2; // start on Earth
+
+ function sunDisc(x,y,r){
+  svg.appendChild(el("circle",{cx:x,cy:y,r:r*2.1,fill:"#fde68a",opacity:.1}));
+  svg.appendChild(el("circle",{cx:x,cy:y,r:r*1.4,fill:"#fde68a",opacity:.18}));
+  svg.appendChild(el("circle",{cx:x,cy:y,r:r,fill:"#fde68a"}));
+  svg.appendChild(el("circle",{cx:x,cy:y,r:r*.55,fill:"#fff7ed"}));
+ }
+ function draw(){
+  clear(svg);
+  var p=PLANETS[cur];
+  xp(stage,panel,p.color);
+  if(mode==="distance"){
+   sunDisc(12,50,6);
+   svg.appendChild(txt(12,68,"Sun"));
+   svg.appendChild(el("line",{x1:20,y1:50,x2:154,y2:50,stroke:"#64748b","stroke-width":.35,"stroke-dasharray":"1.5 2.5",opacity:.5}));
+   var lmin=Math.log10(.39),lmax=Math.log10(30);
+   PLANETS.forEach(function(pl,i){
+    var x=26+(Math.log10(pl.au)-lmin)/(lmax-lmin)*126;
+    var r=.9+1.15*Math.sqrt(pl.r);
+    discArt(svg,pl,x,50,r);
+    if(i===cur){
+     svg.appendChild(el("circle",{cx:x,cy:50,r:r+2.4,fill:"none",stroke:pl.color,"stroke-width":.7}));
+     svg.appendChild(el("circle",{cx:x,cy:50,r:r+4,fill:"none",stroke:pl.color,"stroke-width":.35,opacity:.5}));
+    }
+    svg.appendChild(txt(x,50-r-4.5,String(pl.order),2.6));
+    svg.appendChild(txt(x,50+r+6.5,pl.name,3));
+    svg.appendChild(txt(x,50+r+11,pl.au+" AU",2.2));
+   });
+   caption.textContent="🛰 In order from the Sun — distances stretched to fit, order is real: Mercury first, Neptune last";
+  }else{
+   var sorted=PLANETS.slice().sort(function(a,b){return b.r-a.r;});
+   var rs=sorted.map(function(pl){return 1+1.5*Math.sqrt(pl.r);});
+   var gap=3.2,total=0;
+   rs.forEach(function(r){total+=2*r+gap;});total-=gap;
+   var x=(160-total)/2;
+   var note=txt(80,12,"The Sun? 109 Earths wide — it would not fit on this line.",2.6);
+   note.setAttribute("opacity",".75");svg.appendChild(note);
+   sorted.forEach(function(pl,i){
+    var r=rs[i];x+=r;
+    discArt(svg,pl,x,50,r);
+    if(PLANETS[cur]===pl){
+     svg.appendChild(el("circle",{cx:x,cy:50,r:r+2.2,fill:"none",stroke:pl.color,"stroke-width":.7}));
+     svg.appendChild(el("circle",{cx:x,cy:50,r:r+3.6,fill:"none",stroke:pl.color,"stroke-width":.35,opacity:.5}));
+    }
+    svg.appendChild(txt(x,50+r+3.5+(i%2)*5,pl.name,2.8));
+    svg.appendChild(txt(x,50-r-3.5,String(i+1),2.6));
+    x+=r+gap;
+   });
+   caption.textContent="📏 Largest to smallest — Jupiter rules, then Saturn, then the ice giants, then the rocky four";
+  }
+  var parts=[];
+  if(mode==="distance"){
+   var lmin2=Math.log10(.39),lmax2=Math.log10(30);
+   PLANETS.forEach(function(pl,i){
+    var x=26+(Math.log10(pl.au)-lmin2)/(lmax2-lmin2)*126;
+    parts.push({pi:i,x:x,y:50,r:Math.max(3,.9+1.15*Math.sqrt(pl.r)+1),label:pl.name,fact:pl.look});
+   });
+  }else{
+   var sorted2=PLANETS.slice().sort(function(a,b){return b.r-a.r;});
+   var rs2=sorted2.map(function(pl){return 1+1.5*Math.sqrt(pl.r);});
+   var gap2=3.2,total2=0;
+   rs2.forEach(function(r){total2+=2*r+gap2;});total2-=gap2;
+   var x2=(160-total2)/2;
+   sorted2.forEach(function(pl,i){
+    var r=rs2[i];x2+=r;
+    parts.push({pi:PLANETS.indexOf(pl),x:x2,y:50,r:r+1,label:pl.name,fact:pl.size+" — "+pl.look});
+    x2+=r+gap2;
+   });
+  }
+  bindHotspots(svg,parts,null,function(part){cur=part.pi;draw();});
+  renderPanel();
+  renderModes();
+  renderChips();
+ }
+ function renderPanel(){
+  var p=PLANETS[cur];
+  panel.classList.add("glow");
+  panel.innerHTML=planetPanelHTML(p)
+   +'<p class="hint">🔍 Click a planet in the scene, or use the chips below, to swap the portrait.</p>';
+ }
+ function renderModes(){
+  modes.innerHTML="";
+  [["distance","🛰 By distance from the Sun"],["size","📏 By size (largest → smallest)"]].forEach(function(m){
+   var b=document.createElement("button");
+   b.className="sf"+(mode===m[0]?" on":"");
+   b.textContent=m[1];
+   b.setAttribute("aria-pressed",mode===m[0]?"true":"false");
+   b.addEventListener("click",function(){mode=m[0];draw();});
+   modes.appendChild(b);
+  });
+ }
+ function renderChips(){
+  chips.innerHTML="";
+  PLANETS.forEach(function(p,i){
+   var b=document.createElement("button");
+   b.className="chip"+(i===cur?" on":"");
+   b.textContent=p.em+" "+p.name;
+   b.setAttribute("aria-pressed",i===cur?"true":"false");
+   b.addEventListener("click",function(){cur=i;draw();});
+   chips.appendChild(b);
+  });
+ }
+ draw();
+})();
+
+/* ================= EXTREMES BOARD ================= */
+(function(){
+ var svg=document.getElementById("recSvg"),stage=document.getElementById("recStage"),
+     panel=document.getElementById("recPanel"),caption=document.getElementById("recCaption"),
+     grid=document.getElementById("recGrid");
+ var cur=0;
+
+ function draw(){
+  clear(svg);
+  var rec=RECORDS[cur];
+  var p=PLANETS.filter(function(x){return x.id===rec.winner;})[0];
+  xp(stage,panel,p.color);
+  glowDisc(svg,58,50,16,p.color);
+  discArt(svg,p,58,50,15);
+  if(rec.id==="r1"){
+   for(var i=0;i<8;i++){
+    var a=i*Math.PI/4;
+    svg.appendChild(el("line",{x1:58+Math.cos(a)*21,y1:50+Math.sin(a)*21,x2:58+Math.cos(a)*25,y2:50+Math.sin(a)*25,stroke:"#f97316","stroke-width":.6,opacity:.7}));
+   }
+  }
+  if(rec.id==="r4"){
+   svg.appendChild(el("path",{d:"M 84 38 Q 110 34 138 40",fill:"none",stroke:"#93c5fd","stroke-width":.6,"stroke-dasharray":"3 2",opacity:.8}));
+   svg.appendChild(el("path",{d:"M 84 62 Q 110 66 138 60",fill:"none",stroke:"#93c5fd","stroke-width":.6,"stroke-dasharray":"3 2",opacity:.8}));
+  }
+  if(rec.id==="r2"){
+   svg.appendChild(el("path",{d:"M 84 50 A 26 26 0 1 1 58 24",fill:"none",stroke:"#fbbf24","stroke-width":.5,"stroke-dasharray":"2 2",opacity:.7}));
+   svg.appendChild(el("path",{d:"M 58 24 l -3 -2.2 M 58 24 l 3.4 -1.4",stroke:"#fbbf24","stroke-width":.5,opacity:.8}));
+  }
+  svg.appendChild(txt(58,84,p.name,3.4));
+  svg.appendChild(txt(118,44,rec.stat,3.6));
+  svg.appendChild(txt(118,52,rec.rec,2.6));
+  svg.appendChild(txt(118,60,rec.em,4));
+  caption.textContent=rec.em+" "+rec.rec+" — champion: "+p.name+" ("+rec.stat+")";
+  var feats=p.feats.map(function(f){return'<p class="star-fact">'+f+'</p>';}).join("");
+  panel.classList.add("glow");
+  panel.innerHTML='<h3>'+rec.em+' '+rec.rec+'</h3>'
+   +'<span class="fact-pill">Champion: '+p.em+' '+p.name+' · '+rec.stat+'</span>'
+   +'<div class="portrait-wrap">'+portraitStr(p,15)+'</div>'
+   +'<p>'+rec.why+'</p>'+feats
+   +'<p class="hint">🏆 Tap another record card to meet the next champion.</p>';
+  renderGrid();
+ }
+ function renderGrid(){
+  grid.innerHTML="";
+  RECORDS.forEach(function(rec,i){
+   var p=PLANETS.filter(function(x){return x.id===rec.winner;})[0];
+   var b=document.createElement("button");
+   b.className="fact-card"+(i===cur?" on":"");
+   b.style.setProperty("--xpc",p.color);
+   b.innerHTML='<span class="big">'+rec.em+'</span><h3>'+rec.rec+'</h3><p>'+rec.stat+' — <b style="color:'+p.color+'">'+p.name+'</b></p>';
+   b.setAttribute("aria-pressed",i===cur?"true":"false");
+   b.addEventListener("click",function(){cur=i;draw();});
+   grid.appendChild(b);
+  });
+ }
+ draw();
+})();
+
+/* ================= SCROLL REVEAL ================= */
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target);}});
+},{threshold:.08});
+document.querySelectorAll(".reveal").forEach(function(r){io.observe(r);});
+})();</script>
+</body>
+</html>

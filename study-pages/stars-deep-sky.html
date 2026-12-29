@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Star Maps — Stars &amp; Deep-Sky Guide</title>
+<style>
+  :root{
+    --bg:#0b1120;
+    --bg2:#101a33;
+    --card:rgba(255,255,255,.05);
+    --stroke:rgba(255,255,255,.12);
+    --gold:#f2b632;
+    --blue:#5b9dff;
+    --violet:#a78bfa;
+    --red:#f87171;
+    --teal:#2dd4bf;
+    --accent:#38bdf8;
+    --text:#e2e8f0;
+    --muted:#94a3b8;
+    --radius:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;
+  }
+  /* ---------- animated background ---------- */
+  .bg-orbs{position:fixed;inset:0;z-index:-1;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3;animation:drift 26s ease-in-out infinite alternate}
+  .orb.o1{width:520px;height:520px;background:#1e3a8a;top:-140px;left:-120px}
+  .orb.o2{width:480px;height:480px;background:#581c87;bottom:-120px;right:-100px;animation-delay:-8s}
+  .orb.o3{width:380px;height:380px;background:#0c4a6e;top:40%;left:55%;animation-delay:-16s}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,-50px) scale(1.15)}}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 6vw;background:rgba(11,17,32,.75);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--stroke);
+  }
+  .logo{font-weight:800;font-size:1.25rem;letter-spacing:.5px}
+  .logo span{background:linear-gradient(90deg,var(--gold),var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav ul{display:flex;gap:22px;list-style:none;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;font-size:.95rem;transition:color .2s}
+  nav a:hover{color:#fff}
+
+  /* ---------- hero ---------- */
+  header{
+    min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:70px 6vw 50px;position:relative;
+  }
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:4px;font-size:.8rem;color:var(--gold);
+    border:1px solid var(--stroke);padding:6px 18px;border-radius:99px;background:var(--card);
+  }
+  h1{
+    font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;line-height:1.1;margin:26px 0 14px;
+    background:linear-gradient(120deg,#fff 20%,var(--gold) 55%,var(--blue) 80%,var(--violet));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .subtitle{max-width:640px;color:var(--muted);font-size:1.1rem}
+  .hero-btns{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+  .btn{
+    padding:13px 30px;border-radius:99px;font-weight:700;text-decoration:none;font-size:1rem;
+    transition:transform .2s,box-shadow .2s;cursor:pointer;border:none;display:inline-block;
+  }
+  .btn.primary{background:linear-gradient(90deg,var(--gold),var(--blue));color:#0b1120;box-shadow:0 8px 30px rgba(56,189,248,.35)}
+  .btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--stroke)}
+  .btn:hover{transform:translateY(-3px) scale(1.03)}
+  .float-star{position:absolute;pointer-events:none;user-select:none;animation:floaty 9s ease-in-out infinite;opacity:.85}
+  .fs1{top:16%;left:9%;font-size:2.4rem}
+  .fs2{top:60%;left:13%;font-size:1.8rem;animation-delay:-3s}
+  .fs3{top:22%;right:10%;font-size:2rem;animation-delay:-5s}
+  .fs4{top:66%;right:14%;font-size:1.6rem;animation-delay:-7s}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-24px) rotate(6deg)}}
+
+  /* ---------- sections ---------- */
+  section{padding:80px 6vw;max-width:1200px;margin:0 auto}
+  .section-tag{color:var(--accent);text-transform:uppercase;letter-spacing:3px;font-size:.78rem;font-weight:700}
+  h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:850;margin:8px 0 10px}
+  .lead{color:var(--muted);max-width:720px;margin-bottom:34px}
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ---------- sky explorer ---------- */
+  .season-filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+  .sf{
+    padding:7px 18px;border-radius:99px;border:1px solid var(--stroke);background:var(--card);
+    color:var(--muted);font-weight:700;cursor:pointer;font-size:.88rem;transition:all .2s;
+  }
+  .sf:hover{color:#fff;border-color:var(--accent)}
+  .sf.on{background:linear-gradient(90deg,#1e3a8a,#0c4a6e);color:#bfdbfe;border-color:var(--blue)}
+  .explorer{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}
+  @media(max-width:900px){.explorer{grid-template-columns:1fr}}
+  .sky-stage{
+    position:relative;border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    min-height:480px;background:
+      radial-gradient(1000px 500px at 80% -10%,rgba(88,28,135,.35),transparent 60%),
+      radial-gradient(800px 500px at 10% 110%,rgba(30,58,138,.45),transparent 60%),
+      linear-gradient(180deg,#070c1a 0%,#0b1120 60%,#101a33 100%);
+    display:flex;align-items:center;justify-content:center;padding:18px;
+  }
+  .sky-stage svg{width:100%;height:auto;max-height:560px}
+  .tw{animation:twinkle 3.4s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+  .hotstar{cursor:pointer;transition:filter .2s}
+  .hotstar:hover{filter:brightness(1.5) drop-shadow(0 0 10px rgba(255,255,255,.6))}
+  .hotstar.selected{filter:brightness(1.6) drop-shadow(0 0 14px rgba(255,255,255,.8))}
+  .star-label{font:600 12px "Segoe UI",sans-serif;fill:#e2e8f0;pointer-events:none;paint-order:stroke;stroke:rgba(0,0,0,.6);stroke-width:3px}
+  .sky-label{font:700 2.6px "Segoe UI",sans-serif;fill:#e2e8f0;pointer-events:none;paint-order:stroke;stroke:rgba(0,0,0,.65);stroke-width:.6px;letter-spacing:.03px}
+  .stage-caption{
+    position:absolute;left:0;right:0;bottom:0;padding:10px 18px;font-size:.82rem;color:var(--muted);
+    background:linear-gradient(180deg,transparent,rgba(7,12,26,.85));text-align:center;pointer-events:none;
+  }
+  .info-panel{
+    background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;min-height:480px;transition:border-color .3s,box-shadow .3s;
+  }
+  .info-panel.glow{border-color:var(--xpc,var(--accent));box-shadow:0 0 34px -12px var(--xpc,var(--accent))}
+  .info-panel h3{font-size:1.5rem;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+  .fact-pill{
+    font-size:.7rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);
+    border:1px solid var(--stroke);padding:4px 12px;border-radius:99px;margin:10px 0 14px;
+    display:inline-block;width:fit-content;
+  }
+  .info-panel p{color:var(--muted);margin-bottom:10px}
+  .info-panel .star-fact{color:#cbd5e1;background:rgba(255,255,255,.04);border-left:3px solid var(--xpc,var(--accent));padding:10px 14px;border-radius:0 10px 10px 0;margin-top:6px}
+  .info-panel .star-fact b{color:#fff}
+  .info-panel .hint{margin-top:auto;padding-top:18px;font-size:.85rem;color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+  .chip{
+    padding:8px 15px;border-radius:99px;background:var(--card);border:1px solid var(--stroke);
+    font-size:.84rem;cursor:pointer;color:var(--muted);transition:all .2s;
+  }
+  .chip:hover{color:#fff;border-color:var(--accent);transform:translateY(-2px)}
+  .chip.on{color:#fff;border-color:var(--xpc,var(--accent));background:color-mix(in srgb,var(--xpc,var(--accent)) 18%,transparent);box-shadow:0 0 14px -4px var(--xpc,var(--accent))}
+
+  /* ---------- starlight spectrum ---------- */
+  .spec-wrap{background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);padding:20px 26px 26px}
+  .spec-bar{position:relative;height:20px;border-radius:99px;margin:60px 12px 10px;
+    background:linear-gradient(90deg,#60a5fa,#bfdbfe,#fef9c3,#fdba74,#ef4444)}
+  .spec-mark{
+    position:absolute;top:-48px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;
+    background:none;border:none;color:var(--muted);cursor:pointer;font-weight:700;font-size:.8rem;
+    padding:2px 6px;transition:color .2s;font-family:inherit;
+  }
+  .spec-mark:hover,.spec-mark.on{color:#fff}
+  .spec-mark .dot{width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.85);box-shadow:0 0 12px 1px rgba(255,255,255,.3)}
+  .spec-mark::after{content:"";position:absolute;top:100%;margin-top:6px;width:2px;height:20px;background:rgba(255,255,255,.3)}
+  .spec-mark.alt{top:-76px}
+  .spec-mark.alt::after{height:48px}
+  .spec-note{color:var(--muted);font-size:.82rem;text-align:center;margin-bottom:18px}
+  .spec-detail{background:rgba(255,255,255,.04);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;
+    padding:14px 18px;color:#cbd5e1;font-size:.95rem}
+  .spec-detail b{color:#fff}
+  @media(max-width:640px){
+    .spec-mark{font-size:.64rem;top:-42px}
+    .spec-bar{margin:54px 8px 10px}
+  }
+  .spin-slow{transform-box:fill-box;transform-origin:center;animation:spinslow 42s linear infinite}
+  @keyframes spinslow{to{transform:rotate(360deg)}}
+  #partSlot .star-fact{margin-top:10px}
+
+  /* ---------- fact strip ---------- */
+  .fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .fact-card{
+    background:linear-gradient(160deg,rgba(30,58,138,.25),rgba(11,17,32,.4));
+    border:1px solid var(--stroke);border-radius:var(--radius);padding:24px;transition:transform .25s,border-color .25s;
+  }
+  .fact-card:hover{transform:translateY(-5px);border-color:var(--violet)}
+  .fact-card .big{font-size:2.2rem;margin-bottom:8px;display:block}
+  .fact-card h3{font-size:1.05rem;margin-bottom:6px}
+  .fact-card p{color:var(--muted);font-size:.92rem}
+
+  footer{
+    text-align:center;padding:46px 6vw;color:var(--muted);font-size:.9rem;
+    border-top:1px solid var(--stroke);
+  }
+  footer b{color:var(--text)}
+  @media (prefers-reduced-motion: reduce){
+    .orb,.float-star,.tw,.spin-slow{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+<nav>
+  <div class="logo">🔭 Star<span>Maps</span></div>
+  <ul>
+    <li><a href="#explorer">Observatory</a></li>
+    <li><a href="#starlight">Starlight</a></li>
+    <li><a href="#lives">Stellar Lives</a></li>
+    <li><a href="#guide">Field Guide</a></li>
+  </ul>
+</nav>
+
+<header>
+  <span class="float-star fs1">✨</span><span class="float-star fs2">🌟</span>
+  <span class="float-star fs3">💫</span><span class="float-star fs4">⭐</span>
+  <div class="eyebrow">Starry, Starry Night · Study Guide</div>
+  <h1>Stars &amp; Deep Sky</h1>
+  <p class="subtitle">Meet the night sky’s greatest hits — the bright named stars you’ll be asked
+  to identify, the color code hidden in starlight, and the fuzzy deep-sky objects the test loves:
+  a spiral galaxy, a nebula, a star cluster, and a comet.</p>
+  <div class="hero-btns">
+    <a class="btn primary" href="#explorer">🔭 Open the Observatory</a>
+    <a class="btn ghost" href="#starlight">💡 Decode Starlight</a>
+  </div>
+</header>
+
+<section id="explorer" class="reveal">
+  <div class="section-tag">Interactive Observatory</div>
+  <h2>Pick an Object — Watch It Appear</h2>
+  <p class="lead">Six bright named stars from the official list, plus the four kinds of deep-sky
+  objects the test names. Click a chip to view each one on the stage, then <b>click the glowing
+  parts</b> of the scene to learn what you’re looking at up close.</p>
+
+  <div class="season-filters" id="groupFilters" role="group" aria-label="Filter objects"></div>
+
+  <div class="explorer">
+    <div class="sky-stage" id="skyStage">
+      <svg id="skySvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Deep-sky object scene"></svg>
+      <div class="stage-caption" id="stageCaption"></div>
+    </div>
+    <aside class="info-panel" id="infoPanel" aria-live="polite"></aside>
+  </div>
+  <div class="chips" id="objChips" role="group" aria-label="Stars and deep-sky objects"></div>
+</section>
+
+<section id="starlight" class="reveal">
+  <div class="section-tag">Reading Starlight</div>
+  <h2>A Star’s Color Is Its Temperature</h2>
+  <p class="lead">A star’s color isn’t decoration — it’s its surface temperature. Blue stars burn
+  the hottest, red stars the coolest, and our middle-aged yellow Sun sits comfortably in between.
+  Click a star on the spectrum to see where it lives.</p>
+  <div class="spec-wrap">
+    <div class="spec-bar" id="specBar" role="group" aria-label="Star color spectrum, hottest to coolest"></div>
+    <p class="spec-note">left = hottest &amp; bluest · right = coolest &amp; reddest</p>
+    <div class="spec-detail" id="specDetail" aria-live="polite"></div>
+  </div>
+  <div class="fact-grid" style="margin-top:26px">
+    <div class="fact-card"><span class="big">🐕</span><h3>The brightest-star trick</h3>
+      <p>Sirius wins “brightest in the night sky” mostly because it’s <b>close</b> — only 8.6
+      light-years away. Apparent brightness is a mix of a star’s true power and its distance from
+      us.</p></div>
+    <div class="fact-card"><span class="big">🧭</span><h3>Polaris isn’t the brightest</h3>
+      <p>Polaris is famous because it stays almost still in the sky, close to due north — it sits
+      above Earth’s North Pole while everything else appears to wheel around it. Fame comes from
+      position, not brightness.</p></div>
+    <div class="fact-card"><span class="big">⏳</span><h3>Starlight is a time machine</h3>
+      <p>Light circles Earth seven times in a second — yet Sirius’s light still left the star 8.6
+      years ago. Every star you see, you see as it was in the past.</p></div>
+  </div>
+</section>
+
+<section id="lives" class="reveal">
+  <div class="section-tag">Stellar Lives</div>
+  <h2>Born in Clouds, Ended in Spectacle</h2>
+  <p class="lead">Stars are born in giant clouds of gas and dust, burn for billions of years, then
+  change dramatically when their fuel runs low. Choose a star’s mass and step through its whole
+  life — one stage at a time.</p>
+  <div class="season-filters" id="lifePath" role="group" aria-label="Choose a star type"></div>
+  <div class="explorer">
+    <div class="sky-stage">
+      <svg id="lifeSvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Stellar life stage scene"></svg>
+      <div class="stage-caption" id="lifeCaption"></div>
+    </div>
+    <aside class="info-panel" id="lifePanel" aria-live="polite"></aside>
+  </div>
+  <div class="chips" id="stageChips" role="group" aria-label="Life stages"></div>
+</section>
+
+<section id="guide" class="reveal">
+  <div class="section-tag">Deep-Sky Field Guide</div>
+  <h2>The Fuzzy Things Worth Knowing</h2>
+  <p class="lead">The test asks you to identify a spiral galaxy, a nebula, a star cluster, and a
+  comet — here’s what each one really is, plus the shortcuts that make them easy to remember.</p>
+  <div class="fact-grid">
+    <div class="fact-card"><span class="big">🌫️</span><h3>Nebula = cloud of gas &amp; dust</h3>
+      <p>A nebula is simply a cloud of gas and dust in space. Some are stellar nurseries where new
+      stars ignite (like the Orion Nebula, M42, in Orion’s sword); others are the glowing shells
+      of dying stars.</p></div>
+    <div class="fact-card"><span class="big">🌌</span><h3>Galaxy = gravity’s mega-city</h3>
+      <p>A galaxy is a huge collection of stars, gas, and dust held together by gravity. Three main
+      shapes: <b>spiral</b> (whirling arms — like Andromeda, M31), <b>elliptical</b> (smooth
+      balls), and <b>irregular</b> (no shape at all).</p></div>
+    <div class="fact-card"><span class="big">👯</span><h3>Open vs globular clusters</h3>
+      <p>Open clusters (the Pleiades, M45) are loose groups of <b>young</b> blue stars. Globular
+      clusters (Hercules, M13) are tightly packed balls of <b>old</b> stars — hundreds of thousands
+      crowded into a sphere.</p></div>
+    <div class="fact-card"><span class="big">☄️</span><h3>Comets always turn away</h3>
+      <p>A comet is a dirty snowball of ice and rock. Near the Sun its ice glows into a coma, and
+      sunlight and solar wind grow tails that <b>always point away from the Sun</b> — even on the
+      outbound trip.</p></div>
+    <div class="fact-card"><span class="big">🔢</span><h3>The M-numbers</h3>
+      <p>Astronomers label famous fuzzy objects with “M” numbers from Charles Messier’s list:
+      <b>M42</b> Orion Nebula, <b>M31</b> Andromeda Galaxy, <b>M45</b> Pleiades, <b>M13</b>
+      Hercules Cluster. Learn these four and the test’s deep-sky IDs are half done.</p></div>
+    <div class="fact-card"><span class="big">🗺️</span><h3>Test tip: charts have no lines</h3>
+      <p>The 2026 test asks you to find constellations on star charts <b>with no constellation
+      lines drawn</b>. Practice spotting the patterns from raw star dots — that’s the skill being
+      measured.</p></div>
+  </div>
+</section>
+
+<footer>
+  <b>Star Maps</b> · a Starry, Starry Night study guide — questions live in the Quiz, learning lives here. ✨
+</footer>
+
+<script>
+/* ================= DATA ================= */
+const OBJECTS=[
+{id:"sirius",group:"star",kind:"star",name:"Sirius",emoji:"✨",color:"#dbeafe",size:13,
+ pill:"Star · Canis Major · winter sky",
+ story:"Sirius — the “Dog Star” — blazes overhead on winter nights in Canis Major, the Great Dog following Orion. It holds the title of brightest star in the entire night sky.",
+ facts:[
+  "Brightest star in our night sky — but not the most powerful. It looks brightest because it’s <b>close</b>: only 8.6 light-years away.",
+  "Hidden twin: a white dwarf called Sirius B orbits the visible Sirius, squeezed down to about Earth’s size."],
+ parts:[{x:80,y:48,r:17,label:"The star itself",
+  fact:"Blue-white color means a hot surface — about 10,000 degrees. Sirius wins “brightest” mostly on proximity, not power."}]},
+
+{id:"polaris",group:"star",kind:"star",name:"Polaris",emoji:"🧭",color:"#fbbf24",size:11,
+ pill:"Star · Ursa Minor · north star",
+ story:"Polaris, the North Star, sits at the tiny end of the Little Dipper in Ursa Minor. It never rises or sets — it simply waits while the whole sky wheels around it.",
+ facts:[
+  "Polaris sits almost exactly above Earth’s North Pole, so it stays almost still, close to due north. Facing it means facing north.",
+  "It is <b>not</b> especially bright — its fame comes from position. All the other stars appear to circle around it."],
+ parts:[{x:80,y:48,r:15,label:"The star itself",
+  fact:"Because Earth’s axis points at Polaris, the northern sky appears to rotate around it — one full turn every 24 hours."}]},
+
+{id:"betelgeuse",group:"star",kind:"star",name:"Betelgeuse",emoji:"🔴",color:"#f87171",size:20,scale:true,
+ pill:"Star · Orion · red supergiant",
+ story:"Marking Orion’s shoulder, Betelgeuse is one of the few stars you can see as distinctly red without any instrument — a cool, enormous red supergiant playing a waiting game with time.",
+ facts:[
+  "Red means <b>cool</b>: Betelgeuse’s surface is only about 3,500 degrees, while blue stars can be three times hotter.",
+  "A red supergiant so large that if it replaced the Sun, it would swallow Jupiter’s orbit.",
+  "It may explode as a supernova within the next 100,000 years — a blink, astronomically speaking."],
+ parts:[{x:80,y:48,r:24,label:"Betelgeuse",
+  fact:"Color code: red-orange = coolest starlight. Betelgeuse is a cool surface stretched over enormous size."},
+  {x:134,y:84,r:6,label:"Our Sun, to scale",
+  fact:"The tiny golden dot is our Sun drawn to the same scale — Betelgeuse is hundreds of times wider."}]},
+
+{id:"rigel",group:"star",kind:"star",name:"Rigel",emoji:"🔵",color:"#93c5fd",size:14,
+ pill:"Star · Orion · blue supergiant",
+ story:"Blue-white Rigel anchors Orion’s leg — a blazing blue supergiant that proves the color code: in Orion, blue runs hotter than red.",
+ facts:[
+  "Blue-white and blistering: Rigel’s surface runs about 11,000 degrees, shining with the power of more than 100,000 Suns.",
+  "It shares Orion with cool-red Betelgeuse — proof that <b>color</b>, not location, tells a star’s temperature."],
+ parts:[{x:80,y:48,r:18,label:"Rigel",
+  fact:"In Orion, blue Rigel marks the leg and red Betelgeuse the shoulder — a natural demonstration that blue stars are hotter."}]},
+
+{id:"aldebaran",group:"star",kind:"star",name:"Aldebaran",emoji:"🟠",color:"#fb923c",size:13,
+ pill:"Star · Taurus · the Bull’s eye",
+ story:"Aldebaran is the orange eye of the Bull in Taurus, glowing in front of the V-shaped Hyades cluster — a nearby passer-by that only looks like a member.",
+ facts:[
+  "Orange-red and relatively cool — the fiery eye of Taurus, the Bull.",
+  "Tricky test fact: Aldebaran only <b>appears in front of</b> the Hyades cluster — it is not a member, just a closer star along the same line of sight."],
+ parts:[{x:80,y:48,r:17,label:"Aldebaran",
+  fact:"The Hyades form a V of cluster stars; Aldebaran hovers in front of them by coincidence of direction, not distance."}]},
+
+{id:"antares",group:"star",kind:"star",name:"Antares",emoji:"❤️",color:"#ef4444",size:18,
+ pill:"Star · Scorpius · heart of the scorpion",
+ story:"Antares is the red heart of Scorpius, the scorpion. Its name means “rival of Mars” — it’s red for the same reason Mars looks red.",
+ facts:[
+  "Another <b>red supergiant</b>: so large it would engulf the orbit of Mars if it sat where the Sun does.",
+  "One of the few stars whose red color is obvious to the naked eye — look for it at the scorpion’s heart."],
+ parts:[{x:80,y:48,r:22,label:"Antares",
+  fact:"“Anti-Ares” = rival of Mars. Red supergiants like this are cool at the surface but enormously bright."}]},
+
+{id:"orionnebula",group:"deep",kind:"nebula",name:"Orion Nebula",emoji:"🌫️",color:"#f472b6",
+ pill:"Nebula · M42 · Orion’s sword",
+ story:"The fuzzy “star” hanging in Orion’s sword is M42 — a giant cloud of gas and dust where new stars are being born right now. It’s the nearest big stellar nursery to Earth.",
+ facts:[
+  "A <b>nebula</b> is simply a cloud of gas and dust in space — and M42 is glowing because newborn stars inside light up the gas around them.",
+  "You can spot it without a telescope as the fuzzy middle “star” of Orion’s sword.",
+  "Gravity squeezes clumps of this gas until fusion ignites — the stars in M42 are babies, only a few million years old."],
+ parts:[{x:62,y:44,r:13,label:"The cloud",
+  fact:"Gas and dust are star-stuff: gravity squeezes it until it ignites. Some nebulae are also the glowing shells of dying stars."},
+  {x:82,y:51,r:8,label:"Newborn stars",
+  fact:"The four bright stars in the middle (the Trapezium) were born only a few million years ago — babies by stellar standards, and their light powers the glow."}]},
+
+{id:"andromeda",group:"deep",kind:"spiral",name:"Andromeda Galaxy",emoji:"🌌",color:"#a78bfa",
+ pill:"Spiral galaxy · M31 · our big neighbor",
+ story:"M31, the Andromeda Galaxy, is a spiral galaxy and our next-door giant — the farthest thing most people can see without any aid. Under dark skies it’s a faint smudge of a hundred billion stars.",
+ facts:[
+  "A <b>galaxy</b> is a huge collection of stars, gas, and dust held together by gravity — M31 holds over a trillion stars.",
+  "Galaxies come in three main shapes: <b>spiral</b> (whirling arms), <b>elliptical</b> (smooth balls), and <b>irregular</b> (no shape).",
+  "Its light is 2.5 million years old — it left Andromeda before early humans existed."],
+ parts:[{x:80,y:50,r:9,label:"The core",
+  fact:"The yellow bulge is a crowd of ancient stars; the flattened disk around it holds the spiral arms."},
+  {x:110,y:32,r:10,label:"Spiral arms",
+  fact:"Arms are busy star-forming suburbs — that’s why they look bright and blue. Andromeda’s arms are slowly winding toward a collision with the Milky Way."}]},
+
+{id:"pleiades",group:"deep",kind:"openc",name:"Pleiades",emoji:"👯",color:"#93c5fd",
+ pill:"Open cluster · M45 · Taurus",
+ story:"The “Seven Sisters” in Taurus are an open cluster — a loose family of hot, young, blue stars born from the same cloud, wrapped in a faint blue haze.",
+ facts:[
+  "An <b>open cluster</b> is a loose group of young stars born together — the Pleiades are only about 100 million years old.",
+  "The stars are hot and blue; open clusters like this drift apart over millions of years.",
+  "The faint blue haze is a <b>reflection nebula</b>: dust bouncing starlight back at us."],
+ parts:[{x:78,y:44,r:11,label:"Young blue stars",
+  fact:"Blue color = hot = young here. Count as many as you can — that’s why it’s called the Seven Sisters (though most people see more)."},
+  {x:58,y:62,r:11,label:"The blue haze",
+  fact:"This haze isn’t glowing gas — it’s starlight reflecting off dust, a reflection nebula sharing the cluster’s address."}]},
+
+{id:"hercules",group:"deep",kind:"globular",name:"Hercules Cluster",emoji:"🔢",color:"#fde68a",
+ pill:"Globular cluster · M13 · ancient ball of stars",
+ story:"M13, the Hercules Cluster, is a globular cluster — a tightly packed ball of ancient stars, hundreds of thousands crowded into a sphere barely 150 light-years across.",
+ facts:[
+  "A <b>globular cluster</b> is a tight ball of <b>old</b> stars — the opposite of loose, young open clusters like the Pleiades.",
+  "Its stars are yellow-red and ancient, formed early in the galaxy’s history.",
+  "Through a small telescope its edges resolve into a sugary spray of individual stars."],
+ parts:[{x:80,y:50,r:9,label:"The packed core",
+  fact:"So crowded that all the stars orbit a common center — vs open clusters, which are loose and easy for member stars to escape."},
+  {x:102,y:34,r:9,label:"Outlying old stars",
+  fact:"Yellow-red color means cool, old, low-mass stars. Globular clusters are among the oldest objects in the galaxy."}]},
+
+{id:"comet",group:"deep",kind:"comet",name:"Comet",emoji:"☄️",color:"#67e8f9",
+ pill:"Comet · ice-and-dust traveler",
+ story:"Comets are leftover ice balls from the birth of the solar system, looping around the Sun on long stretched orbits. When one swings close to the Sun, its ice glows — and grows tails that always point away from the Sun.",
+ facts:[
+  "A comet’s nucleus is a <b>dirty snowball</b> of ice and rock, only a few kilometers across.",
+  "Near the Sun, ice turns straight to gas, growing a glowing coma and two tails.",
+  "Tails <b>always point away from the Sun</b> — solar wind and sunlight push them, even as the comet heads back out."],
+ parts:[{x:16,y:14,r:12,label:"The Sun",
+  fact:"The engine: sunlight heats the nucleus until ice sublimates — solid goes straight to gas. No puddles in vacuum."},
+  {x:98,y:60,r:4.5,label:"Nucleus",
+  fact:"The comet proper: a few kilometers of ice and rock — the tails are thousands of times bigger."},
+  {x:93,y:55,r:9,label:"Coma",
+  fact:"A temporary atmosphere of gas and dust around the nucleus, puffed up by escaping gas."},
+  {x:143,y:84,r:7,label:"Ion tail",
+  fact:"Straight and blue: charged particles pushed directly outward by the solar wind — laser-straight, always anti-Sun."},
+  {x:126,y:93,r:7,label:"Dust tail",
+  fact:"Curved and golden: heavier dust grains get pushed more gently and lag along the comet’s orbit."}]}
+];
+
+const GROUPS={
+ all:{label:"🌌 All 11"},
+ star:{label:"⭐ Bright Stars · 6"},
+ deep:{label:"🌫️ Deep-Sky · 5"}
+};
+
+const SPECTRUM=[
+ {name:"Rigel",pos:7,color:"#93c5fd",deg:"11,000 degrees",
+  line:"Blue-white and blazing — Rigel shines with the power of more than 100,000 Suns, standing in Orion’s leg."},
+ {name:"Vega",pos:19,color:"#bfdbfe",deg:"9,600 degrees",
+  line:"A white-hot beacon in Lyra — one of the brightest stars in our sky and a corner of the Summer Triangle."},
+ {name:"Sirius",pos:31,color:"#e2e8f0",deg:"9,900 degrees",
+  line:"White-blue and close by — the winner of brightest-star-in-our-night-sky."},
+ {name:"Sun",pos:52,color:"#fde68a",deg:"5,500 degrees",
+  line:"Our middle-aged yellow star sits comfortably in the middle of the color scale — 5,500 degrees is “medium” among stars."},
+ {name:"Aldebaran",pos:70,color:"#fb923c",deg:"4,000 degrees",
+  line:"Orange-red and cooler — the fiery eye of the Bull in Taurus."},
+ {name:"Antares",pos:84,color:"#ef4444",deg:"3,400 degrees",
+  line:"A red supergiant whose name means “rival of Mars” — red for the same reason Mars looks red."},
+ {name:"Betelgeuse",pos:95,color:"#f87171",deg:"3,500 degrees",
+  line:"Cool and enormous — Orion’s red supergiant, which may one day explode as a supernova."}
+];
+
+const LIVES={
+ sun:{label:"☀️ Sun-like star",
+  short:["Nursery","Main Sequence","Red Giant","Planetary Nebula","White Dwarf"],
+  stages:[
+   {em:"🌫️",art:"nebula",h:"Born in a cloud",
+    d:"Every star begins in a nebula — a giant cloud of gas and dust. Gravity pulls clumps together, the core grows hotter and denser, and when fusion ignites, a star is switched on."},
+   {em:"☀️",art:"main",c:"#fde68a",h:"The steady middle age",
+    d:"For about 10 billion years the star fuses hydrogen into helium in its core — stable and steady. Our Sun is middle-aged right now, roughly halfway through this phase."},
+   {em:"🟠",art:"giant",h:"Fuel low, giant phase",
+    d:"When the core’s hydrogen runs low, the star swells into a red giant — hundreds of times its old size, cool and ruddy. A red giant Sun would swallow Mercury and Venus and scorch Earth."},
+   {em:"💨",art:"shell",h:"A gentle exhale",
+    d:"A Sun-like star sheds its layers gently, puffing them into space as a glowing shell called a planetary nebula — beautiful, but nothing violent."},
+   {em:"⚪",art:"dwarf",h:"An ember the size of Earth",
+    d:"All that’s left is the core: a white dwarf — Earth-sized but about half the Sun’s mass, a white-hot ember that will cool and fade for billions of years."}]},
+ massive:{label:"💥 Massive star",
+  short:["Nursery","Main Sequence","Red Supergiant","Supernova","Neutron Star / Black Hole"],
+  stages:[
+   {em:"🌫️",art:"nebula",h:"Born in a cloud",
+    d:"The same nebula nursery — but this clump gathers so much mass that it ignites as a massive star, tens of times heavier than the Sun."},
+   {em:"🔵",art:"main",c:"#93c5fd",h:"A fierce, fast burn",
+    d:"Massive stars burn blue-white and furiously. They have plenty of fuel but guzzle it — a massive star spends only a few million years on the main sequence, where the Sun would manage billions."},
+   {em:"🔴",art:"supergiant",h:"A red supergiant",
+    d:"Running low on fuel, it swells into a red supergiant — hundreds of times the Sun’s width. Betelgeuse in Orion is one: so large it would swallow Jupiter’s orbit."},
+   {em:"💥",art:"burst",h:"Supernova!",
+    d:"When the core makes iron, the fire goes out and the core collapses in a fraction of a second — then rebounds as a supernova that briefly outshines an entire galaxy and seeds space with new elements."},
+   {em:"🕳️",art:"remnant",h:"Neutron star or black hole",
+    d:"The collapsed core becomes a city-sized neutron star — or, if it’s heavy enough, a black hole, where gravity wins completely and not even light escapes."}]}
+};
+
+/* ================= RENDER ================= */
+(function(){
+"use strict";
+var NS="http://www.w3.org/2000/svg";
+var svg=document.getElementById("skySvg");
+var stage=document.getElementById("skyStage");
+var panel=document.getElementById("infoPanel");
+var caption=document.getElementById("stageCaption");
+var chipsRow=document.getElementById("objChips");
+var filtersRow=document.getElementById("groupFilters");
+var SVG_W=160,SVG_H=100;
+var current=null,groupFilter="all",partEls=[];
+
+function el(tag,attrs){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);return e;}
+function txt(x,y,s){var t=el("text",{x:x,y:y,"class":"sky-label","text-anchor":"middle"});t.textContent=s;return t;}
+function rng(seed){return function(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};}
+
+function starfield(){
+  var rnd=rng(7),g=el("g",{});
+  for(var i=0;i<140;i++){
+    var x=rnd()*SVG_W,y=rnd()*SVG_H,r=.08+rnd()*.3;
+    var c=el("circle",{cx:x.toFixed(1),cy:y.toFixed(1),r:r.toFixed(2),
+      fill:rnd()>.85?"#c4b5fd":(rnd()>.5?"#93c5fd":"#e2e8f0"),opacity:(.2+rnd()*.45).toFixed(2)});
+    if(rnd()<.18){c.setAttribute("class","tw");c.style.animationDelay=(-rnd()*3.4).toFixed(1)+"s";}
+    g.appendChild(c);
+  }
+  return g;
+}
+function blurDefs(target,id){
+  var defs=el("defs",{});
+  var f=el("filter",{id:id,x:"-60%",y:"-60%",width:"220%",height:"220%"});
+  f.appendChild(el("feGaussianBlur",{stdDeviation:"4.5"}));
+  defs.appendChild(f);target.appendChild(defs);
+}
+function clear(target){while(target.firstChild)target.removeChild(target.firstChild);target.appendChild(starfield());}
+
+/* ---------- scenes ---------- */
+function sceneStar(o){
+  var cx=80,cy=48,r=o.size;
+  svg.appendChild(el("circle",{cx:cx,cy:cy,r:r*2.3,fill:o.color,opacity:.09}));
+  svg.appendChild(el("circle",{cx:cx,cy:cy,r:r*1.6,fill:o.color,opacity:.16}));
+  svg.appendChild(el("circle",{cx:cx,cy:cy,r:r*1.15,fill:o.color,opacity:.3}));
+  svg.appendChild(el("circle",{cx:cx,cy:cy,r:r,fill:"#fff"}));
+  svg.appendChild(el("circle",{cx:cx,cy:cy,r:r*.62,fill:o.color}));
+  for(var i=0;i<8;i++){
+    var a=i*Math.PI/4+Math.PI/8;
+    svg.appendChild(el("line",{x1:(cx+Math.cos(a)*r*1.4).toFixed(1),y1:(cy+Math.sin(a)*r*1.4).toFixed(1),
+      x2:(cx+Math.cos(a)*r*2.1).toFixed(1),y2:(cy+Math.sin(a)*r*2.1).toFixed(1),
+      stroke:o.color,"stroke-width":.5,opacity:.8}));
+  }
+  if(o.scale){
+    svg.appendChild(el("circle",{cx:134,cy:84,r:3,fill:"#fde68a",opacity:.25}));
+    svg.appendChild(el("circle",{cx:134,cy:84,r:1.5,fill:"#fde68a"}));
+    svg.appendChild(txt(130,95,"our Sun ☀️"));
+  }
+  svg.appendChild(txt(cx,cy+r+7,o.name));
+}
+
+function sceneSpiral(){
+  var outer=el("g",{transform:"translate(80,50) rotate(-16)"});
+  var tilt=el("g",{transform:"scale(1,0.55)"});
+  var spin=el("g",{"class":"spin-slow"});
+  var arm="M 0 0 C 12 -4 24 -12 32 -24 C 38 -33 40 -42 37 -48";
+  [[spin,null],[spin,"rotate(180)"]].forEach(function(pair){
+    var host=pair[0],rot=pair[1];
+    var g=rot?el("g",{transform:rot}):el("g",{});
+    g.appendChild(el("path",{d:arm,fill:"none",stroke:"#a78bfa","stroke-width":7,"stroke-linecap":"round",opacity:.3}));
+    g.appendChild(el("path",{d:arm,fill:"none",stroke:"#c4b5fd","stroke-width":2.6,"stroke-linecap":"round",opacity:.65}));
+    host.appendChild(g);
+  });
+  var rnd=rng(11);
+  for(var i=0;i<26;i++){
+    var a=rnd()*Math.PI*2,rad=6+rnd()*34;
+    spin.appendChild(el("circle",{cx:(Math.cos(a)*rad).toFixed(1),cy:(Math.sin(a)*rad*.9).toFixed(1),
+      r:(.4+rnd()*.8).toFixed(2),fill:rnd()>.6?"#bfdbfe":"#e2e8f0",opacity:(.4+rnd()*.5).toFixed(2)}));
+  }
+  tilt.appendChild(spin);
+  tilt.appendChild(el("circle",{cx:0,cy:0,r:12,fill:"#fde68a",opacity:.22}));
+  tilt.appendChild(el("circle",{cx:0,cy:0,r:6.5,fill:"#fde68a",opacity:.9}));
+  tilt.appendChild(el("circle",{cx:0,cy:0,r:3,fill:"#fff7ed"}));
+  outer.appendChild(tilt);
+  svg.appendChild(outer);
+  svg.appendChild(txt(80,94,"a spiral galaxy — arms turn over millions of years"));
+}
+
+function sceneNebula(target){
+  blurDefs(target,"softblur");
+  var clouds=[[66,44,36,22,"#a78bfa",.4],[96,58,30,20,"#f472b6",.35],[58,64,26,16,"#38bdf8",.3],[90,36,20,13,"#f9a8d4",.3]];
+  clouds.forEach(function(c){
+    target.appendChild(el("ellipse",{cx:c[0],cy:c[1],rx:c[2],ry:c[3],fill:c[4],opacity:c[5],filter:"url(#softblur)"}));
+  });
+  target.appendChild(el("ellipse",{cx:84,cy:52,rx:13,ry:7,fill:"#0b1120",opacity:.5,filter:"url(#softblur)"}));
+}
+
+function sceneOrionNebula(){
+  sceneNebula(svg);
+  [[76,48],[82,51],[88,47],[81,56]].forEach(function(p){
+    svg.appendChild(el("circle",{cx:p[0],cy:p[1],r:1.1,fill:"#fff"}));
+    svg.appendChild(el("line",{x1:p[0]-3,y1:p[1],x2:p[0]+3,y2:p[1],stroke:"#fff","stroke-width":.3,opacity:.8}));
+    svg.appendChild(el("line",{x1:p[0],y1:p[1]-3,x2:p[0],y2:p[1]+3,stroke:"#fff","stroke-width":.3,opacity:.8}));
+  });
+  svg.appendChild(txt(80,94,"a stellar nursery — gas glowing around newborn stars"));
+}
+
+function sceneOpenCluster(){
+  blurDefs(svg,"softblur2");
+  svg.appendChild(el("circle",{cx:80,cy:50,r:30,fill:"#60a5fa",opacity:.1,filter:"url(#softblur2)"}));
+  var rnd=rng(23);
+  for(var i=0;i<16;i++){
+    var a=rnd()*Math.PI*2,rad=rnd()*28;
+    var x=(80+Math.cos(a)*rad).toFixed(1),y=(50+Math.sin(a)*rad*.85).toFixed(1);
+    var r=.7+rnd()*1.3;
+    svg.appendChild(el("circle",{cx:x,cy:y,r:(r*2).toFixed(2),fill:"#93c5fd",opacity:.15}));
+    svg.appendChild(el("circle",{cx:x,cy:y,r:r.toFixed(2),fill:rnd()>.5?"#bfdbfe":"#eff6ff"}));
+  }
+  svg.appendChild(txt(80,94,"the Seven Sisters — young blue stars in Taurus"));
+}
+
+function sceneGlobular(){
+  blurDefs(svg,"softblur3");
+  svg.appendChild(el("circle",{cx:80,cy:50,r:27,fill:"#fde68a",opacity:.12,filter:"url(#softblur3)"}));
+  var rnd=rng(31);
+  for(var i=0;i<150;i++){
+    var a=rnd()*Math.PI*2,rad=27*Math.pow(rnd(),.6);
+    var x=(80+Math.cos(a)*rad).toFixed(1),y=(50+Math.sin(a)*rad).toFixed(1);
+    var old=rnd()>.25;
+    svg.appendChild(el("circle",{cx:x,cy:y,r:(.22+rnd()*.45).toFixed(2),
+      fill:old?(rnd()>.5?"#fde68a":"#fef3c7"):"#fff",opacity:(.5+rnd()*.5).toFixed(2)}));
+  }
+  svg.appendChild(el("circle",{cx:80,cy:50,r:2.5,fill:"#fff",opacity:.9}));
+  svg.appendChild(txt(80,94,"hundreds of thousands of ancient stars, one crowded ball"));
+}
+
+function sceneComet(){
+  blurDefs(svg,"softblur4");
+  /* Sun, top-left */
+  svg.appendChild(el("circle",{cx:16,cy:14,r:13,fill:"#fde68a",opacity:.2,filter:"url(#softblur4)"}));
+  svg.appendChild(el("circle",{cx:16,cy:14,r:8,fill:"#fde68a"}));
+  svg.appendChild(txt(20,34,"Sun ☀️"));
+  /* geometry: nucleus at (98,60), tails point away from the Sun */
+  var nx=98,ny=60,ux=.873,uy=.489,px=-uy,py=ux;
+  function tip(len,off){return[(nx+ux*len+px*off).toFixed(1),(ny+uy*len+py*off).toFixed(1)];}
+  /* dust tail: curved golden fan */
+  var d1=tip(46,14),c1=tip(24,8),d2=tip(50,4);
+  svg.appendChild(el("path",{d:"M "+nx+" "+ny+" Q "+c1[0]+" "+c1[1]+" "+d1[0]+" "+d1[1]+" L "+d2[0]+" "+d2[1]+" Z",
+    fill:"#fbbf24",opacity:.3}));
+  /* ion tail: straight blue spike */
+  var i1=tip(58,2.2),i2=tip(58,-2.2);
+  svg.appendChild(el("path",{d:"M "+nx+" "+ny+" L "+i1[0]+" "+i1[1]+" L "+i2[0]+" "+i2[1]+" Z",
+    fill:"#60a5fa",opacity:.55}));
+  /* coma + nucleus */
+  svg.appendChild(el("circle",{cx:nx,cy:ny,r:9,fill:"#bae6fd",opacity:.3,filter:"url(#softblur4)"}));
+  svg.appendChild(el("circle",{cx:nx,cy:ny,r:4.5,fill:"#bae6fd",opacity:.45}));
+  svg.appendChild(el("circle",{cx:nx,cy:ny,r:2,fill:"#e2e8f0"}));
+  svg.appendChild(txt(104,90,"tails always point away from the Sun"));
+}
+
+var SCENES={star:sceneStar,spiral:sceneSpiral,nebula:sceneOrionNebula,
+  openc:sceneOpenCluster,globular:sceneGlobular,comet:sceneComet};
+
+/* ---------- parts (clickable hotspots) ---------- */
+function drawParts(o){
+  partEls=[];
+  (o.parts||[]).forEach(function(p,i){
+    var g=el("g",{"class":"hotstar",tabindex:"0",role:"button","aria-label":p.label});
+    g.appendChild(el("circle",{cx:p.x,cy:p.y,r:p.r,fill:"transparent"}));
+    g.addEventListener("click",function(){selectPart(i);});
+    g.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();selectPart(i);}});
+    svg.appendChild(g);
+    partEls.push(g);
+  });
+}
+function selectPart(i){
+  var o=current,p=o.parts[i];
+  partEls.forEach(function(g,j){g.classList.toggle("selected",j===i);});
+  var slot=document.getElementById("partSlot");
+  if(slot)slot.innerHTML='<p class="star-fact"><b>'+p.label+':</b> '+p.fact+'</p>';
+}
+
+/* ---------- object panel / chips / filters ---------- */
+function renderObject(id){
+  var o=null;
+  for(var i=0;i<OBJECTS.length;i++)if(OBJECTS[i].id===id)o=OBJECTS[i];
+  if(!o)return;
+  current=o;
+  document.documentElement.style.setProperty("--xpc",o.color);
+  stage.style.setProperty("--xpc",o.color);
+  panel.style.setProperty("--xpc",o.color);
+  clear(svg);
+  SCENES[o.kind](o);
+  drawParts(o);
+  caption.textContent=o.emoji+" "+o.name+" — "+o.pill;
+  renderChips();
+  showPanel();
+}
+
+function showPanel(){
+  var o=current;
+  var facts=o.facts.map(function(f){return'<p class="star-fact">'+f+'</p>';}).join("");
+  panel.classList.add("glow");
+  panel.innerHTML='<h3>'+o.emoji+' '+o.name+'</h3>'
+    +'<span class="fact-pill">'+o.pill+'</span>'
+    +'<p>'+o.story+'</p>'+facts
+    +'<div id="partSlot"></div>'
+    +'<p class="hint">🔍 Click the glowing parts of the scene for close-up facts.</p>';
+}
+
+function renderChips(){
+  chipsRow.innerHTML="";
+  OBJECTS.forEach(function(o){
+    if(groupFilter!=="all"&&o.group!==groupFilter)return;
+    var b=document.createElement("button");
+    b.className="chip"+(current&&current.id===o.id?" on":"");
+    b.textContent=o.emoji+" "+o.name;
+    b.setAttribute("aria-pressed",current&&current.id===o.id?"true":"false");
+    b.addEventListener("click",function(){renderObject(o.id);});
+    chipsRow.appendChild(b);
+  });
+}
+
+function renderFilters(){
+  filtersRow.innerHTML="";
+  Object.keys(GROUPS).forEach(function(k){
+    var b=document.createElement("button");
+    b.className="sf"+(groupFilter===k?" on":"");
+    b.textContent=GROUPS[k].label;
+    b.addEventListener("click",function(){
+      groupFilter=k;renderFilters();renderChips();
+      if(!current||(groupFilter!=="all"&&current.group!==groupFilter)){
+        for(var i=0;i<OBJECTS.length;i++){
+          var o=OBJECTS[i];
+          if(groupFilter==="all"||o.group===groupFilter){renderObject(o.id);break;}
+        }
+      }
+    });
+    filtersRow.appendChild(b);
+  });
+}
+
+/* ---------- starlight spectrum ---------- */
+var specBar=document.getElementById("specBar");
+var specDetail=document.getElementById("specDetail");
+var specOn=3; /* Sun by default */
+function renderSpec(){
+  specBar.innerHTML="";
+  SPECTRUM.forEach(function(s,i){
+    var b=document.createElement("button");
+    b.className="spec-mark"+(i===specOn?" on":"")+(s.pos>=80&&s.pos<=90?" alt":"");
+    b.style.left=s.pos+"%";
+    b.innerHTML="<span>"+s.name+'</span><span class="dot" style="background:'+s.color+'"></span>';
+    b.addEventListener("click",function(){specOn=i;renderSpec();});
+    specBar.appendChild(b);
+  });
+  var s=SPECTRUM[specOn];
+  specDetail.style.borderLeftColor=s.color;
+  specDetail.innerHTML="<b>"+s.name+"</b> · surface about "+s.deg+" · "+s.line;
+}
+
+/* ---------- stellar lives ---------- */
+var lifeSvg=document.getElementById("lifeSvg");
+var lifePanel=document.getElementById("lifePanel");
+var lifeCaption=document.getElementById("lifeCaption");
+var stageChips=document.getElementById("stageChips");
+var lifePathRow=document.getElementById("lifePath");
+var lifeKind="sun",lifeStage=0;
+
+function drawLife(st){
+  clear(lifeSvg);
+  var cx=80,cy=50;
+  if(st.art==="nebula"){
+    blurDefs(lifeSvg,"lifeblur");
+    [[70,46,26,16,"#a78bfa",.4],[92,56,22,14,"#f472b6",.32],[80,50,14,10,"#38bdf8",.3]]
+      .forEach(function(c){lifeSvg.appendChild(el("ellipse",{cx:c[0],cy:c[1],rx:c[2],ry:c[3],fill:c[4],opacity:c[5],filter:"url(#lifeblur)"}));});
+    var rnd=rng(5);
+    for(var i=0;i<8;i++){
+      lifeSvg.appendChild(el("circle",{cx:(60+rnd()*40).toFixed(1),cy:(38+rnd()*24).toFixed(1),
+        r:(.4+rnd()*.5).toFixed(2),fill:"#e2e8f0",opacity:.7}));
+    }
+  }else if(st.art==="main"){
+    var col=st.c||"#fde68a";
+    lifeSvg.appendChild(el("circle",{cx:cx,cy:cy,r:20,fill:col,opacity:.12}));
+    lifeSvg.appendChild(el("circle",{cx:cx,cy:cy,r:13,fill:col,opacity:.25}));
+    lifeSvg.appendChild(el("circle",{cx:cx,cy:cy,r:9,fill:"#fff"}));
+    lifeSvg.appendChild(el("circle",{cx:cx,cy:cy,r:6,fill:col}));
+    for(var j=0;j<8;j++){
+      var a=j*Math.PI/4+Math.PI/8;
+      lifeSvg.appendChild(el("line",{x1:cx+Math.cos(a)*12,y1:cy+Math.sin(a)*12,
+        x2:cx+Math.cos(a)*17,y2:cy+Math.sin(a)*17,stroke:col,"stroke-width":.5,opacity:.7}));
+    }
+  }else if(st.art==="giant"||st.art==="supergiant"){
+    var r=st.art==="giant"?21:29;
+    lifeSvg.appendChild(el("circle",{cx:cx,cy:cy,r:r*1.5,fill:"#f87171",opacity:.12}));
+    lifeSvg.appendChild(el("circle",{cx:cx,cy:cy,r:r*1.15,fill:"#ef4444",opacity:.25}));
+    lifeSvg.appendChild(el("circle",{cx:cx,cy:cy,r:r,fill:"#f87171"}));
+    lifeSvg.appendChild(el("circle",{cx:cx-r*.3,cy:cy-r*.3,r:r*.45,fill:"#fca5a5",opacity:.5}));
+  }else if(st.art==="shell"){
+    lifeSvg.appendChild(el("circle",{cx:cx,cy:cy,r:6,fill:"#fde68a"}));
+    lifeSvg.appendChild(el("circle",{cx:cx,cy:cy,r:15,fill:"none",stroke:"#2dd4bf","stroke-width":1.2,"stroke-dasharray":"2 2",opacity:.8}));
+    lifeSvg.appendChild(el("circle",{cx:cx,cy:cy,r:24,fill:"none",stroke:"#a78bfa","stroke-width":1,"stroke-dasharray":"2 3",opacity:.6}));
+  }else if(st.art==="dwarf"){
+    lifeSvg.appendChild(el("circle",{cx:cx,cy:cy,r:9,fill:"#e2e8f0",opacity:.2}));
+    lifeSvg.appendChild(el("circle",{cx:cx,cy:cy,r:4.5,fill:"#e2e8f0",opacity:.5}));
+    lifeSvg.appendChild(el("circle",{cx:cx,cy:cy,r:2.4,fill:"#fff"}));
+  }else if(st.art==="burst"){
+    lifeSvg.appendChild(el("circle",{cx:cx,cy:cy,r:16,fill:"#fbbf24",opacity:.15}));
+    for(var k=0;k<12;k++){
+      var ak=k*Math.PI/6,len=k%2?26:18;
+      lifeSvg.appendChild(el("line",{x1:cx+Math.cos(ak)*7,y1:cy+Math.sin(ak)*7,
+        x2:cx+Math.cos(ak)*len,y2:cy+Math.sin(ak)*len,
+        stroke:k%2?"#fbbf24":"#f8fafc","stroke-width":k%2?1:.7,opacity:.85}));
+    }
+    lifeSvg.appendChild(el("circle",{cx:cx,cy:cy,r:5,fill:"#fff"}));
+  }else if(st.art==="remnant"){
+    lifeSvg.appendChild(el("ellipse",{cx:cx,cy:cy,rx:13,ry:4.5,fill:"none",stroke:"#fb923c","stroke-width":1.4,opacity:.85}));
+    lifeSvg.appendChild(el("circle",{cx:cx,cy:cy,r:5,fill:"#020617",stroke:"#f2b632","stroke-width":.8}));
+    lifeSvg.appendChild(el("circle",{cx:cx,cy:cy,r:8,fill:"none",stroke:"#fbbf24","stroke-width":.4,opacity:.5}));
+  }
+}
+
+function renderLives(){
+  var L=LIVES[lifeKind],st=L.stages[lifeStage];
+  drawLife(st);
+  lifeCaption.textContent="Stage "+(lifeStage+1)+" of 5 — "+L.short[lifeStage];
+  lifePanel.classList.add("glow");
+  lifePanel.innerHTML='<h3>'+st.em+' '+st.h+'</h3>'
+    +'<span class="fact-pill">Stage '+(lifeStage+1)+' of 5 · '+L.label+'</span>'
+    +'<p>'+st.d+'</p>'
+    +'<p class="hint">➡️ Step to the next stage with the buttons below — or switch star types above.</p>';
+  stageChips.innerHTML="";
+  L.short.forEach(function(s,i){
+    var b=document.createElement("button");
+    b.className="chip"+(i===lifeStage?" on":"");
+    b.textContent=(i+1)+" · "+s;
+    b.setAttribute("aria-pressed",i===lifeStage?"true":"false");
+    b.addEventListener("click",function(){lifeStage=i;renderLives();});
+    stageChips.appendChild(b);
+  });
+}
+
+function renderPath(){
+  lifePathRow.innerHTML="";
+  Object.keys(LIVES).forEach(function(k){
+    var b=document.createElement("button");
+    b.className="sf"+(lifeKind===k?" on":"");
+    b.textContent=LIVES[k].label;
+    b.addEventListener("click",function(){lifeKind=k;lifeStage=0;renderPath();renderLives();});
+    lifePathRow.appendChild(b);
+  });
+}
+
+/* ---------- scroll reveal + init ---------- */
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target);}});
+},{threshold:.08});
+document.querySelectorAll(".reveal").forEach(function(r){io.observe(r);});
+
+renderFilters();
+renderChips();
+renderObject("sirius");
+renderSpec();
+renderPath();
+renderLives();
+})();
+</script>
+</body>
+</html>

@@ -1273,7 +1273,7 @@
       backKids.push(el("p", { class: "small" }, [
         el("a", { href: q.url, target: "_blank", rel: "noopener noreferrer", text: q.source })]));
     }
-    var b = el("button", { class: "fc", "aria-pressed": "false", "aria-label": q.question + " — flip card" }, [
+    var b = el("button", { class: "fc", id: "fc-" + q.id, "aria-pressed": "false", "aria-label": q.question + " — flip card" }, [
       el("div", { class: "inner" }, [front, el("div", { class: "face back" }, backKids)])]);
     b.addEventListener("click", function () {
       var on = b.classList.toggle("on");
@@ -1341,6 +1341,19 @@
     return card;
   }
 
+  // Embeds an approved standalone study page (study-pages/*.html) in a
+  // fixed-height frame — the page scrolls inside its own frame and its sticky
+  // nav stays pinned. Height is fixed on purpose: the pages size their hero
+  // with vh, so auto-growing the frame to content height would create a
+  // resize feedback loop. The pages are static, network-free, storage-free.
+  function embedPage(name, file) {
+    return el("div", { class: "card" }, [
+      el("h2", { text: "Interactive study guide", style: "margin-top:0" }),
+      el("p", { class: "small muted", text: "Explore the " + name + " guide below — everything the quiz asks about is taught here. Scroll inside the frame; the page's own menu jumps between sections." }),
+      el("div", { class: "embed" }, [
+        el("iframe", { title: name + " — interactive study guide", src: file, loading: "lazy" })])]);
+  }
+
   function renderStudy() {
     var name = ctx.studyCat;
     if (!name || ctx.categories.indexOf(name) < 0) { setView("progress"); return; }
@@ -1356,6 +1369,27 @@
         lvl.acc + "% accuracy so far on this category." }),
       el("button", { class: "btn block", text: "Practice this category", onclick: function () { practiceCategory(name); } })]);
     app.appendChild(head);
+
+    // Approved standalone interactive pages (study-page rebuild — PLAN.md §0
+    // objective 3): when the manifest maps this category to a page in
+    // study-pages/, embed it and skip the template content (facts, flip cards,
+    // mini quiz — the pages carry all the answers). Unmapped categories keep
+    // the chunk-07 template page as the in-app fallback.
+    var pageFile = ctx.meta.studyPages && ctx.meta.studyPages[name];
+    if (pageFile) { app.appendChild(embedPage(name, pageFile)); return; }
+
+    var qs = ctx.questions.filter(function (q) { return q.category === name; });
+
+    // vibrant interactive explorer (study-page iteration): mounted when one is
+    // registered for this subject+category and the study facts have loaded.
+    // Pure view — never touches progress/rewards/session stores.
+    var xFacts = ctx.study ? (ctx.study.categories[name] || []) : null;
+    var xBuild = window.VHSOExplorers && window.VHSOExplorers[ctx.meta.id + ":" + name];
+    if (xBuild && xFacts && xFacts.length) {
+      var mount = el("div", { class: "xpl" });
+      xBuild(mount, { facts: xFacts, questions: qs });
+      app.appendChild(mount);
+    }
 
     // key facts (lazy-fetched once per subject, cached in ctx.study)
     var facts = el("div", { class: "card" }, [el("h2", { text: "Key facts", style: "margin-top:0" })]);
@@ -1375,13 +1409,12 @@
     app.appendChild(facts);
 
     // flip cards — every question in the category, grouped by topic, file order within a topic
-    var qs = ctx.questions.filter(function (q) { return q.category === name; });
     var byTopic = {}, order = [];
     qs.forEach(function (q) {
       if (!byTopic[q.topic]) { byTopic[q.topic] = []; order.push(q.topic); }
       byTopic[q.topic].push(q);
     });
-    var fc = el("div", { class: "card" }, [el("h2", { text: "Flip cards", style: "margin-top:0" }),
+    var fc = el("div", { class: "card", id: "study-cards" }, [el("h2", { text: "Flip cards", style: "margin-top:0" }),
       el("p", { class: "small muted", text: qs.length + " cards from this category's question bank. Front: the question. Back: the answer, why, and the source." })]);
     order.forEach(function (t) {
       fc.appendChild(el("div", { class: "shd", text: t }));

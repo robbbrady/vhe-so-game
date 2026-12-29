@@ -1,185 +1,163 @@
 {
-  "categories": {
-    "Celestial Sphere": [
-      {
-        "text": "Astronomers imagine the sky as a giant invisible dome called the celestial sphere, with the stars painted on its inside. The sphere isn't really there — it's a map that helps us describe where things in the sky are.",
-        "source": "University of Oregon — Astronomy 122: The Celestial Sphere",
-        "url": "https://pages.uoregon.edu/jschombe/ast122/lectures/lec02.html"
-      },
-      {
-        "text": "Two angles point to anything in the sky: altitude, the degrees above the horizon (0° at the horizon, 90° straight up), and azimuth, the compass angle along the horizon (north is 0°, east is 90°).",
-        "source": "University of Oregon — Astronomy 122: The Celestial Sphere",
-        "url": "https://pages.uoregon.edu/jschombe/ast122/lectures/lec02.html"
-      },
-      {
-        "text": "The zenith is the spot on the celestial sphere directly over your head. The meridian is the imaginary arc that runs from the north point on the horizon, through the zenith, down to the south point.",
-        "source": "NASA — Basics of Space Flight: Reference Systems",
-        "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter2-2"
-      },
-      {
-        "text": "An object crosses the meridian at its highest point in the sky for that night — the best moment to observe it, because you're looking through the least atmosphere.",
-        "source": "NASA — Basics of Space Flight: Reference Systems",
-        "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter2-2"
-      }
-    ],
-    "Constellations": [
-      {
-        "text": "A constellation is a recognized pattern of stars — not a random sprinkle. The International Astronomical Union officially lists exactly 88 constellations, and together they tile the whole celestial sphere.",
-        "source": "International Astronomical Union — Astronomy FAQs: Constellations",
-        "url": "https://www.iau.org/IAU/IAU/Astronomy-FAQs/Constellations.aspx"
-      },
-      {
-        "text": "Stars in a constellation can be enormously far apart in space — the pattern only looks flat because we see it from one vantage point, inside the Milky Way, looking out.",
-        "source": "International Astronomical Union — Astronomy FAQs: Constellations",
-        "url": "https://www.iau.org/IAU/IAU/Astronomy-FAQs/Constellations.aspx"
-      },
-      {
-        "text": "Many constellation names come from ancient Greek stories — Orion the Hunter, Cassiopeia the queen on her throne — while others were added in modern times to honor tools and southern sky regions.",
-        "source": "International Astronomical Union — Astronomy FAQs: Constellations",
-        "url": "https://www.iau.org/IAU/IAU/Astronomy-FAQs/Constellations.aspx"
-      },
-      {
-        "text": "Different constellations rule different seasons: as Earth orbits the Sun, the night side of our planet faces different parts of space, so the sky slowly parades through the year.",
-        "source": "Macomb SO — 2026 Starry Starry Night Rules",
-        "url": "https://macombso.org/images/Elementary/Events/Rules/2026%20Rules/2026%20Starry%20Starry%20Night%20-%20Solar%20System.pdf"
-      }
-    ],
-    "Earth, Moon & Sun": [
-      {
-        "text": "The Moon makes no light of its own. Phases are just how much of its sunlit half we can see as it orbits Earth — new, crescent, quarter, gibbous, full — repeating about every 29.5 days.",
-        "source": "NASA Space Place — Moon Phases",
-        "url": "https://spaceplace.nasa.gov/moon-phases/en/"
-      },
-      {
-        "text": "A solar eclipse happens when the Moon's shadow falls on Earth; a lunar eclipse happens when Earth's shadow falls on the Moon. They don't occur monthly because the Moon's orbit is tilted about 5°.",
-        "source": "NASA — Types of Eclipses",
-        "url": "https://science.nasa.gov/eclipses/types/"
-      },
-      {
-        "text": "Seasons come from Earth's 23.5° axial tilt, not from distance to the Sun. When the Northern Hemisphere leans toward the Sun, it gets summer — and the Southern Hemisphere gets winter at the same time.",
-        "source": "NASA Space Place — Why Are There Seasons?",
-        "url": "https://spaceplace.nasa.gov/seasons/en/"
-      },
-      {
-        "text": "The Sun is a star — an ordinary middle-sized one that looks brilliant only because it's our closest. Its light takes about 8.3 minutes to reach us, so we always see the Sun as it was 8 minutes ago.",
-        "source": "NASA Space Place — All About the Sun",
-        "url": "https://spaceplace.nasa.gov/all-about-the-sun"
-      },
-      {
-        "text": "The Moon is tidally locked: it spins once on its axis in the same time it takes to orbit Earth once, so from the ground we only ever see the same lunar face — the 'far side' is never visible from here.",
-        "source": "NASA — Moon Facts",
-        "url": "https://science.nasa.gov/moon/facts/"
-      }
-    ],
-    "Moons": [
-      {
-        "text": "Moons orbit planets the way planets orbit the Sun — and there are hundreds of them in our solar system, with Saturn leading the count by a wide margin.",
-        "source": "NASA — Moons",
-        "url": "https://science.nasa.gov/solar-system/moons/"
-      },
-      {
-        "text": "Ganymede, a moon of Jupiter, is the largest moon in the solar system — bigger than the planet Mercury — and it even generates its own magnetic field.",
-        "source": "NASA — Jupiter's Moon Ganymede",
-        "url": "https://science.nasa.gov/jupiter/moons/ganymede/"
-      },
-      {
-        "text": "Europa, another Jovian moon, is covered in ice — and beneath that crust may lie a salty ocean with more water than all of Earth's oceans, making it one of the best places to search for life.",
-        "source": "NASA — Jupiter's Moon Europa",
-        "url": "https://science.nasa.gov/jupiter/moons/europa/"
-      },
-      {
-        "text": "Saturn's moon Titan is the only moon with a thick atmosphere, and its lakes and rivers aren't water — they're liquid methane and ethane raining down and pooling at the poles.",
-        "source": "NASA — Saturn's Moon Titan",
-        "url": "https://science.nasa.gov/saturn/moons/titan/"
-      }
-    ],
-    "Planets": [
-      {
-        "text": "Eight planets orbit the Sun, in order: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune. Everything else in the solar system orbits around one of them or around the Sun itself.",
-        "source": "NASA — Planets",
-        "url": "https://science.nasa.gov/solar-system/planets/"
-      },
-      {
-        "text": "The four inner planets — Mercury through Mars — are small and rocky. The four outer planets are giants: Jupiter and Saturn are gas giants, and Uranus and Neptune are ice giants.",
-        "source": "NASA — Planets",
-        "url": "https://science.nasa.gov/solar-system/planets/"
-      },
-      {
-        "text": "Jupiter is so enormous that more than 1,300 Earths could fit inside it — and its Great Red Spot is a storm wider than Earth that has raged for centuries.",
-        "source": "NASA — Jupiter Facts",
-        "url": "https://science.nasa.gov/jupiter/facts/"
-      },
-      {
-        "text": "A 'year' is simply one trip around the Sun, and its length depends on the planet's distance: Mercury's year is 88 Earth days, while Neptune takes about 165 Earth years.",
-        "source": "NASA — Planets",
-        "url": "https://science.nasa.gov/solar-system/planets/"
-      }
-    ],
-    "Small Bodies & Dwarf Planets": [
-      {
-        "text": "Meteor showers happen when Earth plows through a trail of dust left by a comet. The grains burn up as meteors, and they all appear to stream from one point — which is how showers get names like the Perseids.",
-        "source": "NASA — Meteors and Meteorites Facts",
-        "url": "https://science.nasa.gov/solar-system/meteors-meteorites/facts/"
-      },
-      {
-        "text": "Asteroids are rocky leftovers from the solar system's formation 4.6 billion years ago. Most orbit the Sun in the asteroid belt between Mars and Jupiter.",
-        "source": "NASA — Asteroids Facts",
-        "url": "https://science.nasa.gov/solar-system/asteroids/facts/"
-      },
-      {
-        "text": "Comets are icy leftovers. When one swings near the Sun, the ice turns straight to gas, sprouting a glowing coma and a tail that always points away from the Sun.",
-        "source": "NASA — Comets Facts",
-        "url": "https://science.nasa.gov/solar-system/comets/facts/"
-      },
-      {
-        "text": "To be a planet you must orbit the Sun, be round, and clear your orbital neighborhood. A dwarf planet does the first two but not the third — which is why Pluto was reclassified in 2006.",
-        "source": "NASA — Dwarf Planets",
-        "url": "https://science.nasa.gov/dwarf-planets/"
-      }
-    ],
-    "Space Missions": [
-      {
-        "text": "NASA has sent five robotic rovers to Mars: Sojourner, then the twin Spirit and Opportunity, then Curiosity, and now Perseverance — each one bigger and longer-lived than the last.",
-        "source": "NASA Space Place — The Mars Rovers",
-        "url": "https://spaceplace.nasa.gov/mars-rovers/en"
-      },
-      {
-        "text": "Voyager 1 and Voyager 2 launched in 1977, toured the outer planets, and keep flying — they have crossed into interstellar space, carrying golden records of Earth's sounds and greetings.",
-        "source": "NASA — Voyager 1",
-        "url": "https://science.nasa.gov/mission/voyager/voyager-1/"
-      },
-      {
-        "text": "The Hubble Space Telescope orbits above Earth's blurring atmosphere, and in more than three decades it has watched galaxies form, mapped the universe's expansion, and captured images that reshape textbooks.",
-        "source": "NASA — Hubble Space Telescope",
-        "url": "https://science.nasa.gov/mission/hubble/observatory/"
-      },
-      {
-        "text": "The International Space Station is a laboratory orbiting Earth at about 17,500 mph. Since November 2000 people have lived aboard continuously, from many countries, conducting science in microgravity.",
-        "source": "NASA — International Space Station Facts and Figures",
-        "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"
-      }
-    ],
-    "Stars & Deep-Sky": [
-      {
-        "text": "Stars are born in giant clouds of gas and dust. When a star's fuel runs low it swells into a red giant; a Sun-like star then sheds its layers gently, while a massive star ends with a supernova blast.",
-        "source": "NASA — Stars",
-        "url": "https://science.nasa.gov/universe/stars/"
-      },
-      {
-        "text": "A star's color reveals its temperature: blue stars burn hottest, red stars coolest, and our middle-aged yellow Sun sits comfortably in between.",
-        "source": "NASA — Stars",
-        "url": "https://science.nasa.gov/stars/"
-      },
-      {
-        "text": "Light is fast but not instant: it circles Earth seven times in a second, yet still needs years to reach us from the nearest star beyond the Sun — so telescopes are time machines looking into the past.",
-        "source": "NASA Space Place — What Is a Light-Year?",
-        "url": "https://spaceplace.nasa.gov/light-year"
-      },
-      {
-        "text": "The James Webb Space Telescope sees in infrared, letting it slip through dust clouds and spot the universe's first galaxies — light that started traveling when the universe was only a few hundred million years old.",
-        "source": "NASA — Webb Space Telescope Fact Sheet",
-        "url": "https://science.nasa.gov/mission/webb/fact-sheet/"
-      }
-    ]
-  }
+ "categories": {
+  "Celestial Sphere": [
+   {
+    "text": "Astronomers imagine the sky as a giant invisible dome called the celestial sphere, with the stars painted on its inside. The sphere isn't really there \u2014 it's a map that helps us describe where things in the sky are.",
+    "source": "University of Oregon \u2014 Astronomy 122: The Celestial Sphere",
+    "url": "https://pages.uoregon.edu/jschombe/ast122/lectures/lec02.html"
+   },
+   {
+    "text": "Two angles point to anything in the sky: altitude, the degrees above the horizon (0\u00b0 at the horizon, 90\u00b0 straight up), and azimuth, the compass angle along the horizon (north is 0\u00b0, east is 90\u00b0).",
+    "source": "University of Oregon \u2014 Astronomy 122: The Celestial Sphere",
+    "url": "https://pages.uoregon.edu/jschombe/ast122/lectures/lec02.html"
+   },
+   {
+    "text": "The zenith is the spot on the celestial sphere directly over your head. The meridian is the imaginary arc that runs from the north point on the horizon, through the zenith, down to the south point.",
+    "source": "NASA \u2014 Basics of Space Flight: Reference Systems",
+    "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter2-2"
+   },
+   {
+    "text": "An object crosses the meridian at its highest point in the sky for that night \u2014 the best moment to observe it, because you're looking through the least atmosphere.",
+    "source": "NASA \u2014 Basics of Space Flight: Reference Systems",
+    "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter2-2"
+   }
+  ],
+  "Constellations": [
+   {
+    "text": "A constellation is a recognized pattern of stars \u2014 not a random sprinkle. The International Astronomical Union officially lists exactly 88 constellations, and together they tile the whole celestial sphere.",
+    "source": "International Astronomical Union \u2014 Astronomy FAQs: Constellations",
+    "url": "https://www.iau.org/IAU/IAU/Astronomy-FAQs/Constellations.aspx"
+   },
+   {
+    "text": "Stars in a constellation can be enormously far apart in space \u2014 the pattern only looks flat because we see it from one vantage point, inside the Milky Way, looking out.",
+    "source": "International Astronomical Union \u2014 Astronomy FAQs: Constellations",
+    "url": "https://www.iau.org/IAU/IAU/Astronomy-FAQs/Constellations.aspx"
+   },
+   {
+    "text": "Many constellation names come from ancient Greek stories \u2014 Orion the Hunter, Cassiopeia the queen on her throne \u2014 while others were added in modern times to honor tools and southern sky regions.",
+    "source": "International Astronomical Union \u2014 Astronomy FAQs: Constellations",
+    "url": "https://www.iau.org/IAU/IAU/Astronomy-FAQs/Constellations.aspx"
+   },
+   {
+    "text": "Different constellations rule different seasons: as Earth orbits the Sun, the night side of our planet faces different parts of space, so the sky slowly parades through the year.",
+    "source": "Macomb SO \u2014 2026 Starry Starry Night Rules",
+    "url": "https://macombso.org/images/Elementary/Events/Rules/2026%20Rules/2026%20Starry%20Starry%20Night%20-%20Solar%20System.pdf"
+   }
+  ],
+  "Earth, Moon & Sun": [
+   {
+    "text": "The Moon makes no light of its own. Phases are just how much of its sunlit half we can see as it orbits Earth \u2014 new, crescent, quarter, gibbous, full \u2014 repeating about every 29.5 days.",
+    "source": "NASA Space Place \u2014 Moon Phases",
+    "url": "https://spaceplace.nasa.gov/moon-phases/en/"
+   },
+   {
+    "text": "A solar eclipse happens when the Moon's shadow falls on Earth; a lunar eclipse happens when Earth's shadow falls on the Moon. They don't occur monthly because the Moon's orbit is tilted about 5\u00b0.",
+    "source": "NASA \u2014 Types of Eclipses",
+    "url": "https://science.nasa.gov/eclipses/types/"
+   },
+   {
+    "text": "Seasons come from Earth's 23.5\u00b0 axial tilt, not from distance to the Sun. When the Northern Hemisphere leans toward the Sun, it gets summer \u2014 and the Southern Hemisphere gets winter at the same time.",
+    "source": "NASA Space Place \u2014 Why Are There Seasons?",
+    "url": "https://spaceplace.nasa.gov/seasons/en/"
+   },
+   {
+    "text": "The Sun is a star \u2014 an ordinary middle-sized one that looks brilliant only because it's our closest. Its light takes about 8.3 minutes to reach us, so we always see the Sun as it was 8 minutes ago.",
+    "source": "NASA Space Place \u2014 All About the Sun",
+    "url": "https://spaceplace.nasa.gov/all-about-the-sun"
+   },
+   {
+    "text": "The Moon is tidally locked: it spins once on its axis in the same time it takes to orbit Earth once, so from the ground we only ever see the same lunar face \u2014 the 'far side' is never visible from here.",
+    "source": "NASA \u2014 Moon Facts",
+    "url": "https://science.nasa.gov/moon/facts/"
+   }
+  ],
+  "Moons": [
+   {
+    "text": "Moons orbit planets the way planets orbit the Sun \u2014 and there are hundreds of them in our solar system, with Saturn leading the count by a wide margin.",
+    "source": "NASA \u2014 Moons",
+    "url": "https://science.nasa.gov/solar-system/moons/"
+   },
+   {
+    "text": "Ganymede, a moon of Jupiter, is the largest moon in the solar system \u2014 bigger than the planet Mercury \u2014 and it even generates its own magnetic field.",
+    "source": "NASA \u2014 Jupiter's Moon Ganymede",
+    "url": "https://science.nasa.gov/jupiter/moons/ganymede/"
+   },
+   {
+    "text": "Europa, another Jovian moon, is covered in ice \u2014 and beneath that crust may lie a salty ocean with more water than all of Earth's oceans, making it one of the best places to search for life.",
+    "source": "NASA \u2014 Jupiter's Moon Europa",
+    "url": "https://science.nasa.gov/jupiter/moons/europa/"
+   },
+   {
+    "text": "Saturn's moon Titan is the only moon with a thick atmosphere, and its lakes and rivers aren't water \u2014 they're liquid methane and ethane raining down and pooling at the poles.",
+    "source": "NASA \u2014 Saturn's Moon Titan",
+    "url": "https://science.nasa.gov/saturn/moons/titan/"
+   }
+  ],
+  "Planets": [
+   {
+    "text": "Eight planets orbit the Sun, in order: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune. Everything else in the solar system orbits around one of them or around the Sun itself.",
+    "source": "NASA \u2014 Planets",
+    "url": "https://science.nasa.gov/solar-system/planets/"
+   },
+   {
+    "text": "The four inner planets \u2014 Mercury through Mars \u2014 are small and rocky. The four outer planets are giants: Jupiter and Saturn are gas giants, and Uranus and Neptune are ice giants.",
+    "source": "NASA \u2014 Planets",
+    "url": "https://science.nasa.gov/solar-system/planets/"
+   },
+   {
+    "text": "Jupiter is so enormous that more than 1,300 Earths could fit inside it \u2014 and its Great Red Spot is a storm wider than Earth that has raged for centuries.",
+    "source": "NASA \u2014 Jupiter Facts",
+    "url": "https://science.nasa.gov/jupiter/facts/"
+   },
+   {
+    "text": "A 'year' is simply one trip around the Sun, and its length depends on the planet's distance: Mercury's year is 88 Earth days, while Neptune takes about 165 Earth years.",
+    "source": "NASA \u2014 Planets",
+    "url": "https://science.nasa.gov/solar-system/planets/"
+   }
+  ],
+  "Small Bodies & Dwarf Planets": [
+   {
+    "text": "Meteor showers happen when Earth plows through a trail of dust left by a comet. The grains burn up as meteors, and they all appear to stream from one point \u2014 which is how showers get names like the Perseids.",
+    "source": "NASA \u2014 Meteors and Meteorites Facts",
+    "url": "https://science.nasa.gov/solar-system/meteors-meteorites/facts/"
+   },
+   {
+    "text": "Asteroids are rocky leftovers from the solar system's formation 4.6 billion years ago. Most orbit the Sun in the asteroid belt between Mars and Jupiter.",
+    "source": "NASA \u2014 Asteroids Facts",
+    "url": "https://science.nasa.gov/solar-system/asteroids/facts/"
+   },
+   {
+    "text": "Comets are icy leftovers. When one swings near the Sun, the ice turns straight to gas, sprouting a glowing coma and a tail that always points away from the Sun.",
+    "source": "NASA \u2014 Comets Facts",
+    "url": "https://science.nasa.gov/solar-system/comets/facts/"
+   },
+   {
+    "text": "To be a planet you must orbit the Sun, be round, and clear your orbital neighborhood. A dwarf planet does the first two but not the third \u2014 which is why Pluto was reclassified in 2006.",
+    "source": "NASA \u2014 Dwarf Planets",
+    "url": "https://science.nasa.gov/dwarf-planets/"
+   }
+  ],
+  "Stars & Deep-Sky": [
+   {
+    "text": "Stars are born in giant clouds of gas and dust. When a star's fuel runs low it swells into a red giant; a Sun-like star then sheds its layers gently, while a massive star ends with a supernova blast.",
+    "source": "NASA \u2014 Stars",
+    "url": "https://science.nasa.gov/universe/stars/"
+   },
+   {
+    "text": "A star's color reveals its temperature: blue stars burn hottest, red stars coolest, and our middle-aged yellow Sun sits comfortably in between.",
+    "source": "NASA \u2014 Stars",
+    "url": "https://science.nasa.gov/stars/"
+   },
+   {
+    "text": "Light is fast but not instant: it circles Earth seven times in a second, yet still needs years to reach us from the nearest star beyond the Sun \u2014 so telescopes are time machines looking into the past.",
+    "source": "NASA Space Place \u2014 What Is a Light-Year?",
+    "url": "https://spaceplace.nasa.gov/light-year"
+   },
+   {
+    "text": "The James Webb Space Telescope sees in infrared, letting it slip through dust clouds and spot the universe's first galaxies \u2014 light that started traveling when the universe was only a few hundred million years old.",
+    "source": "NASA \u2014 Webb Space Telescope Fact Sheet",
+    "url": "https://science.nasa.gov/mission/webb/fact-sheet/"
+   }
+  ]
+ }
 }

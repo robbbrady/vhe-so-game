@@ -1,119 +1,272 @@
 {
-  "app": {
-    "title": "SO Prep"
-  },
-  "subjects": [
+ "app": {
+  "title": "SO Prep"
+ },
+ "subjects": [
+  {
+   "id": "backyard-biologist",
+   "title": "Backyard Biologist",
+   "subtitle": "Georgia Science Olympiad 2026",
+   "data": "data/backyard-biologist.json",
+   "questions": 237,
+   "reviewStatus": "partial",
+   "studyGuide": "template",
+   "theme": {
+    "light": {
+     "--bg": "#f6f8f4",
+     "--card": "#ffffff",
+     "--text": "#1d2a1f",
+     "--muted": "#5d6b5f",
+     "--line": "#d9e0d5",
+     "--accent": "#2f6b3a",
+     "--accent-text": "#ffffff",
+     "--good": "#1f7a3a",
+     "--good-bg": "#e0f3e5",
+     "--bad": "#b3261e",
+     "--bad-bg": "#fbe4e2",
+     "--warn": "#b26a00",
+     "--bar": "#e5eae1"
+    },
+    "dark": {
+     "--bg": "#121712",
+     "--card": "#1b231c",
+     "--text": "#e8efe8",
+     "--muted": "#a3b0a4",
+     "--line": "#2f3b30",
+     "--accent": "#5fb36f",
+     "--accent-text": "#0d150e",
+     "--good": "#6fd08a",
+     "--good-bg": "#17331f",
+     "--bad": "#ff8f87",
+     "--bad-bg": "#3a1c1a",
+     "--warn": "#e5a94a",
+     "--bar": "#2a352b"
+    }
+   },
+   "background": "meadow",
+   "stickers": [
     {
-      "id": "backyard-biologist",
-      "title": "Backyard Biologist",
-      "subtitle": "Georgia Science Olympiad 2026",
-      "data": "data/backyard-biologist.json",
-      "questions": 237,
-      "reviewStatus": "partial",
-      "studyGuide": "template",
-      "theme": {
-        "light": {
-          "--bg": "#f6f8f4",
-          "--card": "#ffffff",
-          "--text": "#1d2a1f",
-          "--muted": "#5d6b5f",
-          "--line": "#d9e0d5",
-          "--accent": "#2f6b3a",
-          "--accent-text": "#ffffff",
-          "--good": "#1f7a3a",
-          "--good-bg": "#e0f3e5",
-          "--bad": "#b3261e",
-          "--bad-bg": "#fbe4e2",
-          "--warn": "#b26a00",
-          "--bar": "#e5eae1"
-        },
-        "dark": {
-          "--bg": "#121712",
-          "--card": "#1b231c",
-          "--text": "#e8efe8",
-          "--muted": "#a3b0a4",
-          "--line": "#2f3b30",
-          "--accent": "#5fb36f",
-          "--accent-text": "#0d150e",
-          "--good": "#6fd08a",
-          "--good-bg": "#17331f",
-          "--bad": "#ff8f87",
-          "--bad-bg": "#3a1c1a",
-          "--warn": "#e5a94a",
-          "--bar": "#2a352b"
-        }
-      },
-      "background": "meadow",
-      "stickers": [
-        { "id": "first",    "e": "🐣", "n": "First Flight",   "h": "Play your first session",           "axis": "consistency" },
-        { "id": "streak3",  "e": "🪺", "n": "Nest Keeper",    "h": "Practice 3 days in a row",          "axis": "consistency" },
-        { "id": "streak7",  "e": "🐦", "n": "Weekend Flock",  "h": "Practice 7 days in a row",          "axis": "consistency" },
-        { "id": "streak14", "e": "🦉", "n": "Owl Knows",      "h": "Practice 14 days in a row",         "axis": "consistency" },
-        { "id": "streak30", "e": "🦅", "n": "Full Flock",     "h": "Practice 30 days in a row",         "axis": "consistency" },
-        { "id": "daily10",  "e": "📅", "n": "Daily Ten",      "h": "Complete 10 daily challenges",      "axis": "challenge" },
-        { "id": "weekly4",  "e": "🗓️", "n": "Weekly Four",   "h": "Complete 4 weekly challenges",      "axis": "challenge" },
-        { "id": "mastery1", "e": "🎯", "n": "Sharpshooter",   "h": "Earn your first mastery challenge", "axis": "challenge" },
-        { "id": "perfect",  "e": "💯", "n": "Perfect Day",    "h": "Finish a session with no misses",   "axis": "accuracy" },
-        { "id": "cat90",    "e": "🌟", "n": "Star Pupil",     "h": "Reach 90%+ on any category",        "axis": "accuracy" },
-        { "id": "best",     "e": "🏆", "n": "Personal Best",  "h": "Beat your best session accuracy",   "axis": "accuracy" },
-        { "id": "sweep",    "e": "⚡", "n": "Hot Streak",     "h": "Get 5 right in a row",              "axis": "accuracy" }
-      ]
+     "id": "first",
+     "e": "\ud83d\udc23",
+     "n": "First Flight",
+     "h": "Play your first session",
+     "axis": "consistency"
     },
     {
-      "id": "starry-starry-night",
-      "title": "Starry, Starry Night",
-      "subtitle": "Georgia Science Olympiad 2026",
-      "data": "data/starry-starry-night.json",
-      "questions": 214,
-      "reviewStatus": "unreviewed",
-      "studyGuide": "template",
-      "theme": {
-        "light": {
-          "--bg": "#f4f6fc",
-          "--card": "#ffffff",
-          "--text": "#1a2040",
-          "--muted": "#5a6485",
-          "--line": "#d5daec",
-          "--accent": "#2f45b8",
-          "--accent-text": "#ffffff",
-          "--good": "#1f7a3a",
-          "--good-bg": "#e0f3e5",
-          "--bad": "#b3261e",
-          "--bad-bg": "#fbe4e2",
-          "--warn": "#b26a00",
-          "--bar": "#e1e6f3"
-        },
-        "dark": {
-          "--bg": "#0b1030",
-          "--card": "#151c42",
-          "--text": "#e8ecfa",
-          "--muted": "#a3acd0",
-          "--line": "#2a3566",
-          "--accent": "#f2b632",
-          "--accent-text": "#0b1030",
-          "--good": "#6fd08a",
-          "--good-bg": "#17331f",
-          "--bad": "#ff8f87",
-          "--bad-bg": "#3a1c1a",
-          "--warn": "#e5a94a",
-          "--bar": "#263058"
-        }
-      },
-      "background": "night-sky",
-      "stickers": [
-        { "id": "first",    "e": "🌠", "n": "First Spark",    "h": "Play your first session",           "axis": "consistency" },
-        { "id": "streak3",  "e": "🌙", "n": "Three Nights",   "h": "Practice 3 days in a row",          "axis": "consistency" },
-        { "id": "streak7",  "e": "✨", "n": "Seven Stars",    "h": "Practice 7 days in a row",          "axis": "consistency" },
-        { "id": "streak14", "e": "🌌", "n": "Fourteen Nights","h": "Practice 14 days in a row",         "axis": "consistency" },
-        { "id": "streak30", "e": "🪐", "n": "Full Orbit",     "h": "Practice 30 days in a row",         "axis": "consistency" },
-        { "id": "daily10",  "e": "🌞", "n": "Daily Ten",      "h": "Complete 10 daily challenges",      "axis": "challenge" },
-        { "id": "weekly4",  "e": "🌛", "n": "Weekly Four",   "h": "Complete 4 weekly challenges",      "axis": "challenge" },
-        { "id": "mastery1", "e": "🔭", "n": "First Discovery","h": "Earn your first mastery challenge", "axis": "challenge" },
-        { "id": "perfect",  "e": "💯", "n": "Perfect Night",  "h": "Finish a session with no misses",   "axis": "accuracy" },
-        { "id": "cat90",    "e": "🌟", "n": "Guiding Star",   "h": "Reach 90%+ on any category",        "axis": "accuracy" },
-        { "id": "best",     "e": "🏆", "n": "Personal Best",  "h": "Beat your best session accuracy",   "axis": "accuracy" },
-        { "id": "sweep",    "e": "☄️", "n": "Comet Streak",   "h": "Get 5 right in a row",              "axis": "accuracy" }
-      ]
+     "id": "streak3",
+     "e": "\ud83e\udeba",
+     "n": "Nest Keeper",
+     "h": "Practice 3 days in a row",
+     "axis": "consistency"
+    },
+    {
+     "id": "streak7",
+     "e": "\ud83d\udc26",
+     "n": "Weekend Flock",
+     "h": "Practice 7 days in a row",
+     "axis": "consistency"
+    },
+    {
+     "id": "streak14",
+     "e": "\ud83e\udd89",
+     "n": "Owl Knows",
+     "h": "Practice 14 days in a row",
+     "axis": "consistency"
+    },
+    {
+     "id": "streak30",
+     "e": "\ud83e\udd85",
+     "n": "Full Flock",
+     "h": "Practice 30 days in a row",
+     "axis": "consistency"
+    },
+    {
+     "id": "daily10",
+     "e": "\ud83d\udcc5",
+     "n": "Daily Ten",
+     "h": "Complete 10 daily challenges",
+     "axis": "challenge"
+    },
+    {
+     "id": "weekly4",
+     "e": "\ud83d\uddd3\ufe0f",
+     "n": "Weekly Four",
+     "h": "Complete 4 weekly challenges",
+     "axis": "challenge"
+    },
+    {
+     "id": "mastery1",
+     "e": "\ud83c\udfaf",
+     "n": "Sharpshooter",
+     "h": "Earn your first mastery challenge",
+     "axis": "challenge"
+    },
+    {
+     "id": "perfect",
+     "e": "\ud83d\udcaf",
+     "n": "Perfect Day",
+     "h": "Finish a session with no misses",
+     "axis": "accuracy"
+    },
+    {
+     "id": "cat90",
+     "e": "\ud83c\udf1f",
+     "n": "Star Pupil",
+     "h": "Reach 90%+ on any category",
+     "axis": "accuracy"
+    },
+    {
+     "id": "best",
+     "e": "\ud83c\udfc6",
+     "n": "Personal Best",
+     "h": "Beat your best session accuracy",
+     "axis": "accuracy"
+    },
+    {
+     "id": "sweep",
+     "e": "\u26a1",
+     "n": "Hot Streak",
+     "h": "Get 5 right in a row",
+     "axis": "accuracy"
     }
-  ]
+   ]
+  },
+  {
+   "id": "starry-starry-night",
+   "title": "Starry, Starry Night",
+   "subtitle": "Georgia Science Olympiad 2026",
+   "data": "data/starry-starry-night.json",
+   "questions": 174,
+   "reviewStatus": "unreviewed",
+   "studyGuide": "template",
+   "studyPages": {
+    "Constellations": "study-pages/constellations.html",
+    "Stars & Deep-Sky": "study-pages/stars-deep-sky.html",
+    "Earth, Moon & Sun": "study-pages/earth-moon-sun.html",
+    "Planets": "study-pages/planets.html",
+    "Small Bodies & Dwarf Planets": "study-pages/small-bodies.html",
+    "Moons": "study-pages/moons.html",
+    "Celestial Sphere": "study-pages/celestial-sphere.html"
+   },
+   "theme": {
+    "light": {
+     "--bg": "#f4f6fc",
+     "--card": "#ffffff",
+     "--text": "#1a2040",
+     "--muted": "#5a6485",
+     "--line": "#d5daec",
+     "--accent": "#2f45b8",
+     "--accent-text": "#ffffff",
+     "--good": "#1f7a3a",
+     "--good-bg": "#e0f3e5",
+     "--bad": "#b3261e",
+     "--bad-bg": "#fbe4e2",
+     "--warn": "#b26a00",
+     "--bar": "#e1e6f3"
+    },
+    "dark": {
+     "--bg": "#0b1030",
+     "--card": "#151c42",
+     "--text": "#e8ecfa",
+     "--muted": "#a3acd0",
+     "--line": "#2a3566",
+     "--accent": "#f2b632",
+     "--accent-text": "#0b1030",
+     "--good": "#6fd08a",
+     "--good-bg": "#17331f",
+     "--bad": "#ff8f87",
+     "--bad-bg": "#3a1c1a",
+     "--warn": "#e5a94a",
+     "--bar": "#263058"
+    }
+   },
+   "background": "night-sky",
+   "stickers": [
+    {
+     "id": "first",
+     "e": "\ud83c\udf20",
+     "n": "First Spark",
+     "h": "Play your first session",
+     "axis": "consistency"
+    },
+    {
+     "id": "streak3",
+     "e": "\ud83c\udf19",
+     "n": "Three Nights",
+     "h": "Practice 3 days in a row",
+     "axis": "consistency"
+    },
+    {
+     "id": "streak7",
+     "e": "\u2728",
+     "n": "Seven Stars",
+     "h": "Practice 7 days in a row",
+     "axis": "consistency"
+    },
+    {
+     "id": "streak14",
+     "e": "\ud83c\udf0c",
+     "n": "Fourteen Nights",
+     "h": "Practice 14 days in a row",
+     "axis": "consistency"
+    },
+    {
+     "id": "streak30",
+     "e": "\ud83e\ude90",
+     "n": "Full Orbit",
+     "h": "Practice 30 days in a row",
+     "axis": "consistency"
+    },
+    {
+     "id": "daily10",
+     "e": "\ud83c\udf1e",
+     "n": "Daily Ten",
+     "h": "Complete 10 daily challenges",
+     "axis": "challenge"
+    },
+    {
+     "id": "weekly4",
+     "e": "\ud83c\udf1b",
+     "n": "Weekly Four",
+     "h": "Complete 4 weekly challenges",
+     "axis": "challenge"
+    },
+    {
+     "id": "mastery1",
+     "e": "\ud83d\udd2d",
+     "n": "First Discovery",
+     "h": "Earn your first mastery challenge",
+     "axis": "challenge"
+    },
+    {
+     "id": "perfect",
+     "e": "\ud83d\udcaf",
+     "n": "Perfect Night",
+     "h": "Finish a session with no misses",
+     "axis": "accuracy"
+    },
+    {
+     "id": "cat90",
+     "e": "\ud83c\udf1f",
+     "n": "Guiding Star",
+     "h": "Reach 90%+ on any category",
+     "axis": "accuracy"
+    },
+    {
+     "id": "best",
+     "e": "\ud83c\udfc6",
+     "n": "Personal Best",
+     "h": "Beat your best session accuracy",
+     "axis": "accuracy"
+    },
+    {
+     "id": "sweep",
+     "e": "\u2604\ufe0f",
+     "n": "Comet Streak",
+     "h": "Get 5 right in a row",
+     "axis": "accuracy"
+    }
+   ]
+  }
+ ]
 }

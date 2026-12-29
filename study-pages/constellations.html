@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Star Maps — Constellations Guide</title>
+<style>
+  :root{
+    --bg:#0b1120;
+    --bg2:#101a33;
+    --card:rgba(255,255,255,.05);
+    --stroke:rgba(255,255,255,.12);
+    --gold:#f2b632;
+    --blue:#5b9dff;
+    --violet:#a78bfa;
+    --red:#f87171;
+    --teal:#2dd4bf;
+    --accent:#38bdf8;
+    --text:#e2e8f0;
+    --muted:#94a3b8;
+    --radius:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;
+  }
+  /* ---------- animated background ---------- */
+  .bg-orbs{position:fixed;inset:0;z-index:-1;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3;animation:drift 26s ease-in-out infinite alternate}
+  .orb.o1{width:520px;height:520px;background:#1e3a8a;top:-140px;left:-120px}
+  .orb.o2{width:480px;height:480px;background:#581c87;bottom:-120px;right:-100px;animation-delay:-8s}
+  .orb.o3{width:380px;height:380px;background:#0c4a6e;top:40%;left:55%;animation-delay:-16s}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,-50px) scale(1.15)}}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 6vw;background:rgba(11,17,32,.75);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--stroke);
+  }
+  .logo{font-weight:800;font-size:1.25rem;letter-spacing:.5px}
+  .logo span{background:linear-gradient(90deg,var(--gold),var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav ul{display:flex;gap:22px;list-style:none;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;font-size:.95rem;transition:color .2s}
+  nav a:hover{color:#fff}
+
+  /* ---------- hero ---------- */
+  header{
+    min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:70px 6vw 50px;position:relative;
+  }
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:4px;font-size:.8rem;color:var(--gold);
+    border:1px solid var(--stroke);padding:6px 18px;border-radius:99px;background:var(--card);
+  }
+  h1{
+    font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;line-height:1.1;margin:26px 0 14px;
+    background:linear-gradient(120deg,#fff 20%,var(--gold) 55%,var(--blue) 80%,var(--violet));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .subtitle{max-width:640px;color:var(--muted);font-size:1.1rem}
+  .hero-btns{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+  .btn{
+    padding:13px 30px;border-radius:99px;font-weight:700;text-decoration:none;font-size:1rem;
+    transition:transform .2s,box-shadow .2s;cursor:pointer;border:none;display:inline-block;
+  }
+  .btn.primary{background:linear-gradient(90deg,var(--gold),var(--blue));color:#0b1120;box-shadow:0 8px 30px rgba(56,189,248,.35)}
+  .btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--stroke)}
+  .btn:hover{transform:translateY(-3px) scale(1.03)}
+  .float-star{position:absolute;pointer-events:none;user-select:none;animation:floaty 9s ease-in-out infinite;opacity:.85}
+  .fs1{top:16%;left:9%;font-size:2.4rem}
+  .fs2{top:60%;left:13%;font-size:1.8rem;animation-delay:-3s}
+  .fs3{top:22%;right:10%;font-size:2rem;animation-delay:-5s}
+  .fs4{top:66%;right:14%;font-size:1.6rem;animation-delay:-7s}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-24px) rotate(6deg)}}
+
+  /* ---------- sections ---------- */
+  section{padding:80px 6vw;max-width:1200px;margin:0 auto}
+  .section-tag{color:var(--accent);text-transform:uppercase;letter-spacing:3px;font-size:.78rem;font-weight:700}
+  h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:850;margin:8px 0 10px}
+  .lead{color:var(--muted);max-width:720px;margin-bottom:34px}
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ---------- sky explorer ---------- */
+  .season-filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+  .sf{
+    padding:7px 18px;border-radius:99px;border:1px solid var(--stroke);background:var(--card);
+    color:var(--muted);font-weight:700;cursor:pointer;font-size:.88rem;transition:all .2s;
+  }
+  .sf:hover{color:#fff;border-color:var(--accent)}
+  .sf.on{background:linear-gradient(90deg,#1e3a8a,#0c4a6e);color:#bfdbfe;border-color:var(--blue)}
+  .explorer{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}
+  @media(max-width:900px){.explorer{grid-template-columns:1fr}}
+  .sky-stage{
+    position:relative;border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    min-height:480px;background:
+      radial-gradient(1000px 500px at 80% -10%,rgba(88,28,135,.35),transparent 60%),
+      radial-gradient(800px 500px at 10% 110%,rgba(30,58,138,.45),transparent 60%),
+      linear-gradient(180deg,#070c1a 0%,#0b1120 60%,#101a33 100%);
+    display:flex;align-items:center;justify-content:center;padding:18px;
+  }
+  .sky-stage svg{width:100%;height:auto;max-height:560px}
+  .tw{animation:twinkle 3.4s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+  .const-line{stroke:rgba(148,197,255,.5);stroke-width:.7;stroke-dasharray:2.4 2.4;fill:none;transition:stroke .3s}
+  .const-line.lit{stroke:var(--xpc,#93c5fd);stroke-width:1.2;stroke-dasharray:none;filter:drop-shadow(0 0 2px var(--xpc,#93c5fd))}
+  .hotstar{cursor:pointer;transition:filter .2s}
+  .hotstar:hover{filter:brightness(1.5) drop-shadow(0 0 10px rgba(255,255,255,.6))}
+  .hotstar.selected{filter:brightness(1.6) drop-shadow(0 0 14px rgba(255,255,255,.8))}
+  .star-label{font:600 12px "Segoe UI",sans-serif;fill:#e2e8f0;pointer-events:none;paint-order:stroke;stroke:rgba(0,0,0,.6);stroke-width:3px}
+  .sky-label{font:700 2.6px "Segoe UI",sans-serif;fill:#e2e8f0;pointer-events:none;paint-order:stroke;stroke:rgba(0,0,0,.65);stroke-width:.6px;letter-spacing:.03px}
+  .stage-caption{
+    position:absolute;left:0;right:0;bottom:0;padding:10px 18px;font-size:.82rem;color:var(--muted);
+    background:linear-gradient(180deg,transparent,rgba(7,12,26,.85));text-align:center;pointer-events:none;
+  }
+  .info-panel{
+    background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;min-height:480px;transition:border-color .3s,box-shadow .3s;
+  }
+  .info-panel.glow{border-color:var(--xpc,var(--accent));box-shadow:0 0 34px -12px var(--xpc,var(--accent))}
+  .info-panel h3{font-size:1.5rem;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+  .fact-pill{
+    font-size:.7rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);
+    border:1px solid var(--stroke);padding:4px 12px;border-radius:99px;margin:10px 0 14px;
+    display:inline-block;width:fit-content;
+  }
+  .info-panel p{color:var(--muted);margin-bottom:10px}
+  .info-panel .star-fact{color:#cbd5e1;background:rgba(255,255,255,.04);border-left:3px solid var(--xpc,var(--accent));padding:10px 14px;border-radius:0 10px 10px 0;margin-top:6px}
+  .info-panel .star-fact b{color:#fff}
+  .info-panel .hint{margin-top:auto;padding-top:18px;font-size:.85rem;color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+  .chip{
+    padding:8px 15px;border-radius:99px;background:var(--card);border:1px solid var(--stroke);
+    font-size:.84rem;cursor:pointer;color:var(--muted);transition:all .2s;
+  }
+  .chip:hover{color:#fff;border-color:var(--accent);transform:translateY(-2px)}
+  .chip.on{color:#fff;border-color:var(--xpc,var(--accent));background:color-mix(in srgb,var(--xpc,var(--accent)) 18%,transparent);box-shadow:0 0 14px -4px var(--xpc,var(--accent))}
+
+  /* ---------- star hop lab ---------- */
+  .hop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:900px){.hop-grid{grid-template-columns:1fr}}
+  .hop-card{
+    background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);
+    padding:22px;transition:transform .25s,border-color .25s;display:flex;flex-direction:column;
+  }
+  .hop-card:hover{transform:translateY(-5px);border-color:var(--accent)}
+  .hop-card h3{font-size:1.15rem;margin-bottom:6px}
+  .hop-card p{color:var(--muted);font-size:.92rem;margin-bottom:14px}
+  .hop-card svg{width:100%;height:auto;background:linear-gradient(180deg,#070c1a,#101a33);border-radius:14px;border:1px solid var(--stroke)}
+  .hop-btn{
+    margin-top:14px;padding:9px 18px;border-radius:99px;border:1px solid var(--stroke);
+    background:var(--card);color:var(--text);font-weight:700;cursor:pointer;font-size:.85rem;transition:all .2s;
+  }
+  .hop-btn:hover{border-color:var(--gold);color:var(--gold)}
+  .hop-path{stroke-dasharray:200;stroke-dashoffset:200;transition:stroke-dashoffset 1.6s ease}
+  .hop-path.drawn{stroke-dashoffset:0}
+
+  /* ---------- fact strip ---------- */
+  .fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .fact-card{
+    background:linear-gradient(160deg,rgba(30,58,138,.25),rgba(11,17,32,.4));
+    border:1px solid var(--stroke);border-radius:var(--radius);padding:24px;transition:transform .25s,border-color .25s;
+  }
+  .fact-card:hover{transform:translateY(-5px);border-color:var(--violet)}
+  .fact-card .big{font-size:2.2rem;margin-bottom:8px;display:block}
+  .fact-card h3{font-size:1.05rem;margin-bottom:6px}
+  .fact-card p{color:var(--muted);font-size:.92rem}
+
+  footer{
+    text-align:center;padding:46px 6vw;color:var(--muted);font-size:.9rem;
+    border-top:1px solid var(--stroke);
+  }
+  footer b{color:var(--text)}
+  @media (prefers-reduced-motion: reduce){
+    .orb,.float-star,.tw{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+    .hop-path{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+<nav>
+  <div class="logo">🔭 Star<span>Maps</span></div>
+  <ul>
+    <li><a href="#explorer">Sky Explorer</a></li>
+    <li><a href="#seasons">Seasonal Sky</a></li>
+    <li><a href="#hops">Star-Hopping</a></li>
+    <li><a href="#bigideas">Big Ideas</a></li>
+  </ul>
+</nav>
+
+<header>
+  <span class="float-star fs1">✨</span><span class="float-star fs2">🌟</span>
+  <span class="float-star fs3">💫</span><span class="float-star fs4">⭐</span>
+  <div class="eyebrow">Starry, Starry Night · Study Guide</div>
+  <h1>The Constellations</h1>
+  <p class="subtitle">Eighteen star patterns share the night sky with us. Click around, meet the stars,
+  and learn the stories, seasons, and secret shortcuts the sky has to offer.</p>
+  <div class="hero-btns">
+    <a class="btn primary" href="#explorer">🗺️ Open the Sky Explorer</a>
+    <a class="btn ghost" href="#hops">⭐ Learn Star-Hopping</a>
+  </div>
+</header>
+
+<section id="explorer" class="reveal">
+  <div class="section-tag">Interactive Sky Explorer</div>
+  <h2>Pick a Constellation — Watch the Sky Redraw</h2>
+  <p class="lead">Choose one of the 18 constellations from the official Starry, Starry Night list.
+  The star map redraws with its real star pattern. Then <b>click any star</b> on the map to meet it —
+  many of the bright ones have names and stories of their own.</p>
+
+  <div class="season-filters" id="seasonFilters" role="group" aria-label="Filter constellations by season"></div>
+
+  <div class="explorer">
+    <div class="sky-stage" id="skyStage">
+      <svg id="skySvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Constellation star map"></svg>
+      <div class="stage-caption" id="stageCaption"></div>
+    </div>
+    <aside class="info-panel" id="infoPanel" aria-live="polite"></aside>
+  </div>
+  <div class="chips" id="constChips" role="group" aria-label="Constellations"></div>
+</section>
+
+<section id="seasons" class="reveal">
+  <div class="section-tag">Seasonal Sky</div>
+  <h2>The Sky Changes With the Seasons</h2>
+  <p class="lead">Earth orbits the Sun, so the night side of our planet faces different directions in
+  space through the year. That's why different constellations rule different seasons — the sky is a
+  calendar made of stars.</p>
+  <div class="fact-grid" id="seasonGrid"></div>
+</section>
+
+<section id="hops" class="reveal">
+  <div class="section-tag">Star-Hopping Lab</div>
+  <h2>Secret Shortcuts Across the Sky</h2>
+  <p class="lead">Navigators don't memorize the whole sky — they learn a few bright stars and hop
+  between them. Press each button to draw the path and watch how one star leads to the next.</p>
+  <div class="hop-grid">
+    <div class="hop-card">
+      <h3>🧭 Pointers to Polaris</h3>
+      <p>The two stars at the end of the Big Dipper's bowl — <b>Merak</b> and <b>Dubhe</b> — are called
+      the Pointers. Follow the line between them up and out: it lands on <b>Polaris</b>, the North Star.
+      It sits above Earth's North Pole, so it never moves — facing it means facing north.</p>
+      <svg viewBox="0 0 200 120" id="hop1">
+        <circle cx="30" cy="86" r="4" fill="#93c5fd"/><circle cx="52" cy="94" r="4.5" fill="#93c5fd"/>
+        <text x="18" y="106" class="star-label" font-size="9">Merak</text>
+        <text x="46" y="112" class="star-label" font-size="9">Dubhe</text>
+        <circle cx="150" cy="24" r="5" fill="#fbbf24"/>
+        <text x="132" y="12" class="star-label" font-size="9">Polaris ⭐</text>
+        <circle cx="90" cy="40" r="1.4" fill="#64748b"/><circle cx="120" cy="70" r="1.2" fill="#64748b"/>
+        <circle cx="170" cy="90" r="1.2" fill="#64748b"/><circle cx="70" cy="20" r="1" fill="#64748b"/>
+        <line class="hop-path" x1="52" y1="94" x2="150" y2="24" stroke="#fbbf24" stroke-width="2"/>
+      </svg>
+      <button class="hop-btn" data-hop="hop1" data-target="hop1">✨ Draw the Pointer line</button>
+    </div>
+    <div class="hop-card">
+      <h3>🏹 Arc to Arcturus</h3>
+      <p>Follow the <b>curve of the Big Dipper's handle</b> and it arcs across the sky to brilliant
+      orange <b>Arcturus</b> in Bootes, the herdsman. Keep going the same direction and you "spike"
+      straight down to blue <b>Spica</b> in Virgo. Rhythm to remember: <i>arc to Arcturus, speed to Spica.</i></p>
+      <svg viewBox="0 0 200 120" id="hop2">
+        <circle cx="26" cy="26" r="4" fill="#93c5fd"/><circle cx="50" cy="34" r="4" fill="#93c5fd"/>
+        <circle cx="72" cy="46" r="4" fill="#93c5fd"/><circle cx="96" cy="66" r="4.5" fill="#93c5fd"/>
+        <text x="12" y="16" class="star-label" font-size="9">Big Dipper handle</text>
+        <circle cx="140" cy="88" r="5.5" fill="#fb923c"/>
+        <text x="120" y="106" class="star-label" font-size="9">Arcturus 🟠</text>
+        <circle cx="176" cy="46" r="4.5" fill="#60a5fa"/>
+        <text x="160" y="34" class="star-label" font-size="9">Spica 🔵</text>
+        <path class="hop-path" d="M 96 66 Q 150 96 140 88 M 140 88 Q 168 70 176 46" fill="none" stroke="#fb923c" stroke-width="2"/>
+      </svg>
+      <button class="hop-btn" data-hop="hop2">✨ Arc &amp; spike</button>
+    </div>
+    <div class="hop-card">
+      <h3>🔺 The Summer Triangle</h3>
+      <p>Three brilliant stars — <b>Vega</b> (Lyra), <b>Deneb</b> (Cygnus), and <b>Altair</b> (Aquila) —
+      form a huge triangle overhead on summer nights. Learn these three and you can find half the
+      summer sky. Winter has its own triangle: Sirius, Procyon, and Betelgeuse.</p>
+      <svg viewBox="0 0 200 120" id="hop3">
+        <circle cx="100" cy="18" r="5" fill="#a5b4fc"/>
+        <text x="88" y="8" class="star-label" font-size="9">Vega</text>
+        <circle cx="40" cy="96" r="5" fill="#fcd34d"/>
+        <text x="20" y="112" class="star-label" font-size="9">Deneb</text>
+        <circle cx="164" cy="88" r="5" fill="#fda4af"/>
+        <text x="150" y="106" class="star-label" font-size="9">Altair</text>
+        <circle cx="70" cy="50" r="1.2" fill="#64748b"/><circle cx="130" cy="60" r="1.2" fill="#64748b"/>
+        <path class="hop-path" d="M 100 18 L 40 96 L 164 88 Z" fill="none" stroke="#a78bfa" stroke-width="2"/>
+      </svg>
+      <button class="hop-btn" data-hop="hop3">✨ Light up the triangle</button>
+    </div>
+  </div>
+</section>
+
+<section id="bigideas" class="reveal">
+  <div class="section-tag">Big Ideas</div>
+  <h2>What a Constellation Really Is</h2>
+  <p class="lead">A few facts that turn a sprinkle of stars into a map worth memorizing.</p>
+  <div class="fact-grid">
+    <div class="fact-card"><span class="big">🎨</span><h3>Patterns, not pictures in space</h3>
+      <p>A constellation is a recognized pattern of stars — but the stars can be trillions of miles
+      apart. The picture only looks flat because we see it from one spot: Earth. Like clouds that
+      look like animals from below.</p></div>
+    <div class="fact-card"><span class="big">🏛️</span><h3>Names from ancient stories</h3>
+      <p>Many names come from Greek myths: Orion the Hunter, Cassiopeia the queen on her throne,
+      Perseus and Andromeda. The sky has been telling stories for thousands of years.</p></div>
+    <div class="fact-card"><span class="big">🗺️</span><h3>88 official sky regions</h3>
+      <p>The International Astronomical Union divides the whole sky into 88 official constellations —
+      every point in the sky belongs to one of them, like states on a map.</p></div>
+    <div class="fact-card"><span class="big">🧭</span><h3>Circumpolar never sets</h3>
+      <p>Near the celestial pole, some constellations — Ursa Major, Ursa Minor, Cassiopeia, Draco —
+      never sink below the horizon from the northern hemisphere. They're up <i>every</i> night of the year.</p></div>
+  </div>
+</section>
+
+<footer>
+  <b>Star Maps</b> · a Starry, Starry Night study guide — questions live in the Quiz, learning lives here. ✨
+</footer>
+
+<script>
+const CONSTELLATIONS=[
+{id:"orion",name:"Orion",emoji:"🏹",color:"#f87171",season:"winter",
+ meaning:"The Hunter",
+ story:"The most recognizable constellation in the sky — a great hunter with a belt of three bright stars. In Greek myth, Orion boasted he could kill every animal on Earth, so the sea sent a scorpion to stop him; the two constellations are set on opposite sides of the sky so they never appear together.",
+ stars:[
+  {n:"Betelgeuse",x:68,y:20,m:3,f:"A red supergiant so enormous that if it replaced the Sun, it would swallow Jupiter's orbit. It may explode as a supernova within the next 100,000 years — astronomers' favorite future firework."},
+  {n:"Bellatrix",x:30,y:24,m:2,f:"Called the 'Amazon Star' — a hot blue giant that marks Orion's other shoulder."},
+  {n:"Meissa",x:49,y:10,m:1,f:"Marks Orion's head, between the two shoulders."},
+  {n:"Alnitak",x:60,y:48,m:2,f:"The eastern end of Orion's Belt, wrapped in the flame-like nebula IC 434 (where the famous Horsehead Nebula lives)."},
+  {n:"Alnilam",x:50,y:51,m:2,f:"The middle belt star — a supergiant about 2,000 light-years away, shining mostly because we line it up with its neighbors."},
+  {n:"Mintaka",x:40,y:54,m:2,f:"The western belt star; it sits almost exactly on the celestial equator."},
+  {n:"Saiph",x:64,y:80,m:2,f:"Orion's right knee — a blue supergiant, though it looks dimmer than Rigel only because it is farther away."},
+  {n:"Rigel",x:30,y:86,m:3,f:"A blue supergiant blasting out roughly 40,000 times the Sun's light — the 'foot' of the Hunter and Orion's brightest star."}],
+ lines:[[2,0],[2,1],[0,3],[1,5],[3,4],[4,5],[3,6],[5,7]]},
+{id:"ursa-major",name:"Ursa Major",emoji:"🐻",color:"#60a5fa",season:"year",
+ meaning:"The Great Bear",
+ story:"Home of the Big Dipper, the most famous asterism (star pattern) in the sky. In myth, a nymph was transformed into a bear and placed in the sky; its bowl and handle trace the bear's long body.",
+ stars:[
+  {n:"Dubhe",x:80,y:26,m:2,f:"An orange giant and one of the Pointers — the line from Merak through Dubhe finds Polaris."},
+  {n:"Merak",x:77,y:44,m:2,f:"The lower bowl star, 'the loins of the bear,' and the second Pointer."},
+  {n:"Phecda",x:58,y:50,m:1,f:"The bottom of the Dipper's bowl."},
+  {n:"Megrez",x:60,y:32,m:1,f:"Faintest of the seven — where the bowl meets the handle."},
+  {n:"Alioth",x:42,y:34,m:2,f:"The brightest star of Ursa Major, sitting mid-handle."},
+  {n:"Mizar",x:27,y:38,m:2,f:"The classic eyesight test: a faint companion called Alcor sits right beside it. Ancient armies used spotting Alcor as an eye exam."},
+  {n:"Alkaid",x:10,y:28,m:2,f:"The tip of the handle — its light left the star before the United States existed."}],
+ lines:[[0,1],[1,2],[2,3],[3,0],[3,4],[4,5],[5,6]]},
+{id:"ursa-minor",name:"Ursa Minor",emoji:"🧭",color:"#fbbf24",season:"year",
+ meaning:"The Little Bear",
+ story:"The Little Dipper — and home of Polaris, the North Star. Its handle ends at the pole, so the whole pattern hangs almost motionless while the rest of the sky wheels around it.",
+ stars:[
+  {n:"Polaris",x:12,y:18,m:3,f:"The North Star — it sits within 1° of the celestial pole, so it never rises or sets. Face it and you face true north. It's actually a triple star system."},
+  {n:"Yildun",x:28,y:26,m:1,f:"A mid-handle star of the Little Dipper."},
+  {n:"Pherkad",x:72,y:68,m:2,f:"One of the 'Guardians of the Pole' — with Kochab it bracketed Polaris thousands of years ago."},
+  {n:"Kochab",x:82,y:54,m:2,f:"The other Guardian of the Pole — an orange giant that was the brightest northern pole star around 2000 BC."}],
+ lines:[[0,1],[1,3],[3,2],[2,0]]},
+{id:"cassiopeia",name:"Cassiopeia",emoji:"👑",color:"#f472b6",season:"year",
+ meaning:"The Queen",
+ story:"A bright, unmistakable 'W' (or 'M') circling the north celestial pole. It tells the vain queen of Greek myth who bragged she was more beautiful than the sea nymphs.",
+ stars:[
+  {n:"Schedar",x:28,y:50,m:2,f:"The queen's heart — an orange giant about 230 light-years away."},
+  {n:"Caph",x:12,y:30,m:1,f:"The western end of the W."},
+  {n:"Gamma Cas",x:48,y:32,m:2,f:"A variable star whose brightening inspired the name 'Cepheid' — a kind of pulsing star used to measure cosmic distances."},
+  {n:"Ruchbah",x:66,y:52,m:1,f:"The knee of the queen, middle of the W's right side."},
+  {n:"Segin",x:86,y:30,m:1,f:"The eastern tip of the W."}],
+ lines:[[1,0],[0,2],[2,3],[3,4]]},
+{id:"cygnus",name:"Cygnus",emoji:"🦢",color:"#38bdf8",season:"summer",
+ meaning:"The Swan",
+ story:"The Northern Cross, flying down the Milky Way. Deneb marks the swan's tail and Albireo its beak. It's rich in star clouds because we're looking along the galaxy's own disk.",
+ stars:[
+  {n:"Deneb",x:50,y:10,m:3,f:"One of the most luminous stars known — hundreds of thousands of times brighter than the Sun, but 2,600 light-years away. Corner of the Summer Triangle."},
+  {n:"Sadr",x:47,y:44,m:2,f:"The heart of the Northern Cross, surrounded by a glowing cloud of gas."},
+  {n:"Albireo",x:45,y:88,m:2,f:"Winner of the telescope beauty contest: a gold star paired with a sapphire one — the finest double star in the sky."}],
+ lines:[[0,1],[1,2],[4,1],[1,3]],
+ extra:[{n:"Delta Cygni",x:80,y:38},{n:"Gienah",x:14,y:50}]},
+{id:"lyra",name:"Lyra",emoji:"🎸",color:"#a5b4fc",season:"summer",
+ meaning:"The Lyre",
+ story:"The harp of Orpheus, whose music could charm stones. Small but brilliant — Vega, its brightest star, was the north star around 12,000 BC and will be again in about 13,000 years.",
+ stars:[
+  {n:"Vega",x:38,y:14,m:3,f:"The fifth-brightest star in the sky and the first star ever photographed. Corner of the Summer Triangle — it was the pole star 12,000 years ago."},
+  {n:"Epsilon Lyrae",x:46,y:40,m:1,f:"The 'Double-Double': a wide pair where each 'star' is itself two stars — a favorite first target for a small telescope."},
+  {n:"Sheliak",x:30,y:54,m:2,f:"A star that actually eclipses — a giant star with a smaller one orbiting so close they distort each other."},
+  {n:"Sulafat",x:54,y:62,m:2,f:"The southern corner of the little parallelogram of Lyra."}],
+ lines:[[0,1],[1,2],[2,3],[3,1],[1,0]]},
+{id:"aquila",name:"Aquila",emoji:"🦅",color:"#fda4af",season:"summer",
+ meaning:"The Eagle",
+ story:"The eagle flying beside Summer Triangle corner Altair. In myth it was Zeus's eagle, the cup-bearer of the gods. Altair spins so fast it is visibly squashed — an hour there is 10% shorter than on Earth.",
+ stars:[
+  {n:"Altair",x:50,y:48,m:3,f:"Spins once every 9 hours, so centrifugal force has visibly flattened it — one of the fastest-spinning stars known to the naked eye. Corner of the Summer Triangle."},
+  {n:"Tarazed",x:56,y:30,m:1,f:"A cool orange giant — the eagle's north wing."},
+  {n:"Alshain",x:56,y:66,m:1,f:"A yellow-white star — the eagle's south wing."}],
+ lines:[[1,0],[0,2],[0,3],[0,4]],
+ extra:[{n:"Delta Aql",x:26,y:40},{n:"Zeta Aql",x:24,y:62}]},
+{id:"scorpius",name:"Scorpius",emoji:"🦂",color:"#ef4444",season:"summer",
+ meaning:"The Scorpion",
+ story:"The scorpion that ended boastful Orion — the Hunter and the Scorpion sit on opposite sides of the sky. Its heart is red Antares, whose name literally means 'rival of Mars' because both are red.",
+ stars:[
+  {n:"Antares",x:36,y:34,m:3,f:"A red supergiant big enough to swallow Mars's orbit — and named 'rival of Ares (Mars)' for its red color. One of the largest stars visible to the naked eye."},
+  {n:"Dschubba",x:30,y:22,m:1,f:"The scorpion's forehead — a hot blue star that brightened suddenly in 2000, surprising astronomers."},
+  {n:"Shaula",x:42,y:86,m:2,f:"The stinger — one of the brightest stars in the sky at its distance, and the scorpion's namesake ('the lance')."}],
+ lines:[[1,0],[0,3],[3,4],[4,5],[5,6],[6,7],[7,2],[2,8]],
+ extra:[{n:"Pi Sco",x:20,y:30},{n:"Tau Sco",x:46,y:46},{n:"Epsilon Sco",x:52,y:56},{n:"Mu Sco",x:56,y:68},{n:"G Sco",x:52,y:80},{n:"Lesath",x:48,y:93}]},
+{id:"taurus",name:"Taurus",emoji:"🐂",color:"#fb923c",season:"winter",
+ meaning:"The Bull",
+ story:"The celestial bull, with the angry red eye of Aldebaran and two star clusters on its shoulders — the V-shaped Hyades and the tiny sparkle of the Pleiades.",
+ stars:[
+  {n:"Aldebaran",x:52,y:52,m:3,f:"The bull's fiery red eye — an orange giant 'following' the Pleiades across the sky, though it's only half as far away. Arabic name means 'the follower.'"},
+  {n:"Elnath",x:24,y:12,m:2,f:"The tip of the bull's northern horn — a hot blue-white subgiant shared with the neighboring charioteer."},
+  {n:"Pleiades",x:76,y:58,m:3,cluster:true,f:"The Seven Sisters — a sparkling cluster of young blue stars, only ~100 million years old, 450 light-years away. Also called the 'little dipper' by some cultures."}],
+ lines:[[1,3],[3,4],[4,0]],
+ extra:[{n:"Hyades V",x:44,y:44},{n:"Theta Tau",x:40,y:40}]},
+{id:"gemini",name:"Gemini",emoji:"👯",color:"#fcd34d",season:"winter",
+ meaning:"The Twins",
+ story:"Castor and Pollux, the twin brothers of Greek myth, ride side by side across winter skies. Pollux is the brighter — and once discovered to have a planet.",
+ stars:[
+  {n:"Castor",x:36,y:12,m:2,f:"Looks like one star; a telescope splits it into six stars bound together — the most stellar system of its kind known."},
+  {n:"Pollux",x:56,y:14,m:3,f:"An orange giant and the nearest giant star with a planet — dubbed 'Theia,' about three times Jupiter's mass."}],
+ lines:[[0,2],[2,4],[1,3],[3,5],[2,3]],
+ extra:[{n:"Tau Gem",x:30,y:40},{n:"Wasat",x:56,y:42},{n:"Mebsuta",x:26,y:66},{n:"Alhena",x:62,y:70}]},
+{id:"leo",name:"Leo",emoji:"🦁",color:"#fbbf24",season:"spring",
+ meaning:"The Lion",
+ story:"The Nemean Lion strangled by Hercules. Its backwards question mark of stars — the Sickle — forms the lion's head, with Regulus as its heart.",
+ stars:[
+  {n:"Regulus",x:30,y:72,m:2,f:"'The little king' sits almost exactly on the ecliptic — the Moon and planets regularly pass in front of it. It spins so fast (15 hours) that it is visibly squashed."},
+  {n:"Algieba",x:32,y:48,m:2,f:"The lion's mane — a gorgeous golden double star for telescopes."},
+  {n:"Denebola",x:86,y:48,m:2,f:"The lion's tail — Arabic for 'the tail of the lion.'"}],
+ lines:[[0,3],[3,1],[1,4],[4,5],[5,6],[1,8],[8,2],[2,7],[7,0]],
+ extra:[{n:"Eta Leo",x:26,y:60},{n:"Zeta Leo",x:28,y:38},{n:"Mu Leo",x:34,y:30},{n:"Epsilon Leo",x:44,y:34},{n:"Chertan",x:66,y:70},{n:"Zosma",x:60,y:58}]},
+{id:"bootes",name:"Bootes",emoji:"🏹",color:"#fb923c",season:"spring",
+ meaning:"The Herdsman",
+ story:"A kite-shaped group driving the Great Bear around the pole — mythologically the herdsman holding the dogs (the Hunting Dogs). Its star Arcturus is the brightest in the northern sky.",
+ stars:[
+  {n:"Arcturus",x:48,y:70,m:3,f:"The brightest star of the northern celestial hemisphere — a red giant orange 'ember.' Its light is 37 years old, and it whooshes through space faster than most stars nearby."},
+  {n:"Izar",x:64,y:46,m:2,f:"A stunning color-pair double: orange and green — one of the best double stars for small telescopes."},
+  {n:"Seginus",x:52,y:22,m:1,f:"The top of the kite."},
+  {n:"Nekkar",x:36,y:32,m:1,f:"The western corner of the kite's head."}],
+ lines:[[0,1],[1,2],[2,3],[3,0]]},
+{id:"pegasus",name:"Pegasus",emoji:"🐴",color:"#93c5fd",season:"fall",
+ meaning:"The Winged Horse",
+ story:"The great winged stallion of Greek myth. Its body is the Great Square — four stars forming a huge geometric shape that dominates autumn evenings and helps you find everything else.",
+ stars:[
+  {n:"Markab",x:30,y:66,m:1,f:"One corner of the Great Square — Arabic for 'the saddle of the horse.'"},
+  {n:"Scheat",x:30,y:30,m:2,f:"A red giant and another corner of the Great Square."},
+  {n:"Algenib",x:68,y:30,m:1,f:"The northeastern corner of the Square."},
+  {n:"Alpheratz",x:68,y:68,m:2,f:"The Square's fourth corner — officially borrowed from Andromeda, the chained princess."}],
+ lines:[[1,3],[3,2],[2,0],[0,1]]},
+{id:"virgo",name:"Virgo",emoji:"🌾",color:"#60a5fa",season:"spring",
+ meaning:"The Maiden",
+ story:"The largest constellation of the zodiac, usually drawn as a maiden holding a sheaf of wheat — that sheaf is blue-white Spica, one of the brightest stars in the whole sky.",
+ stars:[
+  {n:"Spica",x:30,y:70,m:3,f:"'The sheaf' — a pair of hot blue giants locked in a 4-day orbit, and one of the 20 brightest stars in the sky. Found by 'speeding to Spica' from Arcturus."}],
+ lines:[[0,1],[1,2],[2,3],[3,4]],
+ extra:[{n:"Vindemiatrix",x:56,y:44},{n:"Zavijava",x:46,y:60},{n:"Porrima",x:62,y:64},{n:"Auva",x:74,y:52}]},
+{id:"draco",name:"Draco",emoji:"🐉",color:"#34d399",season:"year",
+ meaning:"The Dragon",
+ story:"The dragon coiled between the two bears — said to guard the golden apples of the Hesperides. Its bright head stars frame Hercules, and 4,700 years ago its star Thuban was the north star.",
+ stars:[
+  {n:"Eltanin",x:76,y:16,m:2,f:"The dragon's eye — it was closer to Polaris than any other bright star for thousands of years and will be again in ~4,000 years."},
+  {n:"Thuban",x:56,y:84,m:1,f:"The north star when the pyramids were built — Earth's axis wobbles like a top, so different stars take turns being 'Polaris.'"}],
+ lines:[[0,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,1]],
+ extra:[{n:"Beta Dra",x:86,y:24},{n:"Xi Dra",x:70,y:28},{n:"Inner Coil",x:44,y:34},{n:"Outer Coil 1",x:28,y:44},{n:"Outer Coil 2",x:38,y:58},{n:"Outer Coil 3",x:54,y:54}]},
+{id:"cepheus",name:"Cepheus",emoji:"🏰",color:"#c084fc",season:"year",
+ meaning:"The King",
+ story:"The royal house of Greek myth — Cepheus, king of Ethiopia — drawn as a little castle turret standing beside Cassiopeia. It never sets in the north.",
+ stars:[
+  {n:"Alderamin",x:58,y:14,m:2,f:"The king's crown — and a future pole star: in ~7,500 years Earth's wobble will point the axis near it."},
+  {n:"Errai",x:76,y:36,m:2,f:"A nearby orange giant with a planet, roughly 45 light-years away."},
+  {n:"Alfirk",x:32,y:28,m:1,f:"Beta Cephei — the prototype of a whole family of pulsating stars."}],
+ lines:[[2,0],[0,1],[1,3],[3,4],[4,2]],
+ extra:[{n:"Zeta Cep",x:70,y:64},{n:"Iota Cep",x:40,y:62}]},
+{id:"canis-major",name:"Canis Major",emoji:"🐕",color:"#7dd3fc",season:"winter",
+ meaning:"The Great Dog",
+ story:"Orion's loyal hunting dog, leaping beside him — and home of Sirius, the brightest star in the entire night sky. The ancient Egyptians tied its rising to the Nile's flood.",
+ stars:[
+  {n:"Sirius",x:44,y:28,m:3,f:"The brightest star in the night sky — 'the dog star,' only 8.6 light-years away. It looked dim to the ancients only because it sits near the horizon for them; it was pure white, and it has a white-dwarf companion nicknamed the 'Pearl of the Sky.'"},
+  {n:"Mirzam",x:30,y:16,m:1,f:"'The proclaimer' — it rises just before Sirius and announces the great dog."},
+  {n:"Wezen",x:40,y:58,m:2,f:"A yellow supergiant about 3,000 times brighter than the Sun."},
+  {n:"Adhara",x:34,y:70,m:2,f:"One of the most luminous stars near Earth — a giant blasting out 200,000 Suns' worth of light."}],
+ lines:[[1,0],[0,2],[2,3]]},
+{id:"canis-minor",name:"Canis Minor",emoji:"🐩",color:"#fde68a",season:"winter",
+ meaning:"The Little Dog",
+ story:"Orion's smaller dog — a modest two-star pattern whose brightest, Procyon, forms the Winter Triangle with Sirius and Betelgeuse.",
+ stars:[
+  {n:"Procyon",x:42,y:30,m:3,f:"'Before the dog' — it rises just ahead of Sirius. A star like the Sun that is swollen into a subgiant, with a white-dwarf buddy."},
+  {n:"Gomeisa",x:58,y:18,m:1,f:"A hot blue-white star — Arabic name meaning 'the bleary-eyed one.'"}],
+ lines:[[0,1]]}
+];
+const SEASONS={winter:{label:"❄️ Winter",blurb:"Orion, Taurus, Gemini and the great dogs rule cold nights — home of Sirius and the Winter Triangle."},
+ spring:{label:"🌱 Spring",blurb:"Leo, Virgo and Bootes glide overhead — find them by springing from the Big Dipper's arc."},
+ summer:{label:"☀️ Summer",blurb:"Scorpius, Lyra, Cygnus and Aquila fill warm nights — the Summer Triangle shines high."},
+ fall:{label:"🍂 Fall",blurb:"The Great Square of Pegasus dominates autumn while the queens and bears circle above."},
+ year:{label:"🧭 Year-round",blurb:"Circumpolar near the pole — Ursa Major, Ursa Minor, Cassiopeia, Cepheus and Draco never set from the north."}};
+(function(){
+"use strict";
+var svg=document.getElementById("skySvg");
+var stage=document.getElementById("skyStage");
+var panel=document.getElementById("infoPanel");
+var caption=document.getElementById("stageCaption");
+var chipsRow=document.getElementById("constChips");
+var filtersRow=document.getElementById("seasonFilters");
+var seasonGrid=document.getElementById("seasonGrid");
+var NS="http://www.w3.org/2000/svg";
+var current=null,selectedStar=null,seasonFilter="all";
+var SVG_W=160,SVG_H=100,OX=30,OY=0; /* constellation coords are 0-100; OX/OY re-center each pattern in the viewBox */
+function X(x){return x+OX;}
+function Y(y){return y+OY;}
+
+function el(tag,attrs){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);return e;}
+function pts(c){return c.stars.concat(c.extra||[]);}
+function seasonLabel(s){return s==="year"?"year-round":s;}
+
+/* seeded starfield so the sky always looks the same */
+function starfield(){
+  var seed=42;
+  function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
+  var g=el("g",{});
+  for(var i=0;i<150;i++){
+    var x=rnd()*SVG_W,y=rnd()*SVG_H,r=.08+rnd()*.3;
+    var c=el("circle",{cx:x.toFixed(1),cy:y.toFixed(1),r:r.toFixed(2),
+      fill:rnd()>.85?"#c4b5fd":(rnd()>.5?"#93c5fd":"#e2e8f0"),opacity:(.25+rnd()*.5).toFixed(2)});
+    if(rnd()<.2){c.setAttribute("class","tw");c.style.animationDelay=(-rnd()*3.4).toFixed(1)+"s";}
+    g.appendChild(c);
+  }
+  return g;
+}
+
+function renderConstellation(id,keepStar){
+  var c=null;
+  for(var i=0;i<CONSTELLATIONS.length;i++)if(CONSTELLATIONS[i].id===id)c=CONSTELLATIONS[i];
+  if(!c)return;
+  current=c;
+  if(!keepStar)selectedStar=null;
+  document.documentElement.style.setProperty("--xpc",c.color);
+  stage.style.setProperty("--xpc",c.color);
+  panel.style.setProperty("--xpc",c.color);
+  while(svg.firstChild)svg.removeChild(svg.firstChild);
+  svg.appendChild(starfield());
+  var P=pts(c);
+  /* center this constellation's pattern in the viewBox */
+  var minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
+  P.forEach(function(s){minX=Math.min(minX,s.x);maxX=Math.max(maxX,s.x);minY=Math.min(minY,s.y);maxY=Math.max(maxY,s.y);});
+  OX=(SVG_W-(maxX-minX))/2-minX;
+  OY=(SVG_H-(maxY-minY))/2-minY;
+  /* lines */
+  var lg=el("g",{});
+  (c.lines||[]).forEach(function(pr){
+    var a=P[pr[0]],b=P[pr[1]];
+    if(!a||!b)return;
+    var ln=el("line",{x1:X(a.x),y1:Y(a.y),x2:X(b.x),y2:Y(b.y),"class":"const-line","data-a":pr[0],"data-b":pr[1]});
+    lg.appendChild(ln);
+  });
+  svg.appendChild(lg);
+  /* stars */
+  P.forEach(function(s,idx){
+    var grp=el("g",{"class":"hotstar",tabindex:"0",role:"button",
+      "aria-label":(s.n||"star")+" of "+c.name});
+    if(s.cluster){
+      grp.appendChild(el("circle",{cx:X(s.x),cy:Y(s.y),r:1.9,fill:c.color,opacity:.18}));
+      var seed=7;
+      function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
+      for(var k=0;k<9;k++){
+        var ang=rnd()*Math.PI*2,rad=rnd()*1.5;
+        grp.appendChild(el("circle",{cx:(X(s.x)+Math.cos(ang)*rad).toFixed(1),
+          cy:(Y(s.y)+Math.sin(ang)*rad).toFixed(1),r:(.16+rnd()*.2).toFixed(2),fill:"#dbeafe"}));
+      }
+    }else{
+      var r=s.m===3?1.45:(s.m===2?1.05:.72);
+      grp.appendChild(el("circle",{cx:X(s.x),cy:Y(s.y),r:r,fill:"#fff"}));
+      grp.appendChild(el("circle",{cx:X(s.x),cy:Y(s.y),r:r*.55,fill:c.color}));
+      if(s.m===3)grp.appendChild(el("circle",{cx:X(s.x),cy:Y(s.y),r:r*2.2,fill:"none",stroke:c.color,
+        "stroke-width":.16,opacity:.55}));
+    }
+    /* invisible big hit area */
+    grp.appendChild(el("circle",{cx:X(s.x),cy:Y(s.y),r:3.2,fill:"transparent"}));
+    if(s.m>=2||s.cluster){
+      var t=el("text",{x:X(s.x)+2.2,y:Y(s.y)-1.6,"class":"sky-label"});
+      t.textContent=s.n;
+      grp.appendChild(t);
+    }
+    grp.addEventListener("click",function(){selectStar(idx);});
+    grp.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();selectStar(idx);}});
+    svg.appendChild(grp);
+  });
+  caption.textContent=c.emoji+" "+c.name+" — "+c.meaning+" · best seen on "+seasonLabel(c.season)+" nights";
+  renderChips();
+  if(keepStar&&selectedStar!=null)selectStar(selectedStar,true);
+  else showConstPanel();
+}
+
+function selectStar(idx,silent){
+  selectedStar=idx;
+  var P=pts(current),s=P[idx];
+  if(!s)return;
+  var stars=svg.querySelectorAll(".hotstar");
+  stars.forEach(function(g,i){g.classList.toggle("selected",i===idx);});
+  svg.querySelectorAll(".const-line").forEach(function(ln){
+    var a=+ln.getAttribute("data-a"),b=+ln.getAttribute("data-b");
+    ln.classList.toggle("lit",a===idx||b===idx);
+  });
+  panel.classList.add("glow");
+  var body=s.f?("A star in "+current.name+". "+s.f)
+    :("One of "+current.name+"’s supporting stars — the constellation’s story is carried by its bright named stars.");
+  panel.innerHTML='<h3>⭐ '+(s.n||"Star")+'</h3>'
+    +'<span class="fact-pill">Star of '+current.emoji+' '+current.name+'</span>'
+    +'<p class="star-fact"><b>'+s.n+':</b> '+body+'</p>'
+    +'<p class="hint">🔭 Part of '+current.name+' '+current.emoji+' — '+current.meaning+', a '+seasonLabel(current.season)+' constellation.</p>';
+  if(!silent)panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function showConstPanel(){
+  panel.classList.remove("glow");
+  var s=current;
+  panel.innerHTML='<h3>'+s.emoji+' '+s.name+'</h3>'
+    +'<span class="fact-pill">'+s.meaning+' · '+seasonLabel(s.season)+' sky</span>'
+    +'<p>'+s.story+'</p>'
+    +'<p class="hint">💡 Tap any star on the map to meet it — the bright ones have names and stories of their own.</p>';
+}
+
+function renderChips(){
+  chipsRow.innerHTML="";
+  CONSTELLATIONS.forEach(function(c){
+    if(seasonFilter!=="all"&&c.season!==seasonFilter)return;
+    var b=document.createElement("button");
+    b.className="chip"+(current&&current.id===c.id?" on":"");
+    b.textContent=c.emoji+" "+c.name;
+    b.setAttribute("aria-pressed",current&&current.id===c.id?"true":"false");
+    b.addEventListener("click",function(){renderConstellation(c.id);});
+    chipsRow.appendChild(b);
+  });
+}
+
+function renderFilters(){
+  filtersRow.innerHTML="";
+  var all=document.createElement("button");
+  all.className="sf"+(seasonFilter==="all"?" on":"");
+  all.textContent="🌌 All 18";
+  all.addEventListener("click",function(){seasonFilter="all";renderFilters();renderChips();});
+  filtersRow.appendChild(all);
+  Object.keys(SEASONS).forEach(function(k){
+    var b=document.createElement("button");
+    b.className="sf"+(seasonFilter===k?" on":"");
+    b.textContent=SEASONS[k].label;
+    b.title=SEASONS[k].blurb;
+    b.addEventListener("click",function(){
+      seasonFilter=k;renderFilters();renderChips();
+      var any=false;
+      CONSTELLATIONS.forEach(function(c){if(c.season===k)any=true;});
+      if(!current||current.season!==k){
+        for(var i=0;i<CONSTELLATIONS.length;i++)if(CONSTELLATIONS[i].season===k){renderConstellation(CONSTELLATIONS[i].id);break;}
+      }
+      if(!any){seasonFilter="all";renderFilters();renderChips();}
+    });
+    filtersRow.appendChild(b);
+  });
+}
+
+function renderSeasons(){
+  Object.keys(SEASONS).forEach(function(k){
+    var s=SEASONS[k];
+    var names=CONSTELLATIONS.filter(function(c){return c.season===k;})
+      .map(function(c){return c.emoji+" "+c.name;}).join(" · ");
+    var d=document.createElement("div");
+    d.className="fact-card";
+    d.innerHTML='<span class="big">'+s.label.split(" ")[0]+'</span><h3>'+s.label.slice(s.label.indexOf(" ")+1)+' sky</h3><p>'+s.blurb+'</p><p style="margin-top:10px;font-size:.85rem;color:#cbd5e1">'+names+'</p>';
+    seasonGrid.appendChild(d);
+  });
+}
+
+/* star-hop buttons */
+document.querySelectorAll(".hop-btn").forEach(function(b){
+  b.setAttribute("data-label",b.textContent);
+  b.addEventListener("click",function(){
+    var target=document.getElementById(b.getAttribute("data-hop"));
+    if(!target)return;
+    var path=target.querySelector(".hop-path");
+    if(!path)return;
+    var on=path.classList.toggle("drawn");
+    b.textContent=on?"↺ Draw again":b.getAttribute("data-label");
+  });
+});
+
+/* scroll reveal */
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target);}});
+},{threshold:.08});
+document.querySelectorAll(".reveal").forEach(function(r){io.observe(r);});
+
+renderFilters();
+renderSeasons();
+renderConstellation("orion");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Star Maps — Earth, Moon &amp; Sun Guide</title>
+<style>
+  :root{
+    --bg:#0b1120;
+    --bg2:#101a33;
+    --card:rgba(255,255,255,.05);
+    --stroke:rgba(255,255,255,.12);
+    --gold:#f2b632;
+    --blue:#5b9dff;
+    --violet:#a78bfa;
+    --red:#f87171;
+    --teal:#2dd4bf;
+    --accent:#38bdf8;
+    --text:#e2e8f0;
+    --muted:#94a3b8;
+    --radius:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;
+  }
+  /* ---------- animated background ---------- */
+  .bg-orbs{position:fixed;inset:0;z-index:-1;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3;animation:drift 26s ease-in-out infinite alternate}
+  .orb.o1{width:520px;height:520px;background:#1e3a8a;top:-140px;left:-120px}
+  .orb.o2{width:480px;height:480px;background:#581c87;bottom:-120px;right:-100px;animation-delay:-8s}
+  .orb.o3{width:380px;height:380px;background:#0c4a6e;top:40%;left:55%;animation-delay:-16s}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,-50px) scale(1.15)}}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 6vw;background:rgba(11,17,32,.75);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--stroke);
+  }
+  .logo{font-weight:800;font-size:1.25rem;letter-spacing:.5px}
+  .logo span{background:linear-gradient(90deg,var(--gold),var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav ul{display:flex;gap:22px;list-style:none;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;font-size:.95rem;transition:color .2s}
+  nav a:hover{color:#fff}
+
+  /* ---------- hero ---------- */
+  header{
+    min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:70px 6vw 50px;position:relative;
+  }
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:4px;font-size:.8rem;color:var(--gold);
+    border:1px solid var(--stroke);padding:6px 18px;border-radius:99px;background:var(--card);
+  }
+  h1{
+    font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;line-height:1.1;margin:26px 0 14px;
+    background:linear-gradient(120deg,#fff 20%,var(--gold) 55%,var(--blue) 80%,var(--violet));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .subtitle{max-width:640px;color:var(--muted);font-size:1.1rem}
+  .hero-btns{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+  .btn{
+    padding:13px 30px;border-radius:99px;font-weight:700;text-decoration:none;font-size:1rem;
+    transition:transform .2s,box-shadow .2s;cursor:pointer;border:none;display:inline-block;
+  }
+  .btn.primary{background:linear-gradient(90deg,var(--gold),var(--blue));color:#0b1120;box-shadow:0 8px 30px rgba(56,189,248,.35)}
+  .btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--stroke)}
+  .btn:hover{transform:translateY(-3px) scale(1.03)}
+  .float-star{position:absolute;pointer-events:none;user-select:none;animation:floaty 9s ease-in-out infinite;opacity:.85}
+  .fs1{top:16%;left:9%;font-size:2.4rem}
+  .fs2{top:60%;left:13%;font-size:1.8rem;animation-delay:-3s}
+  .fs3{top:22%;right:10%;font-size:2rem;animation-delay:-5s}
+  .fs4{top:66%;right:14%;font-size:1.6rem;animation-delay:-7s}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-24px) rotate(6deg)}}
+
+  /* ---------- sections ---------- */
+  section{padding:80px 6vw;max-width:1200px;margin:0 auto}
+  .section-tag{color:var(--accent);text-transform:uppercase;letter-spacing:3px;font-size:.78rem;font-weight:700}
+  h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:850;margin:8px 0 10px}
+  .lead{color:var(--muted);max-width:720px;margin-bottom:34px}
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ---------- sky explorer ---------- */
+  .season-filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+  .sf{
+    padding:7px 18px;border-radius:99px;border:1px solid var(--stroke);background:var(--card);
+    color:var(--muted);font-weight:700;cursor:pointer;font-size:.88rem;transition:all .2s;
+  }
+  .sf:hover{color:#fff;border-color:var(--accent)}
+  .sf.on{background:linear-gradient(90deg,#1e3a8a,#0c4a6e);color:#bfdbfe;border-color:var(--blue)}
+  .explorer{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}
+  @media(max-width:900px){.explorer{grid-template-columns:1fr}}
+  .sky-stage{
+    position:relative;border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    min-height:480px;background:
+      radial-gradient(1000px 500px at 80% -10%,rgba(88,28,135,.35),transparent 60%),
+      radial-gradient(800px 500px at 10% 110%,rgba(30,58,138,.45),transparent 60%),
+      linear-gradient(180deg,#070c1a 0%,#0b1120 60%,#101a33 100%);
+    display:flex;align-items:center;justify-content:center;padding:18px;
+  }
+  .sky-stage svg{width:100%;height:auto;max-height:560px}
+  .tw{animation:twinkle 3.4s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+  .hotstar{cursor:pointer;transition:filter .2s}
+  .hotstar:hover{filter:brightness(1.5) drop-shadow(0 0 10px rgba(255,255,255,.6))}
+  .hotstar.selected{filter:brightness(1.6) drop-shadow(0 0 14px rgba(255,255,255,.8))}
+  .star-label{font:600 12px "Segoe UI",sans-serif;fill:#e2e8f0;pointer-events:none;paint-order:stroke;stroke:rgba(0,0,0,.6);stroke-width:3px}
+  .sky-label{font:700 2.6px "Segoe UI",sans-serif;fill:#e2e8f0;pointer-events:none;paint-order:stroke;stroke:rgba(0,0,0,.65);stroke-width:.6px;letter-spacing:.03px}
+  .stage-caption{
+    position:absolute;left:0;right:0;bottom:0;padding:10px 18px;font-size:.82rem;color:var(--muted);
+    background:linear-gradient(180deg,transparent,rgba(7,12,26,.85));text-align:center;pointer-events:none;
+  }
+  .info-panel{
+    background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;min-height:480px;transition:border-color .3s,box-shadow .3s;
+  }
+  .info-panel.glow{border-color:var(--xpc,var(--accent));box-shadow:0 0 34px -12px var(--xpc,var(--accent))}
+  .info-panel h3{font-size:1.5rem;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+  .fact-pill{
+    font-size:.7rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);
+    border:1px solid var(--stroke);padding:4px 12px;border-radius:99px;margin:10px 0 14px;
+    display:inline-block;width:fit-content;
+  }
+  .info-panel p{color:var(--muted);margin-bottom:10px}
+  .info-panel .star-fact{color:#cbd5e1;background:rgba(255,255,255,.04);border-left:3px solid var(--xpc,var(--accent));padding:10px 14px;border-radius:0 10px 10px 0;margin-top:6px}
+  .info-panel .star-fact b{color:#fff}
+  .info-panel .hint{margin-top:auto;padding-top:18px;font-size:.85rem;color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+  .chip{
+    padding:8px 15px;border-radius:99px;background:var(--card);border:1px solid var(--stroke);
+    font-size:.84rem;cursor:pointer;color:var(--muted);transition:all .2s;
+  }
+  .chip:hover{color:#fff;border-color:var(--accent);transform:translateY(-2px)}
+  .chip.on{color:#fff;border-color:var(--xpc,var(--accent));background:color-mix(in srgb,var(--xpc,var(--accent)) 18%,transparent);box-shadow:0 0 14px -4px var(--xpc,var(--accent))}
+
+  /* ---------- earth, moon & sun widgets ---------- */
+  .ctl-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
+  .spin-slow{transform-box:fill-box;transform-origin:center;animation:spinslow 42s linear infinite}
+  @keyframes spinslow{to{transform:rotate(360deg)}}
+  #partSlot .star-fact{margin-top:10px}
+
+  /* ---------- fact strip ---------- */
+  .fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .fact-card{
+    background:linear-gradient(160deg,rgba(30,58,138,.25),rgba(11,17,32,.4));
+    border:1px solid var(--stroke);border-radius:var(--radius);padding:24px;transition:transform .25s,border-color .25s;
+  }
+  .fact-card:hover{transform:translateY(-5px);border-color:var(--violet)}
+  .fact-card .big{font-size:2.2rem;margin-bottom:8px;display:block}
+  .fact-card h3{font-size:1.05rem;margin-bottom:6px}
+  .fact-card p{color:var(--muted);font-size:.92rem}
+
+  footer{
+    text-align:center;padding:46px 6vw;color:var(--muted);font-size:.9rem;
+    border-top:1px solid var(--stroke);
+  }
+  footer b{color:var(--text)}
+  @media (prefers-reduced-motion: reduce){
+    .orb,.float-star,.tw,.spin-slow{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+<nav>
+  <div class="logo">🔭 Star<span>Maps</span></div>
+  <ul>
+    <li><a href="#orbit">Orbit Theater</a></li>
+    <li><a href="#phases">Moon Phases</a></li>
+    <li><a href="#eclipses">Eclipse Lab</a></li>
+    <li><a href="#seasons">Seasons</a></li>
+    <li><a href="#ideas">Big Ideas</a></li>
+  </ul>
+</nav>
+
+<header>
+  <span class="float-star fs1">✨</span><span class="float-star fs2">🌟</span>
+  <span class="float-star fs3">💫</span><span class="float-star fs4">⭐</span>
+  <div class="eyebrow">Starry, Starry Night · Study Guide</div>
+  <h1>Earth, Moon &amp; Sun</h1>
+  <p class="subtitle">Our corner of space, up close: the two moves that make our planet home —
+  a daily spin and a yearly trip around the Sun — plus the Moon's ever-changing face, the
+  seasons' greatest trick, and the rare days when shadows line up perfectly into eclipses.</p>
+  <div class="hero-btns">
+    <a class="btn primary" href="#orbit">🌍 Open the Orbit Theater</a>
+    <a class="btn ghost" href="#phases">🌗 Run the Moon Phases</a>
+  </div>
+</header>
+
+<section id="orbit" class="reveal">
+  <div class="section-tag">Interactive Scene</div>
+  <h2>Orbit Theater — Spin, Orbit, and a Leap Day</h2>
+  <p class="lead">Earth does two things at once: it <b>spins</b> on its axis about once a day, and
+  it <b>orbits</b> the Sun once a year. Switch on each motion and watch — then click the glowing
+  parts of the scene for the story behind them.</p>
+  <div class="ctl-row" id="orbitCtl" role="group" aria-label="Motion controls"></div>
+  <div class="explorer" style="margin-top:16px">
+    <div class="sky-stage" id="orbitStage">
+      <svg id="orbitSvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Earth orbiting the Sun scene"></svg>
+      <div class="stage-caption" id="orbitCaption"></div>
+    </div>
+    <aside class="info-panel" id="orbitPanel" aria-live="polite"></aside>
+  </div>
+</section>
+
+<section id="phases" class="reveal">
+  <div class="section-tag">Interactive Machine</div>
+  <h2>The Moon Phase Machine</h2>
+  <p class="lead">Half of the Moon is always lit by the Sun — but from Earth we see different
+  amounts of that lit half as the Moon orbits us. Pick a phase (or press play) and watch the
+  orbit view on the left line up with the Moon as seen from Earth on the right.</p>
+  <div class="explorer">
+    <div class="sky-stage" id="phaseStage">
+      <svg id="phaseSvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Moon phases: orbit view and view from Earth"></svg>
+      <div class="stage-caption" id="phaseCaption"></div>
+    </div>
+    <aside class="info-panel" id="phasePanel" aria-live="polite"></aside>
+  </div>
+  <div class="chips" id="phaseChips" role="group" aria-label="Moon phases"></div>
+</section>
+
+<section id="eclipses" class="reveal">
+  <div class="section-tag">Interactive Lab</div>
+  <h2>Eclipse Lab — When Shadows Line Up</h2>
+  <p class="lead">An eclipse is a three-body traffic jam: Sun, Earth, and Moon in almost exactly
+  one straight line. Explore both kinds — and the sneaky 5° tilt that's why they stay rare.</p>
+  <div class="ctl-row" id="eclModes" role="group" aria-label="Eclipse modes"></div>
+  <div class="explorer" style="margin-top:16px">
+    <div class="sky-stage" id="eclStage">
+      <svg id="eclSvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Eclipse geometry scene"></svg>
+      <div class="stage-caption" id="eclCaption"></div>
+    </div>
+    <aside class="info-panel" id="eclPanel" aria-live="polite"></aside>
+  </div>
+</section>
+
+<section id="seasons" class="reveal">
+  <div class="section-tag">Interactive Machine</div>
+  <h2>Seasons Machine — It's the Tilt, Not the Distance</h2>
+  <p class="lead">Earth's axis is tilted 23.5° — and it always points the same direction in
+  space. Click each position in the orbit to see which hemisphere is leaning toward the Sun,
+  and why "closest to the Sun in January" doesn't mean summer.</p>
+  <div class="explorer">
+    <div class="sky-stage" id="seasonStage">
+      <svg id="seasonSvg" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-label="Earth's four seasonal positions around the Sun"></svg>
+      <div class="stage-caption" id="seasonCaption"></div>
+    </div>
+    <aside class="info-panel" id="seasonPanel" aria-live="polite"></aside>
+  </div>
+  <div class="chips" id="seasonChips" role="group" aria-label="Seasonal positions"></div>
+</section>
+
+<section id="ideas" class="reveal">
+  <div class="section-tag">Big Ideas</div>
+  <h2>Six Things to Remember</h2>
+  <p class="lead">If you can explain these six ideas, you can explain everything else on this
+  page — and answer anything the test throws at you about Earth, Moon, and Sun.</p>
+  <div class="fact-grid">
+    <div class="fact-card"><span class="big">🌗</span><h3>Moon phases are NOT Earth's shadow</h3>
+      <p>The most common mix-up! Phases come from <b>viewing geometry</b>: half the Moon is
+      always lit, and we see varying amounts of the lit half. Earth's shadow falling on the
+      Moon is a <b>lunar eclipse</b> — a different event entirely.</p></div>
+    <div class="fact-card"><span class="big">🔄</span><h3>Spin = day, orbit = year</h3>
+      <p>Earth spins once about every 24 hours (day and night) and orbits the Sun once every
+      365¼ days (a year). The extra quarter day is why we add a <b>leap day</b> about every
+      four years.</p></div>
+    <div class="fact-card"><span class="big">🌘</span><h3>The 29.5-day cycle</h3>
+      <p>From one new Moon to the next takes about <b>29.5 days</b>. Waxing means the lit part
+      is growing; waning means it's shrinking. (Drawn for the Northern Hemisphere — the south
+      sees it mirrored.)</p></div>
+    <div class="fact-card"><span class="big">👀</span><h3>The Moon keeps one side turned to us</h3>
+      <p>The Moon spins once on its axis in exactly the time it takes to orbit Earth once —
+      <b>tidal locking</b> — so from Earth we only ever see one side. The far side isn't
+      "dark"; it's just hidden from us.</p></div>
+    <div class="fact-card"><span class="big">🌑</span><h3>Eclipses need a perfect line — and a 5° miss</h3>
+      <p>Solar eclipse = New Moon with Moon between. Lunar eclipse = Full Moon in Earth's
+      shadow. But the Moon's orbit is tilted about 5°, so most months it passes above or below
+      the shadow. Eclipses only happen when "new/full" lands right at a crossing point.</p></div>
+    <div class="fact-card"><span class="big">🧊</span><h3>Seasons come from tilt, not distance</h3>
+      <p>Earth is actually <b>closest</b> to the Sun in January — Northern winter! Seasons
+      happen because the tilt makes the Sun climb higher and days stretch longer in summer.
+      Tilt toward the Sun = summer; tilt away = winter.</p></div>
+  </div>
+</section>
+
+<footer>
+  <b>Star Maps</b> · a Starry, Starry Night study guide — questions live in the Quiz, learning lives here. ✨
+</footer>
+
+<script>
+/* ================= DATA ================= */
+const ORBIT_PARTS=[
+ {x:80,y:50,r:12,label:"The Sun",
+  fact:"The anchor of the whole system: Earth orbits it once every 365¼ days. Sunlight takes 8.3 minutes to cross the gap and reach us."},
+ {x:80,y:16,r:6,label:"The orbit path",
+  fact:"One trip around the Sun = one year = about 365¼ days. The extra quarter day is why calendars add a leap day roughly every four years."},
+ {x:31.5,y:43,r:5,label:"The tilted axis",
+  fact:"Earth's axis is tilted 23.5° — and it always points the same direction in space (near Polaris). That fixed tilt is what creates the seasons. Watch: even while Earth orbits, the axis never changes its aim."},
+ {x:24.5,y:53,r:4.5,label:"Day meets night",
+  fact:"Earth spins once about every 24 hours, so your spot on Earth takes a turn in and out of sunlight — that's day and night. The line between the lit and dark halves is called the terminator."},
+ {x:39,y:44,r:4.5,label:"The Moon",
+  fact:"The Moon orbits Earth about once a month and is tidally locked — it spins once per orbit, so we always see the same side. Next stop: the Phases machine below."}
+];
+
+const PHASES=[
+ {name:"New Moon",color:"#94a3b8",
+  seen:"The Moon sits between Earth and the Sun. Its lit half faces away from us, so the Moon is essentially invisible against the bright sky.",
+  why:"Lit half toward the Sun, dark half toward us — the geometry of a new Moon."},
+ {name:"Waxing Crescent",color:"#fbbf24",
+  seen:"A thin golden sliver appears on the right edge and grows a little each night. “Waxing” means growing.",
+  why:"We're seeing a sliver of the lit half from just off to the side."},
+ {name:"First Quarter",color:"#fbbf24",
+  seen:"Half the disk is lit — the right half. The Moon has completed one quarter of its cycle. (It's called “quarter,” not because it's a quarter lit... it IS half lit — a quarter of the way around.)",
+  why:"Earth and Sun make a 90° angle at the Moon, so we see half the lit side."},
+ {name:"Waxing Gibbous",color:"#fbbf24",
+  seen:"More than half is lit — a fat, bright balloon approaching full. Still growing each night.",
+  why:"Almost around to the far side — most of the lit half faces us."},
+ {name:"Full Moon",color:"#fde68a",
+  seen:"Earth is between the Sun and the Moon, so the entire near side is lit. The Moon rises as the Sun sets.",
+  why:"The full disk of the lit half faces us directly. (Only when Earth's shadow joins in does it become a lunar eclipse.)"},
+ {name:"Waning Gibbous",color:"#60a5fa",
+  seen:"Still mostly lit, but now shrinking — “waning” means shrinking. The lit part has shifted to the left side.",
+  why:"Moving back toward the Sun's side; less of the lit half faces us each night."},
+ {name:"Last Quarter",color:"#60a5fa",
+  seen:"Half lit again — but now the LEFT half. Another quarter of the cycle done.",
+  why:"The mirror image of first quarter: 90° the other way around the orbit."},
+ {name:"Waning Crescent",color:"#93c5fd",
+  seen:"A thin sliver on the left edge — the last gasp before the cycle restarts. Then: new Moon again, and the 29.5-day loop begins anew.",
+  why:"Just a sliver of the lit half peeking around the edge as the Moon heads back between us and the Sun."}
+];
+
+const ECLIPSE={
+ solar:{label:"☀️ Solar eclipse",
+  caption:"☀️ Solar eclipse — Sun, Moon, Earth in line; the Moon's shadow sweeps across Earth",
+  story:"A solar eclipse happens at NEW MOON, when the Moon passes directly between the Sun and Earth. The Moon's shadow has two parts, and where you stand decides what you see: stand in the dark center cone and the Sun vanishes completely; stand in the lighter outer shadow and the Sun looks bitten.",
+  facts:[
+   "Solar eclipses only happen at <b>New Moon</b> — the Moon must be between Earth and the Sun.",
+   "The test's phrase “totally eclipsed Sun” means an observer inside the Moon's <b>umbra</b> sees the Sun's disk fully covered — only the corona visible around it.",
+   "Totality is short and the umbra's track is narrow — a few minutes along a thin path on Earth's surface."],
+  parts:[
+   {x:98,y:50,r:7,label:"Umbra — the dark center",
+    fact:"The Moon's darkest shadow, where the Sun is completely blocked. An observer here sees a TOTAL solar eclipse. The umbra's tip barely reaches Earth — that's why totality is so rare anywhere."},
+   {x:146,y:31,r:11,label:"Penumbra — the lighter shadow",
+    fact:"The outer, partial shadow. Observers here see the Sun with a bite taken out of it — a partial eclipse."},
+   {x:80,y:50,r:6,label:"The Moon",
+    fact:"The blocker. The Moon is about 400× smaller than the Sun but also about 400× closer — a cosmic coincidence that lets it cover the Sun almost exactly."}]},
+ lunar:{label:"🌕 Lunar eclipse",
+  caption:"🌕 Lunar eclipse — Full Moon, Earth between Sun and Moon; the Moon enters Earth's shadow",
+  story:"A lunar eclipse happens at FULL MOON, when Earth passes directly between the Sun and Moon and Earth's shadow falls on the Moon. Unlike a solar eclipse, everyone on the night side of Earth can watch it — and it's completely safe to look at.",
+  facts:[
+   "Lunar eclipses only happen at <b>Full Moon</b> — Earth must be between the Sun and the Moon.",
+   "During totality the Moon turns coppery red — a “blood Moon”: Earth's atmosphere bends red sunlight into the shadow while blocking blue.",
+   "A lunar eclipse can last hours and is visible from the whole night side of Earth — no special location needed."],
+  parts:[
+   {x:110,y:50,r:8,label:"Earth's umbra",
+    fact:"Earth's dark central shadow. When the Moon is fully inside it, the Moon doesn't vanish — Earth's atmosphere refracts red light into the shadow, staining the Moon coppery red."},
+   {x:140,y:25,r:11,label:"Earth's penumbra",
+    fact:"The lighter outer shadow. A Moon drifting only through the penumbra dims subtly — easy to miss without careful watching."},
+   {x:128,y:50,r:6,label:"The eclipsed Moon",
+    fact:"This only works at Full Moon — Earth's shadow points directly away from the Sun, straight at the Moon's position."}]},
+ tilt:{label:"🎯 Why not monthly?",
+  caption:"🎯 Why not an eclipse every month? The Moon's orbit is tilted about 5°",
+  story:"If the Moon orbited Earth in exactly the same plane as Earth orbits the Sun, there would be a solar eclipse every new Moon and a lunar eclipse every full Moon. But the Moon's orbit is tilted about 5°, so most months the Moon slips above or below the shadow — eclipses only happen when a new/full Moon lands right at one of the two crossing points.",
+  facts:[
+   "The Moon's orbit is tilted about <b>5°</b> relative to Earth's orbital plane.",
+   "Most new Moons pass above or below the Sun's line — no solar eclipse. Most full Moons miss Earth's shadow — no lunar eclipse.",
+   "Eclipse seasons: a few weeks every ~6 months when the geometry lines up — that's when eclipse warnings make the news."],
+  parts:[
+   {x:60,y:29,r:6,label:"Misses above",
+    fact:"Most months, at new Moon the Moon passes above the Sun–Earth line — its shadow sails over the top of Earth. No eclipse."},
+   {x:60,y:71,r:6,label:"Misses below",
+    fact:"Or it passes below — the shadow slips under Earth. Also no eclipse. The 5° tilt is small but at the Moon's distance it's thousands of kilometers of miss."},
+   {x:30,y:50,r:5.5,label:"Lines up: solar eclipse",
+    fact:"When a NEW Moon lands exactly on the crossing point, Sun–Moon–Earth are in line and the Moon's shadow hits Earth — solar eclipse."},
+   {x:120,y:50,r:5.5,label:"Lines up: lunar eclipse",
+    fact:"When a FULL Moon lands exactly on the crossing point, it plunges into Earth's shadow — lunar eclipse."}]}
+};
+
+const SEASONS=[
+ {id:"jun",label:"June solstice",em:"☀️",color:"#fb923c",x:28,y:52,tx:28,ty:67,hem:"N ☀️ summer · S ❄️ winter",
+  story:"June solstice — the Northern Hemisphere leans toward the Sun. The Sun climbs highest at noon and days are at their longest: summer in the north, winter in the south.",
+  facts:[
+   "The June solstice has the <b>longest day of the year</b> in the Northern Hemisphere.",
+   "The two hemispheres always get opposite seasons — summer in the north means winter in the south."] },
+ {id:"sep",label:"September equinox",em:"🍂",color:"#34d399",x:80,y:21,tx:80,ty:10,hem:"N 🍂 autumn · S 🌱 spring",
+  story:"September equinox — Earth's tilt points neither toward nor away from the Sun. Day and night are nearly equal everywhere: the balance point before the north leans away.",
+  facts:[
+   "At an equinox, <b>day and night are nearly equal</b> all over Earth (“equinox” = equal night).",
+   "The equinoxes are the turning points — summer becomes autumn, spring becomes winter (mirrored between hemispheres)."] },
+ {id:"dec",label:"December solstice",em:"❄️",color:"#60a5fa",x:132,y:52,tx:132,ty:67,hem:"N ❄️ winter · S ☀️ summer",
+  story:"December solstice — the Northern Hemisphere leans away from the Sun. Short days, low Sun, winter in the north — even though Earth is actually closest to the Sun right about now!",
+  facts:[
+   "Earth is <b>closest to the Sun in early January</b> — yet the north is in winter. Proof that distance isn't the driver.",
+   "The December solstice has the <b>shortest day of the year</b> in the Northern Hemisphere; the south is in summer."] },
+ {id:"mar",label:"March equinox",em:"🌱",color:"#f472b6",x:80,y:83,tx:80,ty:96,hem:"N 🌱 spring · S 🍂 autumn",
+  story:"March equinox — the other balance point. Day and night are nearly equal, and the Northern Hemisphere is leaning back toward the Sun: spring in the north, autumn in the south.",
+  facts:[
+   "After March, days lengthen in the north — the race back toward the June solstice begins.",
+   "Same tilt, same cause — equinoxes are just the moments the tilt is perfectly sideways to the Sun."] }
+];
+/* ================= RENDER ================= */
+(function(){
+"use strict";
+var NS="http://www.w3.org/2000/svg";
+var REDUCE=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function el(tag,attrs){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);return e;}
+function txt(x,y,s){var t=el("text",{x:x,y:y,"class":"sky-label","text-anchor":"middle"});t.textContent=s;return t;}
+function rng(seed){return function(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};}
+
+function starfield(){
+  var rnd=rng(11),g=el("g",{});
+  for(var i=0;i<130;i++){
+    var x=rnd()*160,y=rnd()*100,r=.08+rnd()*.28;
+    var c=el("circle",{cx:x.toFixed(1),cy:y.toFixed(1),r:r.toFixed(2),
+      fill:rnd()>.85?"#c4b5fd":(rnd()>.5?"#93c5fd":"#e2e8f0"),opacity:(.2+rnd()*.4).toFixed(2)});
+    if(rnd()<.16){c.setAttribute("class","tw");c.style.animationDelay=(-rnd()*3.4).toFixed(1)+"s";}
+    g.appendChild(c);
+  }
+  return g;
+}
+function clear(svg){while(svg.firstChild)svg.removeChild(svg.firstChild);svg.appendChild(starfield());}
+function glowDisc(svg,x,y,r,color){
+  svg.appendChild(el("circle",{cx:x,cy:y,r:r*2.2,fill:color,opacity:.08}));
+  svg.appendChild(el("circle",{cx:x,cy:y,r:r*1.5,fill:color,opacity:.15}));
+  svg.appendChild(el("circle",{cx:x,cy:y,r:r,fill:color}));
+}
+function rays(svg,x,y,r,color){
+  for(var i=0;i<8;i++){
+    var a=i*Math.PI/4+Math.PI/8;
+    svg.appendChild(el("line",{x1:(x+Math.cos(a)*r*1.3).toFixed(1),y1:(y+Math.sin(a)*r*1.3).toFixed(1),
+      x2:(x+Math.cos(a)*r*1.9).toFixed(1),y2:(y+Math.sin(a)*r*1.9).toFixed(1),
+      stroke:color,"stroke-width":.5,opacity:.7}));
+  }
+}
+function bindHotspots(svg,parts,slot){
+  var gs=[];
+  parts.forEach(function(p,i){
+    var g=el("g",{"class":"hotstar",tabindex:"0",role:"button","aria-label":p.label});
+    g.appendChild(el("circle",{cx:p.x,cy:p.y,r:p.r,fill:"transparent"}));
+    function pick(){
+      gs.forEach(function(x,j){x.classList.toggle("selected",j===i);});
+      if(slot)slot.innerHTML='<p class="star-fact"><b>'+p.label+':</b> '+p.fact+'</p>';
+    }
+    g.addEventListener("click",pick);
+    g.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();pick();}});
+    svg.appendChild(g);gs.push(g);
+  });
+  return gs;
+}
+function panelHTML(o,slotId){
+  var facts=(o.facts||[]).map(function(f){return'<p class="star-fact">'+f+'</p>';}).join("");
+  return'<h3>'+o.em+' '+o.name+'</h3>'
+    +'<span class="fact-pill">'+o.pill+'</span>'
+    +'<p>'+o.story+'</p>'+facts
+    +(slotId?'<div id="'+slotId+'"></div>':'')
+    +'<p class="hint">🔍 Click the glowing parts of the scene for close-up facts.</p>';
+}
+function xp(stage,panel,color){
+  document.documentElement.style.setProperty("--xpc",color);
+  stage.style.setProperty("--xpc",color);
+  panel.style.setProperty("--xpc",color);
+}
+
+/* ================= ORBIT THEATER ================= */
+(function(){
+ var svg=document.getElementById("orbitSvg"),stage=document.getElementById("orbitStage"),
+     panel=document.getElementById("orbitPanel"),caption=document.getElementById("orbitCaption"),
+     ctl=document.getElementById("orbitCtl");
+ var spinOn=false,orbitOn=false,spinEls=[],orbitEls=[],gs=[];
+
+ function build(){
+  clear(svg);
+  svg.appendChild(el("ellipse",{cx:80,cy:50,rx:52,ry:34,fill:"none",stroke:"#64748b","stroke-width":.4,"stroke-dasharray":"2 2.5",opacity:.65}));
+  glowDisc(svg,80,50,10,"#fde68a");rays(svg,80,50,10,"#fbbf24");
+  svg.appendChild(el("circle",{cx:80,cy:50,r:5.5,fill:"#fff7ed"}));
+  svg.appendChild(txt(80,70,"Sun ☀️"));
+  var defs=el("defs",{});
+  var cp=el("clipPath",{id:"oclip"});
+  cp.appendChild(el("circle",{cx:0,cy:0,r:7}));
+  defs.appendChild(cp);svg.appendChild(defs);
+  var eg=el("g",{transform:"translate(28,50)"});
+  eg.setAttribute("id","earthG");
+  eg.appendChild(el("circle",{cx:0,cy:0,r:7,fill:"#1d4ed8"}));
+  var cont=el("g",{"clip-path":"url(#oclip)"});cont.setAttribute("id","contG");
+  cont.appendChild(el("ellipse",{cx:-2,cy:-2,rx:3.2,ry:2,fill:"#22c55e",opacity:.95}));
+  cont.appendChild(el("ellipse",{cx:3.5,cy:3,rx:2.6,ry:1.8,fill:"#16a34a",opacity:.95}));
+  cont.appendChild(el("ellipse",{cx:-4.5,cy:4,rx:1.9,ry:1.4,fill:"#22c55e",opacity:.9}));
+  cont.appendChild(el("ellipse",{cx:0,cy:-6,rx:3,ry:1.3,fill:"#e0f2fe",opacity:.9}));
+  eg.appendChild(cont);
+  var tg=el("g",{});tg.setAttribute("id","termG");
+  tg.appendChild(el("path",{d:"M 0 -7 A 7 7 0 0 0 0 7 Z",fill:"#020617",opacity:.72}));
+  eg.appendChild(tg);
+  eg.appendChild(el("circle",{cx:0,cy:0,r:7,fill:"none",stroke:"#93c5fd","stroke-width":.5,opacity:.6}));
+  eg.appendChild(el("line",{x1:-3.5,y1:8.1,x2:3.5,y2:-8.1,stroke:"#f8fafc","stroke-width":.7,opacity:.9}));
+  eg.appendChild(el("circle",{cx:3.5,cy:-8.1,r:.9,fill:"#f8fafc"}));
+  eg.appendChild(el("circle",{cx:11,cy:-6,r:2,fill:"#cbd5e1"}));
+  svg.appendChild(eg);
+  caption.textContent="🌍 Earth — spin once a day, orbit once a year, axis tilted 23.5°";
+ }
+ function anim(tag,parent,attrs){
+  var a=document.createElementNS(NS,tag);
+  for(var k in attrs)a.setAttribute(k,attrs[k]);
+  parent.appendChild(a);return a;
+ }
+ function setSpin(on){
+  spinEls.forEach(function(a){if(a.parentNode)a.parentNode.removeChild(a);});spinEls=[];
+  spinOn=on;
+  if(on&&!REDUCE){
+   spinEls.push(anim("animateTransform",document.getElementById("contG"),
+    {attributeName:"transform",type:"rotate",from:"0 0 0",to:"360 0 0",dur:"3s",repeatCount:"indefinite"}));
+  }
+ }
+ function setOrbit(on){
+  orbitEls.forEach(function(a){if(a.parentNode)a.parentNode.removeChild(a);});orbitEls=[];
+  orbitOn=on;
+  gs.forEach(function(g){g.style.opacity=on?".25":"1";g.style.pointerEvents=on?"none":"auto";});
+  if(on&&!REDUCE){
+   orbitEls.push(anim("animateMotion",document.getElementById("earthG"),
+    {path:"M 0 0 a 52 34 0 1 1 104 0 a 52 34 0 1 1 -104 0",dur:"10s",repeatCount:"indefinite"}));
+   orbitEls.push(anim("animateTransform",document.getElementById("termG"),
+    {attributeName:"transform",type:"rotate",from:"0 0 0",to:"-360 0 0",dur:"10s",repeatCount:"indefinite"}));
+  }
+ }
+ function renderCtl(){
+  ctl.innerHTML="";
+  [["🌀 Spin — one day",spinOn,setSpin],["🚀 Orbit — one year",orbitOn,setOrbit]].forEach(function(row){
+   var b=document.createElement("button");
+   b.className="sf"+(row[1]?" on":"");
+   b.textContent=(row[1]?"⏸ ":"")+row[0];
+   if(REDUCE){b.disabled=true;b.title="Animation disabled under reduced-motion";
+    b.textContent=row[0]+" (motion off)";}
+   b.addEventListener("click",function(){row[2](!row[1]);renderCtl();});
+   ctl.appendChild(b);
+  });
+  if(REDUCE){
+   var n=document.createElement("span");
+   n.style.cssText="color:var(--muted);font-size:.82rem;align-self:center";
+   n.textContent="Animations paused (reduced motion) — the scene and facts work the same.";
+   ctl.appendChild(n);
+  }
+ }
+ build();
+ xp(stage,panel,"#5b9dff");
+ panel.classList.add("glow");
+ panel.innerHTML=panelHTML({em:"🌍",name:"Earth in motion",pill:"Spin · Orbit · Tilt",
+  story:"Earth is never still. It spins on its axis about once a day — that's day and night — and it travels around the Sun once a year, always leaning at the same 23.5° tilt. Two motions, two rhythms, one home.",
+  facts:[
+   "Rotation (spin) = <b>one day</b>, about 24 hours. Revolution (orbit) = <b>one year</b>, about 365¼ days.",
+   "The orbit takes 365¼ days — the leftover quarter is why we add a <b>leap day</b> about every four years.",
+   "The axis tilt never changes its direction in space — it keeps pointing near Polaris all year long."],
+  },"orbitSlot");
+ gs=bindHotspots(svg,ORBIT_PARTS,document.getElementById("orbitSlot"));
+ renderCtl();
+})();
+
+/* ================= MOON PHASES ================= */
+(function(){
+ var svg=document.getElementById("phaseSvg"),stage=document.getElementById("phaseStage"),
+     panel=document.getElementById("phasePanel"),caption=document.getElementById("phaseCaption"),
+     chips=document.getElementById("phaseChips");
+ var cur=0,playing=false,timer=null;
+
+ function darkPath(cx,cy,r,i){
+  var d=Math.cos(i*Math.PI/4),waxing=i<=4,rx=Math.abs(r*d);
+  var p="M "+cx+" "+(cy-r);
+  p+= waxing? " A "+r+" "+r+" 0 0 0 "+cx+" "+(cy+r)
+             : " A "+r+" "+r+" 0 0 1 "+cx+" "+(cy+r);
+  if(rx<.05){p+=" L "+cx+" "+(cy-r);}
+  else if(waxing){p+= d>0? " A "+rx.toFixed(2)+" "+r+" 0 0 0 "+cx+" "+(cy-r)
+                          : " A "+rx.toFixed(2)+" "+r+" 0 0 1 "+cx+" "+(cy-r);}
+  else{p+= d<0? " A "+rx.toFixed(2)+" "+r+" 0 0 0 "+cx+" "+(cy-r)
+               : " A "+rx.toFixed(2)+" "+r+" 0 0 1 "+cx+" "+(cy-r);}
+  return p+" Z";
+ }
+
+ function draw(){
+  clear(svg);
+  var ph=PHASES[cur];
+  xp(stage,panel,ph.color);
+  /* sunlight from the left */
+  svg.appendChild(el("circle",{cx:-4,cy:50,r:26,fill:"#fde68a",opacity:.1}));
+  svg.appendChild(el("circle",{cx:-4,cy:50,r:18,fill:"#fde68a",opacity:.9}));
+  [36,50,64].forEach(function(y){
+   svg.appendChild(el("line",{x1:18,y1:y,x2:30,y2:y,stroke:"#fbbf24","stroke-width":.5,opacity:.6}));
+   svg.appendChild(el("path",{d:"M 30 "+(y-1.6)+" L 33.5 "+y+" L 30 "+(y+1.6)+" Z",fill:"#fbbf24",opacity:.7}));
+  });
+  svg.appendChild(txt(12,26,"☀️"));
+  /* orbit view */
+  svg.appendChild(el("circle",{cx:52,cy:50,r:24,fill:"none",stroke:"#64748b","stroke-width":.35,"stroke-dasharray":"1.5 2",opacity:.7}));
+  svg.appendChild(el("circle",{cx:52,cy:50,r:6,fill:"#1d4ed8"}));
+  svg.appendChild(el("circle",{cx:52,cy:50,r:6,fill:"none",stroke:"#93c5fd","stroke-width":.5,opacity:.7}));
+  svg.appendChild(txt(52,64,"Earth"));
+  var sel=null;
+  for(var i=0;i<8;i++){
+   var th=(180-45*i)*Math.PI/180;
+   var mx=52+24*Math.cos(th),my=50+24*Math.sin(th);
+   svg.appendChild(el("circle",{cx:mx.toFixed(1),cy:my.toFixed(1),r:2.6,fill:"#334155"}));
+   svg.appendChild(el("path",{d:"M "+mx.toFixed(1)+" "+(my-2.6).toFixed(1)+" A 2.6 2.6 0 0 0 "+mx.toFixed(1)+" "+(my+2.6).toFixed(1)+" Z",fill:"#e2e8f0"}));
+   if(i===cur)sel={x:mx,y:my};
+   if(i===cur){
+    svg.appendChild(el("circle",{cx:mx.toFixed(1),cy:my.toFixed(1),r:4.6,fill:"none",stroke:ph.color,"stroke-width":.8}));
+    svg.appendChild(el("circle",{cx:mx.toFixed(1),cy:my.toFixed(1),r:6.5,fill:"none",stroke:ph.color,"stroke-width":.4,opacity:.5}));
+   }
+  }
+  /* divider */
+  svg.appendChild(el("line",{x1:97,y1:14,x2:97,y2:86,stroke:"#64748b","stroke-width":.3,"stroke-dasharray":"1.5 2.5",opacity:.35}));
+  /* seen from Earth */
+  var cx=122,cy=48,r=19;
+  svg.appendChild(el("circle",{cx:cx,cy:cy,r:r*1.35,fill:ph.color,opacity:.08}));
+  svg.appendChild(el("circle",{cx:cx,cy:cy,r:r,fill:"#e2e8f0"}));
+  if(cur!==4)svg.appendChild(el("path",{d:darkPath(cx,cy,r,cur),fill:"#0f172a"}));
+  svg.appendChild(el("circle",{cx:cx,cy:cy,r:r,fill:"none",stroke:"#475569","stroke-width":.5}));
+  svg.appendChild(txt(cx,78,ph.name));
+  svg.appendChild(txt(cx,86,"seen from Earth"));
+  caption.textContent="🌗 "+ph.name+" — "+(cur===0?"cycle start":cur===4?"fully lit":cur<=4?"waxing · growing":"waning · shrinking");
+  renderPanel();
+  /* hotspots (after the panel rebuilds its slot) */
+  bindHotspots(svg,[
+   {x:8,y:50,r:9,label:"Sunlight",
+    fact:"Half of the Moon is always lit — the half facing the Sun. Phases are just how much of that lit half we can see from Earth."},
+   {x:52,y:50,r:8,label:"Earth — our viewpoint",
+    fact:"As the Moon orbits us (about 29.5 days per full cycle), our viewing angle onto the lit half keeps changing — that's the whole trick behind phases."},
+   {x:sel.x,y:sel.y,r:5.5,label:ph.name, fact:ph.why}
+  ],document.getElementById("phaseSlot"));
+  renderChips();
+ }
+ function renderPanel(){
+  var ph=PHASES[cur];
+  panel.classList.add("glow");
+  panel.innerHTML=panelHTML({em:"🌗",name:ph.name,pill:"Phase "+(cur+1)+" of 8 · 29.5-day cycle",
+   story:ph.seen,
+   facts:[
+    "One full cycle — new Moon to new Moon — takes about <b>29.5 days</b>.",
+    "<b>Waxing</b> = the lit part is growing; <b>waning</b> = it's shrinking. (Northern Hemisphere view; the south sees it mirrored.)",
+    "Phases are <b>not</b> Earth's shadow — that's a lunar eclipse. Phases are pure viewing geometry."],
+   },"phaseSlot");
+ }
+ function stopPlay(){playing=false;if(timer){clearInterval(timer);timer=null;}}
+ function renderChips(){
+  chips.innerHTML="";
+  var play=document.createElement("button");
+  play.className="chip"+(playing?" on":"");
+  play.textContent=playing?"⏸ Pause":"▶ Play the cycle";
+  play.setAttribute("aria-pressed",playing?"true":"false");
+  play.addEventListener("click",function(){
+   if(playing){stopPlay();}
+   else{playing=true;timer=setInterval(function(){cur=(cur+1)%8;draw();},1150);}
+   renderChips();
+  });
+  chips.appendChild(play);
+  PHASES.forEach(function(p,i){
+   var b=document.createElement("button");
+   b.className="chip"+(i===cur?" on":"");
+   b.textContent=p.name;
+   b.setAttribute("aria-pressed",i===cur?"true":"false");
+   b.addEventListener("click",function(){stopPlay();cur=i;draw();});
+   chips.appendChild(b);
+  });
+ }
+ draw();
+})();
+
+/* ================= ECLIPSE LAB ================= */
+(function(){
+ var svg=document.getElementById("eclSvg"),stage=document.getElementById("eclStage"),
+     panel=document.getElementById("eclPanel"),caption=document.getElementById("eclCaption"),
+     modes=document.getElementById("eclModes");
+ var mode="solar";
+
+ function sun(x){
+  glowDisc(svg,x,50,13,"#fde68a");rays(svg,x,50,13,"#fbbf24");
+  svg.appendChild(el("circle",{cx:x,cy:50,r:7,fill:"#fff7ed"}));
+  svg.appendChild(txt(x,74,"Sun"));
+ }
+ function draw(){
+  clear(svg);
+  var m=ECLIPSE[mode];
+  xp(stage,panel,mode==="solar"?"#fbbf24":mode==="lunar"?"#f87171":"#a78bfa");
+  if(mode==="solar"){
+   sun(24);
+   svg.appendChild(el("polygon",{points:"80,44.5 160,18.1 160,81.9 80,55.5",fill:"#fbbf24",opacity:.07}));
+   svg.appendChild(el("circle",{cx:122,cy:50,r:8,fill:"#1d4ed8"}));
+   svg.appendChild(el("ellipse",{cx:120,cy:47,rx:3.4,ry:2.2,fill:"#22c55e",opacity:.9}));
+   svg.appendChild(el("circle",{cx:122,cy:50,r:8,fill:"none",stroke:"#93c5fd","stroke-width":.5,opacity:.7}));
+   svg.appendChild(el("polygon",{points:"80,44.5 121,50 80,55.5",fill:"#020617",opacity:.85}));
+   svg.appendChild(el("circle",{cx:80,cy:50,r:5.5,fill:"#94a3b8"}));
+   svg.appendChild(el("circle",{cx:80,cy:50,r:5.5,fill:"none",stroke:"#cbd5e1","stroke-width":.4,opacity:.8}));
+   svg.appendChild(txt(80,64,"Moon"));
+   svg.appendChild(txt(126,66,"Earth"));
+   svg.appendChild(txt(100,40,"umbra"));
+   svg.appendChild(txt(146,32,"penumbra"));
+  }else if(mode==="lunar"){
+   sun(24);
+   svg.appendChild(el("polygon",{points:"72,38 150,14 150,86 72,62",fill:"#94a3b8",opacity:.06}));
+   svg.appendChild(el("polygon",{points:"72,41 150,47 150,53 72,59",fill:"#020617",opacity:.85}));
+   svg.appendChild(el("circle",{cx:72,cy:50,r:9,fill:"#1d4ed8"}));
+   svg.appendChild(el("ellipse",{cx:70,cy:47,rx:3.8,ry:2.4,fill:"#22c55e",opacity:.9}));
+   svg.appendChild(el("circle",{cx:72,cy:50,r:9,fill:"none",stroke:"#93c5fd","stroke-width":.5,opacity:.7}));
+   svg.appendChild(el("circle",{cx:128,cy:50,r:4.5,fill:"#7c2d12"}));
+   svg.appendChild(el("circle",{cx:128,cy:50,r:4.5,fill:"none",stroke:"#b45309","stroke-width":.6,opacity:.9}));
+   svg.appendChild(el("circle",{cx:126.5,cy:48.5,r:1.2,fill:"#ea580c",opacity:.7}));
+   svg.appendChild(txt(72,67,"Earth"));
+   svg.appendChild(txt(128,64,"Moon"));
+   svg.appendChild(txt(112,40,"Earth's shadow"));
+  }else{
+   sun(20);
+   svg.appendChild(el("polygon",{points:"58,42 140,47.5 140,52.5 58,58",fill:"#020617",opacity:.8}));
+   svg.appendChild(el("polygon",{points:"58,39 140,20 140,80 58,61",fill:"#94a3b8",opacity:.05}));
+   svg.appendChild(el("circle",{cx:58,cy:50,r:8,fill:"#1d4ed8"}));
+   svg.appendChild(el("circle",{cx:58,cy:50,r:8,fill:"none",stroke:"#93c5fd","stroke-width":.5,opacity:.7}));
+   svg.appendChild(txt(58,66,"Earth"));
+   /* miss-above arc + moon */
+   svg.appendChild(el("path",{d:"M 26 44 Q 60 26 124 40",fill:"none",stroke:"#a78bfa","stroke-width":.5,"stroke-dasharray":"2 2",opacity:.8}));
+   svg.appendChild(el("circle",{cx:60,cy:29.5,r:3.5,fill:"#cbd5e1"}));
+   svg.appendChild(txt(60,22,"misses above"));
+   /* miss-below arc + moon */
+   svg.appendChild(el("path",{d:"M 26 56 Q 60 74 124 60",fill:"none",stroke:"#38bdf8","stroke-width":.5,"stroke-dasharray":"2 2",opacity:.8}));
+   svg.appendChild(el("circle",{cx:60,cy:70.5,r:3.5,fill:"#cbd5e1"}));
+   svg.appendChild(txt(60,82,"misses below"));
+   /* lined-up moons */
+   svg.appendChild(el("circle",{cx:30,cy:50,r:3.5,fill:"#fbbf24"}));
+   svg.appendChild(el("circle",{cx:120,cy:50,r:3.5,fill:"#f87171"}));
+   svg.appendChild(txt(30,42,"new Moon lined up"));
+   svg.appendChild(txt(122,42,"full Moon lined up"));
+  }
+  caption.textContent=m.caption;
+  panel.classList.add("glow");
+  panel.innerHTML=panelHTML({em:mode==="solar"?"☀️":mode==="lunar"?"🌕":"🎯",
+   name:mode==="tilt"?"Why not every month?":m.label.replace(/^\S+\s/,""),
+   pill:mode==="solar"?"New Moon · Moon between":mode==="lunar"?"Full Moon · Earth between":"The 5° tilt",
+   story:m.story,facts:m.facts},"eclSlot");
+   bindHotspots(svg,m.parts,document.getElementById("eclSlot"));
+  renderModes();
+ }
+ function renderModes(){
+  modes.innerHTML="";
+  Object.keys(ECLIPSE).forEach(function(k){
+   var b=document.createElement("button");
+   b.className="sf"+(mode===k?" on":"");
+   b.textContent=ECLIPSE[k].label;
+   b.addEventListener("click",function(){mode=k;draw();});
+   modes.appendChild(b);
+  });
+ }
+ draw();
+})();
+
+/* ================= SEASONS ================= */
+(function(){
+ var svg=document.getElementById("seasonSvg"),stage=document.getElementById("seasonStage"),
+     panel=document.getElementById("seasonPanel"),caption=document.getElementById("seasonCaption"),
+     chips=document.getElementById("seasonChips");
+ var cur=0;
+
+ function draw(){
+  clear(svg);
+  var s=SEASONS[cur];
+  xp(stage,panel,s.color);
+  svg.appendChild(el("ellipse",{cx:80,cy:52,rx:52,ry:31,fill:"none",stroke:"#64748b","stroke-width":.4,"stroke-dasharray":"2 2.5",opacity:.6}));
+  glowDisc(svg,80,52,9,"#fde68a");rays(svg,80,52,9,"#fbbf24");
+  svg.appendChild(el("circle",{cx:80,cy:52,r:5,fill:"#fff7ed"}));
+  svg.appendChild(txt(80,40,"Sun"));
+  SEASONS.forEach(function(t,i){
+   svg.appendChild(el("circle",{cx:t.x,cy:t.y,r:6.5,fill:"#1d4ed8"}));
+   svg.appendChild(el("ellipse",{cx:t.x-1.5,cy:t.y-1,rx:2.6,ry:1.7,fill:"#22c55e",opacity:.9}));
+   svg.appendChild(el("line",{x1:t.x-3.3,y1:t.y+7.6,x2:t.x+3.3,y2:t.y-7.6,stroke:"#f8fafc","stroke-width":.6,opacity:.9}));
+   svg.appendChild(el("circle",{cx:t.x+3.3,cy:t.y-7.6,r:.8,fill:"#f8fafc"}));
+   svg.appendChild(txt(t.tx,t.ty,t.hem));
+   if(i===cur){
+    svg.appendChild(el("circle",{cx:t.x,cy:t.y,r:9.5,fill:"none",stroke:t.color,"stroke-width":.8}));
+    svg.appendChild(el("circle",{cx:t.x,cy:t.y,r:12,fill:"none",stroke:t.color,"stroke-width":.4,opacity:.5}));
+   }
+  });
+  var parts=SEASONS.map(function(t){
+   return{x:t.x,y:t.y,r:8,label:t.label,
+    fact:t.id==="dec"
+     ?"Shortest northern day — and Earth is closest to the Sun right about now. Distance isn't the driver; the tilt is."
+     :t.id==="jun"
+     ?"North leans toward the Sun: longest day up north, while the south freezes in winter."
+     :t.id==="sep"
+     ?"Tilt points sideways to the Sun — day and night nearly equal everywhere. Autumn in the north."
+     :"The other balance point — spring begins in the north as days start lengthening."};
+  });
+  parts.push({x:80,y:52,r:11,label:"The Sun",
+   fact:"The Sun's output barely changes — what changes is how its light lands on Earth. Tilted toward the Sun: high noon Sun, long days, warmth. Tilted away: low Sun, short days, cold."});
+  caption.textContent=s.em+" "+s.label+" — "+s.hem;
+  panel.classList.add("glow");
+  panel.innerHTML=panelHTML({em:s.em,name:s.label,pill:"Orbit position · axis tilt 23.5°",
+   story:s.story,facts:s.facts},"seasonSlot");
+  bindHotspots(svg,parts,document.getElementById("seasonSlot"));
+  renderChips();
+ }
+ function renderChips(){
+  chips.innerHTML="";
+  SEASONS.forEach(function(t,i){
+   var b=document.createElement("button");
+   b.className="chip"+(i===cur?" on":"");
+   b.textContent=t.em+" "+t.label;
+   b.setAttribute("aria-pressed",i===cur?"true":"false");
+   b.addEventListener("click",function(){cur=i;draw();});
+   chips.appendChild(b);
+  });
+ }
+ draw();
+})();
+
+/* ================= SCROLL REVEAL ================= */
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target);}});
+},{threshold:.08});
+document.querySelectorAll(".reveal").forEach(function(r){io.observe(r);});
+})();
+</script>
+</body>
+</html>
