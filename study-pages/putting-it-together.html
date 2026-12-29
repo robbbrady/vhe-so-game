@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>Putting It Together — Backyard Biologist Guide</title>
+<style>
+  :root{
+    --bg:#0c1410;
+    --bg2:#122019;
+    --card:rgba(255,255,255,.05);
+    --stroke:rgba(255,255,255,.12);
+    --sun:#e8b64c;
+    --leaf:#5fb36f;
+    --deep:#2f6b3a;
+    --sky:#6fb7d9;
+    --berry:#c084fc;
+    --alert:#f87171;
+    --bark:#c9a876;
+    --clay:#d97757;
+    --sand:#e5c97a;
+    --accent:#5fb36f;
+    --text:#e6efe6;
+    --muted:#9db3a2;
+    --radius:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;
+  }
+  /* ---------- animated background ---------- */
+  .bg-orbs{position:fixed;inset:0;z-index:-1;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3;animation:drift 26s ease-in-out infinite alternate}
+  .orb.o1{width:520px;height:520px;background:#1d4a2a;top:-140px;left:-120px}
+  .orb.o2{width:480px;height:480px;background:#3a2c14;bottom:-120px;right:-100px;animation-delay:-8s}
+  .orb.o3{width:380px;height:380px;background:#14352a;top:40%;left:55%;animation-delay:-16s}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,-50px) scale(1.15)}}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 6vw;background:rgba(12,20,16,.78);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--stroke);
+  }
+  .logo{font-weight:800;font-size:1.25rem;letter-spacing:.5px}
+  .logo span{background:linear-gradient(90deg,var(--sun),var(--leaf),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav ul{display:flex;gap:18px;list-style:none;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;font-size:.92rem;transition:color .2s}
+  nav a:hover{color:#fff}
+
+  /* ---------- hero ---------- */
+  header{
+    min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:70px 6vw 50px;position:relative;
+  }
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:4px;font-size:.8rem;color:var(--sun);
+    border:1px solid var(--stroke);padding:6px 18px;border-radius:99px;background:var(--card);
+  }
+  h1{
+    font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;line-height:1.1;margin:26px 0 14px;
+    background:linear-gradient(120deg,#fff 20%,var(--sun) 50%,var(--leaf) 78%,var(--sky));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .subtitle{max-width:640px;color:var(--muted);font-size:1.1rem}
+  .hero-btns{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+  .btn{
+    padding:13px 30px;border-radius:99px;font-weight:700;text-decoration:none;font-size:1rem;
+    transition:transform .2s,box-shadow .2s;cursor:pointer;border:none;display:inline-block;
+  }
+  .btn.primary{background:linear-gradient(90deg,var(--sun),var(--leaf));color:#0c1410;box-shadow:0 8px 30px rgba(95,179,111,.35)}
+  .btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--stroke)}
+  .btn:hover{transform:translateY(-3px) scale(1.03)}
+  .float-leaf{position:absolute;pointer-events:none;user-select:none;animation:floaty 9s ease-in-out infinite;opacity:.85}
+  .fl1{top:16%;left:9%;font-size:2.4rem}
+  .fl2{top:60%;left:13%;font-size:1.8rem;animation-delay:-3s}
+  .fl3{top:22%;right:10%;font-size:2rem;animation-delay:-5s}
+  .fl4{top:66%;right:14%;font-size:1.6rem;animation-delay:-7s}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-24px) rotate(6deg)}}
+
+  /* ---------- sections ---------- */
+  section{padding:80px 6vw;max-width:1200px;margin:0 auto}
+  .section-tag{color:var(--accent);text-transform:uppercase;letter-spacing:3px;font-size:.78rem;font-weight:700}
+  h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:850;margin:8px 0 10px}
+  .lead{color:var(--muted);max-width:760px;margin-bottom:34px}
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ---------- explorer (stage + panel + chips) ---------- */
+  .explorer{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}
+  @media(max-width:900px){.explorer{grid-template-columns:1fr}}
+  .explorer-left{display:flex;flex-direction:column;min-width:0}
+  .photo-stage{
+    position:relative;border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    min-height:440px;background:linear-gradient(180deg,#0a120d 0%,#0c1410 60%,#122019 100%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .photo-stage img{width:100%;height:100%;max-height:560px;object-fit:cover;display:block}
+  .stage-caption{
+    position:absolute;left:0;right:0;bottom:0;padding:10px 18px;font-size:.82rem;color:var(--muted);
+    background:linear-gradient(180deg,transparent,rgba(7,12,9,.88));text-align:center;pointer-events:none;
+  }
+  .stage-badge{position:absolute;top:10px;left:12px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--xpc,var(--sun));background:rgba(12,20,16,.72);border:1px solid var(--stroke);border-radius:999px;padding:4px 12px}
+  .info-panel{
+    background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;min-height:440px;transition:border-color .3s,box-shadow .3s;
+  }
+  .info-panel.glow{border-color:var(--xpc,var(--accent));box-shadow:0 0 34px -12px var(--xpc,var(--accent))}
+  .info-panel h3{font-size:1.5rem;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+  .fact-pill{
+    font-size:.7rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);
+    border:1px solid var(--stroke);padding:4px 12px;border-radius:99px;margin:10px 0 14px;
+    display:inline-block;width:fit-content;
+  }
+  .info-panel p{color:var(--muted);margin-bottom:10px}
+  .info-panel .herp-fact{color:#d3e2d3;background:rgba(255,255,255,.04);border-left:3px solid var(--xpc,var(--accent));padding:10px 14px;border-radius:0 10px 10px 0;margin-top:6px}
+  .info-panel .herp-fact b{color:#fff}
+  .info-panel .hint{margin-top:auto;padding-top:18px;font-size:.85rem;color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+  .chip{
+    padding:8px 15px;border-radius:99px;background:var(--card);border:1px solid var(--stroke);
+    font-size:.84rem;cursor:pointer;color:var(--muted);transition:all .2s;font-family:inherit;
+  }
+  .chip:hover{color:#fff;border-color:var(--xpc,var(--accent));transform:translateY(-2px)}
+  .chip.on{color:#fff;border-color:var(--xpc,var(--accent));background:color-mix(in srgb,var(--xpc,var(--accent)) 18%,transparent);box-shadow:0 0 14px -4px var(--xpc,var(--accent))}
+
+  /* ---------- food-chain diagrams ---------- */
+  .chain-block{
+    background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);
+    padding:20px 22px;margin-bottom:16px;
+  }
+  .chain-block .cb-title{font-size:.8rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:12px}
+  .chain{display:flex;align-items:center;flex-wrap:nowrap;gap:6px;overflow-x:auto;padding-bottom:2px}
+  .chain-node{
+    background:rgba(255,255,255,.06);border:1px solid var(--stroke);border-radius:14px;
+    padding:10px 14px;text-align:center;min-width:0;flex:0 0 auto;
+  }
+  .chain-node .cn-emoji{font-size:1.7rem;display:block;line-height:1.2}
+  .chain-node .cn-name{font-size:.8rem;font-weight:700;display:block;margin:2px auto 0;max-width:9.5em}
+  .chain-arrow{display:flex;flex-direction:column;align-items:center;gap:0;color:var(--accent);padding:0 2px}
+  .chain-arrow .ca-sym{font-size:1.4rem;line-height:1}
+  .chain-arrow .ca-label{font-size:.64rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);white-space:nowrap}
+  /* narrow screens: stack the chain vertically so no step hides off-screen */
+  @media(max-width:900px){
+    .chain{flex-direction:column;align-items:center;overflow-x:visible;padding-bottom:0}
+    .chain-arrow{flex-direction:row;gap:8px;padding:2px 0}
+    .chain-arrow .ca-sym{transform:rotate(90deg)}
+  }
+  .chain-rule{
+    font-size:.95rem;color:var(--muted);margin:6px 0 30px;
+  }
+  .chain-rule b{color:var(--text)}
+
+  /* ---------- photo cards ---------- */
+  .fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .photo-card{
+    background:linear-gradient(160deg,rgba(47,107,58,.22),rgba(12,20,16,.4));
+    border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    transition:transform .25s,border-color .25s;display:flex;flex-direction:column;
+  }
+  .photo-card:hover{transform:translateY(-5px);border-color:var(--xpc,var(--leaf))}
+  .photo-card img{width:100%;height:170px;object-fit:cover;display:block}
+  .photo-card .pc-body{padding:18px 20px 20px}
+  .photo-card .big{font-size:1.6rem;margin-bottom:6px;display:block}
+  .photo-card h3{font-size:1.05rem;margin-bottom:6px}
+  .photo-card p{color:var(--muted);font-size:.92rem}
+  .photo-card.txt .pc-body .big{font-size:2rem}
+  .pc-region{
+    display:inline-block;font-size:.68rem;text-transform:uppercase;letter-spacing:2px;
+    border:1px solid var(--stroke);border-radius:99px;padding:3px 10px;margin-bottom:8px;color:var(--xpc,var(--accent));
+  }
+
+  /* ---------- compare panels ---------- */
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:760px){.vs{grid-template-columns:1fr}}
+  .vs .side{
+    background:linear-gradient(160deg,rgba(47,107,58,.22),rgba(12,20,16,.4));
+    border:1px solid var(--stroke);border-radius:var(--radius);padding:24px;
+  }
+  .vs .side h3{font-size:1.3rem;margin-bottom:4px}
+  .vs .side .who{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+  .vs .side ul{list-style:none}
+  .vs .side li{padding:9px 0;border-top:1px dashed var(--stroke);color:var(--muted);font-size:.94rem}
+  .vs .side li b{color:var(--text)}
+  .vs .side.struct{border-top:3px solid var(--bark)}
+  .vs .side.behav{border-top:3px solid var(--sky)}
+
+  /* ---------- subheads inside sections ---------- */
+  .sub-head{font-size:1.25rem;font-weight:800;margin:44px 0 8px}
+  .sub-lead{color:var(--muted);max-width:760px;margin-bottom:20px}
+
+  footer{
+    text-align:center;padding:46px 6vw;color:var(--muted);font-size:.9rem;
+    border-top:1px solid var(--stroke);
+  }
+  footer b{color:var(--text)}
+  @media (prefers-reduced-motion: reduce){
+    .orb,.float-leaf{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<nav>
+  <div class="logo">🧩 <span>Putting It Together</span></div>
+  <ul>
+    <li><a href="#chains">Who Eats Whom</a></li>
+    <li><a href="#homes">Home Sweet Home</a></li>
+    <li><a href="#delivery">Delivering the Goods</a></li>
+    <li><a href="#ideas">Big Ideas</a></li>
+  </ul>
+</nav>
+
+<header>
+  <span class="float-leaf fl1">🌰</span>
+  <span class="float-leaf fl2">🍂</span>
+  <span class="float-leaf fl3">🐝</span>
+  <span class="float-leaf fl4">🍄</span>
+  <span class="eyebrow">Backyard Biologist · Georgia 2026 List</span>
+  <h1>Putting It Together</h1>
+  <p class="subtitle">Every organism on the list is part of something bigger —
+  who eats whom, whose home is whose, and how seeds, pollen and even ticks
+  travel. This page ties the whole backyard together.</p>
+  <div class="hero-btns">
+    <a class="btn primary" href="#chains">Follow the Energy</a>
+    <a class="btn ghost" href="#ideas">Big Ideas</a>
+  </div>
+</header>
+
+<!-- ================= WHO EATS WHOM ================= -->
+<section id="chains" class="reveal">
+  <span class="section-tag">Food chains &amp; roles</span>
+  <h2>🔗 Who Eats Whom</h2>
+  <p class="lead">Energy moves <b>one way</b> through the backyard: plants
+  capture sunlight, consumers eat plants and each other, and decomposers
+  return everything to the soil. Two rules make every food-chain question
+  easy.</p>
+
+  <div class="chain-block">
+    <div class="cb-title">Chain 1 — four steps, all on the 2026 list</div>
+    <div class="chain">
+      <div class="chain-node"><span class="cn-emoji">🌲</span><span class="cn-name">Loblolly Pine seed</span></div>
+      <div class="chain-arrow"><span class="ca-sym">➜</span><span class="ca-label">eaten by</span></div>
+      <div class="chain-node"><span class="cn-emoji">🐁</span><span class="cn-name">Vole</span></div>
+      <div class="chain-arrow"><span class="ca-sym">➜</span><span class="ca-label">eaten by</span></div>
+      <div class="chain-node"><span class="cn-emoji">🐍</span><span class="cn-name">Eastern Kingsnake</span></div>
+      <div class="chain-arrow"><span class="ca-sym">➜</span><span class="ca-label">eaten by</span></div>
+      <div class="chain-node"><span class="cn-emoji">🦉</span><span class="cn-name">Great Horned Owl</span></div>
+    </div>
+  </div>
+  <div class="chain-block">
+    <div class="cb-title">Chain 2 — three steps</div>
+    <div class="chain">
+      <div class="chain-node"><span class="cn-emoji">🌰</span><span class="cn-name">White Oak acorn</span></div>
+      <div class="chain-arrow"><span class="ca-sym">➜</span><span class="ca-label">eaten by</span></div>
+      <div class="chain-node"><span class="cn-emoji">🐿️</span><span class="cn-name">Eastern Chipmunk</span></div>
+      <div class="chain-arrow"><span class="ca-sym">➜</span><span class="ca-label">eaten by</span></div>
+      <div class="chain-node"><span class="cn-emoji">🐈</span><span class="cn-name">Bobcat</span></div>
+    </div>
+  </div>
+  <p class="chain-rule"><b>Rule 1 — arrows point from food to eater.</b> Read
+  left to right: each organism <i>gets eaten by</i> the next one. A chain
+  listed in reverse order (owl first, seed last) is the classic trap.</p>
+
+  <div class="explorer">
+    <div class="explorer-left">
+      <div class="photo-stage" id="roleStage">
+        <span class="stage-badge" id="roleBadge">Role</span>
+        <img id="roleImg" src="images/plants/red-oak-leaf.png" alt="Ecological role">
+        <div class="stage-caption" id="roleCaption">Producer — an oak leaf makes its own food from sunlight</div>
+      </div>
+      <div class="chips" id="roleChips" role="group" aria-label="Ecological roles"></div>
+    </div>
+    <aside class="info-panel" id="rolePanel" aria-live="polite"></aside>
+  </div>
+
+  <p class="chain-rule" style="margin-top:26px"><b>Rule 2 — every chain needs
+  all three roles.</b> A producer makes its own food, a consumer eats other
+  organisms, and a decomposer breaks down dead material and returns nutrients
+  to the soil. Tap the roles above for the list's own examples.</p>
+</section>
+
+<!-- ================= HOME SWEET HOME ================= -->
+<section id="homes" class="reveal">
+  <span class="section-tag">Habitat, keystones &amp; adaptations</span>
+  <h2>🏚️ Home Sweet Home</h2>
+  <p class="lead">A backyard is also real estate. Some animals <b>build the
+  homes everyone else uses</b> — and some animals lose everything when a
+  homeowner clears the dead wood and brush piles.</p>
+
+  <h3 class="sub-head">🪵 The dead-wood eviction</h3>
+  <p class="sub-lead">Clear every dead tree and brush pile, and these list
+  animals lose their homes. Tap each one to see what it loses — and why.</p>
+
+  <div class="explorer">
+    <div class="explorer-left">
+      <div class="photo-stage" id="hvStage">
+        <span class="stage-badge" id="hvBadge">Depends on dead wood</span>
+        <img id="hvImg" src="images/birds/barred-owl.png" alt="Animal that depends on dead wood">
+        <div class="stage-caption" id="hvCaption">Barred Owl — nests in cavities of dead trees</div>
+      </div>
+      <div class="chips" id="hvChips" role="group" aria-label="Animals that depend on dead wood"></div>
+    </div>
+    <aside class="info-panel" id="hvPanel" aria-live="polite"></aside>
+  </div>
+
+  <h3 class="sub-head">🐢 &amp; 🦫 The two keystones</h3>
+  <p class="sub-lead">A <b>keystone species</b> affects its ecosystem
+  <b>far more than its numbers suggest</b> — remove it, and the whole system
+  changes. Two on the list hold entire communities together.</p>
+  <div class="fact-grid">
+    <div class="photo-card" style="--xpc:var(--sun)"><img src="images/reptiles-amphibians/gopher-tortoise.png" alt="Gopher Tortoise">
+      <div class="pc-body"><span class="pc-region">Keystone</span><span class="big">🐢</span>
+      <h3>Gopher Tortoise</h3>
+      <p>Its <b>burrows shelter 350+ other species</b> — snakes, owls,
+      turtles and more ride out fire and storm inside its diggings. Remove
+      the tortoise and dozens of animals lose their homes at once.</p></div></div>
+    <div class="photo-card" style="--xpc:var(--bark)"><img src="images/mammals/beaver.png" alt="Beaver">
+      <div class="pc-body"><span class="pc-region">Keystone</span><span class="big">🦫</span>
+      <h3>Beaver</h3>
+      <p>Its <b>dams build entire wetlands</b> — flooded ponds, marshy edges
+      and new habitat for fish, frogs, birds and insects that never moved in
+      on their own. One animal, one dam, a whole ecosystem.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--leaf)"><div class="pc-body"><span class="pc-region">Definition</span><span class="big">🔑</span>
+      <h3>What "keystone" means</h3>
+      <p>Not the most numerous, not the largest, not the farthest-migrating —
+      the one whose <b>impact is out of proportion to its numbers</b>. Like
+      the keystone in an arch: pull it and the arch falls.</p></div></div>
+  </div>
+
+  <h3 class="sub-head">🛠️ Adaptations: built vs. behaved</h3>
+  <p class="sub-lead">An <b>adaptation</b> is a trait that helps an organism
+  <b>survive and reproduce</b> in its habitat. They come in two flavors —
+  what an animal <i>is</i>, and what an animal <i>does</i>.</p>
+  <div class="vs">
+    <div class="side struct">
+      <h3>🔧 Structural — what it IS</h3>
+      <p class="who">A body trait, built in</p>
+      <ul>
+        <li><b>Mole's shovel-like front feet</b> — built for tunneling through soil</li>
+        <li><b>Barn Owl's heart-shaped facial disc</b> — funnels sound to its ears</li>
+        <li><b>Copperhead's hourglass bands</b> — blend into leaves so it can hide and ambush (and hide from enemies)</li>
+      </ul>
+    </div>
+    <div class="side behav">
+      <h3>🎭 Behavioral — what it DOES</h3>
+      <p class="who">An action, often learned or inherited</p>
+      <ul>
+        <li><b>Opossum playing dead</b> — freezes and falls when cornered, and predators lose interest</li>
+        <li><b>Monarch migration</b> — travels thousands of miles to survive the season</li>
+        <li><b>Caching food for winter</b> — chipmunks and jays bury acorns and nuts (more below)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="fact-grid" style="margin-top:34px">
+    <div class="photo-card" style="--xpc:var(--alert)"><img src="images/reptiles-amphibians/copperhead.png" alt="Copperhead">
+      <div class="pc-body"><span class="pc-region">Camouflage</span><span class="big">🍂</span>
+      <h3>The Copperhead's disguise</h3>
+      <p>Copperheads <b>hide and ambush prey</b>. Its <b>hourglass bands blend
+      into the leaves</b> — camouflage that helps it hide from prey <i>and</i>
+      from predators. (Not a rattle — that's the Timber Rattlesnake — and
+      certainly not a shell or a throat fan.)</p></div></div>
+    <div class="photo-card" style="--xpc:var(--sky)"><img src="images/reptiles-amphibians/marbled-salamander.png" alt="Marbled Salamander">
+      <div class="pc-body"><span class="pc-region">Nursery pools</span><span class="big">🐸</span>
+      <h3>Why breed where there's no fish?</h3>
+      <p><b>Marbled Salamanders and American Toads</b> breed in <b>temporary
+      pools with no fish</b>: fish would eat the eggs and young, which can't
+      flee. Temporary pools dry up — and dry pools can't hold fish. A safer
+      nursery, even if it doesn't last forever.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= DELIVERING THE GOODS ================= -->
+<section id="delivery" class="reveal">
+  <span class="section-tag">Seed dispersal &amp; spreading</span>
+  <h2>🚚 Delivering the Goods</h2>
+  <p class="lead">Plants can't walk, so <b>animals deliver</b>. Seeds, pollen
+  — and yes, ticks — ride on other organisms all over the backyard. Tap each
+  courier to see what it moves.</p>
+
+  <div class="explorer">
+    <div class="explorer-left">
+      <div class="photo-stage" id="dlStage">
+        <span class="stage-badge" id="dlBadge">Courier</span>
+        <img id="dlImg" src="images/birds/blue-jay.png" alt="Seed and pollen courier">
+        <div class="stage-caption" id="dlCaption">Blue Jay — an oak planter with a very good memory… for hidden caches</div>
+      </div>
+      <div class="chips" id="dlChips" role="group" aria-label="Seed and pollen couriers"></div>
+    </div>
+    <aside class="info-panel" id="dlPanel" aria-live="polite"></aside>
+  </div>
+
+  <div class="fact-grid" style="margin-top:34px">
+    <div class="photo-card" style="--xpc:var(--berry)"><img src="images/plants/blackberry-fruit.png" alt="Blackberry fruit">
+      <div class="pc-body"><span class="pc-region">Berry brigade</span><span class="big">🫐</span>
+      <h3>Fruit is a delivery wrapper</h3>
+      <p>Birds eat <b>Pokeweed, Muscadine, Red Mulberry, Blackberry and
+      Eastern Red Cedar</b> fruit — and <b>drop the seeds elsewhere</b> in
+      their droppings. The sweeter the fruit, the better the delivery
+      service.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--sun)"><div class="pc-body"><span class="pc-region">Wind vs. animals</span><span class="big">💨</span>
+      <h3>Not everyone needs a courier</h3>
+      <p><b>Loblolly Pine and White Oak</b> don't rely on animals at all —
+      <b>wind</b> carries their pollen. But <b>Blackberry</b> depends on bee
+      pollination: if American Bumblebees disappeared from a field,
+      blackberries would be the first to make fewer berries.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--alert)"><div class="pc-body"><span class="pc-region">Hitchhikers</span><span class="big">🕷️</span>
+      <h3>The tick that rides the deer</h3>
+      <p>A <b>Lone Star Tick</b> doesn't fly on silky threads, float like a
+      samara, or hitch a ride with a Monarch. It <b>rides on a host</b> —
+      such as a White-tailed Deer — to get to new places. One of the ways the
+      list's organisms spread each other.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= BIG IDEAS ================= -->
+<section id="ideas" class="reveal">
+  <span class="section-tag">Big ideas</span>
+  <h2>💡 Six Things Worth Remembering</h2>
+  <div class="fact-grid">
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🔗</span>
+      <h3>Energy flows one way</h3>
+      <p><b>Producers</b> (plants) capture sunlight, <b>consumers</b> eat
+      plants and each other, and <b>decomposers</b> — fungi, bacteria, and
+      in the wood, Hercules Beetle larvae — break down whatever is left and
+      return nutrients to the soil.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">➡️</span>
+      <h3>Arrows point food → eater</h3>
+      <p><b>Loblolly Pine seed → Vole → Eastern Kingsnake → Great Horned
+      Owl.</b> Each step gets eaten by the next. Reversed chains and
+      mismatched roles are the classic traps.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🔑</span>
+      <h3>Keystone = outsized impact</h3>
+      <p>A keystone affects its ecosystem <b>far more than its numbers
+      suggest</b>. <b>Gopher Tortoise</b> burrows shelter 350+ species;
+      <b>Beaver</b> dams build entire wetlands. Remove one and the whole
+      system changes.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🛠️</span>
+      <h3>Adaptation = helps survival &amp; reproduction</h3>
+      <p><b>Structural:</b> Mole's shovel feet, Barn Owl's facial disc,
+      Copperhead's leaf-blending bands. <b>Behavioral:</b> Opossum playing
+      dead, Monarch migration. A skill learned in a lifetime or a habitat
+      change is <i>not</i> the definition.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🚚</span>
+      <h3>Animals deliver the goods</h3>
+      <p><b>Blue Jays and chipmunks</b> bury acorns and plant oaks; <b>birds</b>
+      spread berry seeds in droppings; <b>bees and Monarchs</b> carry pollen;
+      <b>Lone Star Ticks</b> ride deer. Wind handles the pines and oaks'
+      pollen.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🪵</span>
+      <h3>Dead wood is real estate</h3>
+      <p><b>Barred Owl</b> nest cavities, <b>Herc Beetle</b> larval rotting
+      wood, <b>Carpenter Ant</b> nest sites, denning cover for <b>Opossum,
+      Grey Fox and Chipmunk</b>. Clear it all and half the backyard moves
+      out.</p></div></div>
+  </div>
+</section>
+
+<footer>
+  <b>Backyard Biologist study page</b> · Georgia Science Olympiad 2026 event list ·
+  content grounded in the official GAESO event materials.<br>
+  All photographs are reused winners from the other Backyard Biologist study
+  pages — AI-generated locally (ComfyUI) and stored in this repo —
+  no licensed images, no network calls.
+</footer>
+
+<script>
+/* ---------------- role explorer data (food chains & roles) ---------------- */
+const ROLES = [
+  { id:"producer", name:"Producer", emoji:"🌳", img:"images/plants/red-oak-leaf.png", color:"var(--leaf)",
+    pill:"Makes its own food", cap:"Producer — an oak leaf captures sunlight by photosynthesis",
+    text:"A <b>producer makes its own food by photosynthesis</b> — it captures sunlight and turns it into food. Every plant on the list is a producer; the bank's example is <b>White Oak</b>.",
+    fact:"In the bank's matching question: <b>Producer: White Oak</b>. Consumers: White-tailed Deer, Bobcat. Decomposer: Eastern Hercules Beetle larvae." },
+  { id:"consumer", name:"Consumer", emoji:"🐈", img:"images/mammals/bobcat.png", color:"var(--bark)",
+    pill:"Eats other organisms", cap:"Consumer — a Bobcat eats other animals",
+    text:"A <b>consumer eats other organisms</b> — plants or animals. The bank's examples are <b>Bobcat</b> and <b>White-tailed Deer</b>.",
+    fact:"Second bank chain: <b>White Oak acorn → Eastern Chipmunk → Bobcat</b>. The chipmunk is a plant-eating consumer; the bobcat is a meat-eating one." },
+  { id:"decomposer", name:"Decomposer", emoji:"🪲", img:"images/insects/hercules-beetle.png", color:"var(--sun)",
+    pill:"Returns nutrients to soil", cap:"Decomposer — Hercules Beetle larvae break down rotting wood",
+    text:"A <b>decomposer breaks down dead material and returns nutrients to the soil</b>. On the list, <b>Eastern Hercules Beetle larvae</b> do this job inside rotting wood (fungi and bacteria do it too).",
+    fact:"That's why clearing dead trees evicts them — the rotting wood <i>is</i> their home and food supply (see Home Sweet Home)." },
+  { id:"primary", name:"Primary Consumer", emoji:"🐢", img:"images/reptiles-amphibians/gopher-tortoise.png", color:"var(--sand)",
+    pill:"The plant-eater in a chain", cap:"Primary consumer — the Gopher Tortoise grazes on plants",
+    text:"In the chain <b>Grass → Gopher Tortoise → Bobcat</b>: grass is the producer, the tortoise <b>eats plants, so it's a primary consumer</b>, and the bobcat is the top predator.",
+    fact:"'Primary consumer' simply means <b>plant-eater</b> — the first animal step above the producer." },
+  { id:"predator", name:"Predator", emoji:"🐺", img:"images/mammals/coyote.png", color:"var(--alert)",
+    pill:"Hunts and eats other animals", cap:"Predator — a Coyote hunts, rattlesnakes included",
+    text:"A <b>predator hunts and eats other animals</b>. The bank asks which pair both prey on the <b>Timber Rattlesnake</b>: the answer is <b>Coyote and Eastern Kingsnake</b>.",
+    fact:"<b>Coyotes, bobcats, hawks and kingsnakes</b> all eat rattlesnakes. (Beavers and voles eat plants; tortoises and bluebirds don't hunt snakes.)" },
+  { id:"antspecialist", name:"Ant Specialist", emoji:"🐸", img:"images/reptiles-amphibians/eastern-narrow-mouth-toad.png", color:"var(--berry)",
+    pill:"Feeds mostly on ants", cap:"Ant specialist — the Eastern Narrow Mouth Toad",
+    text:"Which animal gets most of its food from ants? The <b>Eastern Narrow Mouth Toad</b> — <b>narrow-mouth toads feed mostly on ants</b>.",
+    fact:"Compare: a <b>Beaver</b> eats bark and plants; a <b>Bald Eagle</b> and a <b>Common Snapping Turtle</b> eat other animals — but ants are not their staple." },
+];
+
+/* ---------------- dead-wood eviction data ---------------- */
+const HOMES = [
+  { id:"barred-owl", name:"Barred Owl", emoji:"🦉", img:"images/birds/barred-owl.png", color:"var(--sky)",
+    pill:"Loses nest cavities", cap:"Barred Owl — nests in cavities of dead trees",
+    text:"Barred Owls (and Barn Owls) <b>raise their young in tree cavities</b> — holes in dead trees that a homeowner's cleanup crew removes.",
+    fact:"No dead tree, no cavity, <b>no nursery</b>. The owls that depended on it move on or die." },
+  { id:"hercules-beetle", name:"Hercules Beetle (larvae)", emoji:"🪲", img:"images/insects/hercules-beetle.png", color:"var(--sun)",
+    pill:"Loses rotting wood", cap:"Eastern Hercules Beetle — larvae develop inside rotting wood",
+    text:"<b>Eastern Hercules Beetle larvae need rotting wood</b> to develop in. Clear the dead trees and the larvae lose both home and food supply.",
+    fact:"The decomposer of the food-chain section and the eviction victim here are the <b>same animal</b> — dead wood is its entire life stage." },
+  { id:"carpenter-ant", name:"Carpenter Ant", emoji:"🐜", img:"images/insects/carpenter-ant.png", color:"var(--bark)",
+    pill:"Loses nest sites", cap:"Carpenter Ant — nests in seasoned dead wood",
+    text:"<b>Carpenter Ants lose their nest sites</b> when dead trees and brush piles are cleared — they excavate galleries in seasoned, decaying wood.",
+    fact:"One of the four losses the bank names: cavities, larval wood, ant nests, and denning cover." },
+  { id:"opossum", name:"Opossum", emoji:"🦝", img:"images/mammals/opossum.png", color:"var(--berry)",
+    pill:"Loses denning cover", cap:"Opossum — dens and hides in brush piles and under logs",
+    text:"<b>Opossums lose denning and hiding cover</b> — brush piles, log stacks and hollow trees are where they shelter by day.",
+    fact:"Same eviction for <b>Grey Fox</b> and <b>Eastern Chipmunk</b>: denning and hiding cover gone." },
+  { id:"grey-fox", name:"Grey Fox", emoji:"🦊", img:"images/mammals/grey-fox.png", color:"var(--clay)",
+    pill:"Loses hiding cover", cap:"Grey Fox — dens and hides among brush and logs",
+    text:"<b>Grey Foxes lose denning and hiding cover</b> when brush piles and dead wood disappear — the same eviction as the opossum.",
+    fact:"Denning cover isn't luxury: it's where young are raised and where animals hide from predators (and people)." },
+  { id:"chipmunk", name:"Eastern Chipmunk", emoji:"🐿️", img:"images/mammals/eastern-chipmunk.png", color:"var(--sand)",
+    pill:"Loses den + pantry spots", cap:"Eastern Chipmunk — dens in banks, caches food under cover",
+    text:"<b>Eastern Chipmunks lose denning and hiding cover</b> — they dig burrow systems in soil with overhead cover, and cache food where debris shelters the caches.",
+    fact:"The acorn-planter of the delivery section lives right here: clear the brush and you clear the chipmunk's town — and its orchard." },
+];
+
+/* ---------------- delivery courier data ---------------- */
+const DELIVERY = [
+  { id:"blue-jay", name:"Blue Jay", emoji:"🦚", img:"images/birds/blue-jay.png", color:"var(--sky)",
+    pill:"Plants oak trees", cap:"Blue Jay — buries acorns, forgets some, grows oaks",
+    text:"<b>Blue Jays bury acorns — and forget some.</b> The forgotten acorns sprout and grow into new oak trees. Jays (and chipmunks) literally <b>plant oak trees</b> without meaning to.",
+    fact:"Bank's spread examples: <b>Blue Jays and Eastern Chipmunks bury acorns, planting oak trees</b>." },
+  { id:"chipmunk", name:"Eastern Chipmunk", emoji:"🐿️", img:"images/mammals/eastern-chipmunk.png", color:"var(--sand)",
+    pill:"Buries & forgets acorns", cap:"Eastern Chipmunk — cheek pockets full of future oaks",
+    text:"Same trick as the jay: <b>chipmunks bury acorns and forget some, which grow into new oaks</b>. Cheek pouches ferry dozens at a time to burial sites.",
+    fact:"How do jays and chipmunks help oaks spread? <b>They bury acorns and forget some</b> — not pollen-carrying, not leaf-eating, not bark-breaking." },
+  { id:"bumblebee", name:"American Bumblebee", emoji:"🐝", img:"images/insects/bumblebee.png", color:"var(--sun)",
+    pill:"Carries pollen", cap:"American Bumblebee — pollen courier for berry-setting plants",
+    text:"<b>Bumblebees carry pollen between flowers</b>, helping plants make fruit and seeds. If American Bumblebees disappeared from a field, <b>Blackberry</b> would most likely make fewer berries.",
+    fact:"<b>Loblolly Pine, White Oak and Bald Cypress don't need bees</b> — wind carries their pollen. Blackberry is the bee-dependent one." },
+  { id:"monarch", name:"Monarch Butterfly", emoji:"🦋", img:"images/insects/monarch.png", color:"var(--clay)",
+    pill:"Carries pollen · migrates", cap:"Monarch — pollen courier on the move",
+    text:"<b>Bees and Monarchs carry pollen between flowers</b> — one of the list's ways of spreading each other. The Monarch's long migration is also a <b>behavioral adaptation</b> (see Home Sweet Home).",
+    fact:"Two jobs, one butterfly: moving pollen between flowers <i>and</i> moving itself across the continent with the season." },
+  { id:"lone-star-tick", name:"Lone Star Tick", emoji:"🕷️", img:"images/insects/lone-star-tick.png", color:"var(--alert)",
+    pill:"Rides a host", cap:"Lone Star Tick — hitchhikes on a White-tailed Deer",
+    text:"A <b>Lone Star Tick gets to new places by riding on a host</b> — such as a <b>White-tailed Deer</b>. It doesn't fly on silky threads, float on wind like a samara, or ride with Monarchs.",
+    fact:"One of the bank's spread ways: <b>organisms on the list carry each other</b> — sometimes as seeds, sometimes as stowaways." },
+];
+
+/* ---------------- generic explorer factory ---------------- */
+function makeExplorer(opts){
+  const img = document.getElementById(opts.img),
+        caption = document.getElementById(opts.caption),
+        panel = document.getElementById(opts.panel),
+        badge = document.getElementById(opts.badge),
+        chips = document.getElementById(opts.chips);
+  let cur = null;
+  function show(item){
+    cur = item.id;
+    img.src = item.img; img.alt = item.name;
+    caption.textContent = item.cap;
+    badge.textContent = item.pill;
+    panel.style.setProperty("--xpc", opts.colorFor ? opts.colorFor(item) : (item.color || "var(--accent)"));
+    panel.classList.add("glow");
+    panel.innerHTML =
+      `<h3>${item.emoji} ${item.name}</h3><span class="fact-pill">${item.pill}</span>` +
+      `<p>${item.text}</p><p class="herp-fact">${item.fact}</p>` +
+      `<p class="hint">${opts.hint}</p>`;
+    for (const c of chips.children) c.classList.toggle("on", c.dataset.id === item.id);
+  }
+  function render(list){
+    chips.innerHTML = "";
+    for (const item of list){
+      const b = document.createElement("button");
+      b.className = "chip"; b.dataset.id = item.id; b.textContent = item.name;
+      b.addEventListener("click", () => show(item));
+      chips.appendChild(b);
+    }
+    show(list[0]);
+  }
+  return { render, show };
+}
+
+/* ---------------- three explorers ---------------- */
+const roleExplorer = makeExplorer({
+  img:"roleImg", caption:"roleCaption", panel:"rolePanel", badge:"roleBadge", chips:"roleChips",
+  hint:"Tap a role — every food chain needs all three big roles.",
+});
+roleExplorer.render(ROLES);
+
+const hvExplorer = makeExplorer({
+  img:"hvImg", caption:"hvCaption", panel:"hvPanel", badge:"hvBadge", chips:"hvChips",
+  hint:"Tap an animal — this is what the cleanup crew takes away.",
+});
+hvExplorer.render(HOMES);
+
+const dlExplorer = makeExplorer({
+  img:"dlImg", caption:"dlCaption", panel:"dlPanel", badge:"dlBadge", chips:"dlChips",
+  hint:"Tap a courier — plants hire the whole backyard to reproduce.",
+});
+dlExplorer.render(DELIVERY);
+
+/* ---------------- reveal on scroll ---------------- */
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting){ e.target.classList.add("visible"); io.unobserve(e.target); }
+}, { threshold:.08 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>

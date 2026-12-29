@@ -278,6 +278,22 @@ page, map + all four sections render inside the frame, zero console errors.
 NOT pushed. Next: **Putting It Together** (14 q, reuses other categories'
 images — no slugs of its own). After it the Backyard lane is done → push
 for Robb to make live (his call).
+
+**Putting It Together page COMPLETE — approved & integrated 2026-12-29.
+BACKYARD BIOLOGIST LANE COMPLETE — all 7 pages.**
+`study-pages/putting-it-together.html`: Who Eats Whom (two chain diagrams +
+direction rule + 6-role explorer), Home Sweet Home (dead-wood eviction
+explorer, keystone cards, structural-vs-behavioral compare, copperhead +
+fishless-pool cards), Delivering the Goods (courier explorer + berry
+brigade + wind-vs-animals), Big Ideas — zero questions, no audio. All 14
+bank questions covered; 19 images all reused winners (no new slugs).
+Self-caught fix: chains stack vertically under 900px so no step hides.
+Integration (Robb approved 2026-12-29): manifest `studyPages` gains
+`"Putting It Together"` (check.py: "7 embedded study page(s)", exit 0).
+Verified in-app as Guest, zero console errors. NOT pushed.
+**Now: lane done — 18 local commits queued unpushed (`c1d5940` SSN
+rebuild through this commit, incl. the v063 data fix and image-batch
+docs). Push is Robb's call to make it live.**
 **Date:** 2026-12-29
 
 ## Study-page rebuild conventions (Robb-approved 2026-12-28)
