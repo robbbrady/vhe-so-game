@@ -13,7 +13,8 @@
    "studyGuide": "template",
    "studyPages": {
     "Plants": "study-pages/plants.html",
-    "Birds": "study-pages/birds.html"
+    "Birds": "study-pages/birds.html",
+    "Mammals": "study-pages/mammals.html"
    },
    "theme": {
     "light": {

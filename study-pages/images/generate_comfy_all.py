@@ -351,6 +351,37 @@ CATEGORIES = {
   "branch, exactly two white eggs resting on the loose twig platform. "
   "Photorealistic wildlife photograph. Soft sky background."),
 ],
+"mammal-signs": [
+ ("bobcat-track",
+  "Close-up photograph of a single wild cat track pressed into damp dark soil: a rounded "
+  "feline print with four toe pads and a large triangular heel pad, smooth clean edges "
+  "with NO claw marks visible anywhere. "
+  "Photorealistic field-guide track photograph, raking natural light."),
+ ("coyote-track",
+  "Close-up photograph of a single coyote track pressed into damp dark soil: an oval "
+  "canine print with four toes and distinct claw marks pressed into the soil in front "
+  "of the toes. "
+  "Photorealistic field-guide track photograph, raking natural light."),
+ ("mole-mound",
+  "Photograph of a cone-shaped mound of fresh dark soil pushed up in the middle of a "
+  "green lawn, loose crumbly dirt heaped in a small volcano shape, tiny open holes "
+  "around its base. "
+  "Photorealistic nature photograph, soft daylight."),
+ ("vole-runway",
+  "Photograph close to the ground of a narrow worn runway trod through dead grass and "
+  "leaf litter, small open holes at the edges, and a few cleanly gnawed grass roots "
+  "and severed stem bits nearby. "
+  "Photorealistic nature photograph, soft daylight."),
+ ("raccoon-track",
+  "Close-up photograph of a raccoon track pressed into soft wet mud: a long-fingered "
+  "print that looks like a tiny human hand, five slender toe impressions spreading from "
+  "a broad palm pad, glistening wet edges. "
+  "Photorealistic field-guide track photograph."),
+ ("raccoon-scat",
+  "Close-up photograph of raccoon scat resting on a fallen log: a dark twisted tapered "
+  "tube of scat studded with visible berry seeds and small bits of shell, on rough bark. "
+  "Photorealistic nature photograph, forest light."),
+],
 }
 
 

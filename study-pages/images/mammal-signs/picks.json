@@ -1,0 +1,29 @@
+{
+ "_note": "Mammal-signs batch (2026-12-29, Robb change request during Mammals page review): small track/sign close-ups for the Tracks & Signs Lab, replacing generic emoji icons. Each slug judged against the sign feature the prompt names (no-claw cat print, claw-marked canine print, cone mound, runway+gnawed roots, hand-like print, seed-filled scat). All 6 strips passed the gate; no re-rolls. 2026-12-29: winners center-cropped around the named ID feature and downscaled to 640px square (Robb change request — full-width banner cropped the prints; claw marks must be visible). Cards restyled to small top-left thumbnails.",
+ "picks": {
+  "bobcat-track": {
+   "winner": "c2",
+   "reason": "Four rounded toe pads + large triangular heel pad, smooth edges, NO claw marks anywhere \u2014 the diagnostic cat feature. c1 passes but c2's print is crisper; c3's oval toes read too canine."
+  },
+  "coyote-track": {
+   "winner": "c3",
+   "reason": "Deep canine print, four toes, and four distinct claw marks pressed in front of the toes \u2014 non-retractable claws are the ID feature. c2 passes (claws visible) but c3's claw marks are unambiguous; c1 too faint."
+  },
+  "mole-mound": {
+   "winner": "c1",
+   "reason": "Classic cone-shaped volcano of loose crumbly soil on a green lawn with tiny open holes \u2014 the hidden-hole sign reads clearly. All three pass; c1 is the most natural."
+  },
+  "vole-runway": {
+   "winner": "c2",
+   "reason": "Worn runway through dead grass with two dark open holes at the edge and cleanly gnawed stubble \u2014 open holes + runways + chewed plants, the vole signature. c1 passes; c3's runway is less clear."
+  },
+  "raccoon-track": {
+   "winner": "c1",
+   "reason": "Long slender fingers spreading from a broad palm pad in glistening wet mud \u2014 the tiny-human-hand look is strongest here. c2 passes (water-filled palm) but fingers are shorter; c3's toes too stubby."
+  },
+  "raccoon-scat": {
+   "winner": "c2",
+   "reason": "Dark twisted tapered scat on rough bark with the most visible embedded berries and seed bits \u2014 'scat full of berry seeds' reads at card size. c1/c3 pass but seeds are fainter."
+  }
+ }
+}

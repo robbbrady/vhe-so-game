@@ -209,7 +209,31 @@ builders → 11 distinct nest images, all filters + Call Lab play/switch/pause
 tested, verified embedded in-app as Guest (all 7 sections render inside the
 frame, zero console errors). Committed with the AGENTS.md amendment +
 `generate_comfy_all.py` bird-nests category. NOT pushed.
-Next: Mammals page (34 q, 13 pre-picked winners in `images/mammals/`).
+**Mammals page COMPLETE — approved & integrated 2026-12-29.**
+`study-pages/mammals.html`: Field Guide (13-species explorer — the pre-picked
+`images/mammals/` winners), Teeth Lab (chisels/grinder/canines/omnivore mix),
+Body Tools (6 carriers, structural vs behavioral), Tracks & Signs Lab (6
+tap-to-reveal mystery signs), Habitat & Range (tap-all-four needs + beaver
+engineer + armadillo range shift + three bear populations), Big Ideas — zero
+questions, **no audio** (no mammal-sound hook in the PDF or bank, per Robb).
+Robb's review change request, done: a new `mammal-signs` ComfyUI category —
+6 slugs, prompts naming each ID feature (18 renders, all 6 montage strips
+passed the gate, no re-rolls; verdicts in `images/mammal-signs/picks.json`).
+Then (his second request) each winner was **center-cropped around the named
+feature and downscaled to 640px square** (the full-width banner was cropping
+the prints so claw marks didn't read) and the cards restyled with small
+top-left thumbnails. Content note: the page follows the bank's own
+explanation that the **Grey Fox** climbs trees — the bank's "which dog-family
+member climbs" question lists Red Fox first in `choices` (data bug flagged to
+Robb for a later data chunk, not absorbed silently; see
+`docs/chunks/07b-mammals-kickoff.md`).
+Integration (Robb approved 2026-12-29): manifest `studyPages` gains
+`"Mammals": "study-pages/mammals.html"` (check.py: "3 embedded study page(s)").
+Gates: `node --check` clean, 19 image refs all on disk, all interactions
+browser-tested, verified embedded in-app as Guest (Mammals row → embed
+iframe), zero console errors. NOT pushed.
+Next: Reptiles & Amphibians (36 q, 13 pre-picked winners in
+`images/reptiles-amphibians/`).
 **Date:** 2026-12-29
 
 ## Study-page rebuild conventions (Robb-approved 2026-12-28)
