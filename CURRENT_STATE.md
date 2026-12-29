@@ -308,6 +308,12 @@ got subject icons + larger titles. New manifest fields: `icon` (per subject),
 `node --check` clean, `check.py` exit 0, phone-width browser pass in both
 subjects, zero console errors. **Next open work: chunks 08–13 (six new
 events).**
+**Now: Progress-tab origin tracking (Robb's phone review, 2026-12-29) —
+done, approved.** A study page opened from the Progress tab keeps the
+Progress tab highlighted (`ctx.studyFrom` records the origin in
+`openStudyPage(name, from)`), and its back button reads "← Back to
+progress" and returns there; Study-tile opens behave as before. Verified at
+phone width both directions; `node --check` clean, `check.py` exit 0.
 **Date:** 2026-12-29
 
 ## Study-page rebuild conventions (Robb-approved 2026-12-28)

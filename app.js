@@ -1180,7 +1180,7 @@
       cc.appendChild(el("button", {
         class: "cat lvl-" + lvl.key,
         "aria-label": c.name + " — " + lvl.word + (lvl.acc == null ? "" : ", " + lvl.acc + "%") + ", " + c.seen + "/" + c.total + " seen. Open study page",
-        onclick: function () { openStudyPage(c.name); }
+        onclick: function () { openStudyPage(c.name, "progress"); }
       }, [
         el("div", { class: "line" }, [
           el("span", { class: "catname" }, [c.name,
@@ -1253,8 +1253,9 @@
   // "Practice this category" is the only recording path and calls
   // practiceCategory() unchanged. The mini quiz keeps all its state in ctx.mini —
   // zero writes to progress/rewards/session stores.
-  function openStudyPage(name) {
+  function openStudyPage(name, from) {
     ctx.studyCat = name;
+    ctx.studyFrom = from || "study";  // tab the page was opened from (drives highlight + back)
     ctx.mini = null;                 // fresh 5-question sample each time the page opens
     ctx.view = "study"; render(); window.scrollTo(0, 0);
   }
@@ -1382,7 +1383,7 @@
       grid.appendChild(el("button", {
         class: "cat-tile",
         "aria-label": c.name + ". Open study page",
-        onclick: function () { openStudyPage(c.name); }
+        onclick: function () { openStudyPage(c.name, "study"); }
       }, [
         el("span", { class: "ct-ico", text: icons[c.name] || "📖" }),
         el("span", { class: "ct-name", text: c.name })]));
@@ -1393,8 +1394,10 @@
   function renderStudy() {
     var name = ctx.studyCat;
     if (!name || ctx.categories.indexOf(name) < 0) { renderStudyHome(); return; }
-    app.appendChild(el("button", { class: "back", text: "← All categories", onclick: function () {
-      ctx.studyCat = null; setView("study"); } }));
+    // back button returns to the tab the page was opened from (Robb, 2026-12-29)
+    var fromProgress = ctx.studyFrom === "progress";
+    app.appendChild(el("button", { class: "back", text: fromProgress ? "← Back to progress" : "← All categories",
+      onclick: function () { ctx.studyCat = null; ctx.studyFrom = null; setView(fromProgress ? "progress" : "study"); } }));
 
     // header: mastery badge (same chip word/color + bar as the progress row) + practice launch
     var lvl = masteryLevel(name);
@@ -1466,9 +1469,13 @@
   // ---------- shell ----------
   function setView(v) { if (!ctx) return; ctx.view = v; render(); }
   function render() {
-    document.getElementById("tab-study").classList.toggle("active", ctx.view === "study");
+    // an open study page keeps the tab it was opened from highlighted (Robb,
+    // 2026-12-29): Study tiles → Study; Progress "By category" rows → Progress.
+    var studyList = ctx.view === "study" && !ctx.studyCat;
+    var studyPage = ctx.view === "study" && !!ctx.studyCat;
+    document.getElementById("tab-study").classList.toggle("active", studyList || (studyPage && ctx.studyFrom !== "progress"));
     document.getElementById("tab-quiz").classList.toggle("active", ctx.view === "quiz");
-    document.getElementById("tab-progress").classList.toggle("active", ctx.view === "progress");
+    document.getElementById("tab-progress").classList.toggle("active", ctx.view === "progress" || (studyPage && ctx.studyFrom === "progress"));
     app.textContent = "";
     if (ctx.view === "quiz") renderQuiz();
     else if (ctx.view === "study") renderStudy();
