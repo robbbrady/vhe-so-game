@@ -118,7 +118,39 @@ Integration (Robb approved 2026-12-28): manifest `studyPages` map gains
 `"Plants": "study-pages/plants.html"` (check.py: "1 embedded study page(s)");
 verified in-app as Guest — Plants row embeds (chip clicks work inside the
 frame, no template leak, Back works), Birds still template, zero console
-errors. **Next: Birds (45 q) — next category in bank order.**
+errors. Committed as two logical commits: `c1d5940` (SSN rebuild + embed
+integration) and `fbca9d8` (Plants page + re-roll + integration). NOT pushed
+(public Pages repo — push is Robb's call). `study-pages/images/samples/` is
+orphaned (no page references it) — deletion awaiting Robb.
+
+**IN FLIGHT (Robb away ~6–7 h, 2026-12-28): pre-generate ALL remaining
+Backyard image categories via ComfyUI before any page building.** His plan:
+generate + pick the whole catalog now, then build pages + insert images when
+he's back. Catalog derived from the official 2026 list in
+`baseline data/Backyard Biologist Event Description NEW 2026.pdf` (extracted:
+15 birds, 13 mammals, 7 insects, 12 reptiles/amphibians + copperhead-jack =
+13, 6 ecoregions; Putting It Together reuses other categories' images):
+**54 slugs × 3 candidates = 162 renders**. Script:
+`study-pages/images/generate_comfy_all.py` (`--cat <name>` per category,
+`--slugs a,b` filter; same 8-step recipe; per-category
+`images/<cat>/genlog-comfy.json` provenance; resumable; candidates in
+`images/<cat>/candidates/`; gitignored via `images/*/candidates|montages/`).
+Five background shells launched (one per category, server serializes):
+sh_2bfd53395001xBoQp6aJdQX3ZM birds, ...002s7h5pj9LPQPVBv mammals,
+...fe002zFtAqy4zm807hk reptiles-amphibians, ...fe001edeza5vtQDrvm3 insects,
+...fe003KnNUJSqCtRK0KB ecoregions. Smoke test passed: american-robin ×3 all
+excellent. `montage.py` now takes `--dir <catdir>`.
+**Resume procedure when jobs complete:** build strips per category
+(`~/ComfyUI/venv/bin/python study-pages/images/plants/montage.py --dir
+study-pages/images/<cat>`), review every strip against the slug's ID feature
+(the generator's prompt names the checkable feature — e.g. barn owl = dark
+eyes + white heart face; lone star tick = one white spot), record verdicts in
+`images/<cat>/picks.json` (same shape as plants picks.json: winner c1/c2/c3
+or null, with reason), flag any slug needing a prompt-override re-roll
+(muscadine pattern: OVERRIDES-style corrected prompt, park old candidates).
+Do NOT promote winners to final filenames yet — pages don't exist; insertion
+happens per page build with Robb reviewing.
+**Next after images: Birds page (45 q), then the remaining 5 categories.**
 **Date:** 2026-12-28
 
 ## Study-page rebuild conventions (Robb-approved 2026-12-28)
