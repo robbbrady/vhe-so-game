@@ -322,6 +322,17 @@ Night pages — 13 chip groups moved into a new `.explorer-left` wrapper
 changed). Browser-verified every group: geometry, panel updates, selection
 moves; div-balance asserted on all 8 files. `node --check` clean,
 `check.py` exit 0. **Next open work: chunks 08–13 (six new events).**
+**Now: chunk 08 — Weather or Not lane kicked off (Robb, 2026-12-29) —
+contract drafted + re-scoped per his feedback.** Pages-first order: the 7
+bespoke study pages (PDF-derived, weather palette, ComfyUI image assets per
+the BB pipeline) are built and approved per page **before** the bank — then
+**~200 researched questions derived from the page content** (no existing
+material; Robb confirmed), then subject integration. Background option (c)
+approved — a weather SVG in `app.js` is the only engine touch; sky/storm
+theme + icons approved as authored. Contract: `docs/chunks/08.md`; kickoff:
+`docs/chunks/08-kickoff.md`. The baseline PDF is extracted (1 page, revised
+9/1/2026 — content map + 7-category table in the contract). **Next: Phase 1
+page builds on Robb's go; first proposal is Water Cycle & States of Water.**
 **Date:** 2026-12-29
 
 ## Study-page rebuild conventions (Robb-approved 2026-12-28)
