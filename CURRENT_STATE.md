@@ -331,8 +331,55 @@ material; Robb confirmed), then subject integration. Background option (c)
 approved — a weather SVG in `app.js` is the only engine touch; sky/storm
 theme + icons approved as authored. Contract: `docs/chunks/08.md`; kickoff:
 `docs/chunks/08-kickoff.md`. The baseline PDF is extracted (1 page, revised
-9/1/2026 — content map + 7-category table in the contract). **Next: Phase 1
-page builds on Robb's go; first proposal is Water Cycle & States of Water.**
+9/1/2026 — content map + 7-category table in the contract). Docs committed
+ as 02f9fdf. **Phase 1 in progress (2026-12-29): pages 1–2 of 7 are built
+ and smoke-tested.** Page 1 `study-pages/water-cycle.html` — 4 explorers
+ (3 states / 6 phase changes / 8 cycle steps + SVG diagram / 6 falling-water
+ types). Page 2 `study-pages/weather-instruments.html` — 6-instrument
+ explorer (thermometer / barometer / anemometer / wind vane / rain gauge /
+ hygrometer), Taking Readings cards, Sky Watchers (balloon / satellite /
+ radar / models), Big Ideas. Both `node --check` clean, div-balanced,
+ interactions verified in-browser, zero non-image console errors. Image
+ batches via `study-pages/images/generate_comfy_weather.py` are **both
+ COMPLETE (2026-12-29)**: 60/60 water-cycle + 24/24 instruments renders, all
+ montages reviewed, `picks.json` verdicts written for both categories, all 28
+ winners promoted to `<slug>.png`. Both pages re-gated clean: instruments
+ (all 8 refs load, explorer cycled, zero console) and water-cycle (all 20
+ refs on disk, 23 chip clicks across the 4 explorers with zero image load
+ failures, full-page scroll -> zero broken images, zero console messages). **Robb image review round 1 (2026-12-29): 9 slugs
+ flagged for re-roll** — instruments: thermometer, barometer, rain-gauge,
+ hygrometer (strange numbers on scales/dials → prompts now ask for clean tick
+ marks, no readable numbers/letters); water-cycle: state-ice (must read as
+ SNOW, not ice + one big crystal), groundwater (spring looked fake — keep c1
+ composition, add believable forested mountainside behind), snow (no big
+ snowflake in the middle), hail (stones too round — mix irregular lumpy
+ chunks), fog (weird writing on it — pure landscape, no text). Old candidates
+ parked in `candidates/old-<slug>/`, genlog entries dropped, prompts updated
+ in `generate_comfy_weather.py`, global NEG extended with numbers/letters/
+ words/captions/labels/writing. **35-step test verdict (2026-12-29):** hail
+ c1 @ 35 steps produced exactly the irregular lumpy stones Robb wanted —
+ 35 steps clearly better on content quality, but it burned the "Teaches:"
+ line into the frame as a typo'd caption. Fix: all 9 re-roll prompts are
+ de-captioned (Teaches sentences stripped, replaced with "Pure photograph
+ with no text, captions or writing anywhere."), verified to load clean via
+ importlib; full re-roll **DONE (27/27 renders, zero errors, ~250–330s each
+ at 35 steps)**. Montages reviewed, `picks.json` verdicts updated (RE-ROLL
+ entries): water-cycle state-ice c3 / groundwater c1 / snow c3 / hail c2 /
+ fog c1; instruments thermometer c2 / barometer c1 (c2 rejected — legible
+ numbers) / rain-gauge c2 / hygrometer c3. All 9 winners promoted to
+ `<slug>.png` (checksum-verified) and both pages re-gated: water-cycle (4 img
+ slots, 23 chip clicks, zero broken, zero console) and instruments (3 slots,
+ 6 clicks, zero broken, zero console). Then: re-present pages 1–2 to Robb.
+ Kickoff docs saved:
+ `docs/chunks/08b-water-cycle-kickoff.md`,
+ `docs/chunks/08c-weather-instruments-kickoff.md`. Page 2 content grounded
+ in NWS instruments handout, NOAA JetStream, CK-12, NCSU ECONet (URLs
+ verified 200). **Robb approved both pages 2026-12-30** ("looks good. start
+ on the next part") — pages 1–2 committed with the lane's other files; PLAN.md
+ carries the progress row (incl. the two recorded deviations: page-2 filename
+ `weather-instruments.html`, and the Robb-directed 35-step re-roll).
+ **Next: page 3 (The Atmosphere) — research → build → images → gate →
+ present; nothing chunk-08 pushed yet.**
 **Date:** 2026-12-29
 
 ## Study-page rebuild conventions (Robb-approved 2026-12-28)

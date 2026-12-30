@@ -1,0 +1,86 @@
+{
+ "_note": "Water-cycle batch selection verdicts (2026-12-29, montage review). winner = candidate suffix (c1/c2/c3). Winner becomes the final <slug>.png for study-pages/water-cycle.html; page still needs Robb's per-page approval. Each slug judged against the ID feature its prompt names.",
+ "picks": {
+  "state-ice": {
+   "winner": "c3",
+   "reason": "RE-ROLL 2026-12-29 (35 steps, Robb: first set read as ice, not snow): now reads as real snow \u2014 fullest powdery blanket on branch + windowsill, stray crystal tucked in the corner instead of dominating. c1/c2 put a bigger decorative flake center-frame."
+  },
+  "state-water": {
+   "winner": "c3",
+   "reason": "Clear drop-ring ripples in transparent water \u2014 unmistakably liquid and visually distinct from c1/c2's plain rippled surface."
+  },
+  "state-vapor": {
+   "winner": "c1",
+   "reason": "Tallest, densest steam plume against clean black with the kettle in frame. c2's plume is thinner; c3's kettle is half out of frame with a stray spout."
+  },
+  "melting": {
+   "winner": "c2",
+   "reason": "Cube with both a meltwater stream AND the fullest puddle \u2014 the change of state is clearest. c1 has three thin drips; c3 has one stream but a smaller puddle."
+  },
+  "freezing": {
+   "winner": "c2",
+   "reason": "Only candidate showing the transition: one cell still blue liquid water beside frost-crystal cells. c1/c3 are all-frozen and don't show 'becoming solid'."
+  },
+  "evaporation": {
+   "winner": "c1",
+   "reason": "Steam visibly rising off a drying puddle on hot ground \u2014 the exact ID feature. c2's concentric rings read as dripping water, not evaporation; c3 is cluttered with multiple tiny plumes."
+  },
+  "condensation": {
+   "winner": "c3",
+   "reason": "Whole sweating glass beaded with droplets on a table \u2014 the classic school condensation demo. c1 is a tight close-up of only droplets; c2 shows the waterline but busy."
+  },
+  "sublimation": {
+   "winner": "c2",
+   "reason": "Cleanest title ('SUBLIMATION \u2014 ice or snow') with dry-ice vapor pouring off a cube. c1's title block is garbled ('Teacns'); c3's title reads 'SUBLINATON'."
+  },
+  "deposition": {
+   "winner": "c2",
+   "reason": "Single centered stellar crystal, fully sharp on dark background \u2014 vapor-to-ice without liquid. c1 is off-center with stray crystals; c3 tilts the crystal."
+  },
+  "precipitation": {
+   "winner": "c3",
+   "reason": "Only fully legible caption ('water falling from clouds as rain, snow, sleet or hail') over rain streaks and splash rings. c1's caption tail is garbled; c2's is mostly gibberish."
+  },
+  "collection": {
+   "winner": "c1",
+   "reason": "Clean 'COLLECTION \u2014 precipitation gathering in oceans, lakes and rivers.' caption over an aerial river-estuary scene. c2 has a garbled 'QAMISION' line; c3 has 'Teachna'."
+  },
+  "runoff": {
+   "winner": "c2",
+   "reason": "Fully legible caption ('water flowing over land downhill back to streams and oceans') with water streaming down a rocky slope. c1 has garbled text top and bottom; c3 is legible but cropped by a page edge."
+  },
+  "infiltration": {
+   "winner": "c3",
+   "reason": "Typo-free caption ('precipitation seeping down into the ground') with droplets draining through a soil cross-section under grass. c1 misspells 'precipitatiof'; c2's caption is broken."
+  },
+  "groundwater": {
+   "winner": "c1",
+   "reason": "RE-ROLL 2026-12-29 (35 steps, Robb: spring looked fake with nothing behind): keeps the liked c1 composition \u2014 spring trickling between mossy rocks into a pool \u2014 with a believable forested mountainside rising behind under blue sky. c2/c3 are waterfall-heavy."
+  },
+  "transpiration": {
+   "winner": "c1",
+   "reason": "Bagged potted plant with condensation on the bag and a clean caption ('plants releasing water vapor from their leaves into the air'). c2's caption is garbled; c3 has no caption at all."
+  },
+  "snow": {
+   "winner": "c3",
+   "reason": "RE-ROLL 2026-12-29 (35 steps, Robb: no big snowflake in the middle): many small soft flakes drifting over a snow-laden branch with trees behind; the one mid-frame blob is a snow clump, not a detailed flake. c2 has a large detailed flake top-center; c1 a lone medium flake mid-left."
+  },
+  "sleet": {
+   "winner": "c2",
+   "reason": "Best sells 'frozen rain': ice pellets mixed with snowy slush piled on a windowsill. c1/c3 are mostly liquid droplets and read as rain, not sleet."
+  },
+  "hail": {
+   "winner": "c2",
+   "reason": "RE-ROLL 2026-12-29 (35 steps, Robb: balls too round): best mix of irregular lumpy jagged chunks with rounder stones of varied sizes \u2014 reads as real post-storm hail. c1 slightly softer; c3 skews rounder with bigger spheres."
+  },
+  "dew": {
+   "winner": "c2",
+   "reason": "Centrally framed orb-web fully strung with dew beads, even lighting. c1 has a stray dark blob on the web; c3 tilts off-center."
+  },
+  "fog": {
+   "winner": "c1",
+   "reason": "RE-ROLL 2026-12-29 (35 steps, Robb: weird writing on it): pure landscape, zero text \u2014 fog rolling through pine trunks fading into mist, soft morning light. c2 warmer but hazier; c3 good but busier foreground."
+  }
+ },
+ "_reroll_note": "Round 2 (2026-12-29): Robb flagged 9 slugs (garbled numbers, wrong subject, unwanted text). Re-rolled at 35 steps with de-captioned prompts; old candidates parked in candidates/old-<slug>/. Re-roll entries marked RE-ROLL in reason."
+}

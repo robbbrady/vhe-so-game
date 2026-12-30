@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>Weather Instruments — Weather or Not Guide</title>
+<style>
+  :root{
+    --bg:#0b1220;
+    --bg2:#101b30;
+    --card:rgba(255,255,255,.05);
+    --stroke:rgba(255,255,255,.12);
+    --sun:#f2b632;
+    --ice:#a5d8f3;
+    --rain:#6fb7d9;
+    --deep:#2f5f9e;
+    --storm:#9aa7c9;
+    --leaf:#6fbf87;
+    --soil:#c9a876;
+    --spring:#67d4c8;
+    --accent:#6fb7d9;
+    --text:#e6eef7;
+    --muted:#9db0c7;
+    --radius:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;
+  }
+  /* ---------- animated background ---------- */
+  .bg-orbs{position:fixed;inset:0;z-index:-1;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3;animation:drift 26s ease-in-out infinite alternate}
+  .orb.o1{width:520px;height:520px;background:#16324f;top:-140px;left:-120px}
+  .orb.o2{width:480px;height:480px;background:#3a2c14;bottom:-120px;right:-100px;animation-delay:-8s}
+  .orb.o3{width:380px;height:380px;background:#0f3050;top:40%;left:55%;animation-delay:-16s}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,-50px) scale(1.15)}}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 6vw;background:rgba(11,18,32,.78);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--stroke);
+  }
+  .logo{font-weight:800;font-size:1.25rem;letter-spacing:.5px}
+  .logo span{background:linear-gradient(90deg,var(--sun),var(--rain),var(--ice));-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav ul{display:flex;gap:18px;list-style:none;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;font-size:.92rem;transition:color .2s}
+  nav a:hover{color:#fff}
+
+  /* ---------- hero ---------- */
+  header{
+    min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:70px 6vw 50px;position:relative;
+  }
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:4px;font-size:.8rem;color:var(--sun);
+    border:1px solid var(--stroke);padding:6px 18px;border-radius:99px;background:var(--card);
+  }
+  h1{
+    font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;line-height:1.1;margin:26px 0 14px;
+    background:linear-gradient(120deg,#fff 20%,var(--sun) 50%,var(--rain) 78%,var(--ice));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .subtitle{max-width:640px;color:var(--muted);font-size:1.1rem}
+  .hero-btns{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+  .btn{
+    padding:13px 30px;border-radius:99px;font-weight:700;text-decoration:none;font-size:1rem;
+    transition:transform .2s,box-shadow .2s;cursor:pointer;border:none;display:inline-block;
+  }
+  .btn.primary{background:linear-gradient(90deg,var(--sun),var(--rain));color:#0b1220;box-shadow:0 8px 30px rgba(111,183,217,.35)}
+  .btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--stroke)}
+  .btn:hover{transform:translateY(-3px) scale(1.03)}
+  .float-leaf{position:absolute;pointer-events:none;user-select:none;animation:floaty 9s ease-in-out infinite;opacity:.85}
+  .fl1{top:16%;left:9%;font-size:2.4rem}
+  .fl2{top:60%;left:13%;font-size:1.8rem;animation-delay:-3s}
+  .fl3{top:22%;right:10%;font-size:2rem;animation-delay:-5s}
+  .fl4{top:66%;right:14%;font-size:1.6rem;animation-delay:-7s}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-24px) rotate(6deg)}}
+
+  /* ---------- sections ---------- */
+  section{padding:80px 6vw;max-width:1200px;margin:0 auto}
+  .section-tag{color:var(--accent);text-transform:uppercase;letter-spacing:3px;font-size:.78rem;font-weight:700}
+  h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:850;margin:8px 0 10px}
+  .lead{color:var(--muted);max-width:760px;margin-bottom:34px}
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ---------- explorer (stage + panel + chips) ---------- */
+  .explorer{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}
+  @media(max-width:900px){.explorer{grid-template-columns:1fr}}
+  .explorer-left{display:flex;flex-direction:column;min-width:0}
+  .photo-stage{
+    position:relative;border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    min-height:440px;background:linear-gradient(180deg,#0a101d 0%,#0b1220 60%,#101b30 100%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .photo-stage img{width:100%;height:100%;max-height:560px;object-fit:cover;display:block}
+  .stage-caption{
+    position:absolute;left:0;right:0;bottom:0;padding:10px 18px;font-size:.82rem;color:var(--muted);
+    background:linear-gradient(180deg,transparent,rgba(6,10,18,.88));text-align:center;pointer-events:none;
+  }
+  .stage-badge{position:absolute;top:10px;left:12px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--xpc,var(--sun));background:rgba(11,18,32,.72);border:1px solid var(--stroke);border-radius:999px;padding:4px 12px}
+  .info-panel{
+    background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;min-height:440px;transition:border-color .3s,box-shadow .3s;
+  }
+  .info-panel.glow{border-color:var(--xpc,var(--accent));box-shadow:0 0 34px -12px var(--xpc,var(--accent))}
+  .info-panel h3{font-size:1.5rem;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+  .fact-pill{
+    font-size:.7rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);
+    border:1px solid var(--stroke);padding:4px 12px;border-radius:99px;margin:10px 0 14px;
+    display:inline-block;width:fit-content;
+  }
+  .info-panel p{color:var(--muted);margin-bottom:10px}
+  .info-panel .fact-line{color:#d3deee;background:rgba(255,255,255,.04);border-left:3px solid var(--xpc,var(--accent));padding:10px 14px;border-radius:0 10px 10px 0;margin-top:6px}
+  .info-panel .fact-line b{color:#fff}
+  .info-panel .hint{margin-top:auto;padding-top:18px;font-size:.85rem;color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+  .chip{
+    padding:8px 15px;border-radius:99px;background:var(--card);border:1px solid var(--stroke);
+    font-size:.84rem;cursor:pointer;color:var(--muted);transition:all .2s;font-family:inherit;
+  }
+  .chip:hover{color:#fff;border-color:var(--xpc,var(--accent));transform:translateY(-2px)}
+  .chip.on{color:#fff;border-color:var(--xpc,var(--accent));background:color-mix(in srgb,var(--xpc,var(--accent)) 18%,transparent);box-shadow:0 0 14px -4px var(--xpc,var(--accent))}
+
+  /* ---------- fact cards ---------- */
+  .fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .photo-card{
+    background:linear-gradient(160deg,rgba(47,95,158,.22),rgba(11,18,32,.4));
+    border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    transition:transform .25s,border-color .25s;display:flex;flex-direction:column;
+  }
+  .photo-card:hover{transform:translateY(-5px);border-color:var(--xpc,var(--rain))}
+  .photo-card img{width:100%;height:170px;object-fit:cover;display:block}
+  .photo-card .pc-body{padding:18px 20px 20px}
+  .photo-card .big{font-size:1.6rem;margin-bottom:6px;display:block}
+  .photo-card h3{font-size:1.05rem;margin-bottom:6px}
+  .photo-card p{color:var(--muted);font-size:.92rem}
+  .photo-card.txt .pc-body .big{font-size:2rem}
+
+  footer{
+    text-align:center;padding:46px 6vw;color:var(--muted);font-size:.9rem;
+    border-top:1px solid var(--stroke);
+  }
+  footer b{color:var(--text)}
+  @media (prefers-reduced-motion: reduce){
+    .orb,.float-leaf{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<nav>
+  <div class="logo">🌡️ <span>Instruments</span></div>
+  <ul>
+    <li><a href="#instruments">The Instruments</a></li>
+    <li><a href="#readings">Taking Readings</a></li>
+    <li><a href="#sky">Sky Watchers</a></li>
+    <li><a href="#ideas">Big Ideas</a></li>
+  </ul>
+</nav>
+
+<header>
+  <span class="float-leaf fl1">🌡️</span>
+  <span class="float-leaf fl2">🧭</span>
+  <span class="float-leaf fl3">🌀</span>
+  <span class="float-leaf fl4">🌧️</span>
+  <span class="eyebrow">Weather or Not · Georgia 2027</span>
+  <h1>Weather Instruments &amp; What They Measure</h1>
+  <p class="subtitle">The event may show you <b>actual scientific weather instruments</b> —
+  and ask you to identify them or take a reading. Six instruments do the heavy lifting:
+  thermometer, barometer, anemometer, wind vane, rain gauge, hygrometer. Learn what each
+  one measures and how to read it, and this category is mostly free points.</p>
+  <div class="hero-btns">
+    <a class="btn primary" href="#instruments">Meet the Instruments</a>
+    <a class="btn ghost" href="#readings">Taking Readings</a>
+  </div>
+</header>
+
+<!-- ================= THE INSTRUMENTS ================= -->
+<section id="instruments" class="reveal">
+  <span class="section-tag">The instruments</span>
+  <h2>🔧 Six Tools, Six Answers</h2>
+  <p class="lead">Every instrument in the box measures <b>exactly one thing</b>. The whole
+  category can be reduced to matching tool → measurement. Tap each one to see what it
+  looks like and the fact tests love to ask.</p>
+  <div class="explorer">
+    <div class="explorer-left">
+      <div class="photo-stage" id="inStage">
+        <span class="stage-badge" id="inBadge">Measures</span>
+        <img id="inImg" src="images/instruments/thermometer.png" alt="Weather instrument">
+        <div class="stage-caption" id="inCaption">Thermometer — the air's temperature, in degrees</div>
+      </div>
+      <div class="chips" id="inChips" role="group" aria-label="Weather instruments"></div>
+    </div>
+    <aside class="info-panel" id="inPanel" aria-live="polite"></aside>
+  </div>
+
+  <div class="fact-grid" style="margin-top:34px">
+    <div class="photo-card txt" style="--xpc:var(--sun)"><div class="pc-body">
+      <span class="big">🎯</span>
+      <h3>One tool, one measurement</h3>
+      <p>Thermometer → temperature. Barometer → air pressure. Anemometer → wind speed.
+      Wind vane → wind direction. Rain gauge → amount of rain. Hygrometer → humidity.
+      If a question shows you a tool, the answer is almost always "what it measures."</p>
+    </div></div>
+    <div class="photo-card" style="--xpc:var(--rain)">
+      <img src="images/instruments/weather-station.png" alt="A small home weather station on a lawn">
+      <div class="pc-body"><span class="big">🏠</span>
+        <h3>A station is a team of instruments</h3>
+        <p>Weather stations bundle the tools together — an instrument screen for the
+        thermometer, a mast for the anemometer and wind vane, a collector for the rain
+        gauge — so one site reports the whole weather picture.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--leaf)"><div class="pc-body">
+      <span class="big">❄️</span>
+      <h3>Snow gets its own gauge</h3>
+      <p>A <b>snow gauge</b> measures the amount of snow that falls — the same idea as a
+      rain gauge, sized for frozen precipitation. "How much precipitation?" doesn't
+      always mean rain.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= TAKING READINGS ================= -->
+<section id="readings" class="reveal">
+  <span class="section-tag">Taking readings</span>
+  <h2>📖 How to Read the Big Three</h2>
+  <p class="lead">The event says it plainly: you may be asked to <b>make readings using
+  actual simple instruments</b> — thermometers, barometers, anemometers. Here's what each
+  reading means.</p>
+  <div class="fact-grid">
+    <div class="photo-card txt" style="--xpc:var(--sun)"><div class="pc-body"><span class="big">🌡️</span>
+      <h3>Thermometer — temperature</h3>
+      <p>Measures the temperature of the surrounding air in <b>degrees Fahrenheit
+      and/or Celsius</b>. Warm liquid expands and climbs the tube; the scale next to it
+      tells you how warm the air is.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--storm)"><div class="pc-body"><span class="big">⬇️</span>
+      <h3>Barometer — pressure that forecasts</h3>
+      <p>Measures <b>atmospheric pressure</b>. When pressure <b>falls</b>, change is
+      coming: NOAA notes a sudden fall denotes <b>high wind</b> — and in very hot
+      weather, a falling barometer denotes <b>thunder</b>.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--rain)"><div class="pc-body"><span class="big">🌀</span>
+      <h3>Anemometer — the faster it spins, the stronger the wind</h3>
+      <p>The wind pushes the cups and the arms rotate <b>at a rate proportional to the
+      wind speed</b>. It measures how fast the wind blows — but not where it's going.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--leaf)"><div class="pc-body"><span class="big">🧭</span>
+      <h3>Wind vane — direction means "coming FROM"</h3>
+      <p>The vane swings until it points <b>into the wind</b>. Wind direction is always
+      named by where the wind comes from: a <b>west wind blows from west to east</b>.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--deep)"><div class="pc-body"><span class="big">🪣</span>
+      <h3>Rain gauge — depth, not drops</h3>
+      <p>At its simplest, a gauge is a bucket that collects rain to be measured with a
+      ruler — it reports the <b>depth of water</b> that fell. Official stations use more
+      precise <b>tipping-bucket</b> gauges.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--spring)"><div class="pc-body"><span class="big">💧</span>
+      <h3>Hygrometer — humidity</h3>
+      <p>Measures <b>humidity</b>: the amount of <b>water vapor in the air</b>. It's the
+      same vapor that builds clouds and forms dew — a hygrometer tells you how much of
+      it the air is holding right now.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= SKY WATCHERS ================= -->
+<section id="sky" class="reveal">
+  <span class="section-tag">Sky watchers</span>
+  <h2>🎈 Beyond the Ground: Balloons, Satellites, Radar</h2>
+  <p class="lead">Ground instruments are only half the picture. Meteorologists also watch
+  from the sky — and feed everything into <b>computer weather models</b> that predict
+  tomorrow's weather.</p>
+  <div class="fact-grid">
+    <div class="photo-card" style="--xpc:var(--ice)">
+      <img src="images/instruments/weather-balloon.png" alt="Weather balloon rising with an instrument box">
+      <div class="pc-body"><span class="big">🎈</span>
+        <h3>Weather balloons</h3>
+        <p>A balloon rises into the atmosphere <b>until it bursts</b>, gathering weather
+        data the whole way and sending it to the surface — a free trip through every
+        layer of the sky.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--storm)"><div class="pc-body"><span class="big">🛰️</span>
+      <h3>Weather satellites</h3>
+      <p>Many satellites orbit Earth, <b>constantly collecting and transmitting weather
+      data from high above the surface</b> — watching clouds and storm systems grow in
+      real time.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--rain)"><div class="pc-body"><span class="big">📡</span>
+      <h3>Radar</h3>
+      <p>Radar sends out <b>radio waves</b> that bounce off water in the atmosphere and
+      return. The echo shows <b>where precipitation is falling</b> — the green and red
+      blobs on the local news map.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--sun)"><div class="pc-body"><span class="big">💻</span>
+      <h3>Why it all matters</h3>
+      <p>Meteorologists feed all of this data into <b>weather models</b> — computers
+      running enormous calculations — to analyze the atmosphere and predict the weather.
+      More instruments, better forecasts.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= BIG IDEAS ================= -->
+<section id="ideas" class="reveal">
+  <span class="section-tag">Big ideas</span>
+  <h2>💡 Six Things Worth Remembering</h2>
+  <div class="fact-grid">
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🔧</span>
+      <h3>Match tool to measurement</h3>
+      <p>Thermometer = temperature · barometer = air pressure · anemometer = wind
+      speed · wind vane = wind direction · rain gauge = amount of rain · hygrometer =
+      humidity. Six pairs, zero overlap.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🧭</span>
+      <h3>Wind is named by where it comes FROM</h3>
+      <p>A west wind blows from the west. A wind vane points into the wind — the
+      direction it points <b>is</b> the wind's name.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">📉</span>
+      <h3>Falling pressure = changing weather</h3>
+      <p>High pressure generally brings fair weather; when the barometer <b>falls</b>,
+      expect wind — and in hot weather, thunderstorms.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🗺️</span>
+      <h3>H and L on weather maps</h3>
+      <p>The blue <b>H</b> marks the area of <b>highest pressure</b>; the red <b>L</b>
+      marks lowest. Reading the map means reading the barometer's handiwork.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🌀</span>
+      <h3>Speed vs. direction</h3>
+      <p>The anemometer and wind vane are partners: one says <b>how fast</b> the wind
+      blows, the other says <b>from where</b>. Neither one does the other's job.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🎈</span>
+      <h3>Data comes from everywhere</h3>
+      <p>Ground stations, balloons that ride up until they burst, satellites overhead,
+      radar bouncing waves off rain — the forecast is a team effort from ground to
+      orbit.</p></div></div>
+  </div>
+</section>
+
+<footer>
+  <b>Weather or Not study page</b> · Georgia Science Olympiad 2027 event list ·
+  content grounded in the official GAESO event materials and cross-checked against
+  the NWS weather-instruments handout, NOAA JetStream, CK-12 Earth Science and
+  NCSU ECONet teaching resources.<br>
+  All photographs are AI-generated locally (ComfyUI) and stored in this repo —
+  no licensed images, no network calls.
+</footer>
+
+<script>
+/* ---------------- the six instruments ---------------- */
+const INSTRUMENTS = [
+  { id:"thermometer", name:"Thermometer", emoji:"🌡️", img:"images/instruments/thermometer.png",
+    pill:"Measures · temperature", cap:"Thermometer — the air's temperature, in degrees",
+    text:"Measures the <b>temperature of the surrounding air</b> in degrees Fahrenheit and/or Celsius. Warm liquid expands and climbs the tube; the scale reads how warm the air is.",
+    fact:"PDF hook: the event may ask you to <b>make readings using an actual thermometer</b> — know both scales (°F and °C) and which way the liquid moves when air warms." },
+  { id:"barometer", name:"Barometer", emoji:"⚖️", img:"images/instruments/barometer.png",
+    pill:"Measures · air pressure", cap:"Barometer — atmospheric pressure, the weather forecaster",
+    text:"Measures <b>atmospheric (air) pressure</b> — the weight of the air pressing down. In a mercury barometer, the greater the pressure outside, the higher the liquid rises in the sealed tube.",
+    fact:"NOAA: a <b>falling</b> barometer denotes change — sudden falling means high wind, and in very hot weather it denotes thunder." },
+  { id:"anemometer", name:"Anemometer", emoji:"🌀", img:"images/instruments/anemometer.png",
+    pill:"Measures · wind speed", cap:"Anemometer — cups spinning with the wind",
+    text:"Measures <b>wind speed</b>. The wind pushes the cups and the arms rotate at a rate <b>proportional to the wind speed</b> — faster spin, faster wind.",
+    fact:"An anemometer measures speed only — it can't tell you direction. That's the wind vane's job." },
+  { id:"wind-vane", name:"Wind Vane", emoji:"🧭", img:"images/instruments/wind-vane.png",
+    pill:"Measures · wind direction", cap:"Wind vane — the arrow points into the wind",
+    text:"Shows the <b>direction of the wind</b>. The vane swings freely until its tail is pushed by the wind, so the arrow points <b>into</b> the wind — toward where it's coming from.",
+    fact:"Wind direction is always given by where the wind comes FROM: a <b>west (westerly) wind blows from west to east</b>." },
+  { id:"rain-gauge", name:"Rain Gauge", emoji:"🌧️", img:"images/instruments/rain-gauge.png",
+    pill:"Measures · amount of rain", cap:"Rain gauge — collecting the depth of fallen rain",
+    text:"Measures the <b>amount of precipitation</b> over a period of time. At its simplest it's a bucket that collects rain water, measured with a ruler — it reports water <b>depth</b>.",
+    fact:"Officially recognized stations use more precise <b>tipping-bucket</b> gauges that tip with each measured increment." },
+  { id:"hygrometer", name:"Hygrometer", emoji:"💧", img:"images/instruments/hygrometer.png",
+    pill:"Measures · humidity", cap:"Hygrometer — how much vapor the air is holding",
+    text:"Measures <b>humidity</b> — the amount of <b>water vapor in the air</b>. High humidity means the air is already holding a lot of vapor; that's why muggy days feel heavy.",
+    fact:"Humidity is the cycle's fuel: the same vapor a hygrometer measures is what condenses into clouds, dew and fog." },
+];
+
+/* ---------------- generic explorer factory ---------------- */
+function makeExplorer(opts){
+  const img = document.getElementById(opts.img),
+        caption = document.getElementById(opts.caption),
+        panel = document.getElementById(opts.panel),
+        badge = document.getElementById(opts.badge),
+        chips = document.getElementById(opts.chips);
+  let cur = null;
+  function show(item){
+    cur = item.id;
+    img.src = item.img; img.alt = item.name;
+    caption.textContent = item.cap;
+    badge.textContent = item.pill;
+    panel.style.setProperty("--xpc", opts.colorFor ? opts.colorFor(item) : "var(--accent)");
+    panel.classList.add("glow");
+    panel.innerHTML =
+      `<h3>${item.emoji} ${item.name}</h3><span class="fact-pill">${item.pill}</span>` +
+      `<p>${item.text}</p><p class="fact-line">${item.fact}</p>` +
+      `<p class="hint">${opts.hint}</p>`;
+    for (const c of chips.children) c.classList.toggle("on", c.dataset.id === item.id);
+  }
+  function render(list){
+    chips.innerHTML = "";
+    for (const item of list){
+      const b = document.createElement("button");
+      b.className = "chip"; b.dataset.id = item.id; b.textContent = item.name;
+      b.addEventListener("click", () => show(item));
+      chips.appendChild(b);
+    }
+    show(list[0]);
+  }
+  return { render, show };
+}
+
+/* ---------------- instruments ---------------- */
+makeExplorer({
+  img:"inImg", caption:"inCaption", panel:"inPanel", badge:"inBadge", chips:"inChips",
+  hint:"Tap each instrument — one tool, one measurement.",
+  colorFor(item){
+    return { thermometer:"var(--sun)", barometer:"var(--storm)", anemometer:"var(--rain)",
+             "wind-vane":"var(--leaf)", "rain-gauge":"var(--deep)", hygrometer:"var(--spring)" }[item.id] || "var(--accent)";
+  },
+}).render(INSTRUMENTS);
+
+/* ---------------- reveal on scroll ---------------- */
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting){ e.target.classList.add("visible"); io.unobserve(e.target); }
+}, { threshold:.08 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>

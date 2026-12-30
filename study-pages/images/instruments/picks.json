@@ -1,0 +1,38 @@
+{
+ "_note": "Weather-instruments batch selection verdicts (2026-12-29, montage review). winner = candidate suffix (c1/c2/c3). Winner becomes the final <slug>.png for study-pages/weather-instruments.html; page still needs Robb's per-page approval. Each slug judged against the ID feature its prompt names.",
+ "picks": {
+  "thermometer": {
+   "winner": "c2",
+   "reason": "RE-ROLL 2026-12-29 (35 steps, Robb: strange numbers on scale): clean tick-mark scale with no readable numbers or letters, bright red column, uncluttered frame. c1's ticks are ragged; c3's upper scale has stray dark marks."
+  },
+  "barometer": {
+   "winner": "c1",
+   "reason": "RE-ROLL 2026-12-29 (35 steps, Robb: strange numbers on dial): full wooden-frame mercury barometer, plain brass dial with pointer, only faint unreadable scale marks. c2 FAILS \u2014 clearly legible numbers down the scale; c3 crops the tube top."
+  },
+  "anemometer": {
+   "winner": "c3",
+   "reason": "Sharp, symmetric cup anemometer on a mast against clean sky \u2014 cups read clearly as cups. c1's motion blur reads as an artifact at a glance; c2 adds a stray platform/bracket below the hub."
+  },
+  "wind-vane": {
+   "winner": "c2",
+   "reason": "Proper arrow-and-tail-fin vane with the cleanest caption typography ('shows the direction the wind is coming FROM'), rooftop context sells 'on a mast'. c1's caption spacing is broken; c3's compass letters are partly hidden/garbled."
+  },
+  "rain-gauge": {
+   "winner": "c2",
+   "reason": "RE-ROLL 2026-12-29 (35 steps, Robb: strange numbers on cylinder): classic rain-gauge read \u2014 dense clean tick lines, no numbers, proper stand and funnel rim. c1's ticks are sparse; c3 looks more like a graduated cylinder."
+  },
+  "hygrometer": {
+   "winner": "c3",
+   "reason": "RE-ROLL 2026-12-29 (35 steps, Robb: strange numbers on dial): clean dial, clear single needle, good lighting on wood panel, no readable numbers. c1's needle has an odd spoon shape; c2 fine but flatter."
+  },
+  "weather-balloon": {
+   "winner": "c3",
+   "reason": "Clean white balloon with radiosonde box hanging on a string against open sky \u2014 no text artifacts. c1 carries a garbled NASA-style logo; c2 has a book-page curl artifact and a garbled caption ('until by bursts')."
+  },
+  "weather-station": {
+   "winner": "c1",
+   "reason": "The only frame showing the whole team the card teaches: louvered instrument screen + cup anemometer + clear rain collector in one backyard scene. c2 stacks an odd glass cylinder under the anemometer; c3 crops the collector."
+  }
+ },
+ "_reroll_note": "Round 2 (2026-12-29): Robb flagged 9 slugs (garbled numbers, wrong subject, unwanted text). Re-rolled at 35 steps with de-captioned prompts; old candidates parked in candidates/old-<slug>/. Re-roll entries marked RE-ROLL in reason."
+}

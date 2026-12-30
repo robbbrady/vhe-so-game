@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>Water Cycle &amp; States of Water — Weather or Not Guide</title>
+<style>
+  :root{
+    --bg:#0b1220;
+    --bg2:#101b30;
+    --card:rgba(255,255,255,.05);
+    --stroke:rgba(255,255,255,.12);
+    --sun:#f2b632;
+    --ice:#a5d8f3;
+    --rain:#6fb7d9;
+    --deep:#2f5f9e;
+    --storm:#9aa7c9;
+    --leaf:#6fbf87;
+    --soil:#c9a876;
+    --spring:#67d4c8;
+    --accent:#6fb7d9;
+    --text:#e6eef7;
+    --muted:#9db0c7;
+    --radius:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;
+  }
+  /* ---------- animated background ---------- */
+  .bg-orbs{position:fixed;inset:0;z-index:-1;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3;animation:drift 26s ease-in-out infinite alternate}
+  .orb.o1{width:520px;height:520px;background:#16324f;top:-140px;left:-120px}
+  .orb.o2{width:480px;height:480px;background:#3a2c14;bottom:-120px;right:-100px;animation-delay:-8s}
+  .orb.o3{width:380px;height:380px;background:#0f3050;top:40%;left:55%;animation-delay:-16s}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,-50px) scale(1.15)}}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 6vw;background:rgba(11,18,32,.78);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--stroke);
+  }
+  .logo{font-weight:800;font-size:1.25rem;letter-spacing:.5px}
+  .logo span{background:linear-gradient(90deg,var(--sun),var(--rain),var(--ice));-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav ul{display:flex;gap:18px;list-style:none;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;font-size:.92rem;transition:color .2s}
+  nav a:hover{color:#fff}
+
+  /* ---------- hero ---------- */
+  header{
+    min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:70px 6vw 50px;position:relative;
+  }
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:4px;font-size:.8rem;color:var(--sun);
+    border:1px solid var(--stroke);padding:6px 18px;border-radius:99px;background:var(--card);
+  }
+  h1{
+    font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;line-height:1.1;margin:26px 0 14px;
+    background:linear-gradient(120deg,#fff 20%,var(--sun) 50%,var(--rain) 78%,var(--ice));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .subtitle{max-width:640px;color:var(--muted);font-size:1.1rem}
+  .hero-btns{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+  .btn{
+    padding:13px 30px;border-radius:99px;font-weight:700;text-decoration:none;font-size:1rem;
+    transition:transform .2s,box-shadow .2s;cursor:pointer;border:none;display:inline-block;
+  }
+  .btn.primary{background:linear-gradient(90deg,var(--sun),var(--rain));color:#0b1220;box-shadow:0 8px 30px rgba(111,183,217,.35)}
+  .btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--stroke)}
+  .btn:hover{transform:translateY(-3px) scale(1.03)}
+  .float-leaf{position:absolute;pointer-events:none;user-select:none;animation:floaty 9s ease-in-out infinite;opacity:.85}
+  .fl1{top:16%;left:9%;font-size:2.4rem}
+  .fl2{top:60%;left:13%;font-size:1.8rem;animation-delay:-3s}
+  .fl3{top:22%;right:10%;font-size:2rem;animation-delay:-5s}
+  .fl4{top:66%;right:14%;font-size:1.6rem;animation-delay:-7s}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-24px) rotate(6deg)}}
+
+  /* ---------- sections ---------- */
+  section{padding:80px 6vw;max-width:1200px;margin:0 auto}
+  .section-tag{color:var(--accent);text-transform:uppercase;letter-spacing:3px;font-size:.78rem;font-weight:700}
+  h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:850;margin:8px 0 10px}
+  .lead{color:var(--muted);max-width:760px;margin-bottom:34px}
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ---------- explorer (stage + panel + chips) ---------- */
+  .explorer{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}
+  @media(max-width:900px){.explorer{grid-template-columns:1fr}}
+  .explorer-left{display:flex;flex-direction:column;min-width:0}
+  .photo-stage{
+    position:relative;border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    min-height:440px;background:linear-gradient(180deg,#0a101d 0%,#0b1220 60%,#101b30 100%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .photo-stage img{width:100%;height:100%;max-height:560px;object-fit:cover;display:block}
+  .stage-caption{
+    position:absolute;left:0;right:0;bottom:0;padding:10px 18px;font-size:.82rem;color:var(--muted);
+    background:linear-gradient(180deg,transparent,rgba(6,10,18,.88));text-align:center;pointer-events:none;
+  }
+  .stage-badge{position:absolute;top:10px;left:12px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--xpc,var(--sun));background:rgba(11,18,32,.72);border:1px solid var(--stroke);border-radius:999px;padding:4px 12px}
+  .info-panel{
+    background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;min-height:440px;transition:border-color .3s,box-shadow .3s;
+  }
+  .info-panel.glow{border-color:var(--xpc,var(--accent));box-shadow:0 0 34px -12px var(--xpc,var(--accent))}
+  .info-panel h3{font-size:1.5rem;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+  .fact-pill{
+    font-size:.7rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);
+    border:1px solid var(--stroke);padding:4px 12px;border-radius:99px;margin:10px 0 14px;
+    display:inline-block;width:fit-content;
+  }
+  .info-panel p{color:var(--muted);margin-bottom:10px}
+  .info-panel .fact-line{color:#d3deee;background:rgba(255,255,255,.04);border-left:3px solid var(--xpc,var(--accent));padding:10px 14px;border-radius:0 10px 10px 0;margin-top:6px}
+  .info-panel .fact-line b{color:#fff}
+  .info-panel .hint{margin-top:auto;padding-top:18px;font-size:.85rem;color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+  .chip{
+    padding:8px 15px;border-radius:99px;background:var(--card);border:1px solid var(--stroke);
+    font-size:.84rem;cursor:pointer;color:var(--muted);transition:all .2s;font-family:inherit;
+  }
+  .chip:hover{color:#fff;border-color:var(--xpc,var(--accent));transform:translateY(-2px)}
+  .chip.on{color:#fff;border-color:var(--xpc,var(--accent));background:color-mix(in srgb,var(--xpc,var(--accent)) 18%,transparent);box-shadow:0 0 14px -4px var(--xpc,var(--accent))}
+
+  /* ---------- fact cards ---------- */
+  .fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .photo-card{
+    background:linear-gradient(160deg,rgba(47,95,158,.22),rgba(11,18,32,.4));
+    border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    transition:transform .25s,border-color .25s;display:flex;flex-direction:column;
+  }
+  .photo-card:hover{transform:translateY(-5px);border-color:var(--xpc,var(--rain))}
+  .photo-card img{width:100%;height:170px;object-fit:cover;display:block}
+  .photo-card .pc-body{padding:18px 20px 20px}
+  .photo-card .big{font-size:1.6rem;margin-bottom:6px;display:block}
+  .photo-card h3{font-size:1.05rem;margin-bottom:6px}
+  .photo-card p{color:var(--muted);font-size:.92rem}
+  .photo-card.txt .pc-body .big{font-size:2rem}
+
+  /* ---------- cycle diagram ---------- */
+  .diagram-card{
+    background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);
+    padding:18px;margin-bottom:30px;overflow:hidden;
+  }
+  .diagram-card svg{width:100%;height:auto;display:block}
+  .sv-lbl{fill:var(--muted);font-size:13px;font-weight:700;letter-spacing:.03em}
+  .sv-lbl-hi{fill:var(--text);font-size:13px;font-weight:700}
+
+  footer{
+    text-align:center;padding:46px 6vw;color:var(--muted);font-size:.9rem;
+    border-top:1px solid var(--stroke);
+  }
+  footer b{color:var(--text)}
+  @media (prefers-reduced-motion: reduce){
+    .orb,.float-leaf{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<nav>
+  <div class="logo">💧 <span>Water Cycle</span></div>
+  <ul>
+    <li><a href="#states">States of Water</a></li>
+    <li><a href="#phases">Phase Changes</a></li>
+    <li><a href="#cycle">The Cycle</a></li>
+    <li><a href="#falling">Falling Water</a></li>
+    <li><a href="#ideas">Big Ideas</a></li>
+  </ul>
+</nav>
+
+<header>
+  <span class="float-leaf fl1">💧</span>
+  <span class="float-leaf fl2">☁️</span>
+  <span class="float-leaf fl3">🌧️</span>
+  <span class="float-leaf fl4">❄️</span>
+  <span class="eyebrow">Weather or Not · Georgia 2027</span>
+  <h1>The Water Cycle &amp; the Three States of Water</h1>
+  <p class="subtitle">The event tests <b>states of water</b> and <b>the water cycle</b> — how the sun
+  lifts water into the sky, how clouds get built, and how every drop finds its way back down.
+  Learn the three states, the six phase changes, and the whole cycle, and a big slice of
+  weather science starts making sense.</p>
+  <div class="hero-btns">
+    <a class="btn primary" href="#states">Start with the States</a>
+    <a class="btn ghost" href="#ideas">Big Ideas</a>
+  </div>
+</header>
+
+<!-- ================= STATES OF WATER ================= -->
+<section id="states" class="reveal">
+  <span class="section-tag">States of water</span>
+  <h2>❄️💧💨 One Substance, Three Outfits</h2>
+  <p class="lead">Every question about "states of water" comes back to one idea: the same
+  H₂O molecule can be <b>solid</b>, <b>liquid</b>, or <b>gas</b> — heat decides which.
+  Tap a state to see what it looks like and the numbers worth knowing.</p>
+  <div class="explorer">
+    <div class="explorer-left">
+      <div class="photo-stage" id="stStage">
+        <span class="stage-badge" id="stBadge">State</span>
+        <img id="stImg" src="images/water-cycle/state-ice.png" alt="State of water">
+        <div class="stage-caption" id="stCaption">Ice — water locked in a crystal</div>
+      </div>
+      <div class="chips" id="stChips" role="group" aria-label="States of water"></div>
+    </div>
+    <aside class="info-panel" id="stPanel" aria-live="polite"></aside>
+  </div>
+
+  <div class="fact-grid" style="margin-top:34px">
+    <div class="photo-card txt" style="--xpc:var(--sun)"><div class="pc-body">
+      <span class="big">♨️</span>
+      <h3>Evaporation happens at any temperature</h3>
+      <p>You don't need a boil for liquid to become vapor. A drying puddle, wet clothes on a
+      line, even rain falling through dry air all give off vapor — molecules escape whenever
+      they pick up enough energy.</p>
+    </div></div>
+    <div class="photo-card txt" style="--xpc:var(--storm)"><div class="pc-body">
+      <span class="big">👻</span>
+      <h3>The "steam" you see is not vapor</h3>
+      <p>True water vapor is an <b>invisible gas</b>. The white plume from a kettle is vapor
+      that has already <b>condensed</b> into tiny liquid droplets — you're seeing the liquid
+      state, not the gas.</p>
+    </div></div>
+    <div class="photo-card txt" style="--xpc:var(--ice)"><div class="pc-body">
+      <span class="big">🌡️</span>
+      <h3>0 °C and 100 °C — the two thresholds</h3>
+      <p>At <b>0 °C (32 °F)</b> liquid water freezes into ice; at <b>100 °C (212 °F)</b> it
+      boils into vapor. Between those lines — most of the world's weather — liquid and vapor
+      trade places constantly.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= PHASE CHANGES ================= -->
+<section id="phases" class="reveal">
+  <span class="section-tag">Phase changes</span>
+  <h2>🔄 The Six Ways Water Changes State</h2>
+  <p class="lead">Six moves connect the three states. Three of them ride the everyday path —
+  and <b>two skip the liquid entirely</b>, which is exactly the kind of thing a test loves to
+  ask. Tap a change to see which states it connects and where you've seen it.</p>
+  <div class="explorer">
+    <div class="explorer-left">
+      <div class="photo-stage" id="phStage">
+        <span class="stage-badge" id="phBadge">Change</span>
+        <img id="phImg" src="images/water-cycle/melting.png" alt="Phase change">
+        <div class="stage-caption" id="phCaption">Melting — ice collapsing into a puddle</div>
+      </div>
+      <div class="chips" id="phChips" role="group" aria-label="Phase changes"></div>
+    </div>
+    <aside class="info-panel" id="phPanel" aria-live="polite"></aside>
+  </div>
+
+  <div class="fact-grid" style="margin-top:34px">
+    <div class="photo-card txt" style="--xpc:var(--sun)"><div class="pc-body">
+      <span class="big">⚖️</span>
+      <h3>Heat in, heat out</h3>
+      <p><b>Melting and evaporation absorb heat</b> (that's why ice cools your drink).
+      <b>Freezing and condensation release heat</b> (that's why a humid, condensing night
+      stays warmer). Every phase change is an energy trade.</p>
+    </div></div>
+    <div class="photo-card txt" style="--xpc:var(--ice)"><div class="pc-body">
+      <span class="big">✂️</span>
+      <h3>The two that skip the line</h3>
+      <p><b>Sublimation</b> (solid → gas) and <b>deposition</b> (gas → solid) jump straight
+      between ice and vapor with no liquid in between. Snow "disappearing" on a cold sunny
+      day is sublimation; frost growing on a window is deposition.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= THE CYCLE ================= -->
+<section id="cycle" class="reveal">
+  <span class="section-tag">The water cycle</span>
+  <h2>🌍 Follow the Water</h2>
+  <p class="lead">The cycle is one continuous loop with no start and no end: the sun lifts
+  water up, the sky reorganizes it, gravity brings it back down, and the ground stores part
+  of the delivery. Tap a step — or read the diagram — and watch a drop's round trip.</p>
+
+  <div class="diagram-card">
+    <svg viewBox="0 0 900 430" role="img" aria-label="Diagram of the water cycle: sun evaporates ocean water, vapor condenses into clouds, precipitation falls on land, runoff and infiltration return water underground and to the sea.">
+      <!-- sun -->
+      <g stroke="var(--sun)" stroke-width="3" stroke-linecap="round">
+        <line x1="90" y1="18" x2="90" y2="34"/><line x1="90" y1="122" x2="90" y2="138"/>
+        <line x1="38" y1="78" x2="54" y2="78"/><line x1="126" y1="78" x2="142" y2="78"/>
+        <line x1="54" y1="42" x2="65" y2="53"/><line x1="115" y1="103" x2="126" y2="114"/>
+        <line x1="54" y1="114" x2="65" y2="103"/><line x1="115" y1="53" x2="126" y2="42"/>
+      </g>
+      <circle cx="90" cy="78" r="32" fill="var(--sun)"/>
+      <text class="sv-lbl" x="60" y="160">the sun drives it all</text>
+
+      <!-- clouds -->
+      <g fill="#c7d4e8" opacity=".92">
+        <ellipse cx="300" cy="80" rx="58" ry="24"/><ellipse cx="340" cy="66" rx="40" ry="20"/><ellipse cx="262" cy="68" rx="34" ry="17"/>
+        <ellipse cx="640" cy="64" rx="52" ry="22"/><ellipse cx="676" cy="52" rx="34" ry="16"/>
+      </g>
+
+      <!-- rain under right cloud -->
+      <g stroke="var(--rain)" stroke-width="3" stroke-linecap="round" opacity=".85">
+        <line x1="612" y1="96" x2="606" y2="118"/><line x1="636" y1="96" x2="630" y2="122"/>
+        <line x1="660" y1="96" x2="654" y2="118"/><line x1="684" y1="92" x2="678" y2="112"/>
+      </g>
+
+      <!-- mountain + land -->
+      <polygon points="430,352 560,208 628,278 720,168 900,352" fill="#1c2c49"/>
+      <polygon points="700,192 720,168 742,194 730,200 720,192 710,200" fill="#e8eef8"/>
+      <rect x="0" y="352" width="900" height="78" fill="#152238"/>
+      <!-- soil moisture dots -->
+      <g fill="var(--spring)" opacity=".55">
+        <circle cx="480" cy="378" r="3"/><circle cx="540" cy="396" r="3"/><circle cx="600" cy="372" r="3"/>
+        <circle cx="660" cy="392" r="3"/><circle cx="720" cy="374" r="3"/><circle cx="790" cy="394" r="3"/>
+      </g>
+      <!-- trees -->
+      <g fill="var(--leaf)" opacity=".9">
+        <polygon points="560,208 548,232 572,232"/><rect x="557" y="232" width="6" height="10" fill="#5d4a2f"/>
+        <polygon points="600,252 590,272 610,272"/><rect x="597" y="272" width="6" height="9" fill="#5d4a2f"/>
+      </g>
+
+      <!-- ocean -->
+      <path d="M0,352 L0,300 Q60,288 120,300 Q180,312 240,300 Q300,288 360,300 Q400,308 430,352 Z" fill="var(--deep)"/>
+      <g stroke="#7fb4dd" stroke-width="2.5" fill="none" opacity=".7">
+        <path d="M30,318 q18,-7 36,0 q18,7 36,0"/>
+        <path d="M150,332 q18,-7 36,0 q18,7 36,0"/>
+        <path d="M270,320 q18,-7 36,0 q18,7 36,0"/>
+      </g>
+
+      <!-- arrows -->
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--sun)"/>
+        </marker>
+        <marker id="ahb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--rain)"/>
+        </marker>
+        <marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--leaf)"/>
+        </marker>
+        <marker id="ahsoil" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--soil)"/>
+        </marker>
+      </defs>
+      <!-- evaporation up from ocean -->
+      <line x1="150" y1="290" x2="150" y2="130" stroke="var(--sun)" stroke-width="3" stroke-dasharray="7 7" marker-end="url(#ah)"/>
+      <text class="sv-lbl" x="160" y="180">evaporation</text>
+      <!-- transpiration up from trees -->
+      <line x1="600" y1="248" x2="600" y2="120" stroke="var(--leaf)" stroke-width="3" stroke-dasharray="7 7" marker-end="url(#ahg)"/>
+      <text class="sv-lbl" x="610" y="150">transpiration</text>
+      <!-- condensation drift toward cloud -->
+      <line x1="200" y1="106" x2="238" y2="92" stroke="var(--storm)" stroke-width="3" stroke-dasharray="2 6" marker-end="url(#ahb)"/>
+      <text class="sv-lbl" x="176" y="88">condensation</text>
+      <!-- precipitation down -->
+      <line x1="700" y1="120" x2="700" y2="200" stroke="var(--rain)" stroke-width="3" marker-end="url(#ahb)"/>
+      <text class="sv-lbl" x="712" y="150">precipitation</text>
+      <!-- runoff downhill to ocean -->
+      <path d="M540,262 Q470,310 420,336" fill="none" stroke="var(--rain)" stroke-width="3" marker-end="url(#ahb)"/>
+      <text class="sv-lbl" x="452" y="308">runoff</text>
+      <!-- infiltration down -->
+      <line x1="660" y1="286" x2="660" y2="360" stroke="var(--soil)" stroke-width="3" stroke-dasharray="6 6" marker-end="url(#ahsoil)"/>
+      <text class="sv-lbl" x="672" y="330">infiltration</text>
+      <!-- groundwater seep to spring -->
+      <path d="M700,392 Q560,412 452,382" fill="none" stroke="var(--spring)" stroke-width="3" stroke-dasharray="4 7" marker-end="url(#ahb)"/>
+      <text class="sv-lbl" x="520" y="424">groundwater flow</text>
+      <!-- collection label on ocean -->
+      <text class="sv-lbl-hi" x="60" y="392">collection — oceans, lakes, rivers</text>
+    </svg>
+  </div>
+
+  <div class="explorer">
+    <div class="explorer-left">
+      <div class="photo-stage" id="cyStage">
+        <span class="stage-badge" id="cyBadge">Step</span>
+        <img id="cyImg" src="images/water-cycle/evaporation.png" alt="Cycle step">
+        <div class="stage-caption" id="cyCaption">Evaporation — the sun lifts water into the air</div>
+      </div>
+      <div class="chips" id="cyChips" role="group" aria-label="Cycle steps"></div>
+    </div>
+    <aside class="info-panel" id="cyPanel" aria-live="polite"></aside>
+  </div>
+
+  <div class="fact-grid" style="margin-top:34px">
+    <div class="photo-card txt" style="--xpc:var(--sun)"><div class="pc-body">
+      <span class="big">☀️</span>
+      <h3>The sun is the engine</h3>
+      <p>Evaporation only happens when water absorbs energy — and the sun supplies most of it.
+      No sun, no vapor, no clouds, no rain: the whole cycle is solar-powered.</p>
+    </div></div>
+    <div class="photo-card txt" style="--xpc:var(--deep)"><div class="pc-body">
+      <span class="big">🌊</span>
+      <h3>97.5% of it is saltwater</h3>
+      <p>Per NOAA, oceans hold <b>97.5%</b> of Earth's water. Most of the remaining freshwater
+      is locked in ice caps and glaciers — the water you can actually reach is a thin slice
+      of the total.</p>
+    </div></div>
+    <div class="photo-card txt" style="--xpc:var(--leaf)"><div class="pc-body">
+      <span class="big">🌱</span>
+      <h3>Plants are pumps</h3>
+      <p>Roots drink groundwater and leaves release it as vapor — <b>transpiration</b>. A
+      forest slowly exhales thousands of tons of water a day, and together with evaporation
+      it's called <b>evapotranspiration</b>.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= FALLING WATER ================= -->
+<section id="falling" class="reveal">
+  <span class="section-tag">Falling water</span>
+  <h2>🌧️ Six Ways the Sky Delivers</h2>
+  <p class="lead">Precipitation gets a name based on <b>how it forms and what it looks like
+  hitting the ground</b> — plus two near-ground condensation cousins, dew and fog. Tap each
+  one to learn its signature.</p>
+  <div class="explorer">
+    <div class="explorer-left">
+      <div class="photo-stage" id="fwStage">
+        <span class="stage-badge" id="fwBadge">Type</span>
+        <img id="fwImg" src="images/water-cycle/precipitation.png" alt="Falling water type">
+        <div class="stage-caption" id="fwCaption">Rain — the most common precipitation</div>
+      </div>
+      <div class="chips" id="fwChips" role="group" aria-label="Falling water types"></div>
+    </div>
+    <aside class="info-panel" id="fwPanel" aria-live="polite"></aside>
+  </div>
+
+  <div class="fact-grid" style="margin-top:34px">
+    <div class="photo-card txt" style="--xpc:var(--ice)"><div class="pc-body">
+      <span class="big">⚾</span>
+      <h3>Hail is an onion built by a storm</h3>
+      <p>A thunderstorm's updraft flings droplets upward; each loop up freezes another layer
+      of ice around the stone. Bigger hail means a more violent updraft — the layers are a
+      record of the storm's power.</p>
+    </div></div>
+    <div class="photo-card txt" style="--xpc:var(--storm)"><div class="pc-body">
+      <span class="big">🌫️</span>
+      <h3>Fog is just a cloud at ground level</h3>
+      <p>Fog and cloud are the same thing — billions of floating droplets — at different
+      altitudes. Morning fog usually "burns off" as the sun evaporates the droplets back
+      into invisible vapor.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= BIG IDEAS ================= -->
+<section id="ideas" class="reveal">
+  <span class="section-tag">Big ideas</span>
+  <h2>💡 Six Things Worth Remembering</h2>
+  <div class="fact-grid">
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🔁</span>
+      <h3>The same water, forever</h3>
+      <p>Earth is essentially a closed system: scientists estimate the planet's water is as
+      old as the planet itself, endlessly recycled through evaporation, condensation and
+      precipitation ever since.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">☁️</span>
+      <h3>Clouds are not vapor</h3>
+      <p>Water vapor is invisible. A cloud is <b>condensed</b> water — billions of tiny liquid
+      droplets or ice crystals floating in the air. Seeing a cloud means seeing vapor that has
+      already changed state.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🌡️</span>
+      <h3>One molecule, three outfits</h3>
+      <p>The same H₂O is ice, liquid, or vapor depending only on heat. And two changes —
+      sublimation and deposition — skip the liquid phase entirely, jumping between ice and
+      vapor.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🧊</span>
+      <h3>Ice floats — and expands</h3>
+      <p>Most solids are denser than their own liquid, but ice isn't: it floats. Freezing
+      water expands about 9% — which lifts icebergs, insulates lakes from the bottom up, and
+      bursts water pipes.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🧭</span>
+      <h3>Follow one drop</h3>
+      <p>It evaporates from the ocean, rides the wind inland, condenses into a cloud, falls
+      as mountain snow, sits in a snowpack for months, melts into a river, runs to the sea —
+      and the loop starts again. There is no "end" of the water cycle.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">💦</span>
+      <h3>Most freshwater is locked away</h3>
+      <p>Of the tiny fraction of Earth's water that is fresh, most is frozen in ice caps and
+      glaciers or stored deep underground. The easily used share — rivers, lakes, soil moisture
+      — is smaller than it looks.</p></div></div>
+  </div>
+</section>
+
+<footer>
+  <b>Weather or Not study page</b> · Georgia Science Olympiad 2027 event list ·
+  content grounded in the official GAESO event materials and cross-checked against
+  NOAA &amp; USGS water-science resources.<br>
+  All photographs are AI-generated locally (ComfyUI) and stored in this repo —
+  no licensed images, no network calls.
+</footer>
+
+<script>
+/* ---------------- states of water ---------------- */
+const STATES = [
+  { id:"ice", name:"Ice & Snow", emoji:"❄️", img:"images/water-cycle/state-ice.png",
+    pill:"Solid · holds its shape", cap:"Ice — water locked in a crystal",
+    text:"Water in its <b>solid</b> state. Molecules lock into a rigid crystal, so ice keeps its own shape and volume no matter what container it's in. Ice, snow, hail and sleet are all solid water.",
+    fact:"Ice plays a strange trick: it is <b>less dense than liquid water, so it floats</b>. Lakes freeze from the top down — and the water below stays liquid enough for fish to survive winter." },
+  { id:"water", name:"Liquid Water", emoji:"💧", img:"images/water-cycle/state-water.png",
+    pill:"Liquid · flows to fit", cap:"Liquid — water that flows and fills",
+    text:"Water in its <b>liquid</b> state. Molecules slide past one another, so liquid water flows and takes the shape of its container — filling oceans, lakes, rivers and raindrops.",
+    fact:"Liquid water is the engine of the cycle: it <b>evaporates at any temperature</b> — a drying puddle, a wet towel on a line, even falling rain all give off vapor. It boils at <b>100 °C (212 °F)</b>." },
+  { id:"vapor", name:"Water Vapor", emoji:"💨", img:"images/water-cycle/state-vapor.png",
+    pill:"Gas · invisible", cap:"Vapor — the invisible gas form",
+    text:"Water in its <b>gaseous</b> state. <b>Water vapor is an invisible gas</b> mixed through the air. The white 'steam' from a kettle isn't vapor — it's vapor that already condensed into tiny liquid droplets.",
+    fact:"How much vapor air can hold depends on <b>temperature</b>: warm air holds much more than cold air. When vapor-rich air cools below what it can hold, the excess <b>condenses</b> — that's how clouds, dew and fog form." },
+];
+
+/* ---------------- phase changes ---------------- */
+const PHASES = [
+  { id:"melting", name:"Melting", emoji:"💧", img:"images/water-cycle/melting.png",
+    pill:"Solid → liquid · heat IN", cap:"Melting — ice collapsing into a puddle",
+    text:"Ice absorbs heat until its crystal breaks apart and becomes liquid water. Melting happens at <b>0 °C (32 °F)</b> — the same temperature as freezing, just running in reverse.",
+    fact:"Every spring, mountain snowpack <b>melts</b> into streams that feed rivers and reservoirs. Melting isn't just an ice-cube trick — it's a water-cycle step." },
+  { id:"freezing", name:"Freezing", emoji:"🧊", img:"images/water-cycle/freezing.png",
+    pill:"Liquid → solid · heat OUT", cap:"Freezing — crystals taking hold in an ice tray",
+    text:"Cool liquid water to <b>0 °C (32 °F)</b> and the molecules lock into ice crystals. Heat leaves the water as it turns solid.",
+    fact:"Freezing water <b>expands about 9%</b> because ice is less dense than liquid — which is why pipes burst in a hard freeze and why lake ice floats instead of sinking." },
+  { id:"evaporation", name:"Evaporation", emoji:"☀️", img:"images/water-cycle/evaporation.png",
+    pill:"Liquid → gas · heat IN", cap:"Evaporation — vapor shimmering off sun-baked pavement",
+    text:"Liquid water absorbs energy — from the sun, the air, even body heat — and molecules escape as invisible vapor. It happens at <b>any temperature</b>, not just at boiling.",
+    fact:"NOAA: <b>any</b> liquid water can evaporate — rain, the ocean, or a sidewalk puddle. Evaporation is how the cycle lifts water from the ground into the sky." },
+  { id:"condensation", name:"Condensation", emoji:"☁️", img:"images/water-cycle/condensation.png",
+    pill:"Gas → liquid · heat OUT", cap:"Condensation — droplets beading on a cold glass",
+    text:"When vapor cools below what the air can hold, it condenses into liquid droplets — forming <b>clouds</b> high up or <b>dew</b> on the ground.",
+    fact:"A cold drink 'sweats' the same way: vapor in the air around the glass cools and condenses onto it. Clouds are that exact process, billions of droplets at once." },
+  { id:"sublimation", name:"Sublimation", emoji:"🏔️", img:"images/water-cycle/sublimation.png",
+    pill:"Solid → gas · skips liquid", cap:"Sublimation — dry ice fog spilling over the edge",
+    text:"Ice or snow can turn <b>directly into vapor without melting</b>. On a cold, sunny, dry day, snowpack slowly vanishes even though the air stays below freezing.",
+    fact:"NOAA counts sublimation as a real cycle step — snow on the ground can feed the atmosphere directly, skipping the liquid phase entirely." },
+  { id:"deposition", name:"Deposition", emoji:"✨", img:"images/water-cycle/deposition.png",
+    pill:"Gas → solid · skips liquid", cap:"Deposition — frost crystals on a winter window",
+    text:"Vapor can turn <b>directly into ice</b> without condensing first. It's how frost grows on windshields — and how snowflakes build their arms inside the cloud.",
+    fact:"NOAA: deposition produces phenomena like <b>hoar frost</b> — delicate feathery ice needles that grow from vapor on cold surfaces." },
+];
+
+/* ---------------- the water cycle ---------------- */
+const CYCLE = [
+  { id:"evaporation", name:"Evaporation", emoji:"☀️", img:"images/water-cycle/evaporation.png",
+    pill:"Ground → sky", cap:"Evaporation — the sun lifts water into the air",
+    text:"Energy from the sun, the air, or even body heat turns liquid water from oceans, lakes and soil into invisible vapor that rises. <b>Any</b> liquid water can evaporate.",
+    fact:"Evaporation <b>cools</b> things as it goes — that's why sweating works: vapor leaving your skin carries heat away with it." },
+  { id:"transpiration", name:"Transpiration", emoji:"🌱", img:"images/water-cycle/transpiration.png",
+    pill:"Plants → sky", cap:"Transpiration — a sealed bag collecting a plant's vapor",
+    text:"Plants draw water up through their roots and release vapor from their leaves — a process called <b>transpiration</b>. Much of what a plant drinks eventually leaves its leaves this way.",
+    fact:"Scientists group evaporation and transpiration together as <b>evapotranspiration</b> — the combined flow of water from land into the sky." },
+  { id:"condensation", name:"Condensation", emoji:"☁️", img:"images/water-cycle/condensation.png",
+    pill:"Sky builds clouds", cap:"Condensation — droplets gathering, the start of a cloud",
+    text:"Rising vapor cools and condenses onto tiny airborne particles, forming <b>cloud droplets</b> or ice crystals. Condensation happens when air holds more vapor than it can at the current temperature.",
+    fact:"A cloud looks solid but is mostly air — billions of microscopic droplets suspended in it. Real water vapor is invisible; the cloud <b>is</b> the condensed water." },
+  { id:"precipitation", name:"Precipitation", emoji:"🌧️", img:"images/water-cycle/precipitation.png",
+    pill:"Sky → ground", cap:"Precipitation — rain returning water to the ground",
+    text:"Once water has condensed in the atmosphere, droplets grow until gravity wins and they fall back as <b>rain, snow, sleet or hail</b> — the atmosphere's return delivery.",
+    fact:"Precipitation is named by what reaches the ground. The Falling Water section below covers how each type forms." },
+  { id:"collection", name:"Collection", emoji:"🌊", img:"images/water-cycle/collection.png",
+    pill:"Gathering below", cap:"Collection — rivers delivering water to the sea",
+    text:"Fallen water gathers in <b>oceans, lakes, rivers</b> and low ground — the cycle's reservoirs. From there it can evaporate again, and the loop restarts.",
+    fact:"<b>97.5% of Earth's water is saltwater</b> in the oceans (NOAA). Freshwater is a small slice — and most of that is locked up in ice caps and glaciers." },
+  { id:"runoff", name:"Surface Runoff", emoji:"🏞️", img:"images/water-cycle/runoff.png",
+    pill:"Over land, downhill", cap:"Runoff — a hillside stream running to the creek after rain",
+    text:"Water that doesn't soak in flows over the surface — through rills, streams, lakes, even concrete — <b>downhill</b> toward rivers and oceans.",
+    fact:"Runoff is why creeks rise after storms — and why rain gardens and porous pavement matter: they slow the flow and let water sink in instead." },
+  { id:"infiltration", name:"Infiltration", emoji:"🕳️", img:"images/water-cycle/infiltration.png",
+    pill:"Soaking down", cap:"Infiltration — rain soaking into garden soil",
+    text:"Water on the ground surface <b>moves into the soil</b>, pulled down through gaps between soil grains and rock. Deeper moving water is called percolation.",
+    fact:"Infiltration is the cycle's recharge step — it's what refills the underground stores that springs and wells depend on." },
+  { id:"groundwater", name:"Groundwater", emoji:"💦", img:"images/water-cycle/groundwater.png",
+    pill:"Stored underground", cap:"Groundwater — a spring emerging at the base of the hill",
+    text:"Below the surface, water fills the <b>pores and cracks</b> in soil and rock. It seeps slowly downhill — emerging as springs, feeding lakes, or waiting in a well.",
+    fact:"Groundwater moves <b>very slowly</b> — sometimes only meters per year — so heavy pumping can drain an underground store faster than rain refills it." },
+];
+
+/* ---------------- falling water ---------------- */
+const FALLING = [
+  { id:"rain", name:"Rain", emoji:"🌧️", img:"images/water-cycle/precipitation.png",
+    pill:"Liquid · from clouds", cap:"Rain — the most common precipitation",
+    text:"Cloud droplets collide and merge until drops are heavy enough to fall as <b>liquid rain</b> — the most common precipitation on Earth.",
+    fact:"Cloud droplets are tiny: it takes <b>millions of them merging</b> into one raindrop before it can fall." },
+  { id:"snow", name:"Snow", emoji:"❄️", img:"images/water-cycle/snow.png",
+    pill:"Ice crystals · joined", cap:"Snow — crystals falling through a winter sky",
+    text:"In clouds below freezing, vapor deposits onto crystals that grow into <b>snowflakes</b>. As they fall, the branchy crystals stick together into flakes.",
+    fact:"Snowflakes grow by <b>deposition</b> — vapor turning straight to ice. Each flake's shape records the temperature path it took through the cloud." },
+  { id:"sleet", name:"Sleet", emoji:"🧊", img:"images/water-cycle/sleet.png",
+    pill:"Frozen raindrops", cap:"Sleet — ice pellets scattering off a sill",
+    text:"Rain falls through a cold layer deep enough that drops <b>freeze into ice pellets before hitting the ground</b> — sleet, which can bounce and tinkle as it lands.",
+    fact:"Sleet vs. freezing rain: sleet freezes <b>in the air</b> and arrives as a pellet; freezing rain stays liquid and freezes <b>on contact</b> with cold surfaces." },
+  { id:"hail", name:"Hail", emoji:"⚾", img:"images/water-cycle/hail.png",
+    pill:"Layered ice · thunderstorms", cap:"Hail — round ice stones scattered on grass after a storm",
+    text:"Inside a thunderstorm, a strong <b>updraft</b> hurls supercooled droplets upward; they freeze layer by layer — like an onion — until too heavy, then fall as hail.",
+    fact:"Hail can grow to the size of eggs or larger. The ice layers record the storm's updrafts — <b>bigger stones mean a more violent storm</b>." },
+  { id:"dew", name:"Dew", emoji:"🌿", img:"images/water-cycle/dew.png",
+    pill:"Condensation at night", cap:"Dew — morning droplets on a spiderweb",
+    text:"On clear, calm nights, surfaces cool below the air's dew point and vapor <b>condenses onto grass and leaves</b> as dew.",
+    fact:"Dew is condensation near the ground — the same process that builds clouds, happening at blade height." },
+  { id:"fog", name:"Fog", emoji:"🌫️", img:"images/water-cycle/fog.png",
+    pill:"A cloud at ground level", cap:"Fog — low cloud rolling through a valley",
+    text:"Fog is simply a <b>cloud touching the ground</b>: billions of tiny droplets floating in the air near the surface.",
+    fact:"Morning fog usually burns off as the sun warms the ground and the droplets <b>evaporate</b> back into invisible vapor." },
+];
+
+/* ---------------- generic explorer factory ---------------- */
+function makeExplorer(opts){
+  const img = document.getElementById(opts.img),
+        caption = document.getElementById(opts.caption),
+        panel = document.getElementById(opts.panel),
+        badge = document.getElementById(opts.badge),
+        chips = document.getElementById(opts.chips);
+  let cur = null;
+  function show(item){
+    cur = item.id;
+    img.src = item.img; img.alt = item.name;
+    caption.textContent = item.cap;
+    badge.textContent = item.pill;
+    panel.style.setProperty("--xpc", opts.colorFor ? opts.colorFor(item) : "var(--accent)");
+    panel.classList.add("glow");
+    panel.innerHTML =
+      `<h3>${item.emoji} ${item.name}</h3><span class="fact-pill">${item.pill}</span>` +
+      `<p>${item.text}</p><p class="fact-line">${item.fact}</p>` +
+      `<p class="hint">${opts.hint}</p>`;
+    for (const c of chips.children) c.classList.toggle("on", c.dataset.id === item.id);
+  }
+  function render(list){
+    chips.innerHTML = "";
+    for (const item of list){
+      const b = document.createElement("button");
+      b.className = "chip"; b.dataset.id = item.id; b.textContent = item.name;
+      b.addEventListener("click", () => show(item));
+      chips.appendChild(b);
+    }
+    show(list[0]);
+  }
+  return { render, show };
+}
+
+/* ---------------- states ---------------- */
+makeExplorer({
+  img:"stImg", caption:"stCaption", panel:"stPanel", badge:"stBadge", chips:"stChips",
+  hint:"Tap a state to compare the three outfits of H₂O.",
+  colorFor(item){
+    return { ice:"var(--ice)", water:"var(--rain)", vapor:"var(--storm)" }[item.id] || "var(--accent)";
+  },
+}).render(STATES);
+
+/* ---------------- phase changes ---------------- */
+makeExplorer({
+  img:"phImg", caption:"phCaption", panel:"phPanel", badge:"phBadge", chips:"phChips",
+  hint:"Six changes connect the three states — two of them skip the liquid.",
+  colorFor(item){
+    return { melting:"var(--rain)", freezing:"var(--ice)", evaporation:"var(--sun)",
+             condensation:"var(--storm)", sublimation:"var(--ice)", deposition:"#c7d4e8" }[item.id] || "var(--accent)";
+  },
+}).render(PHASES);
+
+/* ---------------- the cycle ---------------- */
+makeExplorer({
+  img:"cyImg", caption:"cyCaption", panel:"cyPanel", badge:"cyBadge", chips:"cyChips",
+  hint:"Eight steps, one loop — tap through the drop's journey.",
+  colorFor(item){
+    return { evaporation:"var(--sun)", transpiration:"var(--leaf)", condensation:"var(--storm)",
+             precipitation:"var(--rain)", collection:"var(--deep)", runoff:"var(--rain)",
+             infiltration:"var(--soil)", groundwater:"var(--spring)" }[item.id] || "var(--accent)";
+  },
+}).render(CYCLE);
+
+/* ---------------- falling water ---------------- */
+makeExplorer({
+  img:"fwImg", caption:"fwCaption", panel:"fwPanel", badge:"fwBadge", chips:"fwChips",
+  hint:"Rain, snow, sleet, hail — plus dew and fog, the ground-level cousins.",
+  colorFor(item){
+    return { rain:"var(--rain)", snow:"var(--ice)", sleet:"#b9c6dd", hail:"#c7d4e8",
+             dew:"var(--leaf)", fog:"var(--storm)" }[item.id] || "var(--accent)";
+  },
+}).render(FALLING);
+
+/* ---------------- reveal on scroll ---------------- */
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting){ e.target.classList.add("visible"); io.unobserve(e.target); }
+}, { threshold:.08 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
