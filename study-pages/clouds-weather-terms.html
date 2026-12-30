@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>Clouds &amp; Weather Terms — Weather or Not Guide</title>
+<style>
+  :root{
+    --bg:#0b1220;
+    --bg2:#101b30;
+    --card:rgba(255,255,255,.05);
+    --stroke:rgba(255,255,255,.12);
+    --sun:#f2b632;
+    --ice:#a5d8f3;
+    --rain:#6fb7d9;
+    --deep:#2f5f9e;
+    --storm:#9aa7c9;
+    --leaf:#6fbf87;
+    --soil:#c9a876;
+    --spring:#67d4c8;
+    --accent:#6fb7d9;
+    --text:#e6eef7;
+    --muted:#9db0c7;
+    --radius:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;
+  }
+  /* ---------- animated background ---------- */
+  .bg-orbs{position:fixed;inset:0;z-index:-1;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3;animation:drift 26s ease-in-out infinite alternate}
+  .orb.o1{width:520px;height:520px;background:#16324f;top:-140px;left:-120px}
+  .orb.o2{width:480px;height:480px;background:#3a2c14;bottom:-120px;right:-100px;animation-delay:-8s}
+  .orb.o3{width:380px;height:380px;background:#0f3050;top:40%;left:55%;animation-delay:-16s}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,-50px) scale(1.15)}}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 6vw;background:rgba(11,18,32,.78);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--stroke);
+  }
+  .logo{font-weight:800;font-size:1.25rem;letter-spacing:.5px}
+  .logo span{background:linear-gradient(90deg,var(--sun),var(--rain),var(--ice));-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav ul{display:flex;gap:18px;list-style:none;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;font-size:.92rem;transition:color .2s}
+  nav a:hover{color:#fff}
+
+  /* ---------- hero ---------- */
+  header{
+    min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:70px 6vw 50px;position:relative;
+  }
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:4px;font-size:.8rem;color:var(--sun);
+    border:1px solid var(--stroke);padding:6px 18px;border-radius:99px;background:var(--card);
+  }
+  h1{
+    font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;line-height:1.1;margin:26px 0 14px;
+    background:linear-gradient(120deg,#fff 20%,var(--sun) 50%,var(--rain) 78%,var(--ice));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .subtitle{max-width:640px;color:var(--muted);font-size:1.1rem}
+  .hero-btns{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+  .btn{
+    padding:13px 30px;border-radius:99px;font-weight:700;text-decoration:none;font-size:1rem;
+    transition:transform .2s,box-shadow .2s;cursor:pointer;border:none;display:inline-block;
+  }
+  .btn.primary{background:linear-gradient(90deg,var(--sun),var(--rain));color:#0b1220;box-shadow:0 8px 30px rgba(111,183,217,.35)}
+  .btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--stroke)}
+  .btn:hover{transform:translateY(-3px) scale(1.03)}
+  .float-leaf{position:absolute;pointer-events:none;user-select:none;animation:floaty 9s ease-in-out infinite;opacity:.85}
+  .fl1{top:16%;left:9%;font-size:2.4rem}
+  .fl2{top:60%;left:13%;font-size:1.8rem;animation-delay:-3s}
+  .fl3{top:22%;right:10%;font-size:2rem;animation-delay:-5s}
+  .fl4{top:66%;right:14%;font-size:1.6rem;animation-delay:-7s}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-24px) rotate(6deg)}}
+
+  /* ---------- sections ---------- */
+  section{padding:80px 6vw;max-width:1200px;margin:0 auto}
+  .section-tag{color:var(--accent);text-transform:uppercase;letter-spacing:3px;font-size:.78rem;font-weight:700}
+  h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:850;margin:8px 0 10px}
+  .lead{color:var(--muted);max-width:760px;margin-bottom:34px}
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ---------- explorer (stage + panel + chips) ---------- */
+  .explorer{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}
+  @media(max-width:900px){.explorer{grid-template-columns:1fr}}
+  .explorer-left{display:flex;flex-direction:column;min-width:0}
+  .photo-stage{
+    position:relative;border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    min-height:440px;background:linear-gradient(180deg,#0a101d 0%,#0b1220 60%,#101b30 100%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .photo-stage img{width:100%;height:100%;max-height:560px;object-fit:cover;display:block}
+  .stage-caption{
+    position:absolute;left:0;right:0;bottom:0;padding:10px 18px;font-size:.82rem;color:var(--muted);
+    background:linear-gradient(180deg,transparent,rgba(6,10,18,.88));text-align:center;pointer-events:none;
+  }
+  .stage-badge{position:absolute;top:10px;left:12px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--xpc,var(--sun));background:rgba(11,18,32,.72);border:1px solid var(--stroke);border-radius:999px;padding:4px 12px}
+  .info-panel{
+    background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;min-height:440px;transition:border-color .3s,box-shadow .3s;
+  }
+  .info-panel.glow{border-color:var(--xpc,var(--accent));box-shadow:0 0 34px -12px var(--xpc,var(--accent))}
+  .info-panel h3{font-size:1.5rem;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+  .fact-pill{
+    font-size:.7rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);
+    border:1px solid var(--stroke);padding:4px 12px;border-radius:99px;margin:10px 0 14px;
+    display:inline-block;width:fit-content;
+  }
+  .info-panel p{color:var(--muted);margin-bottom:10px}
+  .info-panel .fact-line{color:#d3deee;background:rgba(255,255,255,.04);border-left:3px solid var(--xpc,var(--accent));padding:10px 14px;border-radius:0 10px 10px 0;margin-top:6px}
+  .info-panel .fact-line b{color:#fff}
+  .info-panel .hint{margin-top:auto;padding-top:18px;font-size:.85rem;color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+  .chip{
+    padding:8px 15px;border-radius:99px;background:var(--card);border:1px solid var(--stroke);
+    font-size:.84rem;cursor:pointer;color:var(--muted);transition:all .2s;font-family:inherit;
+  }
+  .chip:hover{color:#fff;border-color:var(--xpc,var(--accent));transform:translateY(-2px)}
+  .chip.on{color:#fff;border-color:var(--xpc,var(--accent));background:color-mix(in srgb,var(--xpc,var(--accent)) 18%,transparent);box-shadow:0 0 14px -4px var(--xpc,var(--accent))}
+
+  /* ---------- fact cards ---------- */
+  .fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .photo-card{
+    background:linear-gradient(160deg,rgba(47,95,158,.22),rgba(11,18,32,.4));
+    border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    transition:transform .25s,border-color .25s;display:flex;flex-direction:column;
+  }
+  .photo-card:hover{transform:translateY(-5px);border-color:var(--xpc,var(--rain))}
+  .photo-card img{width:100%;height:170px;object-fit:cover;display:block}
+  .photo-card .pc-body{padding:18px 20px 20px}
+  .photo-card .big{font-size:1.6rem;margin-bottom:6px;display:block}
+  .photo-card h3{font-size:1.05rem;margin-bottom:6px}
+  .photo-card p{color:var(--muted);font-size:.92rem}
+  .photo-card.txt .pc-body .big{font-size:2rem}
+  .wx-says{display:inline-block;margin-top:10px;font-size:.8rem;font-weight:700;color:var(--xpc,var(--sun));border:1px dashed var(--stroke);border-radius:10px;padding:6px 10px}
+
+  /* ---------- cloud chart diagram ---------- */
+  .stack-wrap{display:flex;justify-content:center;margin:34px 0 6px}
+  .stack-wrap svg{max-width:360px;width:100%;height:auto}
+  .stack-wrap svg text{font-family:"Segoe UI",system-ui,sans-serif}
+  .stack-band{cursor:pointer}
+  .stack-band rect{transition:filter .2s,opacity .2s}
+  .stack-band:hover rect{filter:brightness(1.25)}
+  .stack-band.on rect{stroke:#fff;stroke-width:2}
+
+  footer{
+    text-align:center;padding:46px 6vw;color:var(--muted);font-size:.9rem;
+    border-top:1px solid var(--stroke);
+  }
+  footer b{color:var(--text)}
+  @media (prefers-reduced-motion: reduce){
+    .orb,.float-leaf{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<nav>
+  <div class="logo">☁️ <span>Clouds &amp; Weather Terms</span></div>
+  <ul>
+    <li><a href="#chart">Cloud Chart</a></li>
+    <li><a href="#bigfour">The Big Four</a></li>
+    <li><a href="#special">Special Clouds</a></li>
+    <li><a href="#terms">Weather Terms</a></li>
+    <li><a href="#ideas">Big Ideas</a></li>
+  </ul>
+</nav>
+
+<header>
+  <span class="float-leaf fl1">☁️</span>
+  <span class="float-leaf fl2">🌤️</span>
+  <span class="float-leaf fl3">⛈️</span>
+  <span class="float-leaf fl4">🌫️</span>
+  <span class="eyebrow">Weather or Not · Georgia 2027</span>
+  <h1>Clouds &amp; Weather Terms — Reading the Sky</h1>
+  <p class="subtitle">The event lists <b>basic weather terms</b>, <b>cloud charts</b>, and
+  <b>weather terminology</b>. Every cloud is made of the same thing — floating water droplets
+  or ice crystals — but the shape, height, and pattern of a cloud tell forecasters what's
+  coming. Learn the cloud chart by altitude and the words that go with it.</p>
+  <div class="hero-btns">
+    <a class="btn primary" href="#chart">Open the Cloud Chart</a>
+    <a class="btn ghost" href="#terms">Learn the Terms</a>
+  </div>
+</header>
+
+<!-- ================= CLOUD CHART ================= -->
+<section id="chart" class="reveal">
+  <span class="section-tag">The cloud chart</span>
+  <h2>🗺️ Clouds by Altitude</h2>
+  <p class="lead">Cloud charts sort clouds by how high they float: <b>high</b> (16,500–45,000
+  feet), <b>middle</b> (6,500–23,000 feet), and <b>low</b> (under 6,500 feet). Tap a chip or
+  click a band to meet the clouds on the chart — NOAA says their shapes predict the weather.</p>
+  <div class="stack-wrap">
+    <svg id="cloudStack" viewBox="0 0 360 460" role="group" aria-label="Cloud chart diagram, three altitude bands, clickable">
+      <!-- ground -->
+      <rect x="20" y="436" width="320" height="16" rx="8" fill="#1a2740"/>
+      <!-- low -->
+      <g class="stack-band" data-band="low" tabindex="0" role="button" aria-label="Low clouds">
+        <rect x="20" y="316" width="320" height="112" rx="14" fill="#7cc4e8"/>
+        <text x="180" y="344" text-anchor="middle" fill="#0b1220" font-size="15" font-weight="700">Low clouds · under 6,500 ft</text>
+        <text x="180" y="366" text-anchor="middle" fill="#1d3a52" font-size="11">cumulus · stratus · stratocumulus</text>
+        <text x="180" y="384" text-anchor="middle" fill="#1d3a52" font-size="11">cumulonimbus</text>
+        <text x="180" y="410" text-anchor="middle" fill="#1d3a52" font-size="10">the weather you see every day</text>
+      </g>
+      <!-- mid -->
+      <g class="stack-band" data-band="mid" tabindex="0" role="button" aria-label="Middle clouds">
+        <rect x="20" y="204" width="320" height="104" rx="14" fill="#4a90c2"/>
+        <text x="180" y="232" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Middle clouds · 6,500–23,000 ft</text>
+        <text x="180" y="254" text-anchor="middle" fill="#d7e9f6" font-size="11">altocumulus · altostratus</text>
+        <text x="180" y="280" text-anchor="middle" fill="#d7e9f6" font-size="10">the "alto" prefix means middle</text>
+      </g>
+      <!-- high -->
+      <g class="stack-band" data-band="high" tabindex="0" role="button" aria-label="High clouds">
+        <rect x="20" y="92" width="320" height="104" rx="14" fill="#2f5f9e"/>
+        <text x="180" y="120" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">High clouds · 16,500–45,000 ft</text>
+        <text x="180" y="142" text-anchor="middle" fill="#c3d4ec" font-size="11">cirrus · cirrostratus · cirrocumulus</text>
+        <text x="180" y="168" text-anchor="middle" fill="#c3d4ec" font-size="10">ice crystals — the "cirrus" prefix means feathery</text>
+      </g>
+      <!-- sky -->
+      <rect x="20" y="8" width="320" height="76" rx="14" fill="#232c44"/>
+      <text x="180" y="42" text-anchor="middle" fill="#8fa2bd" font-size="11">stratosphere above —</text>
+      <text x="180" y="60" text-anchor="middle" fill="#8fa2bd" font-size="11">almost no clouds up here</text>
+    </svg>
+  </div>
+  <div class="explorer">
+    <div class="explorer-left">
+      <div class="photo-stage" id="clStage">
+        <span class="stage-badge" id="clBadge">Cloud</span>
+        <img id="clImg" src="images/clouds/cirrus.png" alt="Cloud type">
+        <div class="stage-caption" id="clCaption">Cirrus — feathery high clouds of ice</div>
+      </div>
+      <div class="chips" id="clChips" role="group" aria-label="Cloud types"></div>
+    </div>
+    <aside class="info-panel" id="clPanel" aria-live="polite"></aside>
+  </div>
+
+  <h2 style="margin-top:56px">📋 Also On the Chart</h2>
+  <p class="lead">Three more names from the NOAA cloud chart — no photo needed, just the
+  pattern to recognize:</p>
+  <div class="fact-grid">
+    <div class="photo-card txt" style="--xpc:var(--ice)"><div class="pc-body"><span class="big">🌾</span>
+      <h3>Cirrocumulus — the ripple grain</h3>
+      <p>Thin, patchy sheets that look full of ripples or small grains, way up high.
+      <span class="wx-says">Fair but cold — in the tropics, maybe a hurricane approaching</span></p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--storm)"><div class="pc-body"><span class="big">🌫️</span>
+      <h3>Altostratus — the gray veil</h3>
+      <p>Gray or blue-gray middle clouds made of ice crystals and water droplets that
+      usually cover the entire sky.
+      <span class="wx-says">Be ready for continuous rain or snow</span></p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--deep)"><div class="pc-body"><span class="big">🌧️</span>
+      <h3>Nimbostratus — the rain blotter</h3>
+      <p>Dark gray clouds that seem to fade into falling rain or snow — so thick they often
+      blot out the sunlight. ("Nimbo" means rain.)
+      <span class="wx-says">Gloomy with continuous rain or snow</span></p></div></div>
+  </div>
+</section>
+
+<!-- ================= BIG FOUR ================= -->
+<section id="bigfour" class="reveal">
+  <span class="section-tag">The big four</span>
+  <h2>⛅ Four Shapes You Must Know</h2>
+  <p class="lead">Most cloud questions come down to four shapes: <b>wispy</b>,
+  <b>cotton-ball</b>, <b>sheet</b>, and <b>tower</b>. Nail these and the chart makes sense.</p>
+  <div class="fact-grid">
+    <div class="photo-card" style="--xpc:var(--ice)">
+      <img src="images/clouds/cirrus.png" alt="Feathery cirrus clouds streaked across a blue sky">
+      <div class="pc-body"><span class="big">🪶</span>
+        <h3>Cirrus — the feathery wisps</h3>
+        <p>Delicate, feathery clouds made mostly of <b>ice crystals</b>. Wind currents twist
+        and spread the crystals into strands way up high.
+        <span class="wx-says">NOAA: a change is on its way</span></p></div></div>
+    <div class="photo-card" style="--xpc:var(--sun)">
+      <img src="images/clouds/cumulus.png" alt="Fluffy white cumulus clouds with flat bottoms">
+      <div class="pc-body"><span class="big">☁️</span>
+        <h3>Cumulus — the cotton balls</h3>
+        <p>Fluffy white clouds with <b>flat bottoms</b>, like cotton balls in the sky. They
+        grow on hot days when warm, wet air rises.
+        <span class="wx-says">NOAA: fair weather</span></p></div></div>
+    <div class="photo-card" style="--xpc:var(--storm)">
+      <img src="images/clouds/stratus.png" alt="Flat gray stratus cloud sheet covering the sky">
+      <div class="pc-body"><span class="big">🌫️</span>
+        <h3>Stratus — the flat sheet</h3>
+        <p>Thin gray-white sheets covering the whole sky. So thin they seldom bring much
+        rain — and in the mountains or hills, a stratus cloud <b>is fog</b>.
+        <span class="wx-says">NOAA: fair, but gloomy</span></p></div></div>
+    <div class="photo-card" style="--xpc:var(--deep)">
+      <img src="images/clouds/cumulonimbus.png" alt="Towering cumulonimbus thunderstorm cloud with anvil top">
+      <div class="pc-body"><span class="big">⛈️</span>
+        <h3>Cumulonimbus — the storm tower</h3>
+        <p>The giant: grows on hot days into a <b>huge mountain or tower</b> with an anvil
+        top. The thundercloud — the one to respect.
+        <span class="wx-says">NOAA: look out for rain, hail, and tornadoes</span></p></div></div>
+  </div>
+</section>
+
+<!-- ================= SPECIAL CLOUDS ================= -->
+<section id="special" class="reveal">
+  <span class="section-tag">Special clouds</span>
+  <h2>🛸 The Unusual Ones</h2>
+  <p class="lead">Some clouds get their shape from the land or from jets, not from the
+  sky's own playbook.</p>
+  <div class="fact-grid">
+    <div class="photo-card" style="--xpc:var(--spring)">
+      <img src="images/clouds/lenticular.png" alt="Smooth lens-shaped lenticular cloud above a mountain peak">
+      <div class="pc-body"><span class="big">🛸</span>
+        <h3>Lenticular — the flying saucer</h3>
+        <p>Smooth, lens- or almond-shaped clouds that form when air rises over mountains
+        or hilly terrain. They look like UFOs but are pure physics.
+        <span class="wx-says">NOAA: no weather prediction — just beautiful</span></p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--leaf)"><div class="pc-body"><span class="big">⛰️</span>
+      <h3>Orographic — the mountain-forced line</h3>
+      <p>Clouds shaped by mountains or hills forcing air up and over them — or by sea
+      breezes. They often appear as lines where two air masses meet.
+      <span class="wx-says">An early sign afternoon thunderstorms might form</span></p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--storm)"><div class="pc-body"><span class="big">✈️</span>
+      <h3>Contrails — the jet stream's own cirrus</h3>
+      <p>The white tails jets leave behind are condensation trails — water vapor from
+      exhaust freezing into ice crystals high up. They can spread out and act like cirrus.
+      <span class="wx-says">Human-made high cloud</span></p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--rain)"><div class="pc-body"><span class="big">🌈</span>
+      <h3>Halo day — the veil that predicts</h3>
+      <p>When thin <b>cirrostratus</b> veils the sky, ice crystals bend sunlight into a
+      <b>halo ring around the sun or moon</b>. Most common in winter.
+      <span class="wx-says">NOAA: rain or snow will arrive within 24 hours</span></p></div></div>
+  </div>
+</section>
+
+<!-- ================= WEATHER TERMS ================= -->
+<section id="terms" class="reveal">
+  <span class="section-tag">Weather terms</span>
+  <h2>📖 The Basic Vocabulary</h2>
+  <p class="lead">"Weather terminology" is on the event list — these are the words a
+  Weather or Not round assumes you know.</p>
+  <div class="fact-grid">
+    <div class="photo-card txt" style="--xpc:var(--rain)"><div class="pc-body"><span class="big">💧</span>
+      <h3>Humidity</h3>
+      <p>The amount of <b>water vapor in the air</b>. Warm air can hold more vapor than
+      cold air — which is why summer air feels sticky.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--ice)"><div class="pc-body"><span class="big">🌅</span>
+      <h3>Dew point</h3>
+      <p>The temperature air must cool to before water vapor starts <b>condensing</b> into
+      dew, fog, or clouds. When air is very humid, it takes very little cooling.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--sun)"><div class="pc-body"><span class="big">🌍</span>
+      <h3>Air mass</h3>
+      <p>A huge body of air with roughly the same <b>temperature and humidity</b>
+      everywhere. Air masses form over polar or tropical regions, over land or ocean.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--deep)"><div class="pc-body"><span class="big">⚔️</span>
+      <h3>Front</h3>
+      <p>The <b>boundary where two air masses meet</b>. Because the air differs in
+      temperature and humidity, fronts are where storms and change are born.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--leaf)"><div class="pc-body"><span class="big">🌧️</span>
+      <h3>Precipitation</h3>
+      <p>Water that falls from clouds: <b>rain, snow, sleet, or hail</b>. It's the water
+      cycle's return leg — collection after condensation.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--storm)"><div class="pc-body"><span class="big">🔮</span>
+      <h3>Forecast</h3>
+      <p>A <b>prediction of future weather</b>, built from instrument readings — barometer,
+      anemometer, thermometer — plus cloud charts like the one above.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= BIG IDEAS ================= -->
+<section id="ideas" class="reveal">
+  <span class="section-tag">Big ideas</span>
+  <h2>💡 Six Things Worth Remembering</h2>
+  <div class="fact-grid">
+    <div class="photo-card txt"><div class="pc-body"><span class="big">☁️</span>
+      <h3>Same stuff, different shapes</h3>
+      <p>Every cloud is floating <b>water droplets or ice crystals</b> — the shape and
+      height are what predict the weather.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">📏</span>
+      <h3>The chart is by altitude</h3>
+      <p><b>High</b> 16,500–45,000 ft · <b>middle</b> 6,500–23,000 ft · <b>low</b> under
+      6,500 ft. Prefixes tell you the family.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🔤</span>
+      <h3>Prefixes decode clouds</h3>
+      <p><b>cirrus</b> = feathery (high, icy) · <b>alto</b> = middle · <b>nimbo</b> = rain ·
+      <b>strato</b> = layered sheet · <b>cumulo</b> = heap/pile.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🪶</span>
+      <h3>Wisps mean change</h3>
+      <p>Cirrus first → "a change is on its way." A cirrostratus veil with a
+      <b>halo</b> → rain or snow within 24 hours.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">⛈️</span>
+      <h3>Cumulonimbus is the boss</h3>
+      <p>The towering thundercloud brings <b>rain, hail, and tornadoes</b>. Flat-bottomed
+      cumulus on a hot afternoon are its raw material.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🌫️</span>
+      <h3>Stratus is fog that got up</h3>
+      <p>In mountains or hills, a stratus cloud touching the ground <b>is fog</b> — the
+      same flat sheet, different address.</p></div></div>
+  </div>
+</section>
+
+<footer>
+  <b>Weather or Not study page</b> · Georgia Science Olympiad 2027 event list ·
+  cloud chart and weather predictions from NOAA NESDIS K-12 "Types of Clouds";
+  weather-term definitions cross-checked against CK-12 Middle School Earth Science
+  (humidity, air masses) and the NWS glossary.<br>
+  All photographs are AI-generated locally (ComfyUI) and stored in this repo —
+  no licensed images, no network calls.
+</footer>
+
+<script>
+/* ---------------- the cloud chart ---------------- */
+const CLOUDS = [
+  { id:"cirrus", name:"Cirrus", emoji:"🪶", img:"images/clouds/cirrus.png", band:"high",
+    pill:"High cloud · 16,500–45,000 ft", cap:"Cirrus — feathery wisps of ice",
+    text:"Delicate, feathery clouds made mostly of <b>ice crystals</b>. Their wispy shape comes from wind currents high up that twist and spread the crystals into strands.",
+    fact:"NOAA's prediction: <b>a change is on its way</b> — cirrus often precede a warm front or storm." },
+  { id:"cirrostratus", name:"Cirrostratus", emoji:"🌈", img:"images/clouds/halo.png", band:"high",
+    pill:"High cloud · the veil with halos", cap:"Cirrostratus — a halo around the sun means rain within 24 hours",
+    text:"Thin white clouds that cover the whole sky <b>like a veil</b>, most common in winter. Their ice crystals bend sunlight into a <b>halo around the sun or moon</b>.",
+    fact:"NOAA's prediction: <b>rain or snow will arrive within 24 hours</b>." },
+  { id:"altocumulus", name:"Altocumulus", emoji:"🐑", img:"images/clouds/altocumulus.png", band:"mid",
+    pill:"Middle cloud · 6,500–23,000 ft", cap:"Altocumulus — rows of small fluffy ripples",
+    text:"Patchy white or gray layers made of many small rows of <b>fluffy ripples</b>. Lower than cirrus but still high; made of liquid water, but they don't often produce rain.",
+    fact:"NOAA's prediction: <b>fair</b>." },
+  { id:"stratocumulus", name:"Stratocumulus", emoji:"🍯", img:"images/clouds/stratocumulus.png", band:"low",
+    pill:"Low cloud · under 6,500 ft", cap:"Stratocumulus — the honeycomb pattern",
+    text:"Patchy gray or white clouds with a <b>dark honeycomb-like appearance</b> — rounded masses with small gaps between them.",
+    fact:"NOAA's prediction: <b>fair weather for now, but a storm might be on its way</b>." },
+  { id:"cumulus", name:"Cumulus", emoji:"☁️", img:"images/clouds/cumulus.png", band:"low",
+    pill:"Low cloud · the fair-weather cotton balls", cap:"Cumulus — fluffy white cotton balls with flat bottoms",
+    text:"Fluffy white clouds that look like <b>cotton balls</b> with flat bottoms. Beautiful at sunset, and their changing shapes make them fun to watch. They grow when warm, wet air rises.",
+    fact:"NOAA's prediction: <b>fair</b> — the classic blue-sky summer cloud." },
+  { id:"stratus", name:"Stratus", emoji:"🌫️", img:"images/clouds/stratus.png", band:"low",
+    pill:"Low cloud · the flat sheet", cap:"Stratus — a gray sheet covering the whole sky",
+    text:"Thin white or gray <b>sheets covering the whole sky</b>. So thin they seldom bring much rain or snow — and in the mountains or hills, these clouds appear to be <b>fog</b>.",
+    fact:"NOAA's prediction: <b>fair, but gloomy</b>." },
+  { id:"cumulonimbus", name:"Cumulonimbus", emoji:"⛈️", img:"images/clouds/cumulonimbus.png", band:"low",
+    pill:"Low cloud · the thundertower", cap:"Cumulonimbus — the towering storm cloud",
+    text:"Grows on hot days when warm, wet air rises very high. From far away it looks like a <b>huge mountain or tower</b> — the biggest cloud on the chart.",
+    fact:"NOAA's prediction: <b>look out for rain, hail, and tornadoes</b> — this is the thundercloud." },
+];
+
+/* ---------------- generic explorer factory (same as pages 1–3) ---------------- */
+function makeExplorer(opts){
+  const img = document.getElementById(opts.img),
+        caption = document.getElementById(opts.caption),
+        panel = document.getElementById(opts.panel),
+        badge = document.getElementById(opts.badge),
+        chips = document.getElementById(opts.chips);
+  let cur = null;
+  function show(item){
+    cur = item.id;
+    img.src = item.img; img.alt = item.name;
+    caption.textContent = item.cap;
+    badge.textContent = item.pill;
+    panel.style.setProperty("--xpc", opts.colorFor ? opts.colorFor(item) : "var(--accent)");
+    panel.classList.add("glow");
+    panel.innerHTML =
+      `<h3>${item.emoji} ${item.name}</h3><span class="fact-pill">${item.pill}</span>` +
+      `<p>${item.text}</p><p class="fact-line">${item.fact}</p>` +
+      `<p class="hint">${opts.hint}</p>`;
+    for (const c of chips.children) c.classList.toggle("on", c.dataset.id === item.id);
+    for (const b of document.querySelectorAll(".stack-band"))
+      b.classList.toggle("on", b.dataset.band === item.band);
+  }
+  function render(list){
+    chips.innerHTML = "";
+    for (const item of list){
+      const b = document.createElement("button");
+      b.className = "chip"; b.dataset.id = item.id; b.textContent = item.name;
+      b.addEventListener("click", () => show(item));
+      chips.appendChild(b);
+    }
+    show(list[0]);
+  }
+  return { render, show };
+}
+
+/* ---------------- clouds explorer ---------------- */
+const cloudExplorer = makeExplorer({
+  img:"clImg", caption:"clCaption", panel:"clPanel", badge:"clBadge", chips:"clChips",
+  hint:"Tap a chip — or click a band in the cloud chart to jump to that altitude.",
+  colorFor(item){
+    return { high:"var(--ice)", mid:"var(--rain)", low:"var(--deep)" }[item.band] || "var(--accent)";
+  },
+});
+cloudExplorer.render(CLOUDS);
+
+/* ---------------- SVG cloud chart wiring ---------------- */
+const BAND_FIRST = { high:"cirrus", mid:"altocumulus", low:"cumulus" };
+for (const band of document.querySelectorAll("#cloudStack .stack-band")){
+  const item = CLOUDS.find(c => c.id === BAND_FIRST[band.dataset.band]);
+  band.addEventListener("click", () => cloudExplorer.show(item));
+  band.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); cloudExplorer.show(item); } });
+}
+
+/* ---------------- reveal on scroll ---------------- */
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting){ e.target.classList.add("visible"); io.unobserve(e.target); }
+}, { threshold:.08 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>

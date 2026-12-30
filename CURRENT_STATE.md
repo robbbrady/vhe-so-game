@@ -398,8 +398,26 @@ theme + icons approved as authored. Contract: `docs/chunks/08.md`; kickoff:
  (undefined) — stack-band clicks threw; split into assign + render, re-gated
  clean (5 chips + 5 bands, zero broken images, no new console errors).
  Kickoff doc: `docs/chunks/08d-atmosphere-kickoff.md`.
- **Next: Robb reviews page 3; on approval commit it, then page 4 (Clouds &
- Weather Terms). Nothing chunk-08 pushed yet.**
+ **Next: Robb reviews page 4 (Clouds & Weather Terms) — built + gated
+ 2026-12-30, awaiting approval; then commit and move to page 5 (Weather
+ Patterns & Seasons). Nothing chunk-08 pushed yet.**
+ **Page 4 (Clouds & Weather Terms) built + gated 2026-12-30, awaiting Robb
+ review.** `study-pages/clouds-weather-terms.html`: Cloud Chart (clickable SVG
+ altitude diagram, high/mid/low bands + 7-cloud explorer with NOAA NESDIS
+ predictions), Also On the Chart (cirrocumulus, altostratus, nimbostratus),
+ Big Four photo cards, Special Clouds (lenticular, orographic, contrails,
+ halo-day), Weather Terms (humidity, dew point, air mass, front, precipitation,
+ forecast), Big Ideas. Grounded in NOAA NESDIS "Types of Clouds" (verified
+ 200); CK-12 humidity + air-masses lessons and NWS glossary (verified 200) for
+ terminology; noaa.gov/jetstream glossary pages 403 server-side — not cited.
+ Images: 8 slugs × 3 candidates at 35 steps; stratocumulus + altocumulus
+ timed out on the first pass and re-rendered cleanly via the resumable script
+ (recorded in picks.json note). Winners promoted + checksum-verified (cirrus
+ c1, cumulus c3, stratus c1, stratocumulus c1, altocumulus c2, cumulonimbus
+ c2 — c1 rejected as mushroom-cloud-looking, lenticular c2 — c1 rejected as a
+ donut, halo c2). Gate: `node --check` clean, balance OK, 7 chips + 3 bands,
+ zero broken images, zero console messages. Kickoff doc:
+ `docs/chunks/08e-clouds-kickoff.md`.
 **Date:** 2026-12-30
 
 ## Study-page rebuild conventions (Robb-approved 2026-12-28)

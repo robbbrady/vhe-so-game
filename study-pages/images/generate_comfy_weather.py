@@ -237,6 +237,49 @@ CATEGORIES = {
   "black of space — a jacket barely thicker than an orange peel. "
   "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
 ],
+# Category 4 of 7 — Clouds & Weather Terms (PDF: "basic weather terms",
+# "cloud charts", "weather terminology"). De-captioned prompt style per the
+# 2026-12-29 re-roll lesson. Cloud facts from NOAA NESDIS "Types of Clouds"
+# (verified 200, 2026-12-30).
+"clouds": [
+ ("cirrus",
+  "Photograph of delicate feathery wispy cirrus clouds streaked across a "
+  "bright blue sky, thin strands of ice crystals twisted by high wind "
+  "currents. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("cumulus",
+  "Photograph of fluffy white cotton-ball cumulus clouds with flat bottoms "
+  "scattered across a bright blue sky on a fair-weather afternoon. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("stratus",
+  "Photograph of a flat uniform grey-white stratus cloud sheet covering "
+  "the entire sky like a featureless blanket over a quiet field, gloomy "
+  "fair-weather light. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("stratocumulus",
+  "Photograph of patchy grey-white stratocumulus clouds in a honeycomb "
+  "pattern of rounded masses with small dark gaps between them, afternoon "
+  "sky. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("altocumulus",
+  "Photograph of rows of small white or grey ripple-like altocumulus "
+  "cloudlets in a mid-height sky, many small fluffy rolls lined up in rows "
+  "with blue sky showing between. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("cumulonimbus",
+  "Photograph of a towering cumulonimbus thunderstorm cloud rising like a "
+  "huge mountain toward an anvil-shaped top, dark base, bright sunlit "
+  "upper anvil, distant landscape below. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("lenticular",
+  "Photograph of a smooth lens-shaped lenticular cloud hovering above a "
+  "mountain peak, saucer-like smooth edges, clear sky around it. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("halo",
+  "Photograph of a thin veil of cirrostratus cloud covering the sky with "
+  "a bright circular halo ring of light around the sun, winter afternoon. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+],
 }
 
 

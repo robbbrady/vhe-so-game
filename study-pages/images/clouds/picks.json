@@ -1,0 +1,37 @@
+{
+ "_note": "Clouds batch selection verdicts (2026-12-30, montage review, 35-step recipe, de-captioned prompts). winner = candidate suffix (c1/c2/c3). Winner becomes the final <slug>.png for study-pages/clouds-weather-terms.html; page still needs Robb's per-page approval. Each slug judged against the ID feature its prompt names (NOAA NESDIS cloud chart) + the standing quality bar (no burned-in text/numbers/logos). Note: stratocumulus + altocumulus candidates timed out on the first pass and were re-rendered by the resumable script.",
+ "picks": {
+  "cirrus": {
+   "winner": "c1",
+   "reason": "Classic feathery streaks sweeping the frame on the high-wind twist the prompt names. c2 is equally sharp but c1 reads more naturally wind-swept; c3's branching is a bit fractal."
+  },
+  "cumulus": {
+   "winner": "c3",
+   "reason": "Bright white cotton balls with flat bottoms and a natural sky gradient. c1/c2 have yellow-grey bases that read dirty; c3 is the fairest-weather look."
+  },
+  "stratus": {
+   "winner": "c1",
+   "reason": "Uniform grey sheet over a quiet field — the featureless blanket NESDIS describes. c2 ripples toward stratocumulus; c3 has too much texture for 'seldom produces much rain'."
+  },
+  "stratocumulus": {
+   "winner": "c1",
+   "reason": "Large rounded grey-white masses with dark gaps — the honeycomb look, and real stratocumulus cells are big. c2's cells are too small (reads cirrocumulus); c3 is high-contrast and irregular."
+  },
+  "altocumulus": {
+   "winner": "c2",
+   "reason": "Textbook mackerel sky — rows of small white cloudlets receding to the horizon with blue between, exactly 'many small rows of fluffy ripples'. c1 is repetitively uniform; c3's popcorn masses are too big for mid-level."
+  },
+  "cumulonimbus": {
+   "winner": "c2",
+   "reason": "Textbook towering thundertower with anvil top, rain shaft, and distant landscape. c1's flat cap reads like a mushroom cloud; c3's anvil detaches oddly from the tower."
+  },
+  "lenticular": {
+   "winner": "c2",
+   "reason": "Smooth stacked lens shape hovering above a snowy peak — the saucer the prompt names. c1 is a donut with a hole through the middle, not a lens; c3 is fine but flatter and wider."
+  },
+  "halo": {
+   "winner": "c2",
+   "reason": "Sharpest 22-degree halo ring with distinct color fringing around a centered sun in the cirrostratus veil. c1's ring is off-center; c3 is weaker and noisier."
+  }
+ }
+}
