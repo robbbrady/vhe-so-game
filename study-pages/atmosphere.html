@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>The Atmosphere — Weather or Not Guide</title>
+<style>
+  :root{
+    --bg:#0b1220;
+    --bg2:#101b30;
+    --card:rgba(255,255,255,.05);
+    --stroke:rgba(255,255,255,.12);
+    --sun:#f2b632;
+    --ice:#a5d8f3;
+    --rain:#6fb7d9;
+    --deep:#2f5f9e;
+    --storm:#9aa7c9;
+    --leaf:#6fbf87;
+    --soil:#c9a876;
+    --spring:#67d4c8;
+    --accent:#6fb7d9;
+    --text:#e6eef7;
+    --muted:#9db0c7;
+    --radius:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;
+  }
+  /* ---------- animated background ---------- */
+  .bg-orbs{position:fixed;inset:0;z-index:-1;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3;animation:drift 26s ease-in-out infinite alternate}
+  .orb.o1{width:520px;height:520px;background:#16324f;top:-140px;left:-120px}
+  .orb.o2{width:480px;height:480px;background:#3a2c14;bottom:-120px;right:-100px;animation-delay:-8s}
+  .orb.o3{width:380px;height:380px;background:#0f3050;top:40%;left:55%;animation-delay:-16s}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,-50px) scale(1.15)}}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 6vw;background:rgba(11,18,32,.78);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--stroke);
+  }
+  .logo{font-weight:800;font-size:1.25rem;letter-spacing:.5px}
+  .logo span{background:linear-gradient(90deg,var(--sun),var(--rain),var(--ice));-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav ul{display:flex;gap:18px;list-style:none;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;font-size:.92rem;transition:color .2s}
+  nav a:hover{color:#fff}
+
+  /* ---------- hero ---------- */
+  header{
+    min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:70px 6vw 50px;position:relative;
+  }
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:4px;font-size:.8rem;color:var(--sun);
+    border:1px solid var(--stroke);padding:6px 18px;border-radius:99px;background:var(--card);
+  }
+  h1{
+    font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;line-height:1.1;margin:26px 0 14px;
+    background:linear-gradient(120deg,#fff 20%,var(--sun) 50%,var(--rain) 78%,var(--ice));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .subtitle{max-width:640px;color:var(--muted);font-size:1.1rem}
+  .hero-btns{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+  .btn{
+    padding:13px 30px;border-radius:99px;font-weight:700;text-decoration:none;font-size:1rem;
+    transition:transform .2s,box-shadow .2s;cursor:pointer;border:none;display:inline-block;
+  }
+  .btn.primary{background:linear-gradient(90deg,var(--sun),var(--rain));color:#0b1220;box-shadow:0 8px 30px rgba(111,183,217,.35)}
+  .btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--stroke)}
+  .btn:hover{transform:translateY(-3px) scale(1.03)}
+  .float-leaf{position:absolute;pointer-events:none;user-select:none;animation:floaty 9s ease-in-out infinite;opacity:.85}
+  .fl1{top:16%;left:9%;font-size:2.4rem}
+  .fl2{top:60%;left:13%;font-size:1.8rem;animation-delay:-3s}
+  .fl3{top:22%;right:10%;font-size:2rem;animation-delay:-5s}
+  .fl4{top:66%;right:14%;font-size:1.6rem;animation-delay:-7s}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-24px) rotate(6deg)}}
+
+  /* ---------- sections ---------- */
+  section{padding:80px 6vw;max-width:1200px;margin:0 auto}
+  .section-tag{color:var(--accent);text-transform:uppercase;letter-spacing:3px;font-size:.78rem;font-weight:700}
+  h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:850;margin:8px 0 10px}
+  .lead{color:var(--muted);max-width:760px;margin-bottom:34px}
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ---------- explorer (stage + panel + chips) ---------- */
+  .explorer{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}
+  @media(max-width:900px){.explorer{grid-template-columns:1fr}}
+  .explorer-left{display:flex;flex-direction:column;min-width:0}
+  .photo-stage{
+    position:relative;border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    min-height:440px;background:linear-gradient(180deg,#0a101d 0%,#0b1220 60%,#101b30 100%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .photo-stage img{width:100%;height:100%;max-height:560px;object-fit:cover;display:block}
+  .stage-caption{
+    position:absolute;left:0;right:0;bottom:0;padding:10px 18px;font-size:.82rem;color:var(--muted);
+    background:linear-gradient(180deg,transparent,rgba(6,10,18,.88));text-align:center;pointer-events:none;
+  }
+  .stage-badge{position:absolute;top:10px;left:12px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--xpc,var(--sun));background:rgba(11,18,32,.72);border:1px solid var(--stroke);border-radius:999px;padding:4px 12px}
+  .info-panel{
+    background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;min-height:440px;transition:border-color .3s,box-shadow .3s;
+  }
+  .info-panel.glow{border-color:var(--xpc,var(--accent));box-shadow:0 0 34px -12px var(--xpc,var(--accent))}
+  .info-panel h3{font-size:1.5rem;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+  .fact-pill{
+    font-size:.7rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);
+    border:1px solid var(--stroke);padding:4px 12px;border-radius:99px;margin:10px 0 14px;
+    display:inline-block;width:fit-content;
+  }
+  .info-panel p{color:var(--muted);margin-bottom:10px}
+  .info-panel .fact-line{color:#d3deee;background:rgba(255,255,255,.04);border-left:3px solid var(--xpc,var(--accent));padding:10px 14px;border-radius:0 10px 10px 0;margin-top:6px}
+  .info-panel .fact-line b{color:#fff}
+  .info-panel .hint{margin-top:auto;padding-top:18px;font-size:.85rem;color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+  .chip{
+    padding:8px 15px;border-radius:99px;background:var(--card);border:1px solid var(--stroke);
+    font-size:.84rem;cursor:pointer;color:var(--muted);transition:all .2s;font-family:inherit;
+  }
+  .chip:hover{color:#fff;border-color:var(--xpc,var(--accent));transform:translateY(-2px)}
+  .chip.on{color:#fff;border-color:var(--xpc,var(--accent));background:color-mix(in srgb,var(--xpc,var(--accent)) 18%,transparent);box-shadow:0 0 14px -4px var(--xpc,var(--accent))}
+
+  /* ---------- fact cards ---------- */
+  .fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .photo-card{
+    background:linear-gradient(160deg,rgba(47,95,158,.22),rgba(11,18,32,.4));
+    border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    transition:transform .25s,border-color .25s;display:flex;flex-direction:column;
+  }
+  .photo-card:hover{transform:translateY(-5px);border-color:var(--xpc,var(--rain))}
+  .photo-card img{width:100%;height:170px;object-fit:cover;display:block}
+  .photo-card .pc-body{padding:18px 20px 20px}
+  .photo-card .big{font-size:1.6rem;margin-bottom:6px;display:block}
+  .photo-card h3{font-size:1.05rem;margin-bottom:6px}
+  .photo-card p{color:var(--muted);font-size:.92rem}
+  .photo-card.txt .pc-body .big{font-size:2rem}
+
+  /* ---------- atmosphere stack diagram ---------- */
+  .stack-wrap{display:flex;justify-content:center;margin:34px 0 6px}
+  .stack-wrap svg{max-width:340px;width:100%;height:auto}
+  .stack-wrap svg text{font-family:"Segoe UI",system-ui,sans-serif}
+  .stack-band{cursor:pointer}
+  .stack-band rect{transition:filter .2s,opacity .2s}
+  .stack-band:hover rect{filter:brightness(1.25)}
+  .stack-band.on rect{stroke:#fff;stroke-width:2}
+
+  /* ---------- composition bar ---------- */
+  .comp-bar{display:flex;height:54px;border-radius:14px;overflow:hidden;border:1px solid var(--stroke);margin:22px 0 10px}
+  .comp-seg{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;color:#0b1220}
+  .comp-legend{display:flex;flex-wrap:wrap;gap:18px;color:var(--muted);font-size:.9rem}
+  .comp-legend b{color:var(--text)}
+  .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+
+  footer{
+    text-align:center;padding:46px 6vw;color:var(--muted);font-size:.9rem;
+    border-top:1px solid var(--stroke);
+  }
+  footer b{color:var(--text)}
+  @media (prefers-reduced-motion: reduce){
+    .orb,.float-leaf{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<nav>
+  <div class="logo">🌍 <span>The Atmosphere</span></div>
+  <ul>
+    <li><a href="#jacket">The Jacket</a></li>
+    <li><a href="#layers">The Layers</a></li>
+    <li><a href="#lights">Light Shows &amp; Shields</a></li>
+    <li><a href="#ideas">Big Ideas</a></li>
+  </ul>
+</nav>
+
+<header>
+  <span class="float-leaf fl1">🌍</span>
+  <span class="float-leaf fl2">🛰️</span>
+  <span class="float-leaf fl3">🌠</span>
+  <span class="float-leaf fl4">✨</span>
+  <span class="eyebrow">Weather or Not · Georgia 2027</span>
+  <h1>The Atmosphere — Earth's Jacket of Air</h1>
+  <p class="subtitle">The event lists <b>the atmosphere</b> as a testable topic. It's one
+  blanket of gases doing three jobs — keeping Earth warm, giving us oxygen to breathe, and
+  hosting every bit of weather — organized into five layers from the ground up to the edge
+  of space. Learn what each layer is named, how thick it is, and what makes it special.</p>
+  <div class="hero-btns">
+    <a class="btn primary" href="#layers">Climb the Layers</a>
+    <a class="btn ghost" href="#jacket">What's In The Air</a>
+  </div>
+</header>
+
+<!-- ================= THE JACKET ================= -->
+<section id="jacket" class="reveal">
+  <span class="section-tag">The jacket</span>
+  <h2>🧥 A Jacket for the Planet</h2>
+  <p class="lead">Earth is a great planet to live on because it has a wonderful atmosphere
+  around it. NASA calls it <b>a jacket for the planet</b> — and like an orange peel, it's
+  thin compared to the planet underneath.</p>
+  <div class="fact-grid">
+    <div class="photo-card txt" style="--xpc:var(--sun)"><div class="pc-body"><span class="big">🌡️</span>
+      <h3>It keeps us warm</h3>
+      <p>The blanket of gases traps heat so Earth stays livable — without the atmosphere,
+      the planet would be a cold, airless rock.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--leaf)"><div class="pc-body"><span class="big">🫁</span>
+      <h3>It gives us oxygen</h3>
+      <p>The air we breathe is part of this jacket — about <b>21% oxygen</b>, mixed into
+      the blanket that surrounds the whole planet.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--rain)"><div class="pc-body"><span class="big">☁️</span>
+      <h3>Weather happens here</h3>
+      <p>Every cloud, every storm, every gust of wind lives inside the atmosphere — the
+      reason weather forecasters study it layer by layer.</p></div></div>
+    <div class="photo-card" style="--xpc:var(--ice)">
+      <img src="images/atmosphere/atmosphere-jacket.png" alt="Earth's thin blue atmosphere against black space, seen from orbit">
+      <div class="pc-body"><span class="big">🍊</span>
+        <h3>Thin like an orange peel</h3>
+        <p>The atmosphere surrounds Earth <b>like the peel of an orange</b> — a real layer,
+        but startlingly thin compared to the size of the planet itself.</p></div></div>
+  </div>
+
+  <h2 style="margin-top:56px">🧪 What's In The Air</h2>
+  <p class="lead">The air near the ground has a fixed recipe. Three gases do almost all the work:</p>
+  <div class="comp-bar" role="img" aria-label="Air composition: nitrogen 78 percent, oxygen 21 percent, other gases 1 percent">
+    <div class="comp-seg" style="width:78%;background:var(--rain)">N₂ 78%</div>
+    <div class="comp-seg" style="width:21%;background:var(--sun)">O₂ 21%</div>
+    <div class="comp-seg" style="width:1%;background:var(--storm)"></div>
+  </div>
+  <div class="comp-legend">
+    <span><span class="dot" style="background:var(--rain)"></span><b>Nitrogen — 78%</b></span>
+    <span><span class="dot" style="background:var(--sun)"></span><b>Oxygen — 21%</b></span>
+    <span><span class="dot" style="background:var(--storm)"></span><b>The last 1%</b> — argon, water vapor, and carbon dioxide</span>
+  </div>
+</section>
+
+<!-- ================= THE LAYERS ================= -->
+<section id="layers" class="reveal">
+  <span class="section-tag">The layers</span>
+  <h2>🚀 Five Layers, Ground to Space</h2>
+  <p class="lead">The atmosphere isn't the same everywhere — it's organized into <b>layers</b>,
+  each named for what it does. Tap a chip or click a band in the stack to climb from the
+  weather at your feet to the edge of space.</p>
+  <div class="stack-wrap">
+    <svg id="atmoStack" viewBox="0 0 340 460" role="group" aria-label="Diagram of the atmosphere's five layers, clickable">
+      <!-- exosphere -->
+      <g class="stack-band" data-layer="exosphere" tabindex="0" role="button" aria-label="Exosphere">
+        <rect x="20" y="8" width="300" height="92" rx="14" fill="#232c44"/>
+        <text x="170" y="50" text-anchor="middle" fill="#cdd8ea" font-size="15" font-weight="700">Exosphere</text>
+        <text x="170" y="72" text-anchor="middle" fill="#8fa2bd" font-size="11">edge of space · ~10,000 km thick</text>
+      </g>
+      <!-- thermosphere -->
+      <g class="stack-band" data-layer="thermosphere" tabindex="0" role="button" aria-label="Thermosphere">
+        <rect x="20" y="104" width="300" height="92" rx="14" fill="#5b4a8a"/>
+        <text x="170" y="146" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Thermosphere</text>
+        <text x="170" y="168" text-anchor="middle" fill="#d4cbe8" font-size="11">ISS orbits · up to 4,500°F</text>
+      </g>
+      <!-- mesosphere -->
+      <g class="stack-band" data-layer="mesosphere" tabindex="0" role="button" aria-label="Mesosphere">
+        <rect x="20" y="200" width="300" height="92" rx="14" fill="#2f5f9e"/>
+        <text x="170" y="242" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Mesosphere</text>
+        <text x="170" y="264" text-anchor="middle" fill="#c3d4ec" font-size="11">meteors burn up here</text>
+      </g>
+      <!-- stratosphere -->
+      <g class="stack-band" data-layer="stratosphere" tabindex="0" role="button" aria-label="Stratosphere">
+        <rect x="20" y="296" width="300" height="80" rx="14" fill="#4a90c2"/>
+        <text x="170" y="332" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Stratosphere</text>
+        <text x="170" y="354" text-anchor="middle" fill="#d7e9f6" font-size="11">ozone layer · calm, no storms</text>
+      </g>
+      <!-- troposphere -->
+      <g class="stack-band" data-layer="troposphere" tabindex="0" role="button" aria-label="Troposphere">
+        <rect x="20" y="380" width="300" height="64" rx="14" fill="#7cc4e8"/>
+        <text x="170" y="406" text-anchor="middle" fill="#0b1220" font-size="15" font-weight="700">Troposphere</text>
+        <text x="170" y="426" text-anchor="middle" fill="#1d3a52" font-size="11">you are here · all the weather</text>
+      </g>
+    </svg>
+  </div>
+  <div class="explorer">
+    <div class="explorer-left">
+      <div class="photo-stage" id="atStage">
+        <span class="stage-badge" id="atBadge">Layer</span>
+        <img id="atImg" src="images/atmosphere/layer-troposphere.png" alt="Atmosphere layer">
+        <div class="stage-caption" id="atCaption">Troposphere — the layer we call home</div>
+      </div>
+      <div class="chips" id="atChips" role="group" aria-label="Atmosphere layers"></div>
+    </div>
+    <aside class="info-panel" id="atPanel" aria-live="polite"></aside>
+  </div>
+</section>
+
+<!-- ================= LIGHT SHOWS & SHIELDS ================= -->
+<section id="lights" class="reveal">
+  <span class="section-tag">Light shows &amp; shields</span>
+  <h2>🌠 What the Layers Do for Us</h2>
+  <p class="lead">Each layer has a signature job — a shield, a incinerator, a light show,
+  a home for machines. These are the moments that make the atmosphere unforgettable.</p>
+  <div class="fact-grid">
+    <div class="photo-card" style="--xpc:var(--deep)">
+      <img src="images/atmosphere/ozone-layer.png" alt="Blue band of atmosphere glowing above Earth's edge at sunset">
+      <div class="pc-body"><span class="big">🛡️</span>
+        <h3>The ozone layer — Earth's UV shield</h3>
+        <p>High in the <b>stratosphere</b> sits the <b>ozone layer</b>, which absorbs most
+        of the Sun's ultraviolet radiation. Life as we know it wouldn't be possible without
+        this layer of protection.</p></div></div>
+    <div class="photo-card" style="--xpc:var(--leaf)">
+      <img src="images/atmosphere/aurora.png" alt="Green aurora borealis over a snowy landscape">
+      <div class="pc-body"><span class="big">🌌</span>
+        <h3>Auroras — the sky's light show</h3>
+        <p>Solar particles get trapped in Earth's magnetic field and ride field lines down
+        near the poles, where they make gases glow: <b>oxygen gives green and red light,
+        nitrogen glows blue and purple</b>. North Pole = <b>aurora borealis</b>; South Pole =
+        <b>aurora australis</b>.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--storm)"><div class="pc-body"><span class="big">🌠</span>
+      <h3>Shooting stars burn up in the mesosphere</h3>
+      <p>Meteors pass through the thin layers above almost untouched — but in the
+      <b>mesosphere</b> there's enough gas to cause <b>friction and heat</b>, and that's
+      where streaks of light are made.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--rain)"><div class="pc-body"><span class="big">🛰️</span>
+      <h3>The thermosphere hosts our machines</h3>
+      <p>The <b>International Space Station</b> and low-Earth-orbit satellites live in the
+      thermosphere. It can reach 4,500°F — but you'd freeze there, because the gas
+      molecules are too spread out to transfer heat to you.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--spring)"><div class="pc-body"><span class="big">📡</span>
+      <h3>Bonus layer: the ionosphere</h3>
+      <p>An active zone that <b>overlaps the mesosphere, thermosphere and exosphere</b>.
+      Sunlight charges its gases into electrically "ions" — and this is where
+      <b>auroras happen</b>. It grows and shrinks with the Sun's energy.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--sun)"><div class="pc-body"><span class="big">🔇</span>
+      <h3>No sound up high</h3>
+      <p>In the thermosphere there aren't enough molecules for sound waves to travel —
+      space around Earth is <b>silent</b>. Sound needs a crowd of molecules to pass its
+      vibrations along.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= BIG IDEAS ================= -->
+<section id="ideas" class="reveal">
+  <span class="section-tag">Big ideas</span>
+  <h2>💡 Six Things Worth Remembering</h2>
+  <div class="fact-grid">
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🧥</span>
+      <h3>Three jobs, one jacket</h3>
+      <p>The atmosphere keeps Earth <b>warm</b>, gives us <b>oxygen to breathe</b>, and is
+      where <b>weather happens</b> — and it's thin compared to the planet, like orange peel.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🧪</span>
+      <h3>78 · 21 · 1</h3>
+      <p>Air is <b>78% nitrogen, 21% oxygen</b>, and the last <b>1%</b> is argon, water
+      vapor, and carbon dioxide. Memorize the recipe.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">☁️</span>
+      <h3>Weather lives in the troposphere</h3>
+      <p>The lowest layer holds <b>three-quarters of the atmosphere's mass</b> — and every
+      cloud, wind and storm you've ever seen.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🔤</span>
+      <h3>The names tell you the job</h3>
+      <p><b>Tropos</b> = change (weather) · <b>strat</b> = layer (calm, stacked) ·
+      <b>meso</b> = middle (meteors burn) · <b>thermo</b> = heat · <b>exo</b> = outside
+      (edge of space).</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">📏</span>
+      <h3>Thickness climbs fast</h3>
+      <p>Troposphere 8–14 km · stratosphere 35 km · mesosphere 35 km · thermosphere 513 km
+      · exosphere ~10,000 km — <b>almost as wide as Earth itself</b>.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🛡️</span>
+      <h3>Match layer to signature</h3>
+      <p>Ozone shield → stratosphere · shooting stars → mesosphere · ISS &amp; aurora
+      particles → thermosphere/ionosphere · satellites fading into space → exosphere.</p></div></div>
+  </div>
+</section>
+
+<footer>
+  <b>Weather or Not study page</b> · Georgia Science Olympiad 2027 event list ·
+  content grounded in the official GAESO event materials and cross-checked against
+  NASA Space Place's atmosphere and layer pages (Earth's Atmosphere, troposphere,
+  stratosphere, mesosphere, thermosphere, exosphere, ionosphere, aurora).<br>
+  All photographs are AI-generated locally (ComfyUI) and stored in this repo —
+  no licensed images, no network calls.
+</footer>
+
+<script>
+/* ---------------- the five layers ---------------- */
+const LAYERS = [
+  { id:"troposphere", name:"Troposphere", emoji:"☁️", img:"images/atmosphere/layer-troposphere.png",
+    pill:"Layer 1 · 8–14 km up · weather country", cap:"Troposphere — the layer we call home",
+    text:"The lowest layer, closest to the ground. <b>\"Tropos\" means change</b> — it gets its name from the weather that constantly mixes up the gases here. It's 8–14 km (5–9 miles) thick, thinnest at the poles, and holds <b>three-quarters of the atmosphere's whole mass</b>. The air is densest here: 78% nitrogen, 21% oxygen, and the 1% of argon, water vapor and carbon dioxide.",
+    fact:"Wind on your face, clouds overhead, a bird in flight — <b>every bit of weather happens in the troposphere</b>." },
+  { id:"stratosphere", name:"Stratosphere", emoji:"🛡️", img:"images/atmosphere/layer-stratosphere.png",
+    pill:"Layer 2 · 35 km thick · ozone layer", cap:"Stratosphere — calm air and the ozone shield",
+    text:"<b>\"Strat\" means layer</b> — and this layer has its own set of layers. With no storms or turbulence to mix the air, cold heavy air sits at the bottom and warm light air on top (the opposite of home). It's 35 km (22 miles) thick, and up here lives the <b>ozone layer</b>.",
+    fact:"The ozone layer <b>absorbs most of the Sun's UV radiation</b> — life as we know it wouldn't be possible without this shield." },
+  { id:"mesosphere", name:"Mesosphere", emoji:"🌠", img:"images/atmosphere/layer-mesosphere.png",
+    pill:"Layer 3 · 35 km thick · meteor zone", cap:"Mesosphere — where shooting stars burn up",
+    text:"<b>\"Meso\" means middle</b> — the highest layer where the gases are all mixed up instead of stacked by weight. It's 35 km (22 miles) thick and the air is thin, but there's still enough gas to matter — spectacularly so.",
+    fact:"Meteors sail through the thinner layers above almost untouched, but in the mesosphere there's enough gas for <b>friction and heat</b> — <b>shooting stars are meteors burning up right here</b>." },
+  { id:"thermosphere", name:"Thermosphere", emoji:"🛰️", img:"images/atmosphere/layer-thermosphere.png",
+    pill:"Layer 4 · ~513 km thick · ISS & heat", cap:"Thermosphere — hot, but you'd freeze",
+    text:"<b>\"Thermo\" means heat</b> — temperatures here can reach <b>4,500°F</b>. But hang out and you'd be very cold: the gas molecules are too spread out to transfer heat to you. There aren't enough molecules for <b>sound waves to travel</b> either. The layer is about 513 km (319 miles) thick.",
+    fact:"Home of the <b>International Space Station</b> and low-Earth-orbit satellites — and charged particles from the Sun make <b>auroras</b> in this neighborhood of the atmosphere." },
+  { id:"exosphere", name:"Exosphere", emoji:"✨", img:"images/atmosphere/layer-exosphere.png",
+    pill:"Layer 5 · ~10,000 km thick · edge of space", cap:"Exosphere — where the atmosphere ends and space begins",
+    text:"<b>\"Exo\" means outside</b> — the outermost layer, separating the atmosphere from space. It's about <b>10,000 km (6,200 miles) thick — almost as wide as Earth itself</b>. Gases like hydrogen and helium are here, but extremely spread out with lots of empty space between. No air to breathe, and very cold.",
+    fact:"To reach outer space you have to be <b>really, really far</b> from Earth — the exosphere is the last stop before the void." },
+];
+
+/* ---------------- generic explorer factory (same as pages 1–2) ---------------- */
+function makeExplorer(opts){
+  const img = document.getElementById(opts.img),
+        caption = document.getElementById(opts.caption),
+        panel = document.getElementById(opts.panel),
+        badge = document.getElementById(opts.badge),
+        chips = document.getElementById(opts.chips);
+  let cur = null;
+  function show(item){
+    cur = item.id;
+    img.src = item.img; img.alt = item.name;
+    caption.textContent = item.cap;
+    badge.textContent = item.pill;
+    panel.style.setProperty("--xpc", opts.colorFor ? opts.colorFor(item) : "var(--accent)");
+    panel.classList.add("glow");
+    panel.innerHTML =
+      `<h3>${item.emoji} ${item.name}</h3><span class="fact-pill">${item.pill}</span>` +
+      `<p>${item.text}</p><p class="fact-line">${item.fact}</p>` +
+      `<p class="hint">${opts.hint}</p>`;
+    for (const c of chips.children) c.classList.toggle("on", c.dataset.id === item.id);
+    for (const b of document.querySelectorAll(".stack-band"))
+      b.classList.toggle("on", b.dataset.layer === item.id);
+  }
+  function render(list){
+    chips.innerHTML = "";
+    for (const item of list){
+      const b = document.createElement("button");
+      b.className = "chip"; b.dataset.id = item.id; b.textContent = item.name;
+      b.addEventListener("click", () => show(item));
+      chips.appendChild(b);
+    }
+    show(list[0]);
+  }
+  return { render, show };
+}
+
+/* ---------------- layers explorer ---------------- */
+const atmoExplorer = makeExplorer({
+  img:"atImg", caption:"atCaption", panel:"atPanel", badge:"atBadge", chips:"atChips",
+  hint:"Tap a chip or click a band in the stack — five layers, ground to space.",
+  colorFor(item){
+    return { troposphere:"var(--ice)", stratosphere:"var(--rain)", mesosphere:"var(--deep)",
+             thermosphere:"var(--storm)", exosphere:"var(--spring)" }[item.id] || "var(--accent)";
+  },
+});
+atmoExplorer.render(LAYERS);
+
+/* ---------------- SVG stack diagram wiring ---------------- */
+for (const band of document.querySelectorAll("#atmoStack .stack-band")){
+  const item = LAYERS.find(l => l.id === band.dataset.layer);
+  band.addEventListener("click", () => atmoExplorer.show(item));
+  band.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); atmoExplorer.show(item); } });
+}
+
+/* ---------------- reveal on scroll ---------------- */
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting){ e.target.classList.add("visible"); io.unobserve(e.target); }
+}, { threshold:.08 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>

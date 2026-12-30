@@ -191,6 +191,52 @@ CATEGORIES = {
    "a WEATHER STATION combines many instruments — thermometer screen, anemometer "
    "and rain gauge — in one place. " + SCIENCE),
 ],
+# Category 3 of 7 — The Atmosphere (PDF: "the atmosphere"). Prompt style per
+# the 2026-12-29 re-roll lesson: pure visual description, NO "Teaches:"
+# sentence (at 35 steps the model burns it into the frame as a caption),
+# explicit no-text instruction. Grounded in NASA Space Place layer pages
+# (troposphere/stratosphere/mesosphere/thermosphere/exosphere, aurora,
+# ionosphere — URLs verified 200 on 2026-12-30).
+"atmosphere": [
+ ("layer-troposphere",
+  "Photograph looking up at big puffy white cumulus clouds and a small "
+  "airplane far away in a deep blue sky — the lowest layer of the "
+  "atmosphere where weather lives. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("layer-stratosphere",
+  "Photograph from a high-altitude weather balloon camera: a vast sea of "
+  "white clouds far below and a smooth deepening blue sky above — calm, "
+  "stable air with no storms. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("layer-mesosphere",
+  "Photograph of a bright meteor streak — a shooting star with a glowing "
+  "tail — burning up across a dark night sky above silhouetted trees. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("layer-thermosphere",
+  "Photograph of the International Space Station orbiting high above "
+  "Earth's curved horizon, solar panels catching sunlight, thin blue "
+  "atmosphere line beneath, black space beyond. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("layer-exosphere",
+  "Photograph of a small communications satellite very high above Earth, "
+  "the planet's blue curve and thin glowing atmosphere edge far below, "
+  "space almost black around it. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("ozone-layer",
+  "Photograph of the sky at sunset seen from high altitude: a distinct "
+  "deep blue band of atmosphere glowing above a thin orange-red edge of "
+  "Earth — the protective ozone shield rendered as a blue arc. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("aurora",
+  "Photograph of green aurora borealis curtains rippling over a snowy "
+  "dark landscape with a few stars, northern lights night scene. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("atmosphere-jacket",
+  "Photograph of Earth seen from space: the whole planet's curved limb "
+  "wrapped in a paper-thin glowing blue line of atmosphere against the "
+  "black of space — a jacket barely thicker than an orange peel. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+],
 }
 
 

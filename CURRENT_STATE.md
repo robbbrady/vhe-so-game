@@ -375,12 +375,32 @@ theme + icons approved as authored. Contract: `docs/chunks/08.md`; kickoff:
  `docs/chunks/08c-weather-instruments-kickoff.md`. Page 2 content grounded
  in NWS instruments handout, NOAA JetStream, CK-12, NCSU ECONet (URLs
  verified 200). **Robb approved both pages 2026-12-30** ("looks good. start
- on the next part") — pages 1–2 committed with the lane's other files; PLAN.md
- carries the progress row (incl. the two recorded deviations: page-2 filename
- `weather-instruments.html`, and the Robb-directed 35-step re-roll).
- **Next: page 3 (The Atmosphere) — research → build → images → gate →
- present; nothing chunk-08 pushed yet.**
-**Date:** 2026-12-29
+ on the next part") — pages 1–2 committed (`49950cd`, not pushed) with the
+ lane's other files; PLAN.md carries the progress row (incl. the two recorded
+ deviations: page-2 filename `weather-instruments.html`, and the Robb-directed
+ 35-step re-roll).
+ **Page 3 (The Atmosphere) built + gated 2026-12-30 — Robb approved
+ 2026-12-30** ("looks good. you can continue"); committed with the lane's
+ other files, not pushed.
+ `study-pages/atmosphere.html`: Jacket section (3 jobs + orange-peel card +
+ 78/21/1 composition bar), clickable SVG stack diagram wired to a 5-layer
+ explorer (chips between visual and definition), Light Shows & Shields cards
+ (ozone, aurora, meteors, ISS/thermosphere, ionosphere bonus, no-sound-up-
+ high), Big Ideas. Zero questions, no audio. Grounded in NASA Space Place
+ layer pages (troposphere/stratosphere/mesosphere/thermosphere/exosphere,
+ ionosphere, aurora — all URLs verified 200; `meteors/en/` is 404, not
+ cited; SearXNG timed out, Tavily primary). Images: 8 slugs × 3 candidates at
+ 35 steps, de-captioned prompts; winners promoted + checksum-verified
+ (troposphere c2, stratosphere c1, mesosphere c2, thermosphere c1,
+ exosphere c2, ozone-layer c2, aurora c1, atmosphere-jacket c1); two
+ stratosphere candidates rejected for burned-in logos/numbers. Gate bug found
+ and fixed in-session: `atmoExplorer` was assigned the return of `.render()`
+ (undefined) — stack-band clicks threw; split into assign + render, re-gated
+ clean (5 chips + 5 bands, zero broken images, no new console errors).
+ Kickoff doc: `docs/chunks/08d-atmosphere-kickoff.md`.
+ **Next: Robb reviews page 3; on approval commit it, then page 4 (Clouds &
+ Weather Terms). Nothing chunk-08 pushed yet.**
+**Date:** 2026-12-30
 
 ## Study-page rebuild conventions (Robb-approved 2026-12-28)
 

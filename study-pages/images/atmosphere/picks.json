@@ -1,0 +1,37 @@
+{
+ "_note": "Atmosphere batch selection verdicts (2026-12-30, montage review, 35-step recipe, de-captioned prompts). winner = candidate suffix (c1/c2/c3). Winner becomes the final <slug>.png for study-pages/atmosphere.html; page still needs Robb's per-page approval. Each slug judged against the ID feature its prompt names + the standing quality bar (no burned-in text/numbers/logos).",
+ "picks": {
+  "layer-troposphere": {
+   "winner": "c2",
+   "reason": "Big puffy cumulus filling the frame with a small airplane far away — reads as 'weather country'. c1 has a vertical edge artifact on the right; c3's plane is too small and the clouds crop awkwardly."
+  },
+  "layer-stratosphere": {
+   "winner": "c1",
+   "reason": "Balloon gondola hanging over a vast sea of clouds under smooth deepening blue — calm stratosphere feel, no text. c2 FAILS quality bar — mission logos and garbled lettering burned into the yellow shroud; c3 FAILS — dial face with garbled numbers."
+  },
+  "layer-mesosphere": {
+   "winner": "c2",
+   "reason": "Classic straight meteor streak with glowing tail over silhouetted trees and stars — reads as a burning-up meteor. c1's burst tail reads more like fireworks; c3 has color-fringe noise along the trail."
+  },
+  "layer-thermosphere": {
+   "winner": "c1",
+   "reason": "Full ISS above Earth's curved horizon with a thin blue atmosphere line and black space beyond — the NASA-photo look the prompt named. c2 loses the atmosphere line (land fills the bottom); c3 has a blue stripe on the module that reads as branding."
+  },
+  "layer-exosphere": {
+   "winner": "c2",
+   "reason": "Communications satellite very high above Earth with a crisp glowing blue atmosphere arc and near-black space — the 'edge of space' beat. c1 is clean but plain; c3 has a yellow label patch on the bus."
+  },
+  "ozone-layer": {
+   "winner": "c2",
+   "reason": "Clean blue band glowing above a thin orange-red edge of Earth at sunset — exactly the shield-as-blue-arc reading. c1 has ghost reflection artifacts over the whole frame; c3's corners are dark and noisy."
+  },
+  "aurora": {
+   "winner": "c1",
+   "reason": "Green aurora curtains rippling across the full frame over a readable snowy landscape with faint stars. c2 is dramatic but motion-blurred; c3's landscape is too dark to read as snow."
+  },
+  "atmosphere-jacket": {
+   "winner": "c1",
+   "reason": "Whole planet's limb wrapped in a paper-thin glowing blue line of atmosphere against black space — the orange-peel jacket. c2 has a dark arc artifact upper right and crops the planet; c3 has a white smudge artifact over the Gulf."
+  }
+ }
+}
