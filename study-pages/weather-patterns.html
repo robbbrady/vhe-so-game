@@ -169,6 +169,16 @@
     .orb,.float-leaf{animation:none}
     .reveal{opacity:1;transform:none;transition:none}
   }
+  /* ---- highs & lows wind dial (2026-12-31 patch) ---- */
+  .dial-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);padding:26px;min-height:320px}
+  .dial-cap{font-size:.9rem;color:var(--muted);text-align:center;max-width:320px}
+  .dial-arc{stroke-dasharray:12 9;animation:dashflow 1.6s linear infinite}
+  .dial-arc.ccw{animation-direction:reverse}
+  .jet-flow{stroke-dasharray:26 14;animation:dashflowJet 2.6s linear infinite}
+  @keyframes dashflow{to{stroke-dashoffset:-42}}
+  @keyframes dashflowJet{to{stroke-dashoffset:-40}}
+  @media (prefers-reduced-motion: reduce){.dial-arc,.jet-flow{animation:none}}
 </style>
 </head>
 <body>
@@ -178,6 +188,7 @@
   <div class="logo">🌗 <span>Weather Patterns &amp; Seasons</span></div>
   <ul>
     <li><a href="#fronts">Air Masses &amp; Fronts</a></li>
+    <li><a href="#pressure">Highs &amp; Lows</a></li>
     <li><a href="#seasons">Why Seasons</a></li>
     <li><a href="#sequence">Seasons in Sequence</a></li>
     <li><a href="#ideas">Big Ideas</a></li>
@@ -294,6 +305,129 @@
       <div class="chips" id="frChips" role="group" aria-label="Types of fronts"></div>
     </div>
     <aside class="info-panel" id="frPanel" aria-live="polite"></aside>
+  </div>
+</section>
+
+<!-- ================= HIGHS, LOWS & AIR-MASS NAMES (2026-12-31 patch) ================= -->
+<section id="pressure" class="reveal">
+  <span class="section-tag">Highs &amp; lows</span>
+  <h2>🧭 The Engines of Weather — and Where Air Masses Get Their Names</h2>
+  <p class="lead">Fronts fight because <b>air masses</b> have names — and because
+  <b>highs and lows</b> steer them across the map. Learn the two-letter naming rule,
+  watch which way winds spin around an H and an L, and meet the jet stream overhead
+  that guides them all — then you can read a forecast like a meteorologist.</p>
+
+  <div class="fact-grid">
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🍃</span>
+      <h3>Continental Polar (cP)</h3>
+      <p><b>Cold and dry</b> — air masses form over big landmasses, and the polar
+      ones form near Canada. In winter a cP mass sweeps south and brings crisp,
+      cold, clear days.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🌊</span>
+      <h3>Maritime Tropical (mT)</h3>
+      <p><b>Warm and wet</b> — maritime masses form over warm oceans like the Gulf
+      of Mexico and the Atlantic. This is the fuel air mass behind Georgia
+      thunderstorms.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🔤</span>
+      <h3>The two-letter rule</h3>
+      <p>First letter = <b>where</b> it formed: <b>c</b>ontinental (land → dry) or
+      <b>m</b>aritime (sea → wet). Second letter = <b>how warm</b>: <b>P</b>olar
+      (cold) or <b>T</b>ropical (warm). Mix and match — cA and mP exist too.</p></div></div>
+  </div>
+
+  <h2 style="margin-top:56px">🌀 Highs vs. Lows — Which Way Do Winds Spin?</h2>
+  <p class="lead">A <b>high</b> is a center of high pressure (an <b>anticyclone</b>);
+  a <b>low</b> is a center of low pressure (a <b>cyclone</b>). Tap a chip and watch
+  the wind flow — clockwise and outward around highs, counterclockwise and inward
+  around lows, in the Northern Hemisphere (flipped down south).</p>
+  <div class="explorer">
+    <div class="explorer-left">
+      <div class="dial-stage">
+        <svg id="dialSvg" viewBox="0 0 220 220" width="250" height="250" role="img" aria-label="Wind dial: arrows circling clockwise around a high pressure center, or counterclockwise around a low pressure center">
+          <defs>
+            <marker id="arwH" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#f2b632"/></marker>
+            <marker id="arwL" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a5d8f3"/></marker>
+          </defs>
+          <circle cx="110" cy="110" r="102" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2" stroke-dasharray="4 8"/>
+          <g id="dialCw" stroke="#f2b632" stroke-width="5" fill="none" stroke-linecap="round">
+            <path class="dial-arc" d="M 82.6 34.8 A 80 80 0 0 1 137.4 34.8" marker-end="url(#arwH)"/>
+            <path class="dial-arc" d="M 185.1 82.6 A 80 80 0 0 1 185.1 137.4" marker-end="url(#arwH)"/>
+            <path class="dial-arc" d="M 137.4 185.2 A 80 80 0 0 1 82.6 185.2" marker-end="url(#arwH)"/>
+            <path class="dial-arc" d="M 34.9 137.4 A 80 80 0 0 1 34.9 82.6" marker-end="url(#arwH)"/>
+          </g>
+          <g id="dialCcw" stroke="#a5d8f3" stroke-width="5" fill="none" stroke-linecap="round" style="display:none">
+            <path class="dial-arc ccw" d="M 137.4 34.8 A 80 80 0 0 0 82.6 34.8" marker-end="url(#arwL)"/>
+            <path class="dial-arc ccw" d="M 185.1 137.4 A 80 80 0 0 0 185.1 82.6" marker-end="url(#arwL)"/>
+            <path class="dial-arc ccw" d="M 82.6 185.2 A 80 80 0 0 0 137.4 185.2" marker-end="url(#arwL)"/>
+            <path class="dial-arc ccw" d="M 34.9 82.6 A 80 80 0 0 0 34.9 137.4" marker-end="url(#arwL)"/>
+          </g>
+          <circle id="dialLetterBg" cx="110" cy="110" r="40" fill="#f2b632"/>
+          <text id="dialLetter" x="110" y="122" text-anchor="middle" fill="#0b1220" font-size="36" font-weight="800">H</text>
+        </svg>
+        <p class="dial-cap" id="dialCap">Winds circle <b>clockwise and outward</b> around a high — sinking air keeps skies fair.</p>
+      </div>
+      <div class="chips" id="plChips" role="group" aria-label="High and low pressure"></div>
+    </div>
+    <aside class="info-panel" id="plPanel" aria-live="polite"></aside>
+  </div>
+
+  <h2 style="margin-top:56px">🚪 A Cold Front's Visit — Before, During &amp; After</h2>
+  <p class="lead">Fronts don't just bring rain — they bring a <b>sequence</b>. Watch
+  the clock as a cold front rolls through:</p>
+  <div class="fact-grid">
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🌤️</span>
+      <h3>1 · Before</h3>
+      <p>The <b>warm air mass is still in charge</b>: warm, humid, skies building
+      towering cumulus as the cold air wedges closer. Time to watch the sky.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">⛈️</span>
+      <h3>2 · During</h3>
+      <p>The front arrives fast: <b>heavy rain or thunderstorms</b>, a sharp wind
+      shift, then a sudden <b>drop in temperature</b> as the cold air takes over.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🌌</span>
+      <h3>3 · After</h3>
+      <p>The cold air mass wins: <b>cool, dry air</b>, skies clearing, and pressure
+      <b>rising back up</b>. Classic quick change — that's the cold-front signature.</p></div></div>
+  </div>
+
+  <h2 style="margin-top:56px">🚀 Above It All — the Jet Stream Ties It Together</h2>
+  <p class="lead">Here's how the whole page fits together. Fronts form where warm
+  and cold air masses meet — and NOAA says that is exactly <b>where jet streams
+  are born</b>: bands of <b>strong wind</b> racing <b>west to east</b> about
+  <b>6–8 miles up</b>, roughly where jet planes fly. And the jet doesn't just sit
+  there — NOAA Climate.gov says it <b>steers mid-latitude weather systems</b>, so
+  every high, low and front on this page rides along with it.</p>
+  <div class="stack-wrap">
+    <svg viewBox="0 0 560 240" width="100%" style="max-width:620px" role="img" aria-label="Diagram: a jet stream of strong wind blowing west to east about 6 to 8 miles up, born high above the point where a cold air mass meets a warm air mass at the surface">
+      <!-- jet band: wavy west-to-east river of wind -->
+      <path class="jet-flow" d="M 20 70 C 120 40, 200 95, 280 70 C 360 45, 440 95, 540 62"
+            fill="none" stroke="#a5d8f3" stroke-width="10" stroke-linecap="round" opacity=".85"/>
+      <text x="30" y="50" fill="#9db0c7" font-size="12" font-weight="700">W</text>
+      <text x="524" y="42" fill="#9db0c7" font-size="12" font-weight="700">E</text>
+      <text x="280" y="26" text-anchor="middle" fill="#9db0c7" font-size="12">≈ 6–8 miles up — where jets fly · west → east</text>
+      <!-- the meeting point, with the jet born above it -->
+      <line x1="280" y1="146" x2="280" y2="134" stroke="rgba(255,255,255,.4)" stroke-width="2" stroke-dasharray="5 6"/>
+      <line x1="280" y1="112" x2="280" y2="80" stroke="rgba(255,255,255,.4)" stroke-width="2" stroke-dasharray="5 6"/>
+      <text x="280" y="126" text-anchor="middle" fill="#9db0c7" font-size="11">⚡ the jet is born where they meet</text>
+      <!-- ground + the two air masses -->
+      <line x1="20" y1="212" x2="540" y2="212" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+      <rect x="20" y="150" width="255" height="58" rx="10" fill="#2f5f9e" opacity=".85"/>
+      <text x="147" y="184" text-anchor="middle" fill="#e6eef7" font-size="13" font-weight="700">❄️ cold air mass</text>
+      <rect x="285" y="150" width="255" height="58" rx="10" fill="#f2b632" opacity=".8"/>
+      <text x="412" y="184" text-anchor="middle" fill="#0b1220" font-size="13" font-weight="700">🌊 warm air mass</text>
+    </svg>
+  </div>
+  <div class="fact-grid" style="margin-top:24px">
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🌍</span>
+      <h3>Earth has four of them</h3>
+      <p>Two <b>polar</b> jet streams near the North and South Poles, and two
+      <b>subtropical</b> ones closer to the equator (NESDIS). They circle the
+      globe together, herding our day-to-day weather along.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🎛️</span>
+      <h3>They steer the weather</h3>
+      <p>"The jet acts to <b>steer mid-latitude weather systems</b>" — NOAA
+      Climate.gov — helping control which regions get storms. The jet's fastest
+      winds are high up, but weaker winds often extend all the way down to the
+      surface.</p></div></div>
   </div>
 </section>
 
@@ -477,8 +611,10 @@
   <b>Weather or Not study page</b> · Georgia Science Olympiad 2027 event list ·
   front weather from CK-12 flexi "four types of fronts" and LibreTexts Earth Science
   (Air Masses 11.06, Fronts 11.07); seasons facts, perihelion/aphelion distances and
-  the distance myth from NASA Space Place "What Causes the Seasons?" — all sources
-  verified 2026-12-30.<br>
+  the distance myth from NASA Space Place "What Causes the Seasons?"; highs &amp; lows
+  wind direction from the NWS "Basic Discussion on Pressure" (weather.gov/lmk) and the
+  NWS glossary (anticyclone); jet stream from NESDIS "What Is the Jet Stream?" and NOAA
+  Climate.gov (~6–8 miles up) — all sources verified 2026-12-30/31.<br>
   All photographs are AI-generated locally (ComfyUI) and stored in this repo —
   no licensed images, no network calls.
 </footer>
@@ -586,6 +722,48 @@ for (const pos of document.querySelectorAll("#orbitDiagram .orbit-pos")){
   pos.addEventListener("click", () => seasonExplorer.show(item));
   pos.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); seasonExplorer.show(item); } });
 }
+
+/* ---------------- highs & lows dial (2026-12-31 patch) ---------------- */
+const PRESSURE = [
+  { id:"high", name:"High Pressure", emoji:"🅷", letter:"H", color:"#f2b632",
+    pill:"Anticyclone · sinking air · fair weather",
+    cap:"Winds circle <b>clockwise and outward</b> around a high — sinking air keeps skies fair.",
+    text:"A <b>high</b> is a center of high pressure — its official name is an <b>anticyclone</b>. Air <b>sinks</b> in the middle and spreads out along the ground, so clouds can't form: highs bring <b>fair, calm weather</b>. In the Northern Hemisphere, winds circle <b>clockwise and outward</b>.",
+    fact:"Weather maps mark a high with a big <b>H</b> — and a barometer that climbs usually means better weather is moving in." },
+  { id:"low", name:"Low Pressure", emoji:"🅛", letter:"L", color:"#a5d8f3",
+    pill:"Cyclone · rising air · clouds & storms",
+    cap:"Winds circle <b>counterclockwise and inward</b> around a low — rising air builds clouds.",
+    text:"A <b>low</b> is a center of low pressure — its official name is a <b>cyclone</b>. Air <b>rises</b>, cools and condenses, building clouds and stormy weather. In the Northern Hemisphere, winds circle <b>counterclockwise and inward</b>.",
+    fact:"Weather maps mark a low with a big <b>L</b> — a falling barometer means a low (and maybe storms) is on the way." },
+];
+const dial = {
+  cw: document.getElementById("dialCw"), ccw: document.getElementById("dialCcw"),
+  letter: document.getElementById("dialLetter"), letterBg: document.getElementById("dialLetterBg"),
+  cap: document.getElementById("dialCap"), panel: document.getElementById("plPanel"),
+  chips: document.getElementById("plChips"),
+};
+function showPressure(item){
+  const high = item.id === "high";
+  dial.cw.style.display = high ? "" : "none";
+  dial.ccw.style.display = high ? "none" : "";
+  dial.letter.textContent = item.letter;
+  dial.letterBg.setAttribute("fill", item.color);
+  dial.cap.innerHTML = item.cap;
+  dial.panel.classList.add("glow");
+  dial.panel.innerHTML =
+    `<h3>${item.emoji} ${item.name}</h3><span class="fact-pill">${item.pill}</span>` +
+    `<p>${item.text}</p><p class="fact-line">${item.fact}</p>` +
+    `<p class="hint">Tap a chip to swap the spin.</p>`;
+  for (const c of dial.chips.children) c.classList.toggle("on", c.dataset.id === item.id);
+}
+for (const item of PRESSURE){
+  const b = document.createElement("button");
+  b.className = "chip"; b.dataset.id = item.id;
+  b.textContent = `${item.emoji} ${item.name}`;
+  b.addEventListener("click", () => showPressure(item));
+  dial.chips.appendChild(b);
+}
+showPressure(PRESSURE[0]);
 
 /* ---------------- reveal on scroll ---------------- */
 const io = new IntersectionObserver(es => {

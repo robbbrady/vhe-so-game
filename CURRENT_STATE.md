@@ -483,6 +483,34 @@ theme + icons approved as authored. Contract: `docs/chunks/08.md`; kickoff:
  pages built and approved. Next: Phase 2, ~200 questions derived from the
  seven approved pages (correct answer FIRST, source: research, verified
  URLs), then Phase 3 integration. Nothing chunk-08 pushed yet.**
+ **Phase 2 prep — sample-question crosscheck (Robb idea, 2026-12-31).**
+ Before authoring, crosschecked the seven pages against Georgia-specific
+ sample material: Fernbank Science Center "Practice Tips: Weather or Not"
+ (2025, DeKalb ESO coach) and the "Weather Or Not!" GA Science Olympiad 2020
+ packet (Beckie Hawkins). Coverage strong overall; four real gaps, all in
+ Category 5 (Weather Patterns): named air-mass types (cP/mT), wind flow
+ around H/L (clockwise-out / counterclockwise-in, NH; anticyclone = high),
+ cold-front passage sequence (before/during/after), jet stream (what +
+ altitude). Minors: trends forecasting, storm-motion word problems, sling
+ psychrometer (added to page 2's hygrometer fact); station-model decoding
+ skipped (2027 PDF names only thermometer/barometer/anemometer readings).
+ Robb chose **patch page 5 first**: new `#pressure` section on
+ `weather-patterns.html` (air-mass naming rule + cP/mT cards, animated H/L
+ wind dial with 2-chip explorer, cold-front passage timeline, and a
+ jet-stream subsection as the section's capstone (Robb: "find a better
+ place for jet stream and how it fits in" — rebuilt 2026-12-31: NESDIS
+ fact "jet streams form when warm air masses meet cold air masses" makes
+ the jet the tie-it-together element — SVG diagram of the jet band west→
+ east above the cold/warm meeting point; climate.gov "steers mid-latitude
+ weather systems" + 6–8 miles up; four-jets card). Sources verified 2026-12-31 — weather.gov/lmk/basic-fronts, NWS
+ glossary ANTICYCLONE, NESDIS "What Is the Jet Stream?", climate.gov ~6–8
+ miles up). Gate clean on both patched pages (node --check, balance, ids,
+ zero external refs, browser-verified dial swap + psychrometer text, zero
+ console errors). **Patched page 5 (+ page 2 psychrometer line) approved
+ by Robb 2026-12-31 ("Looks good. keep going"). Next: author ~200
+ questions w001… from the seven pages.**
+ All-subject crosscheck (Starry Starry Night, Backyard Biologist) queued
+ after Weather or Not.
 **Date:** 2026-12-31
 
 ## Study-page rebuild conventions (Robb-approved 2026-12-28)
