@@ -1,0 +1,168 @@
+{
+ "categories": {
+  "Water Cycle & States of Water": [
+   {
+    "text": "About 97% of Earth's water is in the oceans — fresh water is only a small sliver of the total, and most of that is locked in ice and groundwater.",
+    "source": "NOAA National Ocean Service — Ocean Water",
+    "url": "https://oceanservice.noaa.gov/facts/oceanwater.html"
+   },
+   {
+    "text": "The water cycle runs on the Sun's energy and gravity: water evaporates, condenses into clouds, falls as precipitation, and collects again — Earth recycles the same water over and over.",
+    "source": "NASA — Global Precipitation Measurement: The Water Cycle",
+    "url": "https://gpm.nasa.gov/education/videos/water-cycle-animation"
+   },
+   {
+    "text": "Water expands about 9% when it freezes. That's why ice floats on lakes instead of sinking, and why freezing water can burst pipes.",
+    "source": "National Geographic Society Education — Ice",
+    "url": "https://education.nationalgeographic.org/resource/ice/"
+   },
+   {
+    "text": "Water soaking into the soil is infiltration, which recharges groundwater feeding springs and wells; water that flows downhill over land is runoff.",
+    "source": "U.S. Geological Survey — The Water Cycle for Kids",
+    "url": "https://water.usgs.gov/edu/watercycle-kids-adv.html"
+   }
+  ],
+  "Weather Instruments": [
+   {
+    "text": "Each station instrument has one job: thermometer measures temperature, barometer measures air pressure, anemometer measures wind speed, wind vane shows wind direction, rain gauge collects precipitation, and hygrometer measures humidity.",
+    "source": "National Weather Service — Weather Instruments",
+    "url": "https://www.weather.gov/media/meg/education/Weather_Instruments_handout1.pdf"
+   },
+   {
+    "text": "Barometers track air pressure trends: falling pressure often means storms are approaching, while rising pressure suggests fair weather.",
+    "source": "National Weather Service Glossary — Barometer",
+    "url": "https://www.weather.gov/glossary/index.php?word=barometer"
+   },
+   {
+    "text": "A psychrometer pairs two thermometers — one dry, one wrapped in a wet wick — and evaporation from the wick reveals the humidity from the gap between readings.",
+    "source": "NCSU Climate Change Education — How Do We Measure the Weather and Climate?",
+    "url": "https://climate.ncsu.edu/learn/how-do-we-measure-the-weather-and-climate/"
+   },
+   {
+    "text": "Radiosondes ride weather balloons high into the atmosphere, radioing back temperature, humidity, and pressure as they climb.",
+    "source": "National Weather Service Glossary — Radiosonde",
+    "url": "https://www.weather.gov/glossary/index.php?word=radiosonde"
+   }
+  ],
+  "The Atmosphere": [
+   {
+    "text": "Earth's atmosphere is a blanket of gases held by gravity — about 78% nitrogen, most of the rest oxygen — that traps heat like a jacket and shields the planet from space.",
+    "source": "NASA Space Place — The Atmosphere",
+    "url": "https://spaceplace.nasa.gov/atmosphere/en/"
+   },
+   {
+    "text": "From the ground up, five layers: troposphere (where weather happens), stratosphere (home of the ozone layer), mesosphere (where meteors burn up), thermosphere (where the ISS orbits), and exosphere (fading into space).",
+    "source": "NASA Space Place — The Troposphere",
+    "url": "https://spaceplace.nasa.gov/troposphere/en/"
+   },
+   {
+    "text": "Seasons come from Earth's 23.5-degree axial tilt, not its distance from the Sun — Earth is actually closest to the Sun in January (perihelion).",
+    "source": "NASA Space Place — Why Are the Seasons?",
+    "url": "https://spaceplace.nasa.gov/seasons/en/"
+   },
+   {
+    "text": "Auroras glow when charged particles from the Sun strike gases high in the atmosphere: oxygen gives green and red, nitrogen adds blue and purple.",
+    "source": "NASA Space Place — Auroras",
+    "url": "https://spaceplace.nasa.gov/aurora/en/"
+   }
+  ],
+  "Clouds & Weather Terms": [
+   {
+    "text": "Clouds are grouped into families by shape and height — cirro- (high, wispy ice crystals), alto- (middle levels), cumulus (piles) and stratus (layers) — and 'nimbo-' marks the precipitation-makers.",
+    "source": "NOAA NESDIS — Types of Clouds",
+    "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/types-of-clouds"
+   },
+   {
+    "text": "Cumulonimbus is the towering thunderhead: it grows so high its top is ice crystals, and it produces lightning, heavy rain, hail, and sometimes tornadoes.",
+    "source": "NOAA NESDIS — Types of Clouds",
+    "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/types-of-clouds"
+   },
+   {
+    "text": "Fog is simply a cloud touching the ground — air near the surface cools to its dew point and vapor condenses into suspended droplets.",
+    "source": "NOAA NESDIS — What's the Difference Between Fog and Clouds?",
+    "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/whats-the-difference-between-fog-and-clouds"
+   },
+   {
+    "text": "Halos — rings around the Sun or Moon — form as light bends through ice crystals in thin high clouds, often signaling changing weather within a day.",
+    "source": "NOAA NESDIS — Types of Clouds",
+    "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/types-of-clouds"
+   }
+  ],
+  "Weather Patterns & Seasons": [
+   {
+    "text": "Air masses take on the character of their source region: continental polar (cP) air is cold and dry from the north, while maritime tropical (mT) air is warm and moist from the Gulf.",
+    "source": "LibreTexts — Air Masses",
+    "url": "https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Atmospheric_Processes_and_Phenomena/11:_Fronts_and_Airmasses/11.02:_Air_Masses"
+   },
+   {
+    "text": "A front is the boundary between air masses. Cold air's density wedges under warm air (cold front — sharp lift, often storms); warm air glides up and over cold air (warm front — wide bands of steady rain).",
+    "source": "LibreTexts — Surface Fronts",
+    "url": "https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Atmospheric_Processes_and_Phenomena/11:_Fronts_and_Airmasses/11.03:_Surface_Fronts"
+   },
+   {
+    "text": "In the Northern Hemisphere, lows spin counterclockwise and inward with rising air (clouds and storms); highs spin clockwise and outward with sinking air (fair weather).",
+    "source": "National Weather Service — Basic Fronts (LMK)",
+    "url": "https://www.weather.gov/lmk/basic-fronts"
+   },
+   {
+    "text": "Jet streams are narrow rivers of fast west-to-east wind high in the atmosphere that steer storm systems across the mid-latitudes.",
+    "source": "NOAA NESDIS — What Is the Jet Stream?",
+    "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/what-the-jet-stream"
+   }
+  ],
+  "Severe Weather": [
+   {
+    "text": "The NWS calls a thunderstorm severe if it produces hail 1 inch in diameter or larger, winds of 58 mph or higher, or a tornado.",
+    "source": "National Weather Service — Thunderstorm Safety",
+    "url": "https://www.weather.gov/safety/thunderstorm"
+   },
+   {
+    "text": "Thunderstorms need three ingredients: moisture, unstable air that keeps rising, and a lifting mechanism — a front, mountain, or boundary — to get the air going.",
+    "source": "NOAA NESDIS — What Causes a Thunderstorm?",
+    "url": "https://www.nesdis.noaa.gov/about/k-12-education/severe-weather/what-causes-thunderstorm"
+   },
+   {
+    "text": "Hail grows in layers: updrafts fling raindrops upward, each trip into colder air adds an ice ring, and the stone falls when it gets too heavy to support.",
+    "source": "NSSL Severe Weather 101 — Hail",
+    "url": "https://www.nssl.noaa.gov/education/svrwx101/hail/"
+   },
+   {
+    "text": "A blizzard is defined by wind, not snowfall: sustained winds or frequent gusts of 35 mph or more, blowing or falling snow, visibility below ¼ mile, for three hours or longer.",
+    "source": "NSSL Severe Weather 101 — Winter Weather Types",
+    "url": "https://www.nssl.noaa.gov/education/svrwx101/winter/types/"
+   },
+   {
+    "text": "Hurricanes fuel up on warm ocean water and weaken over land; a tropical cyclone becomes a hurricane at sustained winds of 74 mph.",
+    "source": "NOAA NESDIS — How Does a Hurricane Form?",
+    "url": "https://www.nesdis.noaa.gov/about/k-12-education/severe-weather/how-does-hurricane-form"
+   }
+  ],
+  "Watches, Warnings & Safety": [
+   {
+    "text": "The NWS alert ladder: Advisory means be aware (hazardous but less severe), Watch means be prepared (conditions favorable), Warning means take action now (imminent or occurring).",
+    "source": "National Weather Service — Watch, Warning, or Advisory Explained (SJT)",
+    "url": "https://www.weather.gov/sjt/WatchWarningAdvisoryExplained"
+   },
+   {
+    "text": "Local NWS forecast offices issue tornado warnings when a tornado is sighted or indicated by radar. Shelter: lowest floor, small interior room, away from windows — never a mobile home.",
+    "source": "National Weather Service — Tornado Watches and Warnings",
+    "url": "https://www.weather.gov/safety/tornado-ww"
+   },
+   {
+    "text": "'Turn Around, Don't Drown': about 6 inches of fast-moving water can knock an adult down, 12 inches can carry away a car, and around 2 feet floats most vehicles.",
+    "source": "National Weather Service — Flood Safety: Turn Around Don't Drown",
+    "url": "https://www.weather.gov/safety/flood-turn-around-dont-drown"
+   },
+   {
+    "text": "'When thunder roars, go indoors' — if you can hear thunder, you're within striking distance. A substantial building or hard-topped vehicle is safe; picnic shelters and open sheds are not.",
+    "source": "National Weather Service — Lightning Safety",
+    "url": "https://www.weather.gov/safety/lightning-safety-overview"
+   },
+   {
+    "text": "NOAA Weather Radio broadcasts local warnings 24 hours a day, 7 days a week from more than 1,000 transmitters on seven VHF frequencies around 162 MHz.",
+    "source": "National Weather Service — NOAA Weather Radio",
+    "url": "https://www.weather.gov/nwr"
+   }
+  ]
+ }
+}

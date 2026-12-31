@@ -296,6 +296,153 @@
      "axis": "accuracy"
     }
    ]
+  },
+  {
+   "id": "weather-or-not",
+   "title": "Weather or Not",
+   "icon": "🌦️",
+   "subtitle": "Georgia Science Olympiad 2027",
+   "data": "data/weather-or-not.json",
+   "questions": 200,
+   "reviewStatus": "unreviewed",
+   "studyGuide": "template",
+   "studyPages": {
+    "Water Cycle & States of Water": "study-pages/water-cycle.html",
+    "Weather Instruments": "study-pages/weather-instruments.html",
+    "The Atmosphere": "study-pages/atmosphere.html",
+    "Clouds & Weather Terms": "study-pages/clouds-weather-terms.html",
+    "Weather Patterns & Seasons": "study-pages/weather-patterns.html",
+    "Severe Weather": "study-pages/severe-weather.html",
+    "Watches, Warnings & Safety": "study-pages/watches-warnings-safety.html"
+   },
+   "categoryIcons": {
+    "Water Cycle & States of Water": "💧",
+    "Weather Instruments": "🌡️",
+    "The Atmosphere": "🎈",
+    "Clouds & Weather Terms": "☁️",
+    "Weather Patterns & Seasons": "🍂",
+    "Severe Weather": "⛈️",
+    "Watches, Warnings & Safety": "🚨"
+   },
+   "theme": {
+    "light": {
+     "--bg": "#eef3f8",
+     "--card": "#ffffff",
+     "--text": "#16232f",
+     "--muted": "#56687a",
+     "--line": "#d3dde7",
+     "--accent": "#2f5f9e",
+     "--accent-text": "#ffffff",
+     "--good": "#1f7a3a",
+     "--good-bg": "#e0f3e5",
+     "--bad": "#b3261e",
+     "--bad-bg": "#fbe4e2",
+     "--warn": "#b26a00",
+     "--bar": "#dde6ee"
+    },
+    "dark": {
+     "--bg": "#0b1220",
+     "--card": "#131e30",
+     "--text": "#e6eef7",
+     "--muted": "#9db0c7",
+     "--line": "#263550",
+     "--accent": "#6fb7d9",
+     "--accent-text": "#0b1220",
+     "--good": "#6fd08a",
+     "--good-bg": "#17331f",
+     "--bad": "#ff8f87",
+     "--bad-bg": "#3a1c1a",
+     "--warn": "#e5a94a",
+     "--bar": "#1d2a40"
+    }
+   },
+   "background": "weather",
+   "stickers": [
+    {
+     "id": "first",
+     "e": "🌤️",
+     "n": "First Forecast",
+     "h": "Play your first session",
+     "axis": "consistency"
+    },
+    {
+     "id": "streak3",
+     "e": "🌈",
+     "n": "Three Rainbows",
+     "h": "Practice 3 days in a row",
+     "axis": "consistency"
+    },
+    {
+     "id": "streak7",
+     "e": "⛅",
+     "n": "Seven Skies",
+     "h": "Practice 7 days in a row",
+     "axis": "consistency"
+    },
+    {
+     "id": "streak14",
+     "e": "🌬️",
+     "n": "Fourteen Winds",
+     "h": "Practice 14 days in a row",
+     "axis": "consistency"
+    },
+    {
+     "id": "streak30",
+     "e": "🌀",
+     "n": "Full Storm",
+     "h": "Practice 30 days in a row",
+     "axis": "consistency"
+    },
+    {
+     "id": "daily10",
+     "e": "🌧️",
+     "n": "Daily Ten",
+     "h": "Complete 10 daily challenges",
+     "axis": "challenge"
+    },
+    {
+     "id": "weekly4",
+     "e": "🌩️",
+     "n": "Weekly Four",
+     "h": "Complete 4 weekly challenges",
+     "axis": "challenge"
+    },
+    {
+     "id": "mastery1",
+     "e": "🌪️",
+     "n": "Storm Chaser",
+     "h": "Earn your first mastery challenge",
+     "axis": "challenge"
+    },
+    {
+     "id": "perfect",
+     "e": "🌦️",
+     "n": "Perfect Day",
+     "h": "Finish a session with no misses",
+     "axis": "accuracy"
+    },
+    {
+     "id": "cat90",
+     "e": "⭐",
+     "n": "Clear Skies",
+     "h": "Reach 90%+ on any category",
+     "axis": "accuracy"
+    },
+    {
+     "id": "best",
+     "e": "🏆",
+     "n": "Personal Best",
+     "h": "Beat your best session accuracy",
+     "axis": "accuracy"
+    },
+    {
+     "id": "sweep",
+     "e": "⚡",
+     "n": "Lightning Streak",
+     "h": "Get 5 right in a row",
+     "axis": "accuracy"
+    }
+   ]
   }
  ]
 }
