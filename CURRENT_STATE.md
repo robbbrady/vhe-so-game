@@ -528,10 +528,109 @@ theme + icons approved as authored. Contract: `docs/chunks/08.md`; kickoff:
   Validation: JSON parses; standalone schema check against check.py rules —
   0 errors. Orphan file: manifest-driven check.py unaffected (still exit 0,
   411 questions across the two committed subjects); `node --check app.js`
-  clean. **Not committed — pending Robb's review of the bank.** After
-  approval: commit bank (+ kickoff doc), then Phase 3 integration (manifest
-  entry, `data/study/weather-or-not.json`, check.py BASELINES row, background
-  SVG, full browser gate).
+  clean. **Bank approved by Robb 2026-12-31 ("ok. keep going") — committed
+  as `e076e85` (bank + 08i kickoff doc + PLAN/CURRENT_STATE rows). Not
+  pushed.**
+  **Phase 3 — subject integration done (2026-12-31), awaiting Robb review,
+  uncommitted.** `data/manifest.json`: third subject entry
+  (`id: weather-or-not`, 🌦️, "Georgia Science Olympiad 2027", 200 q,
+  `reviewStatus: "unreviewed"`, `studyGuide: "template"`, 7-page studyPages
+  map, 7 categoryIcons, light+dark theme from the study-page weather
+  palette — light accent `#2f5f9e` / dark accent `#6fb7d9`, `background:
+  "weather"`, 12 weather-themed stickers). `data/study/weather-or-not.json`:
+  30 sourced facts across the 7 categories (each with source name + verified
+  URL from the pool). `tools/check.py`: BASELINES row
+  `{"questions": 200, "categories": 7}`. `app.js`: new `weatherSVG()`
+  background (sun + rays, three clouds, rain streaks, zigzag lightning bolt
+  on theme vars) wired into `setBackground`. Gates: `node --check` clean;
+  `check.py` exit 0 — **3 subjects, 611 questions**; two negative tests
+  passed (wrong count → FAIL exit 1; study-key mismatch → FAIL exit 1, both
+  reverted clean). Browser gate at :8000: picker lists all 3 subjects;
+  deep link `?subject=weather-or-not` loads; guest → 5-q session renders,
+  answer feedback + explanation + Source link work, session resumable;
+  Study hub shows 7 category buttons; Severe Weather study page opens in
+  iframe clean; weather background SVG renders; **zero console errors and
+  zero failed requests** through the whole flow. Guest progress verified
+  memory-only (localStorage holds no subject progress — privacy invariant
+  holds). **Not committed — pending Robb's review; nothing from chunk 08
+  pushed.** Next after approval: commit Phase 3, then the all-subject
+  crosscheck (Starry Starry Night, Backyard Biologist).
+  **UX change (Robb, 2026-12-31): study pages go full-page — done, awaiting
+  review, uncommitted.** Robb flagged the iframe "box" as hard to navigate;
+  chose "full-page, keep tools". `app.js`: Study tiles for mapped categories
+  now `location.href` straight to the page (iframe/`embedPage()` deleted);
+  the per-category view becomes the tools view (mastery header + Practice +
+  facts + mini quiz, no flip cards — page carries the answers), reached via
+  a new `?study=<category>` deep-link param (applied once questions load, so
+  the mini quiz can sample); `factsCard()` extracted and shared with the
+  chunk-07 template fallback. New `study-pages/backlink.js`: fixed
+  bottom-right "← SO Prep" pill (no collision with pages' sticky top navs),
+  injected as one `<script>` tag into **all 21 pages** (manifest-driven,
+  idempotent insert before `</body>`); pages stay static/network-free/
+  storage-free. `style.css`: dead `.embed` rules removed. Known trade-off:
+  leaving the SPA drops in-memory guest sessions (named-player progress is
+  untouched). Gates: node --check + check.py exit 0 (3 subjects, 611 q);
+  browser-verified on Weather (Severe Weather) and Backyard (Plants):
+  tile → full-page render, back-link → tools view, ← All categories → home,
+  Progress row → tools view with Progress tab active + "← Back to progress",
+  zero console errors. Affects all three subjects (shared path).
+  **Consistency pass (Robb, 2026-12-31): flows aligned — done, awaiting
+  review, uncommitted.** Robb's spec: study tile goes straight to the page;
+  the page's back-link returns to the **Progress** tab; from Progress you can
+  still reach the page via a link. Changes: `?study=` landing now
+  `openStudyPage(ps, "progress")` (Progress tab highlighted, "← Back to
+  progress"); tools-view header gained a "📖 Open the <category> study page"
+  link (anchor `.btn block`, `text-decoration:none` added to `.btn` in
+  style.css) above Practice; Progress legend/aria reworded ("study page
+  link, practice, and facts" / "Open study tools"). Also fixed a pre-existing
+  console 404: the 7 Starry pages lacked `<link rel="icon" href="data:,">`
+  (browser requested /favicon.ico on direct open) — added to all 7. Verified
+  end-to-end: Weather loop (tile → page → back-link → Progress tools w/ page
+  link → page; browser-back restores tools via bfcache), Progress row → tools
+  → page, Starry Planets deep-link → Progress tools; fresh-tab console clean
+  (zero errors, zero favicon requests) on planets.html.
+  **Back-link origin + stale-cache fix (Robb, 2026-12-31): done, awaiting
+  review, uncommitted.** Robb: the page's back-link must return to *where
+  you came from* (Study tab if entered from a tile, Progress if from a row),
+  and his tools-view screenshot showed merged/broken buttons. Root cause of
+  the broken render: browser heuristic cache — `index.html` itself was served
+  stale, so old `app.js`/`style.css` ran. Fixes: (1) tile clicks navigate to
+  `pageFile?from=study`, tools-view page link carries `?from=` + current
+  origin; `backlink.js` reads `?from=` (default progress) and appends it to
+  the return URL; init maps `&from=` to `openStudyPage(ps, from)`; (2)
+  tools-view buttons wrapped in a flex column (gap 10px) — guaranteed stack
+  regardless of inline-block seams; (3) cache-bust `?v=20261231` on
+  style.css/app.js/study-explorer.js/explorer-data.js in index.html and on
+  `backlink.js` in all 21 pages. Known gap: index.html itself can still be
+  served stale until a one-time hard refresh (or a no-cache dev server —
+  pending Robb's decision). Verified with cache-busted URL: tile → page
+  `?from=study` → back-link → Study tab + "← All categories"; Progress row →
+  tools (`?from=progress`) → page → back-link → Progress tab + "← Back to
+  progress"; buttons 47px+47px with 10px gap; zero console errors. bfcache
+  restored guest identity on return (guest dialog not re-shown when the
+  browser keeps the SPA alive).
+  **Guest memory + invisible-button fixes (Robb incognito report,
+  2026-12-31): done, awaiting review, uncommitted.** Two real bugs from a
+  fresh incognito session: (1) Guest got re-asked "Who's playing?" on every
+  return from a study page — now Guest state (identity flag + guestMem:
+  progress/rewards/session) lives in **sessionStorage** (tab-scoped volatile
+  memory; gone when the tab closes, never on disk — privacy invariant holds,
+  arguably strengthened: guest progress now survives the round trip).
+  `guestPersist/guestRestore/guestForget` in app.js; marker written on Guest
+  choice + every guest store write + `pagehide`; `initIdentity` restores
+  silently; marker dropped when the active profile is removed. (2) The
+  tools-view study link rendered emoji-only: `.card a { color: var(--accent) }`
+  (0,1,1) beat `.btn`'s white — blue-on-blue invisible text. Fixed with
+  `.card a:not(.btn)`. Also: link label now "📖 Study this category"
+  (Robb, matching "Practice this category"), `.btn` got `text-align:center`
+  (anchor was left-aligned vs native-centered button). Cache versions bumped
+  to `?v=20261231d` on all assets + backlink refs (22 files). Verified in a
+  clean-storage browser: first-run dialog → Guest → answered a question →
+  tile → page → back-link: no dialog, 👤 Guest chip, progress survived
+  (1/30 seen, learning), buttons centered/white, zero console errors.
+  Named-player path unaffected (localStorage). INVARIANT NOTE for specs.md:
+  "Guest state is memory-only" now means *tab-session-scoped* — flag for
+  Robb to bless or revert.
  All-subject crosscheck (Starry Starry Night, Backyard Biologist) queued
  after Weather or Not.
 **Date:** 2026-12-31
