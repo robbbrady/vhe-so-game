@@ -438,9 +438,31 @@ theme + icons approved as authored. Contract: `docs/chunks/08.md`; kickoff:
  `node --check` clean (caught + fixed 8 multi-line JS data strings — keep JS
  data strings single-line), balance OK, 4+4 chips + 4+4 diagram targets, zero
  broken images, zero console messages. Kickoff doc:
- `docs/chunks/08f-weather-patterns-kickoff.md`.
- **Next: commit page 5, then page 6 (Severe Weather, `severe-weather.html`).
- Nothing chunk-08 pushed yet.**
+ `docs/chunks/08f-weather-patterns-kickoff.md`. Committed `6f37bf6`.
+ **Page 6 Severe Weather — done, approved (Robb 2026-12-31).**
+ `study-pages/severe-weather.html`: What Counts as Severe (NWS definition:
+ hail ≥ 1 in, gusts ≥ 58 mph, tornadoes; storm recipe moisture/unstable
+ air/lift), Storm Machine (clickable 5-band SVG diagram + chips: lightning,
+ hail, tornado, downburst, derecho; EF-scale/supercell/Tornado Alley cards),
+ Lightning & Thunder (charge build-up, 5 s/mile counting, green-sky hail
+ hint), Wild Weather (flood/blizzard/hurricane cards), Storms to Remember
+ (Wilma 2005, El Reno 2013, Great Derecho 2020, Storm of the Century 1993),
+ Big Ideas. Grounded in the NESDIS K-12 severe-weather series, NSSL Severe
+ Weather 101 (hail formation, EF scale, green sky), the NWS Severe
+ Thunderstorm Safety definition, and NESDIS "Most Extreme Weather" (record
+ storms) — 12 sources verified 2026-12-31. Images: 8 slugs × 3 at 35 steps,
+ clean first-pass batch (harness killed the first background run at its
+ 600s cap — relaunched detached via nohup, resumable script skipped the
+ done candidate); winners promoted + checksum-verified (lightning-strike c2,
+ tornado-funnel c1, hailstones c2, shelf-cloud c3, downburst-trees c1,
+ flood-street c2, blizzard-road c1, hurricane-space c2). Gate: `node --check`
+ clean, balance OK, 5 chips + 5 diagram bands + keyboard wire the panel,
+ zero broken images, zero console errors. Kickoff doc:
+ `docs/chunks/08g-severe-weather-kickoff.md`. Page 7 prep done while the
+ batch ran: `docs/chunks/08h-watches-warnings-kickoff.md` + generator
+ `watches-warnings` category (8 slugs) — left uncommitted until page 7
+ lands. **Next: launch the page-7 image batch, then build
+ `watches-warnings-safety.html`. Nothing chunk-08 pushed yet.**
 **Date:** 2026-12-31
 
 ## Study-page rebuild conventions (Robb-approved 2026-12-28)

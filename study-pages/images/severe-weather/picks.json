@@ -1,0 +1,37 @@
+{
+ "_note": "Severe-weather batch selection verdicts (2026-12-31, montage review, 35-step recipe, de-captioned prompts). winner = candidate suffix (c1/c2/c3). Winner becomes the final <slug>.png for study-pages/severe-weather.html; page still needs Robb's per-page approval. Each slug judged against the ID feature its prompt names (NESDIS/NSSL severe-weather series + NWS severe definition) + the standing quality bar (no burned-in text/numbers/logos). Clean batch — all 24 candidates rendered first pass.",
+ "picks": {
+  "lightning-strike": {
+   "winner": "c2",
+   "reason": "Electric-blue branched bolt against a deep blue storm sky — cleanest channel, most dramatic discharge. c1's warm horizon glow distracts; c3's field is darker and murkier."
+  },
+  "tornado-funnel": {
+   "winner": "c1",
+   "reason": "Thick wedge funnel with swirling cloud base and dust ring at touchdown, road giving scale — the supercell funnel story. c2/c3 are slimmer cones with less swirl definition."
+  },
+  "hailstones": {
+   "winner": "c2",
+   "reason": "Dozens of irregular lumpy chunks with real size variation and clear-ice texture on wet grass — reads as a real hail drift. c1/c3 are more uniform and flatter."
+  },
+  "shelf-cloud": {
+   "winner": "c3",
+   "reason": "Classic rolling wedge shelf with turbulent underside and open-field horizon — reads as the leading edge of a derecho. c1's arc is too smooth/plastic; c2 is darker and murkier."
+  },
+  "downburst-trees": {
+   "winner": "c1",
+   "reason": "Snapped trunks and crowns all bent in one direction with debris on the ground — the straight-line-wind signature. c2's bare trunks are sparser; c3's uprooted root mass is cluttered."
+  },
+  "flood-street": {
+   "winner": "c2",
+   "reason": "Muddy current racing down a residential street with mailboxes and porches half-submerged — depth and motion read instantly. c1 is similar but flatter; c3's mailbox arrow decal distracts."
+  },
+  "blizzard-road": {
+   "winner": "c1",
+   "reason": "Horizontal blowing-snow streamers sweeping over the road with trees bending into the wind — the whiteout reads. c2/c3 are calmer with less airborne snow."
+  },
+  "hurricane-space": {
+   "winner": "c2",
+   "reason": "Crisp small eye with tight spiral bands and Earth curvature at the top — the orbital hurricane look. c1's eye is weaker; c3's bands are softer."
+  }
+ }
+}

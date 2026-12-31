@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>Severe Weather — Weather or Not Guide</title>
+<style>
+  :root{
+    --bg:#0b1220;
+    --bg2:#101b30;
+    --card:rgba(255,255,255,.05);
+    --stroke:rgba(255,255,255,.12);
+    --sun:#f2b632;
+    --ice:#a5d8f3;
+    --rain:#6fb7d9;
+    --deep:#2f5f9e;
+    --storm:#9aa7c9;
+    --leaf:#6fbf87;
+    --soil:#c9a876;
+    --spring:#67d4c8;
+    --accent:#6fb7d9;
+    --text:#e6eef7;
+    --muted:#9db0c7;
+    --radius:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;
+  }
+  /* ---------- animated background ---------- */
+  .bg-orbs{position:fixed;inset:0;z-index:-1;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3;animation:drift 26s ease-in-out infinite alternate}
+  .orb.o1{width:520px;height:520px;background:#16324f;top:-140px;left:-120px}
+  .orb.o2{width:480px;height:480px;background:#3a2c14;bottom:-120px;right:-100px;animation-delay:-8s}
+  .orb.o3{width:380px;height:380px;background:#0f3050;top:40%;left:55%;animation-delay:-16s}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,-50px) scale(1.15)}}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 6vw;background:rgba(11,18,32,.78);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--stroke);
+  }
+  .logo{font-weight:800;font-size:1.25rem;letter-spacing:.5px}
+  .logo span{background:linear-gradient(90deg,var(--sun),var(--rain),var(--ice));-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav ul{display:flex;gap:18px;list-style:none;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;font-size:.92rem;transition:color .2s}
+  nav a:hover{color:#fff}
+
+  /* ---------- hero ---------- */
+  header{
+    min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:70px 6vw 50px;position:relative;
+  }
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:4px;font-size:.8rem;color:var(--sun);
+    border:1px solid var(--stroke);padding:6px 18px;border-radius:99px;background:var(--card);
+  }
+  h1{
+    font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;line-height:1.1;margin:26px 0 14px;
+    background:linear-gradient(120deg,#fff 20%,var(--sun) 50%,var(--rain) 78%,var(--ice));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .subtitle{max-width:640px;color:var(--muted);font-size:1.1rem}
+  .hero-btns{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+  .btn{
+    padding:13px 30px;border-radius:99px;font-weight:700;text-decoration:none;font-size:1rem;
+    transition:transform .2s,box-shadow .2s;cursor:pointer;border:none;display:inline-block;
+  }
+  .btn.primary{background:linear-gradient(90deg,var(--sun),var(--rain));color:#0b1220;box-shadow:0 8px 30px rgba(111,183,217,.35)}
+  .btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--stroke)}
+  .btn:hover{transform:translateY(-3px) scale(1.03)}
+  .float-leaf{position:absolute;pointer-events:none;user-select:none;animation:floaty 9s ease-in-out infinite;opacity:.85}
+  .fl1{top:16%;left:9%;font-size:2.4rem}
+  .fl2{top:60%;left:13%;font-size:1.8rem;animation-delay:-3s}
+  .fl3{top:22%;right:10%;font-size:2rem;animation-delay:-5s}
+  .fl4{top:66%;right:14%;font-size:1.6rem;animation-delay:-7s}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-24px) rotate(6deg)}}
+
+  /* ---------- sections ---------- */
+  section{padding:80px 6vw;max-width:1200px;margin:0 auto}
+  .section-tag{color:var(--accent);text-transform:uppercase;letter-spacing:3px;font-size:.78rem;font-weight:700}
+  h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:850;margin:8px 0 10px}
+  .lead{color:var(--muted);max-width:760px;margin-bottom:34px}
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ---------- explorer (stage + panel + chips) ---------- */
+  .explorer{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}
+  @media(max-width:900px){.explorer{grid-template-columns:1fr}}
+  .explorer-left{display:flex;flex-direction:column;min-width:0}
+  .photo-stage{
+    position:relative;border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    min-height:440px;background:linear-gradient(180deg,#0a101d 0%,#0b1220 60%,#101b30 100%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .photo-stage img{width:100%;height:100%;max-height:560px;object-fit:cover;display:block}
+  .stage-caption{
+    position:absolute;left:0;right:0;bottom:0;padding:10px 18px;font-size:.82rem;color:var(--muted);
+    background:linear-gradient(180deg,transparent,rgba(6,10,18,.88));text-align:center;pointer-events:none;
+  }
+  .stage-badge{position:absolute;top:10px;left:12px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--xpc,var(--sun));background:rgba(11,18,32,.72);border:1px solid var(--stroke);border-radius:999px;padding:4px 12px}
+  .info-panel{
+    background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;min-height:440px;transition:border-color .3s,box-shadow .3s;
+  }
+  .info-panel.glow{border-color:var(--xpc,var(--accent));box-shadow:0 0 34px -12px var(--xpc,var(--accent))}
+  .info-panel h3{font-size:1.5rem;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+  .fact-pill{
+    font-size:.7rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);
+    border:1px solid var(--stroke);padding:4px 12px;border-radius:99px;margin:10px 0 14px;
+    display:inline-block;width:fit-content;
+  }
+  .info-panel p{color:var(--muted);margin-bottom:10px}
+  .info-panel .fact-line{color:#d3deee;background:rgba(255,255,255,.04);border-left:3px solid var(--xpc,var(--accent));padding:10px 14px;border-radius:0 10px 10px 0;margin-top:6px}
+  .info-panel .fact-line b{color:#fff}
+  .info-panel .hint{margin-top:auto;padding-top:18px;font-size:.85rem;color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+  .chip{
+    padding:8px 15px;border-radius:99px;background:var(--card);border:1px solid var(--stroke);
+    font-size:.84rem;cursor:pointer;color:var(--muted);transition:all .2s;font-family:inherit;
+  }
+  .chip:hover{color:#fff;border-color:var(--xpc,var(--accent));transform:translateY(-2px)}
+  .chip.on{color:#fff;border-color:var(--xpc,var(--accent));background:color-mix(in srgb,var(--xpc,var(--accent)) 18%,transparent);box-shadow:0 0 14px -4px var(--xpc,var(--accent))}
+
+  /* ---------- fact cards ---------- */
+  .fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .photo-card{
+    background:linear-gradient(160deg,rgba(47,95,158,.22),rgba(11,18,32,.4));
+    border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    transition:transform .25s,border-color .25s;display:flex;flex-direction:column;
+  }
+  .photo-card:hover{transform:translateY(-5px);border-color:var(--xpc,var(--rain))}
+  .photo-card img{width:100%;height:170px;object-fit:cover;display:block}
+  .photo-card .pc-body{padding:18px 20px 20px}
+  .photo-card .big{font-size:1.6rem;margin-bottom:6px;display:block}
+  .photo-card h3{font-size:1.05rem;margin-bottom:6px}
+  .photo-card p{color:var(--muted);font-size:.92rem}
+  .photo-card.txt .pc-body .big{font-size:2rem}
+
+  /* ---------- storm diagram ---------- */
+  .stack-wrap{display:flex;justify-content:center;margin:34px 0 6px}
+  .stack-wrap svg{max-width:560px;width:100%;height:auto}
+  .stack-wrap svg text{font-family:"Segoe UI",system-ui,sans-serif}
+  .storm-band{cursor:pointer}
+  .storm-band rect.hit{transition:filter .2s,opacity .2s}
+  .storm-band:hover rect.hit{filter:brightness(1.3)}
+  .storm-band.on rect.hit{stroke:#fff;stroke-width:2}
+
+  footer{
+    text-align:center;padding:46px 6vw;color:var(--muted);font-size:.9rem;
+    border-top:1px solid var(--stroke);
+  }
+  footer b{color:var(--text)}
+  @media (prefers-reduced-motion: reduce){
+    .orb,.float-leaf{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<nav>
+  <div class="logo">⛈️ <span>Severe Weather</span></div>
+  <ul>
+    <li><a href="#severe">What Counts</a></li>
+    <li><a href="#machine">Storm Machine</a></li>
+    <li><a href="#lightning">Lightning &amp; Thunder</a></li>
+    <li><a href="#events">Wild Weather</a></li>
+    <li><a href="#history">Storms to Remember</a></li>
+    <li><a href="#ideas">Big Ideas</a></li>
+  </ul>
+</nav>
+
+<header>
+  <span class="float-leaf fl1">⚡</span>
+  <span class="float-leaf fl2">🌪️</span>
+  <span class="float-leaf fl3">🧊</span>
+  <span class="float-leaf fl4">🌬️</span>
+  <span class="eyebrow">Weather or Not · Georgia 2027</span>
+  <h1>Severe Weather — When the Sky Gets Mean</h1>
+  <p class="subtitle">The event lists <b>types of severe weather</b> and <b>severe weather
+  photographs</b> — plus <b>major weather events or disasters</b>. Severe weather is what
+  happens when a thunderstorm stops being ordinary: giant hail, damaging winds, lightning
+  shows, and sometimes tornadoes. Learn the machines behind them.</p>
+  <div class="hero-btns">
+    <a class="btn primary" href="#machine">Inside the Storm</a>
+    <a class="btn ghost" href="#severe">What Counts as Severe</a>
+  </div>
+</header>
+
+<!-- ================= WHAT COUNTS AS SEVERE ================= -->
+<section id="severe" class="reveal">
+  <span class="section-tag">What counts as severe</span>
+  <h2>📏 The Official Severe Weather Checklist</h2>
+  <p class="lead">Not every thunderstorm is <b>severe</b> — the National Weather Service has
+  an official definition. And every thunderstorm, severe or not, follows the same recipe.</p>
+  <div class="fact-grid">
+    <div class="photo-card txt" style="--xpc:var(--rain)"><div class="pc-body"><span class="big">🧪</span>
+      <h3>The storm recipe — 3 ingredients</h3>
+      <p>NOAA: every thunderstorm needs <b>moisture</b> (usually evaporated from the
+      oceans), <b>unstable air</b> (warm, moist air near the ground with cold, dry air
+      above), and <b>lift</b> — a nudge upward, usually because warm air is less dense
+      and rises.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--sun)"><div class="pc-body"><span class="big">📏</span>
+      <h3>When it's officially "severe"</h3>
+      <p>The NWS definition: a thunderstorm that produces <b>hail 1 inch or larger</b>
+      (about a quarter), and/or <b>wind gusts of 58 mph or more</b> — and of course,
+      <b>tornadoes</b>. That wind can snap large branches and knock over trees.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--storm)"><div class="pc-body"><span class="big">🏔️</span>
+      <h3>Storms can grow 10 miles high</h3>
+      <p>As lift keeps pushing, the storm cloud grows taller and taller — thunderstorm
+      clouds can reach <b>10 miles into the air</b>, with strong <b>updrafts and
+      downdrafts</b> running at the same time. The mature stage is the most dangerous:
+      tornadoes, hail, winds and flooding can all happen.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= STORM MACHINE ================= -->
+<section id="machine" class="reveal">
+  <span class="section-tag">Storm machine</span>
+  <h2>⚙️ One Storm, Five Hazards</h2>
+  <p class="lead">A single severe thunderstorm can produce lightning, giant hail,
+  tornadoes, and damaging straight-line winds. Click a hazard in the diagram — or tap a
+  chip — to see how the storm makes it.</p>
+  <div class="stack-wrap">
+    <svg id="stormDiagram" viewBox="0 0 560 300" role="group" aria-label="Severe thunderstorm diagram with five clickable hazards: lightning, hail, tornado, downburst and derecho">
+      <!-- ground -->
+      <rect x="0" y="0" width="560" height="230" fill="#0e1830"/>
+      <rect x="0" y="230" width="560" height="70" fill="#1a2740"/>
+
+      <!-- LIGHTNING: charged cloud + bolt -->
+      <g class="storm-band" data-hazard="lightning" tabindex="0" role="button" aria-label="Lightning">
+        <rect class="hit" x="8" y="8" width="100" height="284" rx="12" fill="rgba(242,182,50,.05)"/>
+        <ellipse cx="58" cy="70" rx="44" ry="22" fill="#3a4666"/>
+        <text x="58" y="46" text-anchor="middle" fill="#f2b632" font-size="11" font-weight="700">+ + +</text>
+        <text x="58" y="102" text-anchor="middle" fill="#a5d8f3" font-size="11" font-weight="700">− − −</text>
+        <path d="M 58 92 L 50 132 L 60 130 L 48 176" stroke="#f2b632" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+        <path d="M 58 176 L 44 214" stroke="#f2b632" stroke-width="2" fill="none" opacity=".7"/>
+        <text x="58" y="34" text-anchor="middle" fill="#f2b632" font-size="11" font-weight="700">⚡ zap</text>
+        <text x="58" y="270" text-anchor="middle" fill="#c3d4ec" font-size="12" font-weight="700">Lightning</text>
+      </g>
+
+      <!-- HAIL: updraft carries freezing drops up -->
+      <g class="storm-band" data-hazard="hail" tabindex="0" role="button" aria-label="Hail">
+        <rect class="hit" x="116" y="8" width="100" height="284" rx="12" fill="rgba(165,216,243,.05)"/>
+        <ellipse cx="166" cy="70" rx="44" ry="22" fill="#3a4666"/>
+        <path d="M 148 210 C 146 160 148 120 156 96" stroke="#6fb7d9" stroke-width="2.5" fill="none" stroke-dasharray="5 5"/>
+        <path d="M 156 96 l -5 10 l 10 -1 z" fill="#6fb7d9"/>
+        <circle cx="170" cy="180" r="5" fill="#a5d8f3"/>
+        <circle cx="176" cy="148" r="6.5" fill="#a5d8f3"/>
+        <circle cx="180" cy="114" r="8" fill="#a5d8f3"/>
+        <path d="M 196 100 L 196 206" stroke="#9aa7c9" stroke-width="2" stroke-dasharray="3 5"/>
+        <path d="M 196 206 l -4 -9 l 8 0 z" fill="#9aa7c9"/>
+        <text x="166" y="34" text-anchor="middle" fill="#a5d8f3" font-size="11" font-weight="700">🧊 ice maker</text>
+        <text x="166" y="270" text-anchor="middle" fill="#c3d4ec" font-size="12" font-weight="700">Hail</text>
+      </g>
+
+      <!-- TORNADO: funnel from cloud base to ground -->
+      <g class="storm-band" data-hazard="tornado" tabindex="0" role="button" aria-label="Tornado">
+        <rect class="hit" x="224" y="8" width="100" height="284" rx="12" fill="rgba(154,167,201,.05)"/>
+        <ellipse cx="274" cy="66" rx="46" ry="24" fill="#2a3350"/>
+        <path d="M 262 88 L 274 196 L 286 88 Z" fill="#9aa7c9" opacity=".85"/>
+        <path d="M 250 214 q 12 -8 24 0 q 12 8 24 0" stroke="#9aa7c9" stroke-width="2" fill="none" opacity=".7"/>
+        <path d="M 246 224 q 14 -8 28 0 q 14 8 28 0" stroke="#9aa7c9" stroke-width="2" fill="none" opacity=".45"/>
+        <text x="274" y="32" text-anchor="middle" fill="#9aa7c9" font-size="11" font-weight="700">🌪️ twister</text>
+        <text x="274" y="270" text-anchor="middle" fill="#c3d4ec" font-size="12" font-weight="700">Tornado</text>
+      </g>
+
+      <!-- DOWNBURST: cold air sinks, slams, spreads out -->
+      <g class="storm-band" data-hazard="downburst" tabindex="0" role="button" aria-label="Downburst">
+        <rect class="hit" x="332" y="8" width="100" height="284" rx="12" fill="rgba(111,183,217,.05)"/>
+        <ellipse cx="382" cy="66" rx="46" ry="24" fill="#3a4666"/>
+        <path d="M 382 92 L 382 172" stroke="#6fb7d9" stroke-width="3" fill="none"/>
+        <path d="M 382 172 l -5 -10 l 10 0 z" fill="#6fb7d9"/>
+        <path d="M 380 182 L 348 208" stroke="#6fb7d9" stroke-width="2.5" fill="none"/>
+        <path d="M 384 182 L 416 208" stroke="#6fb7d9" stroke-width="2.5" fill="none"/>
+        <path d="M 348 208 l 10 -2 l -3 -7 z" fill="#6fb7d9"/>
+        <path d="M 416 208 l -10 -2 l 3 -7 z" fill="#6fb7d9"/>
+        <path d="M 352 230 q 2 -14 10 -18 M 404 230 q 10 -8 16 -4" stroke="#6fbf87" stroke-width="2.5" fill="none"/>
+        <text x="382" y="32" text-anchor="middle" fill="#6fb7d9" font-size="11" font-weight="700">💨 slam + spread</text>
+        <text x="382" y="270" text-anchor="middle" fill="#c3d4ec" font-size="12" font-weight="700">Downburst</text>
+      </g>
+
+      <!-- DERECHO: line of storms racing straight ahead -->
+      <g class="storm-band" data-hazard="derecho" tabindex="0" role="button" aria-label="Derecho">
+        <rect class="hit" x="440" y="8" width="112" height="284" rx="12" fill="rgba(111,191,135,.05)"/>
+        <ellipse cx="472" cy="86" rx="24" ry="14" fill="#3a4666"/>
+        <ellipse cx="502" cy="80" rx="26" ry="16" fill="#3a4666"/>
+        <ellipse cx="532" cy="88" rx="22" ry="13" fill="#3a4666"/>
+        <path d="M 456 160 L 536 160" stroke="#6fbf87" stroke-width="3" fill="none"/>
+        <path d="M 536 160 l -10 -5 l 0 10 z" fill="#6fbf87"/>
+        <path d="M 460 190 L 530 190" stroke="#6fbf87" stroke-width="2" fill="none" opacity=".6"/>
+        <path d="M 530 190 l -9 -4 l 0 8 z" fill="#6fbf87" opacity=".6"/>
+        <text x="496" y="34" text-anchor="middle" fill="#6fbf87" font-size="11" font-weight="700">➡️ straight ahead</text>
+        <text x="496" y="270" text-anchor="middle" fill="#c3d4ec" font-size="12" font-weight="700">Derecho</text>
+      </g>
+    </svg>
+  </div>
+  <div class="explorer">
+    <div class="explorer-left">
+      <div class="photo-stage" id="sevStage">
+        <span class="stage-badge" id="sevBadge">Hazard</span>
+        <img id="sevImg" src="images/severe-weather/lightning-strike.png" alt="Severe weather hazard">
+        <div class="stage-caption" id="sevCaption">Lightning — a giant spark from the cloud</div>
+      </div>
+      <div class="chips" id="sevChips" role="group" aria-label="Severe weather hazards"></div>
+    </div>
+    <aside class="info-panel" id="sevPanel" aria-live="polite"></aside>
+  </div>
+
+  <h2 style="margin-top:56px">🌪️ How Experts Rate a Tornado</h2>
+  <p class="lead">Tornado strength isn't guessed from a video — it's surveyed from the
+  damage.</p>
+  <div class="fact-grid">
+    <div class="photo-card txt" style="--xpc:var(--storm)"><div class="pc-body"><span class="big">📋</span>
+      <h3>The EF Scale — damage-based ratings</h3>
+      <p>Since <b>2007</b>, the NWS has rated tornadoes with the <b>Enhanced Fujita
+      (EF) Scale</b>: experts examine the damage and match it against <b>28 damage
+      indicators</b> — building types, structures, trees — each with 8 degrees of damage,
+      from visible damage to complete destruction. The rating tells you the wind speed.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--deep)"><div class="pc-body"><span class="big">🌀</span>
+      <h3>Most come from supercells</h3>
+      <p>The most destructive tornadoes grow from <b>supercells</b> — rotating
+      thunderstorms with a well-defined spinning circulation called a
+      <b>mesocyclone</b>. Supercells also pack big hail, damaging winds, frequent
+      lightning and flash floods.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--sun)"><div class="pc-body"><span class="big">🗺️</span>
+      <h3>Tornado Alley — and everywhere</h3>
+      <p>The U.S. gets about <b>1,000 tornadoes a year</b>. A ten-state stretch of the
+      Midwest is named <b>Tornado Alley</b> — but tornadoes can occur in
+      <b>any state</b>, and they're hard to predict precisely: one minute it's just
+      raining, the next the roof is gone.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= LIGHTNING & THUNDER ================= -->
+<section id="lightning" class="reveal">
+  <span class="section-tag">Lightning &amp; thunder</span>
+  <h2>⚡ The Cloud That Zaps</h2>
+  <p class="lead">Lightning is static electricity — the same spark you get from a doorknob,
+  scaled up to a storm cloud.</p>
+  <div class="fact-grid">
+    <div class="photo-card txt" style="--xpc:var(--sun)"><div class="pc-body"><span class="big">🔋</span>
+      <h3>How the charge builds</h3>
+      <p>Inside a rain cloud, winds are turbulent: updrafts lift water drops high where
+      they freeze, while downdrafts push ice and hail down. Where ice going <b>down</b>
+      meets water going <b>up</b>, electrons get stripped off. Result: a cloud with a
+      <b>negatively charged bottom</b> and a <b>positively charged top</b>. When the
+      charge overpowers the air's insulating power — <b>ZAP</b>.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--rain)"><div class="pc-body"><span class="big">🔢</span>
+      <h3>Count to measure the storm</h3>
+      <p>You always see lightning before you hear thunder — light travels much faster
+      than sound. Sound takes about <b>5 seconds to travel 1 mile</b>: count the seconds
+      between flash and boom, divide by 5, and you've measured how far away the storm is.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--leaf)"><div class="pc-body"><span class="big">💚</span>
+      <h3>Why some storm skies turn green</h3>
+      <p>Scientists don't fully agree, but there's plenty of evidence the sky can look
+      green before a hail storm. One theory: big amounts of <b>water and ice in the
+      updraft</b> scatter green light. Green sky is a hint that <b>hail may be
+      nearby</b>.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= WILD WEATHER ================= -->
+<section id="events" class="reveal">
+  <span class="section-tag">Wild weather</span>
+  <h2>🌊 Beyond the Thunderstorm</h2>
+  <p class="lead">"Types of severe weather" reaches past lightning and hail — floods,
+  blizzards and hurricanes are on the severe-weather roster too.</p>
+  <div class="fact-grid">
+    <div class="photo-card" style="--xpc:var(--soil)">
+      <img src="images/severe-weather/flood-street.png" alt="A residential street flooded with muddy brown water">
+      <div class="pc-body"><span class="big">🌊</span>
+        <h3>Floods — water where it shouldn't be</h3>
+        <p>A flood is water overflowing onto land that's normally dry. Causes: heavy
+        rain, rapid snowmelt, storm surge, even broken dams or levees. Paved cities make
+        it worse — rain can't soak in. In the mountains, a creek only <b>6 inches deep
+        can become a 10-foot river in under an hour</b>.</p></div></div>
+    <div class="photo-card" style="--xpc:var(--ice)">
+      <img src="images/severe-weather/blizzard-road.png" alt="A snow-covered road during a blizzard with horizontal blowing snow">
+      <div class="pc-body"><span class="big">🌨️</span>
+        <h3>Blizzards — it's the wind, not the snow</h3>
+        <p>A blizzard is defined by <b>winds over 35 mph</b> with snow and blowing snow,
+        cutting visibility to <b>1/4 mile or less for at least 3 hours</b>. Heavy snowfall
+        and severe cold are common — but <b>not required</b>. Winds can pickup snow that
+        already fell, making a "ground blizzard".</p></div></div>
+    <div class="photo-card" style="--xpc:var(--rain)">
+      <img src="images/severe-weather/hurricane-space.png" alt="A hurricane viewed from orbit, spiral clouds around a clear eye">
+      <div class="pc-body"><span class="big">🌀</span>
+        <h3>Hurricanes — ocean-fueled giants</h3>
+        <p>Hurricanes form over tropical ocean water of at least <b>80°F</b>. Warm, moist
+        air is the fuel; winds spiral in until they reach <b>74 mph</b> — then it's
+        officially a hurricane. They can be <b>10 miles high and over 1,000 miles
+        across</b>, and they weaken fast once they hit land.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= STORMS TO REMEMBER ================= -->
+<section id="history" class="reveal">
+  <span class="section-tag">Storms to remember</span>
+  <h2>📰 Major Weather Events NOAA Satellite Watches</h2>
+  <p class="lead">"Major weather events or disasters from past years" — these record-breakers
+  were all captured by NOAA's weather satellites.</p>
+  <div class="fact-grid">
+    <div class="photo-card txt" style="--xpc:var(--rain)"><div class="pc-body"><span class="big">🌀</span>
+      <h3>Hurricane Wilma — October 2005</h3>
+      <p>The <b>most intense Atlantic hurricane in recorded history</b>: winds up to
+      <b>185 mph</b>, the lowest air-pressure reading ever recorded on the Atlantic, and
+      an eye only <b>2.3 miles across</b> — the smallest ever observed. A shrinking eye
+      often means a storm is getting stronger.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--storm)"><div class="pc-body"><span class="big">🌪️</span>
+      <h3>El Reno, Oklahoma — May 2013</h3>
+      <p>The <b>widest tornado on record</b> in the United States: <b>2.6 miles wide</b>,
+      with some of the fastest winds ever measured in a tornado — nearly
+      <b>300 mph</b>.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--leaf)"><div class="pc-body"><span class="big">➡️</span>
+      <h3>The Great Derecho — August 10, 2020</h3>
+      <p>One of the most expensive storms in U.S. history: a band of thunderstorms raced
+      from <b>South Dakota to Ohio — about 770 miles</b> — with gusts over
+      <b>90 mph</b>. More than <b>a million homes and businesses</b> lost power.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--ice)"><div class="pc-body"><span class="big">❄️</span>
+      <h3>Storm of the Century — March 1993</h3>
+      <p>The <b>costliest winter storm in U.S. history</b>. Snow and ice along the East
+      Coast caused so much damage that the event became known simply as the "Storm of the
+      Century".</p></div></div>
+  </div>
+</section>
+
+<!-- ================= BIG IDEAS ================= -->
+<section id="ideas" class="reveal">
+  <span class="section-tag">Big ideas</span>
+  <h2>💡 Six Things Worth Remembering</h2>
+  <div class="fact-grid">
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🧪</span>
+      <h3>One recipe, any storm</h3>
+      <p><b>Moisture + unstable air + lift</b> = thunderstorm. Storm clouds can grow
+      <b>10 miles high</b>, with updrafts and downdrafts running at once.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">📏</span>
+      <h3>Severe has an official definition</h3>
+      <p>NWS: hail <b>1 inch or larger</b>, and/or winds <b>58 mph+</b>, and/or
+      <b>tornadoes</b>. Below those lines, it's just a wet afternoon.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">⚡</span>
+      <h3>Lightning is giant static</h3>
+      <p>Ice and water colliding inside the cloud split the charge — then the cloud
+      discharges. Thunder is the shockwave; <b>5 seconds per mile</b> tells you the
+      distance.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🧊</span>
+      <h3>Hail is an onion in a blender</h3>
+      <p>Raindrops ride the updraft into extreme cold, freeze, and grow layer by layer —
+      clear ice and cloudy ice. It falls when the updraft <b>can't hold its weight</b>.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">📋</span>
+      <h3>Tornadoes are rated by damage</h3>
+      <p>The EF Scale (since 2007) matches surveyed damage to <b>28 damage indicators</b>
+      — the rating tells you the winds. Most destructive tornadoes come from rotating
+      <b>supercells</b>.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">💨</span>
+      <h3>Not all fierce winds spin</h3>
+      <p><b>Downbursts</b> and <b>derechos</b> ("straight ahead" in Spanish) flatten
+      trees in one direction — derecho winds have hit <b>130 mph</b>, as fast as some
+      tornadoes.</p></div></div>
+  </div>
+</section>
+
+<footer>
+  <b>Weather or Not study page</b> · Georgia Science Olympiad 2027 event list · storm
+  recipe, lightning, tornado and derecho facts from the NOAA NESDIS K-12 Severe Weather
+  series; hail formation, EF Scale and blizzard definitions from NOAA NSSL Severe Weather
+  101; severe thunderstorm definition from NWS Severe Thunderstorm Safety; record storms
+  from NESDIS "The Most Extreme Weather in America" — all sources verified 2026-12-31.<br>
+  All photographs are AI-generated locally (ComfyUI) and stored in this repo —
+  no licensed images, no network calls.
+</footer>
+
+<script>
+/* ---------------- the five hazards ---------------- */
+const HAZARDS = [
+  { id:"lightning", name:"Lightning", emoji:"⚡", img:"images/severe-weather/lightning-strike.png",
+    pill:"Giant static discharge", cap:"Lightning — a giant spark from the cloud",
+    text:"Inside the cloud, updrafts lift water while downdrafts push ice down. The collisions strip off electrons, leaving a <b>negative bottom and positive top</b>. When the charge overpowers the air's insulation, lightning strikes — inside clouds, between clouds, or cloud-to-ground.",
+    fact:"Measure the storm: sound travels about <b>1 mile in 5 seconds</b> — count flash-to-boom, divide by 5.", color:"var(--sun)" },
+  { id:"hail", name:"Hail", emoji:"🧊", img:"images/severe-weather/hailstones.png",
+    pill:"Frozen, layer by layer", cap:"Hail — irregular ice stones after a storm",
+    text:"Thunderstorm <b>updrafts carry raindrops</b> into extremely cold air, where they freeze. More supercooled drops collide and freeze onto the stone, building <b>layers of clear and cloudy ice</b> as conditions change.",
+    fact:"Hail falls when the updraft <b>can't support its weight</b> anymore. Severe = <b>1 inch or larger</b> — big enough to dent roofs and cars.", color:"var(--ice)" },
+  { id:"tornado", name:"Tornado", emoji:"🌪️", img:"images/severe-weather/tornado-funnel.png",
+    pill:"A funnel from a rotating storm", cap:"Tornado — funnel touching down over open country",
+    text:"In the biggest thunderstorms, rising warm air and sinking cool air set up <b>spinning currents</b>. Spinning currents that start horizontal can <b>turn vertical</b> and drop from the cloud base — a tornado is born when the funnel touches the ground and picks up dust and debris.",
+    fact:"Rated by <b>damage</b> on the EF Scale (2007): 28 damage indicators, EF-0 up to EF-5 — the most intense.", color:"var(--storm)" },
+  { id:"downburst", name:"Straight-Line Winds", emoji:"💨", img:"images/severe-weather/downburst-trees.png",
+    pill:"A downburst slams and spreads", cap:"Downburst damage — trees snapped in one direction",
+    text:"Rain evaporating into surrounding dry air <b>cools the air</b>. Cool air is denser, so it <b>plummets</b>, hits the ground and spreads out in a powerful burst — a <b>downburst</b>. It can suck in more dry air and grow even stronger.",
+    fact:"The signature: damage all pointing <b>one direction</b> — a tornado's damage swirls.", color:"var(--rain)" },
+  { id:"derecho", name:"Derecho", emoji:"➡️", img:"images/severe-weather/shelf-cloud.png",
+    pill:"A whole storm front racing straight", cap:"Derecho — a shelf cloud on the leading edge",
+    text:"When downburst conditions line up over a wide area, fast-moving bands of thunderstorms form — <b>derechos</b> (pronounced deh-REY-chos). Their damage path must be at least <b>240 miles long</b>, and they can build curved <b>bow echoes</b> as the center winds race ahead.",
+    fact:"<b>'Derecho' means 'straight ahead' in Spanish</b> — winds of 58–130 mph, as fast as some tornadoes.", color:"var(--leaf)" },
+];
+
+/* ---------------- generic explorer factory (same as pages 1–5) ---------------- */
+function makeExplorer(opts){
+  const img = document.getElementById(opts.img),
+        caption = document.getElementById(opts.caption),
+        panel = document.getElementById(opts.panel),
+        badge = document.getElementById(opts.badge),
+        chips = document.getElementById(opts.chips);
+  let cur = null;
+  function show(item){
+    cur = item.id;
+    img.src = item.img; img.alt = item.name;
+    caption.textContent = item.cap;
+    badge.textContent = item.pill;
+    panel.style.setProperty("--xpc", item.color || "var(--accent)");
+    panel.classList.add("glow");
+    panel.innerHTML =
+      `<h3>${item.emoji} ${item.name}</h3><span class="fact-pill">${item.pill}</span>` +
+      `<p>${item.text}</p><p class="fact-line">${item.fact}</p>` +
+      `<p class="hint">${opts.hint}</p>`;
+    for (const c of chips.children) c.classList.toggle("on", c.dataset.id === item.id);
+    for (const b of document.querySelectorAll(".storm-band"))
+      b.classList.toggle("on", b.dataset.hazard === item.id);
+  }
+  function render(list){
+    chips.innerHTML = "";
+    for (const item of list){
+      const b = document.createElement("button");
+      b.className = "chip"; b.dataset.id = item.id; b.textContent = item.name;
+      b.addEventListener("click", () => show(item));
+      chips.appendChild(b);
+    }
+    show(list[0]);
+  }
+  return { render, show };
+}
+
+/* ---------------- hazards explorer ---------------- */
+const hazardExplorer = makeExplorer({
+  img:"sevImg", caption:"sevCaption", panel:"sevPanel", badge:"sevBadge", chips:"sevChips",
+  hint:"Tap a chip — or click a hazard in the diagram above.",
+});
+hazardExplorer.render(HAZARDS);
+
+/* ---------------- SVG wiring ---------------- */
+for (const band of document.querySelectorAll("#stormDiagram .storm-band")){
+  const item = HAZARDS.find(h => h.id === band.dataset.hazard);
+  band.addEventListener("click", () => hazardExplorer.show(item));
+  band.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); hazardExplorer.show(item); } });
+}
+
+/* ---------------- reveal on scroll ---------------- */
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting){ e.target.classList.add("visible"); io.unobserve(e.target); }
+}, { threshold:.08 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
