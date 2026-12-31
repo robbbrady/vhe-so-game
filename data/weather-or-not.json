@@ -1,0 +1,3202 @@
+[
+ {
+  "id": "w001",
+  "category": "Water Cycle & States of Water",
+  "topic": "Earth's water",
+  "question": "About what percent of Earth's water is in the oceans?",
+  "choices": [
+   "97%",
+   "50%",
+   "75%",
+   "25%"
+  ],
+  "answerIndex": 0,
+  "explanation": "The oceans hold about 97% of Earth's water. Fresh water is only a small sliver of the total.",
+  "source": "research",
+  "url": "https://oceanservice.noaa.gov/facts/oceanwater.html"
+ },
+ {
+  "id": "w002",
+  "category": "Water Cycle & States of Water",
+  "topic": "Water cycle steps",
+  "question": "Which process is the water cycle driven by first?",
+  "choices": [
+   "Evaporation from oceans and lakes",
+   "Runoff into rivers",
+   "Freezing into ice",
+   "Infiltration into soil"
+  ],
+  "answerIndex": 0,
+  "explanation": "The sun's energy evaporates water from oceans and lakes. That vapor rises, cools, and condenses to start the rest of the cycle.",
+  "source": "research",
+  "url": "https://gpm.nasa.gov/education/videos/water-cycle-animation"
+ },
+ {
+  "id": "w003",
+  "category": "Water Cycle & States of Water",
+  "topic": "Water cycle steps",
+  "question": "What do we call water vapor cooling and changing into liquid water droplets?",
+  "choices": [
+   "Condensation",
+   "Evaporation",
+   "Precipitation",
+   "Collection"
+  ],
+  "answerIndex": 0,
+  "explanation": "Condensation is vapor turning back into liquid. It is how clouds form as rising air cools.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/what-makes-it-rain"
+ },
+ {
+  "id": "w004",
+  "category": "Water Cycle & States of Water",
+  "topic": "Water cycle steps",
+  "question": "Water falling from clouds as rain, snow, sleet, or hail is called:",
+  "choices": [
+   "Precipitation",
+   "Condensation",
+   "Transpiration",
+   "Runoff"
+  ],
+  "answerIndex": 0,
+  "explanation": "Precipitation is any water form that falls from the atmosphere to the ground: rain, snow, sleet, or hail.",
+  "source": "research",
+  "url": "https://gpm.nasa.gov/education/videos/water-cycle-animation"
+ },
+ {
+  "id": "w005",
+  "category": "Water Cycle & States of Water",
+  "topic": "Water cycle steps",
+  "question": "Water soaking into the soil and recharging underground is called:",
+  "choices": [
+   "Infiltration",
+   "Evaporation",
+   "Condensation",
+   "Precipitation"
+  ],
+  "answerIndex": 0,
+  "explanation": "Infiltration is water seeping into the ground. It fills aquifers and feeds springs and wells.",
+  "source": "research",
+  "url": "https://water.usgs.gov/edu/watercycle-kids-adv.html"
+ },
+ {
+  "id": "w006",
+  "category": "Water Cycle & States of Water",
+  "topic": "Water cycle steps",
+  "question": "Water moving downhill over land toward streams and oceans is called:",
+  "choices": [
+   "Runoff",
+   "Infiltration",
+   "Transpiration",
+   "Deposition"
+  ],
+  "answerIndex": 0,
+  "explanation": "Runoff is water that flows over the surface instead of soaking in, eventually making its way to streams, lakes, and oceans.",
+  "source": "research",
+  "url": "https://water.usgs.gov/edu/watercycle-kids-adv.html"
+ },
+ {
+  "id": "w007",
+  "category": "Water Cycle & States of Water",
+  "topic": "Water cycle steps",
+  "question": "Water vapor released from plants is called:",
+  "choices": [
+   "Transpiration",
+   "Evaporation",
+   "Sublimation",
+   "Runoff"
+  ],
+  "answerIndex": 0,
+  "explanation": "Plants pull water up through their roots and release vapor from their leaves. That process is transpiration, part of the water cycle.",
+  "source": "research",
+  "url": "https://water.usgs.gov/edu/watercycle-kids-adv.html"
+ },
+ {
+  "id": "w008",
+  "category": "Water Cycle & States of Water",
+  "topic": "Water cycle concept",
+  "question": "Scientists say the water cycle is a 'closed system' because:",
+  "choices": [
+   "The same water keeps getting recycled over and over",
+   "Water is only found in oceans",
+   "It never stops moving",
+   "It only happens in warm places"
+  ],
+  "answerIndex": 0,
+  "explanation": "Earth gets very little new water, so the water we have today is the same water from long ago, endlessly recycled through the cycle.",
+  "source": "research",
+  "url": "https://water.usgs.gov/edu/watercycle-kids-adv.html"
+ },
+ {
+  "id": "w009",
+  "category": "Water Cycle & States of Water",
+  "topic": "States of water",
+  "question": "At what temperature does water freeze (in degrees Fahrenheit)?",
+  "choices": [
+   "32\u00b0F",
+   "0\u00b0F",
+   "100\u00b0F",
+   "212\u00b0F"
+  ],
+  "answerIndex": 0,
+  "explanation": "Water freezes at 32\u00b0F (0\u00b0C). That is why ice forms on ponds and windows in winter.",
+  "source": "research",
+  "url": "https://education.nationalgeographic.org/resource/ice/"
+ },
+ {
+  "id": "w010",
+  "category": "Water Cycle & States of Water",
+  "topic": "States of water",
+  "question": "Which is NOT one of the three main states of water?",
+  "choices": [
+   "Plasma",
+   "Solid",
+   "Liquid",
+   "Gas"
+  ],
+  "answerIndex": 0,
+  "explanation": "Water changes among three states: solid (ice), liquid (water), and gas (water vapor). Plasma is not a state of water.",
+  "source": "research",
+  "url": "https://gpm.nasa.gov/education/videos/water-cycle-animation"
+ },
+ {
+  "id": "w011",
+  "category": "Water Cycle & States of Water",
+  "topic": "States of water",
+  "question": "What is ice that floats on water an example of?",
+  "choices": [
+   "Water expanding as it freezes",
+   "Water shrinking as it freezes",
+   "Water dissolving in air",
+   "Water boiling away"
+  ],
+  "answerIndex": 0,
+  "explanation": "Water is unusual: it expands about 9% when it freezes, so ice is less dense than liquid water and floats.",
+  "source": "research",
+  "url": "https://education.nationalgeographic.org/resource/ice/"
+ },
+ {
+  "id": "w012",
+  "category": "Water Cycle & States of Water",
+  "topic": "States of water",
+  "question": "Why does ice float on a lake instead of sinking?",
+  "choices": [
+   "Ice is less dense than liquid water",
+   "Ice is warmer than the water below",
+   "Ice has no weight",
+   "The lake current pushes it up"
+  ],
+  "answerIndex": 0,
+  "explanation": "Freezing makes water expand, so ice is less dense and floats. That floating ice layer insulates fish from the cold air.",
+  "source": "research",
+  "url": "https://education.nationalgeographic.org/resource/ice/"
+ },
+ {
+  "id": "w013",
+  "category": "Water Cycle & States of Water",
+  "topic": "States of water",
+  "question": "What happens to water pipes in winter if the water inside freezes?",
+  "choices": [
+   "The expanding ice can burst the pipe",
+   "The pipe shrinks around it",
+   "The water disappears",
+   "The pipe rusts faster"
+  ],
+  "answerIndex": 0,
+  "explanation": "Water expands about 9% when it freezes. That expansion is powerful enough to burst water pipes.",
+  "source": "research",
+  "url": "https://education.nationalgeographic.org/resource/ice/"
+ },
+ {
+  "id": "w014",
+  "category": "Water Cycle & States of Water",
+  "topic": "Phase changes",
+  "question": "What is it called when ice turns directly into water vapor without melting?",
+  "choices": [
+   "Sublimation",
+   "Deposition",
+   "Condensation",
+   "Freezing"
+  ],
+  "answerIndex": 0,
+  "explanation": "Sublimation is the solid-to-gas jump that skips the liquid state. Dry ice and frost disappearing are classic examples.",
+  "source": "research",
+  "url": "https://energyeducation.ca/encyclopedia/Sublimation_and_deposition"
+ },
+ {
+  "id": "w015",
+  "category": "Water Cycle & States of Water",
+  "topic": "Phase changes",
+  "question": "What is it called when water vapor turns directly into ice without becoming liquid?",
+  "choices": [
+   "Deposition",
+   "Sublimation",
+   "Melting",
+   "Runoff"
+  ],
+  "answerIndex": 0,
+  "explanation": "Deposition is the gas-to-solid jump. Frost on a cold window forms when vapor deposits straight into ice crystals.",
+  "source": "research",
+  "url": "https://energyeducation.ca/encyclopedia/Sublimation_and_deposition"
+ },
+ {
+  "id": "w016",
+  "category": "Water Cycle & States of Water",
+  "topic": "Phase changes",
+  "question": "What is the change from solid ice to liquid water called?",
+  "choices": [
+   "Melting",
+   "Freezing",
+   "Evaporation",
+   "Sublimation"
+  ],
+  "answerIndex": 0,
+  "explanation": "Melting is the solid-to-liquid change. Snowflakes melting into puddles is melting at work.",
+  "source": "research",
+  "url": "https://energyeducation.ca/encyclopedia/Sublimation_and_deposition"
+ },
+ {
+  "id": "w017",
+  "category": "Water Cycle & States of Water",
+  "topic": "Phase changes",
+  "question": "What is the change from liquid water to its gas called?",
+  "choices": [
+   "Evaporation",
+   "Condensation",
+   "Deposition",
+   "Melting"
+  ],
+  "answerIndex": 0,
+  "explanation": "Evaporation is liquid turning to vapor. Puddles drying up after rain is evaporation.",
+  "source": "research",
+  "url": "https://gpm.nasa.gov/education/videos/water-cycle-animation"
+ },
+ {
+  "id": "w018",
+  "category": "Water Cycle & States of Water",
+  "topic": "Fog & dew",
+  "question": "Fog is basically:",
+  "choices": [
+   "A cloud touching the ground",
+   "Rain that never falls",
+   "A type of hail",
+   "Water vapor you cannot see"
+  ],
+  "answerIndex": 0,
+  "explanation": "Fog is a cloud at ground level. It forms when air near the ground cools to its dew point and droplets condense.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/whats-the-difference-between-fog-and-clouds"
+ },
+ {
+  "id": "w019",
+  "category": "Water Cycle & States of Water",
+  "topic": "Fog & dew",
+  "question": "Dew forming on grass overnight happens because:",
+  "choices": [
+   "Ground cools the air above it to the dew point",
+   "Grass grows water from its roots",
+   "Clouds drip onto the grass",
+   "The sun melts the grass"
+  ],
+  "answerIndex": 0,
+  "explanation": "At night, grass and ground lose heat. Air touching them cools, and vapor condenses into dew drops.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/whats-the-difference-between-fog-and-clouds"
+ },
+ {
+  "id": "w020",
+  "category": "Water Cycle & States of Water",
+  "topic": "Clouds & rain",
+  "question": "Clouds are made of:",
+  "choices": [
+   "Tiny liquid water droplets and ice crystals",
+   "Water vapor you can see",
+   "Smoke from the ground",
+   "Air pushed together"
+  ],
+  "answerIndex": 0,
+  "explanation": "Clouds are huge collections of tiny droplets and ice crystals suspended in air. Water vapor itself is invisible.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/what-makes-it-rain"
+ },
+ {
+  "id": "w021",
+  "category": "Water Cycle & States of Water",
+  "topic": "Clouds & rain",
+  "question": "Cloud droplets must combine to become heavy enough to fall as:",
+  "choices": [
+   "Rain",
+   "Fog",
+   "Dew",
+   "Vapor"
+  ],
+  "answerIndex": 0,
+  "explanation": "Cloud droplets are tiny and light. They collide and merge until drops get heavy enough to fall as rain.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/what-makes-it-rain"
+ },
+ {
+  "id": "w022",
+  "category": "Water Cycle & States of Water",
+  "topic": "Clouds & rain",
+  "question": "Why can warm air hold more water vapor than cold air?",
+  "choices": [
+   "Warm air molecules move faster and keep vapor spreading out",
+   "Warm air is heavier than cold air",
+   "Cold air destroys water vapor",
+   "Warm air has no room for gases"
+  ],
+  "answerIndex": 0,
+  "explanation": "Temperature sets how much vapor air can hold. That is why warm, humid air can produce huge rainstorms.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/what-makes-it-rain"
+ },
+ {
+  "id": "w023",
+  "category": "Water Cycle & States of Water",
+  "topic": "Groundwater",
+  "question": "Water that seeps underground and collects is called:",
+  "choices": [
+   "Groundwater",
+   "Runoff",
+   "Precipitation",
+   "Transpiration"
+  ],
+  "answerIndex": 0,
+  "explanation": "Groundwater fills the pores and cracks in soil and rock underground. Wells are drilled to reach it.",
+  "source": "research",
+  "url": "https://water.usgs.gov/edu/watercycle-kids-adv.html"
+ },
+ {
+  "id": "w024",
+  "category": "Water Cycle & States of Water",
+  "topic": "Groundwater",
+  "question": "Where does groundwater often emerge at the surface?",
+  "choices": [
+   "Springs",
+   "Clouds",
+   "Hurricanes",
+   "Tornadoes"
+  ],
+  "answerIndex": 0,
+  "explanation": "Groundwater can flow out naturally at springs, feeding streams and lakes as part of the cycle.",
+  "source": "research",
+  "url": "https://water.usgs.gov/edu/watercycle-kids-adv.html"
+ },
+ {
+  "id": "w025",
+  "category": "Water Cycle & States of Water",
+  "topic": "Energy source",
+  "question": "What is the main energy source that drives the water cycle?",
+  "choices": [
+   "The Sun",
+   "The Moon",
+   "Wind",
+   "Ocean waves"
+  ],
+  "answerIndex": 0,
+  "explanation": "Sunlight heats water and causes evaporation. Gravity then pulls rain downhill as runoff. Sun plus gravity drive the whole cycle.",
+  "source": "research",
+  "url": "https://gpm.nasa.gov/education/videos/water-cycle-animation"
+ },
+ {
+  "id": "w026",
+  "category": "Water Cycle & States of Water",
+  "topic": "Water cycle concept",
+  "question": "Which list shows the water cycle steps in order?",
+  "choices": [
+   "Evaporation \u2192 condensation \u2192 precipitation \u2192 collection",
+   "Precipitation \u2192 evaporation \u2192 collection \u2192 condensation",
+   "Condensation \u2192 precipitation \u2192 evaporation \u2192 collection",
+   "Collection \u2192 precipitation \u2192 condensation \u2192 evaporation"
+  ],
+  "answerIndex": 0,
+  "explanation": "Water evaporates, condenses into clouds, falls as precipitation, and collects in oceans and lakes \u2014 then it starts over.",
+  "source": "research",
+  "url": "https://gpm.nasa.gov/education/videos/water-cycle-animation"
+ },
+ {
+  "id": "w027",
+  "category": "Water Cycle & States of Water",
+  "topic": "States of water",
+  "question": "At 32\u00b0F, water changes between which two states?",
+  "choices": [
+   "Solid and liquid",
+   "Liquid and gas",
+   "Solid and gas",
+   "Gas and plasma"
+  ],
+  "answerIndex": 0,
+  "explanation": "32\u00b0F is water's freezing point: ice melts to liquid water, and liquid water freezes to ice, right at that temperature.",
+  "source": "research",
+  "url": "https://education.nationalgeographic.org/resource/ice/"
+ },
+ {
+  "id": "w028",
+  "category": "Water Cycle & States of Water",
+  "topic": "Fog & dew",
+  "question": "What is the difference between fog and clouds?",
+  "choices": [
+   "Fog forms at ground level; clouds form higher up",
+   "Fog is warmer than clouds",
+   "Fog is made of ice, clouds of water",
+   "There is no difference"
+  ],
+  "answerIndex": 0,
+  "explanation": "Fog and clouds are the same droplets. Fog is simply a cloud whose base touches the ground.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/whats-the-difference-between-fog-and-clouds"
+ },
+ {
+  "id": "w029",
+  "category": "Weather Instruments",
+  "topic": "Thermometer",
+  "question": "Which instrument measures temperature?",
+  "choices": [
+   "Thermometer",
+   "Barometer",
+   "Anemometer",
+   "Rain gauge"
+  ],
+  "answerIndex": 0,
+  "explanation": "A thermometer measures how hot or cold the air is. Weather stations report temperature in degrees.",
+  "source": "research",
+  "url": "https://www.weather.gov/media/meg/education/Weather_Instruments_handout1.pdf"
+ },
+ {
+  "id": "w030",
+  "category": "Weather Instruments",
+  "topic": "Anemometer",
+  "question": "What does an anemometer measure?",
+  "choices": [
+   "Wind speed",
+   "Wind direction",
+   "Rainfall",
+   "Air pressure"
+  ],
+  "answerIndex": 0,
+  "explanation": "An anemometer measures how fast the wind is blowing. Its cups spin faster as the wind speeds up.",
+  "source": "research",
+  "url": "https://www.weather.gov/glossary/index.php?word=anemometer"
+ },
+ {
+  "id": "w031",
+  "category": "Weather Instruments",
+  "topic": "Wind vane",
+  "question": "A wind vane tells you:",
+  "choices": [
+   "The direction the wind is coming from",
+   "How fast the wind is blowing",
+   "How much rain has fallen",
+   "How heavy the air is"
+  ],
+  "answerIndex": 0,
+  "explanation": "A wind vane points into the wind, so a 'north wind' blows from the north. Winds are always named for where they come from.",
+  "source": "research",
+  "url": "https://climate.ncsu.edu/learn/how-do-we-measure-the-weather-and-climate/"
+ },
+ {
+  "id": "w032",
+  "category": "Weather Instruments",
+  "topic": "Wind concept",
+  "question": "A weather report says the wind is 'from the southwest.' That means the wind blows:",
+  "choices": [
+   "From the southwest toward the northeast",
+   "Toward the southwest",
+   "In a circle",
+   "Straight up"
+  ],
+  "answerIndex": 0,
+  "explanation": "Wind directions name the direction the wind comes FROM. A southwest wind originates in the southwest and blows toward the northeast.",
+  "source": "research",
+  "url": "https://climate.ncsu.edu/learn/how-do-we-measure-the-weather-and-climate/"
+ },
+ {
+  "id": "w033",
+  "category": "Weather Instruments",
+  "topic": "Rain gauge",
+  "question": "What does a rain gauge measure?",
+  "choices": [
+   "How much liquid precipitation fell",
+   "How fast rain is falling",
+   "The size of raindrops",
+   "How hard rain hits the ground"
+  ],
+  "answerIndex": 0,
+  "explanation": "A rain gauge collects rain in a graduated cylinder so forecasters can report rainfall depth, like inches per storm.",
+  "source": "research",
+  "url": "https://www.weather.gov/media/meg/education/Weather_Instruments_handout1.pdf"
+ },
+ {
+  "id": "w034",
+  "category": "Weather Instruments",
+  "topic": "Barometer",
+  "question": "What does a barometer measure?",
+  "choices": [
+   "Air pressure",
+   "Humidity",
+   "Wind speed",
+   "Cloud height"
+  ],
+  "answerIndex": 0,
+  "explanation": "A barometer measures atmospheric (air) pressure. Falling pressure often signals approaching storms.",
+  "source": "research",
+  "url": "https://www.weather.gov/glossary/index.php?word=barometer"
+ },
+ {
+  "id": "w035",
+  "category": "Weather Instruments",
+  "topic": "Barometer",
+  "question": "A barometer whose reading is FALLING usually suggests:",
+  "choices": [
+   "A storm may be approaching",
+   "Fair weather is locked in",
+   "The temperature is rising",
+   "A drought is starting"
+  ],
+  "answerIndex": 0,
+  "explanation": "Pressure falls ahead of storms and rises with fair weather. Forecasters watch the trend, not just the number.",
+  "source": "research",
+  "url": "https://www.weather.gov/glossary/index.php?word=barometer"
+ },
+ {
+  "id": "w036",
+  "category": "Weather Instruments",
+  "topic": "Hygrometer",
+  "question": "What does a hygrometer measure?",
+  "choices": [
+   "Humidity in the air",
+   "Air pressure",
+   "Rainfall amount",
+   "UV strength"
+  ],
+  "answerIndex": 0,
+  "explanation": "A hygrometer measures how much water vapor is in the air \u2014 the humidity.",
+  "source": "research",
+  "url": "https://www.weather.gov/media/meg/education/Weather_Instruments_handout1.pdf"
+ },
+ {
+  "id": "w037",
+  "category": "Weather Instruments",
+  "topic": "Humidity",
+  "question": "Humidity is a measure of:",
+  "choices": [
+   "Water vapor in the air",
+   "How heavy the air feels",
+   "How fast wind blows",
+   "How much ozone exists"
+  ],
+  "answerIndex": 0,
+  "explanation": "Humidity describes the amount of water vapor in the air. Warm air can hold more vapor than cold air.",
+  "source": "research",
+  "url": "https://www.weather.gov/glossary/index.php?word=humidity"
+ },
+ {
+  "id": "w038",
+  "category": "Weather Instruments",
+  "topic": "Psychrometer",
+  "question": "A psychrometer determines humidity using:",
+  "choices": [
+   "Two thermometers, one with a wet wick",
+   "Two barometers",
+   "A rain gauge and a wind vane",
+   "One thermometer in the sun"
+  ],
+  "answerIndex": 0,
+  "explanation": "A psychrometer pairs a regular thermometer with one covered by a wet wick. Evaporation cools the wet bulb, and the gap between the two readings reveals humidity.",
+  "source": "research",
+  "url": "https://climate.ncsu.edu/learn/how-do-we-measure-the-weather-and-climate/"
+ },
+ {
+  "id": "w039",
+  "category": "Weather Instruments",
+  "topic": "Psychrometer",
+  "question": "Why does the wet-bulb thermometer read cooler than the dry one?",
+  "choices": [
+   "Evaporation from the wet wick removes heat",
+   "The wick blocks sunlight",
+   "The wick is shaded by clouds",
+   "Wet thermometers are broken"
+  ],
+  "answerIndex": 0,
+  "explanation": "Water evaporating from the wet wick pulls heat away, cooling that bulb. The drier the air, the more evaporation and the bigger the cooling gap.",
+  "source": "research",
+  "url": "https://climate.ncsu.edu/learn/how-do-we-measure-the-weather-and-climate/"
+ },
+ {
+  "id": "w040",
+  "category": "Weather Instruments",
+  "topic": "Weather radar",
+  "question": "Weather radar is mainly used to detect:",
+  "choices": [
+   "Precipitation and its movement",
+   "Air pressure changes",
+   "Lightning strikes only",
+   "Ozone holes"
+  ],
+  "answerIndex": 0,
+  "explanation": "Radar sends out pulses and listens for echoes from rain, snow, and hail, showing forecasters where precipitation is and how it is moving.",
+  "source": "research",
+  "url": "https://www.weather.gov/glossary/index.php?word=radar"
+ },
+ {
+  "id": "w041",
+  "category": "Weather Instruments",
+  "topic": "Radiosonde",
+  "question": "A radiosonde is an instrument package that forecasters send up on a:",
+  "choices": [
+   "Weather balloon",
+   "Kite",
+   "Drone only",
+   "Rocket"
+  ],
+  "answerIndex": 0,
+  "explanation": "A radiosonde rides a large balloon high into the atmosphere, radioing back temperature, humidity, and pressure as it climbs.",
+  "source": "research",
+  "url": "https://www.weather.gov/glossary/index.php?word=radiosonde"
+ },
+ {
+  "id": "w042",
+  "category": "Weather Instruments",
+  "topic": "Weather satellites",
+  "question": "What do weather satellites mainly photograph?",
+  "choices": [
+   "Clouds from space",
+   "Ocean fish",
+   "Rocks and soil",
+   "City traffic"
+  ],
+  "answerIndex": 0,
+  "explanation": "Weather satellites image clouds and storm systems from orbit, helping forecasters track weather over oceans and remote areas.",
+  "source": "research",
+  "url": "https://www.weather.gov/glossary/index.php?word=weather+satellite"
+ },
+ {
+  "id": "w043",
+  "category": "Weather Instruments",
+  "topic": "Air mass",
+  "question": "A huge body of air with uniform temperature and moisture is called a:",
+  "choices": [
+   "Air mass",
+   "Front",
+   "Jet stream",
+   "Cumulus"
+  ],
+  "answerIndex": 0,
+  "explanation": "Air masses form over big flat regions (like the Gulf or the Canadian north) and take on the temperature and moisture of that source region.",
+  "source": "research",
+  "url": "https://www.weather.gov/glossary/index.php?word=air+mass"
+ },
+ {
+  "id": "w044",
+  "category": "Weather Instruments",
+  "topic": "Precipitation",
+  "question": "Rain, snow, sleet, and hail are all forms of:",
+  "choices": [
+   "Precipitation",
+   "Condensation",
+   "Humidity",
+   "Evaporation"
+  ],
+  "answerIndex": 0,
+  "explanation": "Precipitation is any water product of the atmosphere that reaches the ground \u2014 rain, snow, sleet, or hail.",
+  "source": "research",
+  "url": "https://www.weather.gov/glossary/index.php?word=precipitation"
+ },
+ {
+  "id": "w045",
+  "category": "Weather Instruments",
+  "topic": "Reading a station model",
+  "question": "On a weather station model, the number wrapped around the station circle usually shows:",
+  "choices": [
+   "Air pressure",
+   "Rainfall",
+   "Dew point",
+   "Cloud type"
+  ],
+  "answerIndex": 0,
+  "explanation": "Station models pack data around a center circle. The number wrapping the circle is sea-level pressure \u2014 remember the 2027 directions name the barometer among decoded readings.",
+  "source": "research",
+  "url": "https://www.weather.gov/media/meg/education/Weather_Instruments_handout1.pdf"
+ },
+ {
+  "id": "w046",
+  "category": "Weather Instruments",
+  "topic": "Reading a station model",
+  "question": "On a station model, the line (wind barb) sticking out of the circle shows:",
+  "choices": [
+   "Wind direction and speed",
+   "Humidity",
+   "Cloud cover type",
+   "Rainfall so far"
+  ],
+  "answerIndex": 0,
+  "explanation": "The wind barb points into the wind it comes from, and its barbs add speed \u2014 the 2027 directions expect you to decode anemometer-style wind readings.",
+  "source": "research",
+  "url": "https://www.weather.gov/glossary/index.php?word=anemometer"
+ },
+ {
+  "id": "w047",
+  "category": "Weather Instruments",
+  "topic": "Reading a station model",
+  "question": "Which temperature does a station model report at its upper left?",
+  "choices": [
+   "Air temperature",
+   "Dew point",
+   "Water temperature",
+   "Soil temperature"
+  ],
+  "answerIndex": 0,
+  "explanation": "The 2027 directions call out thermometer readings: the station model's upper-left number is the air temperature in degrees.",
+  "source": "research",
+  "url": "https://www.weather.gov/glossary/index.php?word=thermometer"
+ },
+ {
+  "id": "w048",
+  "category": "Weather Instruments",
+  "topic": "Weather map trends",
+  "question": "Forecasters make short-term predictions mainly by:",
+  "choices": [
+   "Studying trends on weather maps and data",
+   "Asking the clouds",
+   "Guessing each morning",
+   "Counting crickets"
+  ],
+  "answerIndex": 0,
+  "explanation": "Forecasters track how pressure, fronts, and storms are moving across maps and computer models, then extrapolate the trend.",
+  "source": "research",
+  "url": "https://climate.ncsu.edu/learn/how-do-we-measure-the-weather-and-climate/"
+ },
+ {
+  "id": "w049",
+  "category": "Weather Instruments",
+  "topic": "Instrument matching",
+  "question": "Match it: which instrument \u2192 measurement is WRONG?",
+  "choices": [
+   "Hygrometer \u2192 wind speed",
+   "Thermometer \u2192 temperature",
+   "Barometer \u2192 air pressure",
+   "Rain gauge \u2192 precipitation"
+  ],
+  "answerIndex": 0,
+  "explanation": "A hygrometer measures humidity, not wind speed. Wind speed belongs to the anemometer.",
+  "source": "research",
+  "url": "https://www.weather.gov/media/meg/education/Weather_Instruments_handout1.pdf"
+ },
+ {
+  "id": "w050",
+  "category": "Weather Instruments",
+  "topic": "Anemometer",
+  "question": "Early anemometers measured wind using:",
+  "choices": [
+   "Cups that spin on a rod",
+   "A hanging rope",
+   "Flags on poles",
+   "Floating corks"
+  ],
+  "answerIndex": 0,
+  "explanation": "Classic anemometers have cups that catch the wind and spin; faster spin means faster wind.",
+  "source": "research",
+  "url": "https://climate.ncsu.edu/learn/how-do-we-measure-the-weather-and-climate/"
+ },
+ {
+  "id": "w051",
+  "category": "Weather Instruments",
+  "topic": "Rain gauge",
+  "question": "Rain gauge readings are reported as:",
+  "choices": [
+   "Depth of water, like inches",
+   "Weight of the rain",
+   "Number of drops",
+   "Speed of the drops"
+  ],
+  "answerIndex": 0,
+  "explanation": "Rain gauges measure how deep water would be if it all piled up \u2014 typically in inches over a day or storm.",
+  "source": "research",
+  "url": "https://www.weather.gov/glossary/index.php?word=rain+gauge"
+ },
+ {
+  "id": "w052",
+  "category": "Weather Instruments",
+  "topic": "Radiosonde",
+  "question": "What can a radiosonde measure as it rises?",
+  "choices": [
+   "Temperature, humidity, and pressure",
+   "Only wind speed",
+   "Only cloud height",
+   "Ocean salinity"
+  ],
+  "answerIndex": 0,
+  "explanation": "Radiosondes carry sensor packages that report temperature, humidity, and pressure along the balloon's climb.",
+  "source": "research",
+  "url": "https://www.weather.gov/glossary/index.php?word=radiosonde"
+ },
+ {
+  "id": "w053",
+  "category": "The Atmosphere",
+  "topic": "What the atmosphere is",
+  "question": "The atmosphere is best described as:",
+  "choices": [
+   "A layer of gases wrapped around Earth",
+   "A layer of liquid around Earth",
+   "The solid surface of Earth",
+   "The space between Earth and the Moon"
+  ],
+  "answerIndex": 0,
+  "explanation": "Earth's atmosphere is a blanket of gases held by gravity. It supplies the air we breathe and shields us from space.",
+  "source": "research",
+  "url": "https://spaceplace.nasa.gov/atmosphere/en/"
+ },
+ {
+  "id": "w054",
+  "category": "The Atmosphere",
+  "topic": "Air composition",
+  "question": "What gas makes up most of Earth's atmosphere?",
+  "choices": [
+   "Nitrogen",
+   "Oxygen",
+   "Carbon dioxide",
+   "Hydrogen"
+  ],
+  "answerIndex": 0,
+  "explanation": "Air is about 78% nitrogen, with oxygen making up most of the rest.",
+  "source": "research",
+  "url": "https://spaceplace.nasa.gov/troposphere/en/"
+ },
+ {
+  "id": "w055",
+  "category": "The Atmosphere",
+  "topic": "Atmosphere as protection",
+  "question": "The atmosphere acts like a jacket for Earth because it:",
+  "choices": [
+   "Traps heat and keeps the planet warm",
+   "Cools Earth by blocking all sunlight",
+   "Makes Earth spin faster",
+   "Keeps oceans from evaporating"
+  ],
+  "answerIndex": 0,
+  "explanation": "Gases in the atmosphere hold heat like a jacket, keeping Earth warm enough for life instead of frigid like the Moon.",
+  "source": "research",
+  "url": "https://spaceplace.nasa.gov/atmosphere/en/"
+ },
+ {
+  "id": "w056",
+  "category": "The Atmosphere",
+  "topic": "Layers",
+  "question": "Which is the lowest layer of the atmosphere, where weather happens?",
+  "choices": [
+   "Troposphere",
+   "Stratosphere",
+   "Mesosphere",
+   "Exosphere"
+  ],
+  "answerIndex": 0,
+  "explanation": "The troposphere is the bottom layer, reaching roughly 8\u201314 miles up. Almost all weather forms here.",
+  "source": "research",
+  "url": "https://spaceplace.nasa.gov/troposphere/en/"
+ },
+ {
+  "id": "w057",
+  "category": "The Atmosphere",
+  "topic": "Layers",
+  "question": "Which layer contains the ozone that blocks ultraviolet light?",
+  "choices": [
+   "Stratosphere",
+   "Troposphere",
+   "Mesosphere",
+   "Thermosphere"
+  ],
+  "answerIndex": 0,
+  "explanation": "The ozone layer sits in the stratosphere, absorbing the Sun's harmful ultraviolet radiation.",
+  "source": "research",
+  "url": "https://spaceplace.nasa.gov/stratosphere/en/"
+ },
+ {
+  "id": "w058",
+  "category": "The Atmosphere",
+  "topic": "Layers",
+  "question": "Meteors burn up in which layer of the atmosphere?",
+  "choices": [
+   "Mesosphere",
+   "Troposphere",
+   "Stratosphere",
+   "Exosphere"
+  ],
+  "answerIndex": 0,
+  "explanation": "The mesosphere is the middle layer where meteoroids collide with air and burn up \u2014 the streaks we call shooting stars.",
+  "source": "research",
+  "url": "https://spaceplace.nasa.gov/mesosphere/en/"
+ },
+ {
+  "id": "w059",
+  "category": "The Atmosphere",
+  "topic": "Layers",
+  "question": "The International Space Station orbits within which atmospheric layer?",
+  "choices": [
+   "Thermosphere",
+   "Troposphere",
+   "Stratosphere",
+   "Mesosphere"
+  ],
+  "answerIndex": 0,
+  "explanation": "The ISS flies in the thermosphere, where individual gas molecules move so fast and spread out that it feels freezing despite the 'heat.'",
+  "source": "research",
+  "url": "https://spaceplace.nasa.gov/thermosphere/en/"
+ },
+ {
+  "id": "w060",
+  "category": "The Atmosphere",
+  "topic": "Layers",
+  "question": "Which is the outermost layer, fading into space?",
+  "choices": [
+   "Exosphere",
+   "Thermosphere",
+   "Mesosphere",
+   "Stratosphere"
+  ],
+  "answerIndex": 0,
+  "explanation": "The exosphere is the top layer, where light gases like hydrogen and helium drift far out into space.",
+  "source": "research",
+  "url": "https://spaceplace.nasa.gov/exosphere/en/"
+ },
+ {
+  "id": "w061",
+  "category": "The Atmosphere",
+  "topic": "Layers",
+  "question": "Put the layers in order from Earth's surface upward:",
+  "choices": [
+   "Troposphere, stratosphere, mesosphere, thermosphere, exosphere",
+   "Exosphere, thermosphere, mesosphere, stratosphere, troposphere",
+   "Stratosphere, troposphere, mesosphere, exosphere, thermosphere",
+   "Troposphere, mesosphere, stratosphere, exosphere, thermosphere"
+  ],
+  "answerIndex": 0,
+  "explanation": "From the ground up: troposphere, stratosphere, mesosphere, thermosphere, exosphere. Remember the order with 'The Super Mean Thing Explodes.'",
+  "source": "research",
+  "url": "https://spaceplace.nasa.gov/atmosphere/en/"
+ },
+ {
+  "id": "w062",
+  "category": "The Atmosphere",
+  "topic": "Ionosphere",
+  "question": "The ionosphere is a region where:",
+  "choices": [
+   "Solar radiation knocks electrons off atoms, creating ions",
+   "Ozone blocks ultraviolet light",
+   "Meteors burn up",
+   "Weather clouds form"
+  ],
+  "answerIndex": 0,
+  "explanation": "The ionosphere overlaps several layers. Sunlight splits atoms into electrically charged ions, which also make radio waves bounce.",
+  "source": "research",
+  "url": "https://spaceplace.nasa.gov/ionosphere/en/"
+ },
+ {
+  "id": "w063",
+  "category": "The Atmosphere",
+  "topic": "Auroras",
+  "question": "Auroras (northern and southern lights) happen when:",
+  "choices": [
+   "Charged particles from the Sun hit gases in the atmosphere",
+   "Moonlight reflects off ice in the atmosphere",
+   "Clouds reflect city lights",
+   "Volcanoes glow through the sky"
+  ],
+  "answerIndex": 0,
+  "explanation": "Solar particles collide with oxygen and nitrogen high up, making them glow \u2014 green and red from oxygen, blues and purples from nitrogen.",
+  "source": "research",
+  "url": "https://spaceplace.nasa.gov/aurora/en/"
+ },
+ {
+  "id": "w064",
+  "category": "The Atmosphere",
+  "topic": "Auroras",
+  "question": "The green and red glow of most auroras comes from:",
+  "choices": [
+   "Oxygen",
+   "Nitrogen",
+   "Carbon dioxide",
+   "Helium"
+  ],
+  "answerIndex": 0,
+  "explanation": "Excited oxygen atoms give auroras their green and red colors; nitrogen adds blue and purple tints.",
+  "source": "research",
+  "url": "https://spaceplace.nasa.gov/aurora/en/"
+ },
+ {
+  "id": "w065",
+  "category": "The Atmosphere",
+  "topic": "Auroras",
+  "question": "The southern-hemisphere version of the northern lights is called the:",
+  "choices": [
+   "Aurora Australis",
+   "Aurora Borealis",
+   "Ozone Arc",
+   "Ion Belt"
+  ],
+  "answerIndex": 0,
+  "explanation": "Aurora Borealis lights the north; Aurora Australis (southern lights) lights the south. Same physics, opposite pole.",
+  "source": "research",
+  "url": "https://spaceplace.nasa.gov/aurora/en/"
+ },
+ {
+  "id": "w066",
+  "category": "The Atmosphere",
+  "topic": "Seasons",
+  "question": "Seasons happen because Earth's axis is tilted about:",
+  "choices": [
+   "23.5 degrees",
+   "5 degrees",
+   "45 degrees",
+   "90 degrees"
+  ],
+  "answerIndex": 0,
+  "explanation": "Earth's 23.5-degree tilt means each hemisphere leans toward or away from the Sun during the year, changing sunlight angle and day length.",
+  "source": "research",
+  "url": "https://spaceplace.nasa.gov/seasons/en/"
+ },
+ {
+  "id": "w067",
+  "category": "The Atmosphere",
+  "topic": "Seasons",
+  "question": "Summer in the Northern Hemisphere happens when it:",
+  "choices": [
+   "Tilts toward the Sun, getting more direct rays",
+   "Is closest to the Sun",
+   "Spins faster",
+   "Tilts away from the Sun"
+  ],
+  "answerIndex": 0,
+  "explanation": "Summer comes from tilt, not distance \u2014 Earth is actually closest to the Sun in January. Tilted-toward means more direct sunlight and longer days.",
+  "source": "research",
+  "url": "https://spaceplace.nasa.gov/seasons/en/"
+ },
+ {
+  "id": "w068",
+  "category": "The Atmosphere",
+  "topic": "Seasons",
+  "question": "When is Earth closest to the Sun (perihelion)?",
+  "choices": [
+   "In January",
+   "In July",
+   "In April",
+   "In October"
+  ],
+  "answerIndex": 0,
+  "explanation": "Earth reaches perihelion around early January \u2014 proof that seasons are caused by tilt, not distance.",
+  "source": "research",
+  "url": "https://spaceplace.nasa.gov/seasons/en/"
+ },
+ {
+  "id": "w069",
+  "category": "The Atmosphere",
+  "topic": "Seasons",
+  "question": "About how far apart are Earth's closest and farthest distances from the Sun?",
+  "choices": [
+   "About 3 million miles",
+   "About 30 million miles",
+   "About 300 million miles",
+   "About 30,000 miles"
+  ],
+  "answerIndex": 0,
+  "explanation": "Perihelion is about 91.4 million miles and aphelion about 94.5 million \u2014 only about 3 million miles of difference.",
+  "source": "research",
+  "url": "https://spaceplace.nasa.gov/seasons/en/"
+ },
+ {
+  "id": "w070",
+  "category": "The Atmosphere",
+  "topic": "Seasons",
+  "question": "An equinox is when:",
+  "choices": [
+   "Day and night are nearly equal everywhere",
+   "The Sun never sets",
+   "It is the hottest day of the year",
+   "Earth is farthest from the Sun"
+  ],
+  "answerIndex": 0,
+  "explanation": "At an equinox, neither hemisphere tilts toward the Sun, so day and night come out nearly equal across the planet.",
+  "source": "research",
+  "url": "https://www.weather.gov/cle/seasons"
+ },
+ {
+  "id": "w071",
+  "category": "The Atmosphere",
+  "topic": "Seasons",
+  "question": "The longest day of the year in the Northern Hemisphere is around the:",
+  "choices": [
+   "Summer solstice",
+   "Winter solstice",
+   "Spring equinox",
+   "Fall equinox"
+  ],
+  "answerIndex": 0,
+  "explanation": "The summer solstice (about June 20\u201321) is when the Northern Hemisphere tilts most toward the Sun \u2014 the year's longest period of daylight.",
+  "source": "research",
+  "url": "https://www.weather.gov/cle/seasons"
+ },
+ {
+  "id": "w072",
+  "category": "The Atmosphere",
+  "topic": "Layers",
+  "question": "Why do jet streams form near the boundary between layers of very different temperature?",
+  "choices": [
+   "Fast winds whip up where warm and cold air masses meet",
+   "Satellites push the air around",
+   "Mountains block the wind",
+   "Ozone pulls the air sideways"
+  ],
+  "answerIndex": 0,
+  "explanation": "Jet streams are narrow bands of fast high-altitude wind that form where warm and cold air masses collide \u2014 the atmosphere's conveyor belts.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/what-the-jet-stream"
+ },
+ {
+  "id": "w073",
+  "category": "The Atmosphere",
+  "topic": "Atmosphere vs space",
+  "question": "Why is the thermosphere described as 'hot' yet would feel freezing to a person?",
+  "choices": [
+   "Its molecules move fast, but they are too spread out to transfer heat",
+   "It is actually cold and the name is wrong",
+   "The station's heaters are on",
+   "Sunlight reflects off the station"
+  ],
+  "answerIndex": 0,
+  "explanation": "Temperature measures molecular speed, and thermosphere molecules move incredibly fast \u2014 but so few of them exist that they can't warm you.",
+  "source": "research",
+  "url": "https://spaceplace.nasa.gov/thermosphere/en/"
+ },
+ {
+  "id": "w074",
+  "category": "The Atmosphere",
+  "topic": "Layers",
+  "question": "Commercial airplanes usually cruise in the upper troposphere or lower stratosphere because:",
+  "choices": [
+   "That region has smoother, calmer air than the weather-rich troposphere below",
+   "There is more oxygen up there",
+   "Gravity is weaker there",
+   "Clouds block lightning below"
+  ],
+  "answerIndex": 0,
+  "explanation": "The stratosphere's calm, stable air (and the ozone layer's warmth) makes for smooth riding above most weather.",
+  "source": "research",
+  "url": "https://spaceplace.nasa.gov/stratosphere/en/"
+ },
+ {
+  "id": "w075",
+  "category": "Clouds & Weather Terms",
+  "topic": "Cloud families",
+  "question": "Clouds are grouped into three main families based on:",
+  "choices": [
+   "Their shape and height",
+   "Their color only",
+   "The temperature below them",
+   "How fast they move"
+  ],
+  "answerIndex": 0,
+  "explanation": "Meteorologists sort clouds by shape (cumulus puffs, stratus layers, cirrus wisps) and by how high they form.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/types-of-clouds"
+ },
+ {
+  "id": "w076",
+  "category": "Clouds & Weather Terms",
+  "topic": "Cloud prefixes",
+  "question": "The prefix 'cirro-' or 'cirrus-' in a cloud name means the cloud is:",
+  "choices": [
+   "High and wispy, made of ice crystals",
+   "Low and gray",
+   "A rain cloud",
+   "A vertically growing cloud"
+  ],
+  "answerIndex": 0,
+  "explanation": "Cirro- clouds form high (around 20,000 feet up), where it's cold enough for them to be made of ice crystals.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/types-of-clouds"
+ },
+ {
+  "id": "w077",
+  "category": "Clouds & Weather Terms",
+  "topic": "Cloud prefixes",
+  "question": "The prefix 'nimbo-' or '-nimbus' tells you a cloud brings:",
+  "choices": [
+   "Precipitation",
+   "Fair weather",
+   "Extreme height",
+   "Halo displays"
+  ],
+  "answerIndex": 0,
+  "explanation": "Nimbo- means rain-maker: nimbostratus and cumulonimbus are the clouds that produce steady or heavy precipitation.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/types-of-clouds"
+ },
+ {
+  "id": "w078",
+  "category": "Clouds & Weather Terms",
+  "topic": "Cloud prefixes",
+  "question": "'Cumulus' clouds look like:",
+  "choices": [
+   "Puffy heaps, like cotton balls",
+   "Flat gray layers",
+   "Thin feathery wisps",
+   "Lens-shaped plates"
+  ],
+  "answerIndex": 0,
+  "explanation": "Cumulus means 'pile' or 'heap' \u2014 puffy clouds with flat bottoms and rounded tops on fair days.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/types-of-clouds"
+ },
+ {
+  "id": "w079",
+  "category": "Clouds & Weather Terms",
+  "topic": "Cloud prefixes",
+  "question": "'Stratus' clouds form as:",
+  "choices": [
+   "Flat, featureless layers covering the sky",
+   "Tall towers",
+   "White wisps high up",
+   "Rainbow-colored patches"
+  ],
+  "answerIndex": 0,
+  "explanation": "Stratus means 'layer' \u2014 stratus clouds spread across the sky like a gray blanket, sometimes bringing drizzle.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/types-of-clouds"
+ },
+ {
+  "id": "w080",
+  "category": "Clouds & Weather Terms",
+  "topic": "Cloud prefixes",
+  "question": "'Alto-' in a cloud name means it forms:",
+  "choices": [
+   "At middle heights (about 6,500\u201323,000 feet)",
+   "Very high up",
+   "Right at the ground",
+   "Only over oceans"
+  ],
+  "answerIndex": 0,
+  "explanation": "Alto- marks middle clouds: altocumulus and altostratus form between roughly 6,500 and 23,000 feet.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/types-of-clouds"
+ },
+ {
+  "id": "w081",
+  "category": "Clouds & Weather Terms",
+  "topic": "Cumulonimbus",
+  "question": "Which cloud is the giant 'thunderhead' that produces lightning, hail, and tornadoes?",
+  "choices": [
+   "Cumulonimbus",
+   "Cirrus",
+   "Stratus",
+   "Altocumulus"
+  ],
+  "answerIndex": 0,
+  "explanation": "Cumulonimbus is the towering storm cloud \u2014 it grows from low levels up tall enough that its top can be ice crystals.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/types-of-clouds"
+ },
+ {
+  "id": "w082",
+  "category": "Clouds & Weather Terms",
+  "topic": "Nimbostratus",
+  "question": "Which cloud brings long periods of steady rain or snow and makes the day feel gloomy?",
+  "choices": [
+   "Nimbostratus",
+   "Cumulus",
+   "Cirrus",
+   "Lenticular"
+  ],
+  "answerIndex": 0,
+  "explanation": "Nimbostratus is the thick, dark layer cloud that drops steady precipitation and blots out the sun for hours.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/types-of-clouds"
+ },
+ {
+  "id": "w083",
+  "category": "Clouds & Weather Terms",
+  "topic": "Special clouds",
+  "question": "Smooth, lens-shaped clouds that form near mountains are called:",
+  "choices": [
+   "Lenticular clouds",
+   "Mammatus clouds",
+   "Cumulonimbus",
+   "Stratocumulus"
+  ],
+  "answerIndex": 0,
+  "explanation": "Lenticular ('lens') clouds form in standing waves of moist air downwind of mountains, looking like UFOs but pure physics.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/types-of-clouds"
+ },
+ {
+  "id": "w084",
+  "category": "Clouds & Weather Terms",
+  "topic": "Special clouds",
+  "question": "Thin, feathery clouds made of ice crystals high up are:",
+  "choices": [
+   "Cirrus",
+   "Stratus",
+   "Nimbostratus",
+   "Cumulus"
+  ],
+  "answerIndex": 0,
+  "explanation": "Cirrus are the high, wispy ice-crystal clouds that often appear ahead of changing weather.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/types-of-clouds"
+ },
+ {
+  "id": "w085",
+  "category": "Clouds & Weather Terms",
+  "topic": "Special clouds",
+  "question": "White, puffy low clouds that usually mean fair weather are:",
+  "choices": [
+   "Cumulus",
+   "Nimbostratus",
+   "Altostratus",
+   "Cumulonimbus"
+  ],
+  "answerIndex": 0,
+  "explanation": "Small, fluffy cumulus on a sunny afternoon are 'fair-weather' clouds \u2014 they signal calm, stable air.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/types-of-clouds"
+ },
+ {
+  "id": "w086",
+  "category": "Clouds & Weather Terms",
+  "topic": "Special clouds",
+  "question": "The straight white trails some jets leave behind are called:",
+  "choices": [
+   "Contrails",
+   "Cirruses",
+   "Mammatus",
+   "Fogs"
+  ],
+  "answerIndex": 0,
+  "explanation": "Contrails are condensation trails \u2014 jet exhaust vapor condenses and freezes into ice-crystal lines at high altitude.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/types-of-clouds"
+ },
+ {
+  "id": "w087",
+  "category": "Clouds & Weather Terms",
+  "topic": "Cloud forecasting",
+  "question": "A ring or halo around the Moon or Sun often suggests:",
+  "choices": [
+   "Change is coming, sometimes precipitation within about 24 hours",
+   "Fair weather for a week",
+   "A tornado is starting right now",
+   "Nothing \u2014 halos are random"
+  ],
+  "answerIndex": 0,
+  "explanation": "Halos form when light bends through ice crystals in thin high clouds \u2014 often the leading edge of an approaching storm system.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/types-of-clouds"
+ },
+ {
+  "id": "w088",
+  "category": "Clouds & Weather Terms",
+  "topic": "Cloud forecasting",
+  "question": "Towering cumulus clouds that keep growing vertically may develop into:",
+  "choices": [
+   "Cumulonimbus thunderheads",
+   "Stratus layers",
+   "Cirrus halos",
+   "Fog"
+  ],
+  "answerIndex": 0,
+  "explanation": "When moist air keeps rising, cumulus grow into cumulonimbus \u2014 the classic sign of possible thunderstorms.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/types-of-clouds"
+ },
+ {
+  "id": "w089",
+  "category": "Clouds & Weather Terms",
+  "topic": "Fog",
+  "question": "Fog that forms when warm, moist air moves over a cold surface is called:",
+  "choices": [
+   "Advection fog",
+   "Convective fog",
+   "Steam fog",
+   "Radiation fog"
+  ],
+  "answerIndex": 0,
+  "explanation": "Advection fog is 'moving air' fog \u2014 warm moist air cooling by contact with cold ground or water, common near coasts.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/whats-the-difference-between-fog-and-clouds"
+ },
+ {
+  "id": "w090",
+  "category": "Clouds & Weather Terms",
+  "topic": "Fog",
+  "question": "Fog that forms on clear, calm nights as the ground cools is called:",
+  "choices": [
+   "Radiation fog",
+   "Advection fog",
+   "Upslope fog",
+   "Steam fog"
+  ],
+  "answerIndex": 0,
+  "explanation": "On calm nights the ground radiates heat away, chilling the air above it to its dew point \u2014 creating valley fog at sunrise.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/whats-the-difference-between-fog-and-clouds"
+ },
+ {
+  "id": "w091",
+  "category": "Clouds & Weather Terms",
+  "topic": "Dew point",
+  "question": "The dew point is the temperature at which:",
+  "choices": [
+   "Air becomes saturated and water vapor condenses",
+   "Rain reaches the ground",
+   "Water boils",
+   "Ice sublimes"
+  ],
+  "answerIndex": 0,
+  "explanation": "Cool air below its dew point can't hold all its vapor, so condensation begins \u2014 that's how dew, fog, and clouds form.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/whats-the-difference-between-fog-and-clouds"
+ },
+ {
+  "id": "w092",
+  "category": "Clouds & Weather Terms",
+  "topic": "Cloud height",
+  "question": "High clouds like cirrus typically form above about:",
+  "choices": [
+   "20,000 feet",
+   "5,000 feet",
+   "10,000 feet",
+   "50,000 feet"
+  ],
+  "answerIndex": 0,
+  "explanation": "Cloud 'families' are sorted by height: high clouds start around 20,000 feet, where water freezes into ice crystals.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/types-of-clouds"
+ },
+ {
+  "id": "w093",
+  "category": "Clouds & Weather Terms",
+  "topic": "Cloud height",
+  "question": "Middle cloud families like altocumulus form between about:",
+  "choices": [
+   "6,500 and 23,000 feet",
+   "0 and 3,000 feet",
+   "30,000 and 45,000 feet",
+   "50,000 and 60,000 feet"
+  ],
+  "answerIndex": 0,
+  "explanation": "The 'middle' band of the sky \u2014 roughly 6,500 to 23,000 feet \u2014 is where alto- clouds live.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/types-of-clouds"
+ },
+ {
+  "id": "w094",
+  "category": "Clouds & Weather Terms",
+  "topic": "Cloud matching",
+  "question": "Match cloud to description. Which pairing is WRONG?",
+  "choices": [
+   "Nimbostratus \u2192 puffy fair-weather cloud",
+   "Cirrus \u2192 high ice-crystal wisps",
+   "Cumulonimbus \u2192 thunderhead",
+   "Stratus \u2192 gray layer blanket"
+  ],
+  "answerIndex": 0,
+  "explanation": "Nimbostratus is the steady-rain layer cloud. Puffy fair-weather clouds are cumulus.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/types-of-clouds"
+ },
+ {
+  "id": "w095",
+  "category": "Clouds & Weather Terms",
+  "topic": "Weather terms",
+  "question": "What does meteorologists' word 'dew point' rise and fall with?",
+  "choices": [
+   "The amount of water vapor in the air",
+   "The cloud height",
+   "The wind speed",
+   "The air pressure"
+  ],
+  "answerIndex": 0,
+  "explanation": "More vapor in the air means a higher dew point. Dew point is the direct measure of how moist it feels.",
+  "source": "research",
+  "url": "https://www.weather.gov/glossary/index.php?word=humidity"
+ },
+ {
+  "id": "w096",
+  "category": "Clouds & Weather Terms",
+  "topic": "Weather terms",
+  "question": "The temperature split between day's high and night's low is called the:",
+  "choices": [
+   "Diurnal temperature range",
+   "Dew spread",
+   "Heat index",
+   "Wind chill"
+  ],
+  "answerIndex": 0,
+  "explanation": "Daily temperature swings from the day's peak to the overnight low \u2014 clear, dry days tend to swing more than cloudy ones.",
+  "source": "research",
+  "url": "https://www.weather.gov/glossary/index.php?word=thermometer"
+ },
+ {
+  "id": "w097",
+  "category": "Clouds & Weather Terms",
+  "topic": "Weather terms",
+  "question": "'Sleet' is best described as:",
+  "choices": [
+   "Raindrops that freeze into ice pellets before reaching the ground",
+   "Rain that freezes on contact with surfaces",
+   "Soft snowflakes",
+   "Frozen rain from thunderheads"
+  ],
+  "answerIndex": 0,
+  "explanation": "Sleet forms when snow melts in a warm layer, then refreezes into ice pellets in a cold layer near the ground.",
+  "source": "research",
+  "url": "https://www.nssl.noaa.gov/education/svrwx101/winter/types/"
+ },
+ {
+  "id": "w098",
+  "category": "Clouds & Weather Terms",
+  "topic": "Weather terms",
+  "question": "'Freezing rain' happens when:",
+  "choices": [
+   "Drops fall into a subfreezing layer and freeze on contact",
+   "Drops freeze into pellets halfway down",
+   "Snow melts before landing",
+   "Hail grows in an updraft"
+  ],
+  "answerIndex": 0,
+  "explanation": "Freezing rain is liquid until it hits cold ground, trees, and power lines \u2014 then it freezes instantly into a glaze of ice.",
+  "source": "research",
+  "url": "https://www.nssl.noaa.gov/education/svrwx101/winter/types/"
+ },
+ {
+  "id": "w099",
+  "category": "Clouds & Weather Terms",
+  "topic": "Weather terms",
+  "question": "What is 'fog' at an airport measured for?",
+  "choices": [
+   "Visibility for aviation",
+   "Cloud color",
+   "Dew depth",
+   "Hail risk"
+  ],
+  "answerIndex": 0,
+  "explanation": "Airports track fog by visibility \u2014 how far you can see \u2014 because dense fog can close a runway.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/whats-the-difference-between-fog-and-clouds"
+ },
+ {
+  "id": "w100",
+  "category": "Clouds & Weather Terms",
+  "topic": "Cloud forecasting",
+  "question": "Dark, flat, gray clouds covering the sky most often mean:",
+  "choices": [
+   "Little sunlight and possible steady precipitation",
+   "A heat wave",
+   "Tornadoes within minutes",
+   "Extreme drought"
+  ],
+  "answerIndex": 0,
+  "explanation": "Thick stratus-family cover blocks sunlight and often drizzles \u2014 gloomy skies usually mean moisture overhead.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/types-of-clouds"
+ },
+ {
+  "id": "w101",
+  "category": "Clouds & Weather Terms",
+  "topic": "Cloud composition",
+  "question": "The tops of tall thunderstorm clouds can reach heights where they are made of:",
+  "choices": [
+   "Ice crystals",
+   "Liquid raindrops only",
+   "Dust",
+   "Volcanic ash"
+  ],
+  "answerIndex": 0,
+  "explanation": "Cumulonimbus towers grow so high into the cold upper atmosphere that their tops flatten into an anvil of ice crystals.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/types-of-clouds"
+ },
+ {
+  "id": "w102",
+  "category": "Clouds & Weather Terms",
+  "topic": "Weather terms",
+  "question": "Which term means 'the state of the atmosphere at a place and time'?",
+  "choices": [
+   "Weather",
+   "Climate",
+   "Humidity",
+   "Front"
+  ],
+  "answerIndex": 0,
+  "explanation": "Weather is the short-term atmosphere right now; climate is the pattern of weather over long periods.",
+  "source": "research",
+  "url": "https://climate.ncsu.edu/learn/how-do-we-measure-the-weather-and-climate/"
+ },
+ {
+  "id": "w103",
+  "category": "Weather Patterns & Seasons",
+  "topic": "Air masses",
+  "question": "An air mass that forms over warm ocean picks up:",
+  "choices": [
+   "Warm, moist air",
+   "Cold, dry air",
+   "Cold, moist air",
+   "Warm, dry air"
+  ],
+  "answerIndex": 0,
+  "explanation": "Air masses take on the character of their source region. Over a warm ocean, that means warm and moist \u2014 a maritime tropical (mT) air mass.",
+  "source": "research",
+  "url": "https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Atmospheric_Processes_and_Phenomena/11:_Fronts_and_Airmasses/11.02:_Air_Masses"
+ },
+ {
+  "id": "w104",
+  "category": "Weather Patterns & Seasons",
+  "topic": "Air masses",
+  "question": "In air-mass names, 'c' stands for:",
+  "choices": [
+   "Continental (dry)",
+   "Cold",
+   "Coastal",
+   "Cyclonic"
+  ],
+  "answerIndex": 0,
+  "explanation": "The first letter says where an air mass forms: 'c' for continental (dry land) or 'm' for maritime (ocean). A cP mass is cold and dry from the north.",
+  "source": "research",
+  "url": "https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Atmospheric_Processes_and_Phenomena/11:_Fronts_and_Airmasses/11.02:_Air_Masses"
+ },
+ {
+  "id": "w105",
+  "category": "Weather Patterns & Seasons",
+  "topic": "Air masses",
+  "question": "A continental polar (cP) air mass arriving in Georgia in January would bring:",
+  "choices": [
+   "Cold, dry weather",
+   "Warm, humid weather",
+   "Steamy heat",
+   "Record rain"
+  ],
+  "answerIndex": 0,
+  "explanation": "cP air masses form over cold land in the north \u2014 dry and frigid. When they sweep south, they bring cold snaps.",
+  "source": "research",
+  "url": "https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Atmospheric_Processes_and_Phenomena/11:_Fronts_and_Airmasses/11.02:_Air_Masses"
+ },
+ {
+  "id": "w106",
+  "category": "Weather Patterns & Seasons",
+  "topic": "Fronts",
+  "question": "A front is:",
+  "choices": [
+   "The boundary between two air masses",
+   "A line of thunderstorms only",
+   "The edge of a hurricane",
+   "Where wind speeds double"
+  ],
+  "answerIndex": 0,
+  "explanation": "A front is the transition zone where air masses of different temperature and humidity meet \u2014 and where most of our weather happens.",
+  "source": "research",
+  "url": "https://www.weather.gov/glossary/index.php?word=front"
+ },
+ {
+  "id": "w107",
+  "category": "Weather Patterns & Seasons",
+  "topic": "Fronts",
+  "question": "When a cold air mass advances and pushes under a warm air mass, you get a:",
+  "choices": [
+   "Cold front",
+   "Warm front",
+   "Stationary front",
+   "Occluded front"
+  ],
+  "answerIndex": 0,
+  "explanation": "Cold air is denser, so it wedges under warm air, lifting it sharply \u2014 often sparking thunderstorms along a cold front.",
+  "source": "research",
+  "url": "https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Atmospheric_Processes_and_Phenomena/11:_Fronts_and_Airmasses/11.03:_Surface_Fronts"
+ },
+ {
+  "id": "w108",
+  "category": "Weather Patterns & Seasons",
+  "topic": "Fronts",
+  "question": "When warm air rides up and over a retreating cold air mass, the boundary is a:",
+  "choices": [
+   "Warm front",
+   "Cold front",
+   "Dry line",
+   "Squall line"
+  ],
+  "answerIndex": 0,
+  "explanation": "Warm air glides gently up over cold air at a warm front, bringing wide bands of steady rain ahead of the boundary.",
+  "source": "research",
+  "url": "https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Atmospheric_Processes_and_Phenomena/11:_Fronts_and_Airmasses/11.03:_Surface_Fronts"
+ },
+ {
+  "id": "w109",
+  "category": "Weather Patterns & Seasons",
+  "topic": "Fronts",
+  "question": "A front that neither advances nor retreats is called:",
+  "choices": [
+   "A stationary front",
+   "An occluded front",
+   "A gust front",
+   "A dry line"
+  ],
+  "answerIndex": 0,
+  "explanation": "When opposing air masses stall, the front barely moves \u2014 and the along-front rain can persist for days.",
+  "source": "research",
+  "url": "https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Atmospheric_Processes_and_Phenomena/11:_Fronts_and_Airmasses/11.03:_Surface_Fronts"
+ },
+ {
+  "id": "w110",
+  "category": "Weather Patterns & Seasons",
+  "topic": "Fronts",
+  "question": "When a cold front catches up to a warm front and lifts the warm air completely off the ground, it becomes an:",
+  "choices": [
+   "Occluded front",
+   "Stationary front",
+   "Cold front",
+   "Back-door front"
+  ],
+  "answerIndex": 0,
+  "explanation": "Faster cold fronts overtake warm fronts, and the warm air gets 'occluded' \u2014 lifted off the surface between two colder masses.",
+  "source": "research",
+  "url": "https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Atmospheric_Processes_and_Phenomena/11:_Fronts_and_Airmasses/11.03:_Surface_Fronts"
+ },
+ {
+  "id": "w111",
+  "category": "Weather Patterns & Seasons",
+  "topic": "Fronts",
+  "question": "After a cold front passes in Georgia, you'd typically expect:",
+  "choices": [
+   "Cooler, clearer air",
+   "Hotter, more humid air",
+   "Exactly the same weather",
+   "Hurricane-force winds for weeks"
+  ],
+  "answerIndex": 0,
+  "explanation": "Cold fronts replace warm humid air with cooler, drier air \u2014 skies usually clear after the front's storms pass.",
+  "source": "research",
+  "url": "https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Atmospheric_Processes_and_Phenomena/11:_Fronts_and_Airmasses/11.03:_Surface_Fronts"
+ },
+ {
+  "id": "w112",
+  "category": "Weather Patterns & Seasons",
+  "topic": "Highs and lows",
+  "question": "Air circulating around a LOW-pressure center in the Northern Hemisphere flows:",
+  "choices": [
+   "Counterclockwise and inward",
+   "Clockwise and outward",
+   "Clockwise and inward",
+   "Straight up only"
+  ],
+  "answerIndex": 0,
+  "explanation": "Lows spin counterclockwise and inward (in the Northern Hemisphere). Rising air inside lows makes clouds and storms.",
+  "source": "research",
+  "url": "https://www.weather.gov/lmk/basic-fronts"
+ },
+ {
+  "id": "w113",
+  "category": "Weather Patterns & Seasons",
+  "topic": "Highs and lows",
+  "question": "Air circulating around a HIGH-pressure center flows:",
+  "choices": [
+   "Clockwise and outward, with sinking air",
+   "Counterclockwise and inward",
+   "Clockwise and inward",
+   "Randomly"
+  ],
+  "answerIndex": 0,
+  "explanation": "Highs (anticyclones) spin clockwise and outward in the Northern Hemisphere. Sinking air inside highs brings fair weather.",
+  "source": "research",
+  "url": "https://www.weather.gov/glossary/index.php?word=anticyclone"
+ },
+ {
+  "id": "w114",
+  "category": "Weather Patterns & Seasons",
+  "topic": "Highs and lows",
+  "question": "Which pressure system usually brings cloudy, stormy weather?",
+  "choices": [
+   "Low pressure",
+   "High pressure",
+   "Either \u2014 they're identical",
+   "Neither"
+  ],
+  "answerIndex": 0,
+  "explanation": "Low pressure means air rises, cools, and condenses \u2014 clouds and precipitation. High pressure means sinking air and fair skies.",
+  "source": "research",
+  "url": "https://www.weather.gov/lmk/basic-fronts"
+ },
+ {
+  "id": "w115",
+  "category": "Weather Patterns & Seasons",
+  "topic": "Highs and lows",
+  "question": "A weather map marked with a big blue 'H' tells you that area has:",
+  "choices": [
+   "High pressure and generally fair weather",
+   "Hurricane winds",
+   "Heavy rain",
+   "Hail in progress"
+  ],
+  "answerIndex": 0,
+  "explanation": "H marks high pressure. Air sinks, spreads clockwise outward, and clouds tend to burn away.",
+  "source": "research",
+  "url": "https://www.weather.gov/glossary/index.php?word=anticyclone"
+ },
+ {
+  "id": "w116",
+  "category": "Weather Patterns & Seasons",
+  "topic": "Jet stream",
+  "question": "Jet streams are:",
+  "choices": [
+   "Narrow bands of fast-moving high-altitude wind",
+   "River-like currents in the ocean",
+   "Storms that orbit the poles",
+   "Layers of ozone"
+  ],
+  "answerIndex": 0,
+  "explanation": "Jet streams are rivers of fast wind high in the atmosphere, forming where warm and cold air masses meet.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/what-the-jet-stream"
+ },
+ {
+  "id": "w117",
+  "category": "Weather Patterns & Seasons",
+  "topic": "Jet stream",
+  "question": "In which direction do jet streams generally flow?",
+  "choices": [
+   "West to east",
+   "East to west",
+   "North to south",
+   "They don't move"
+  ],
+  "answerIndex": 0,
+  "explanation": "Jet streams flow west-to-east around the globe, shepherding storm systems across the country.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/what-the-jet-stream"
+ },
+ {
+  "id": "w118",
+  "category": "Weather Patterns & Seasons",
+  "topic": "Jet stream",
+  "question": "How many major jet streams circle each hemisphere's mid-latitudes and subtropics?",
+  "choices": [
+   "Two in each hemisphere region discussed: polar and subtropical jets",
+   "Exactly one",
+   "Eight",
+   "They don't exist"
+  ],
+  "answerIndex": 0,
+  "explanation": "NOAA describes polar and subtropical jet streams \u2014 bands of fast wind at the boundaries between different air masses.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/what-the-jet-stream"
+ },
+ {
+  "id": "w119",
+  "category": "Weather Patterns & Seasons",
+  "topic": "Jet stream",
+  "question": "Why do forecasters care about the jet stream?",
+  "choices": [
+   "It steers surface weather systems across the continent",
+   "It creates tides",
+   "It measures rainfall",
+   "It only affects airplanes"
+  ],
+  "answerIndex": 0,
+  "explanation": "The jet stream steers storms at the surface. When it weakens or buckles, weather systems slow down and extremes linger.",
+  "source": "research",
+  "url": "https://www.climate.gov/news-features/blogs/enso/what-jet-stream"
+ },
+ {
+  "id": "w120",
+  "category": "Weather Patterns & Seasons",
+  "topic": "Seasons",
+  "question": "In Georgia, which season has the shortest daylight?",
+  "choices": [
+   "Winter",
+   "Summer",
+   "Spring",
+   "Fall"
+  ],
+  "answerIndex": 0,
+  "explanation": "Around the winter solstice, Georgia's hemisphere tilts farthest from the Sun \u2014 the year's shortest day and longest night.",
+  "source": "research",
+  "url": "https://www.weather.gov/cle/seasons"
+ },
+ {
+  "id": "w121",
+  "category": "Weather Patterns & Seasons",
+  "topic": "Seasons",
+  "question": "Why does sunlight arrive more directly in summer?",
+  "choices": [
+   "Earth's tilt leans that hemisphere toward the Sun",
+   "Earth gets closer to the Sun",
+   "The Sun grows brighter",
+   "The atmosphere thins out"
+  ],
+  "answerIndex": 0,
+  "explanation": "Tilted toward the Sun means rays hit more directly and days run longer \u2014 both concentrate more energy.",
+  "source": "research",
+  "url": "https://spaceplace.nasa.gov/seasons/en/"
+ },
+ {
+  "id": "w122",
+  "category": "Weather Patterns & Seasons",
+  "topic": "Seasons",
+  "question": "The two equinoxes occur around:",
+  "choices": [
+   "March 20\u201321 and September 22\u201323",
+   "January 1 and July 4",
+   "June 21 and December 21",
+   "April 15 and October 15"
+  ],
+  "answerIndex": 0,
+  "explanation": "Equinoxes fall near the spring and fall dates, when the Sun stands over the equator and day/night balance out.",
+  "source": "research",
+  "url": "https://www.weather.gov/cle/seasons"
+ },
+ {
+  "id": "w123",
+  "category": "Weather Patterns & Seasons",
+  "topic": "Seasons",
+  "question": "When it is summer in Georgia, it is winter in Australia because:",
+  "choices": [
+   "The hemispheres tilt toward or away from the Sun oppositely",
+   "Australia is farther from the Sun",
+   "The Earth's spin reverses",
+   "Ozone differs between hemispheres"
+  ],
+  "answerIndex": 0,
+  "explanation": "One hemisphere's tilt-toward-Sun summer is the other's tilt-away winter. Seasons are opposite across the equator.",
+  "source": "research",
+  "url": "https://spaceplace.nasa.gov/seasons/en/"
+ },
+ {
+  "id": "w124",
+  "category": "Weather Patterns & Seasons",
+  "topic": "Weather patterns",
+  "question": "Middle-latitude weather in the United States generally moves:",
+  "choices": [
+   "West to east",
+   "East to west",
+   "North to south only",
+   "In circles"
+  ],
+  "answerIndex": 0,
+  "explanation": "Prevailing westerlies and the jet stream push storms and fronts across the U.S. from west to east.",
+  "source": "research",
+  "url": "https://www.climate.gov/news-features/blogs/enso/what-jet-stream"
+ },
+ {
+  "id": "w125",
+  "category": "Weather Patterns & Seasons",
+  "topic": "Weather patterns",
+  "question": "A line of thunderstorms along or ahead of a cold front is called a:",
+  "choices": [
+   "Squall line",
+   "Halo",
+   "Dew line",
+   "Anvil arch"
+  ],
+  "answerIndex": 0,
+  "explanation": "Cold fronts lift warm air violently, often organizing storms into a fast-moving squall line with gusty winds.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/severe-weather/what-gust-front"
+ },
+ {
+  "id": "w126",
+  "category": "Weather Patterns & Seasons",
+  "topic": "Weather patterns",
+  "question": "The leading edge of a storm's cool, spreading air is called a:",
+  "choices": [
+   "Gust front",
+   "Warm front",
+   "Occlusion",
+   "Ridge line"
+  ],
+  "answerIndex": 0,
+  "explanation": "Storm-cooled air spreads out like a bulldozer, and its leading edge \u2014 the gust front \u2014 can spark sudden winds and new storms ahead.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/severe-weather/what-gust-front"
+ },
+ {
+  "id": "w127",
+  "category": "Weather Patterns & Seasons",
+  "topic": "Forecasting",
+  "question": "If a cold front is 100 miles away and moving 30 mph, about when does it arrive?",
+  "choices": [
+   "In roughly 3 hours",
+   "In 30 minutes",
+   "In 10 hours",
+   "In 3 days"
+  ],
+  "answerIndex": 0,
+  "explanation": "Time = distance \u00f7 speed. 100 miles at 30 mph is about 3.3 hours \u2014 exactly the kind of storm-motion problem the 2027 directions allow.",
+  "source": "research",
+  "url": "https://www.weather.gov/lmk/basic-fronts"
+ },
+ {
+  "id": "w128",
+  "category": "Weather Patterns & Seasons",
+  "topic": "Forecasting",
+  "question": "A weather satellite shows the cloud pattern rotating around a low, with the cold front wrapping behind. The best short-term forecast is:",
+  "choices": [
+   "Storms will move with the system, bringing rain then cooler air",
+   "Fair weather for a week",
+   "No change \u2014 fronts don't move",
+   "Snow in Georgia within hours, guaranteed"
+  ],
+  "answerIndex": 0,
+  "explanation": "Following the trend: the low's circulation pulls the front through, so rain comes with the front, then cooler, clearer air follows.",
+  "source": "research",
+  "url": "https://climate.ncsu.edu/learn/how-do-we-measure-the-weather-and-climate/"
+ },
+ {
+  "id": "w129",
+  "category": "Weather Patterns & Seasons",
+  "topic": "Weather patterns",
+  "question": "Warm fronts usually bring precipitation:",
+  "choices": [
+   "Ahead of the surface front, in wide steady bands",
+   "Only behind the front",
+   "In violent 5-minute bursts",
+   "Nowhere \u2014 warm fronts are dry"
+  ],
+  "answerIndex": 0,
+  "explanation": "Warm air riding over cold air cools gradually, producing broad areas of steady rain well ahead of the surface boundary.",
+  "source": "research",
+  "url": "https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Atmospheric_Processes_and_Phenomena/11:_Fronts_and_Airmasses/11.03:_Surface_Fronts"
+ },
+ {
+  "id": "w130",
+  "category": "Weather Patterns & Seasons",
+  "topic": "Highs and lows",
+  "question": "A mid-latitude cyclone is:",
+  "choices": [
+   "A large low-pressure system with fronts that brings changing weather",
+   "A small whirlpool over water",
+   "A hurricane that forms in Georgia",
+   "A high-pressure fair-weather cell"
+  ],
+  "answerIndex": 0,
+  "explanation": "Mid-latitude cyclones are the migrating lows on weather maps \u2014 complete with warm and cold fronts \u2014 steering our day-to-day weather.",
+  "source": "research",
+  "url": "https://www.weather.gov/glossary/index.php?word=cyclone"
+ },
+ {
+  "id": "w131",
+  "category": "Weather Patterns & Seasons",
+  "topic": "Highs and lows",
+  "question": "Air flowing INTO a low pressure center must:",
+  "choices": [
+   "Rise, cool, and form clouds",
+   "Sink and warm",
+   "Stop moving",
+   "Turn into rain immediately"
+  ],
+  "answerIndex": 0,
+  "explanation": "Converging air in a low has nowhere to go but up. Rising air cools, condenses, and makes clouds and storms.",
+  "source": "research",
+  "url": "https://www.weather.gov/glossary/index.php?word=cyclone"
+ },
+ {
+  "id": "w132",
+  "category": "Weather Patterns & Seasons",
+  "topic": "Seasons",
+  "question": "Which statement about Earth and the Sun is true?",
+  "choices": [
+   "Earth's distance from the Sun changes only slightly over the year",
+   "Earth's distance from the Sun causes the seasons",
+   "The Sun's size changes with the seasons",
+   "Earth's tilt changes with the seasons"
+  ],
+  "answerIndex": 0,
+  "explanation": "Perihelion and aphelion differ by only about 3 million miles \u2014 too little to matter. Tilt, not distance, makes seasons.",
+  "source": "research",
+  "url": "https://spaceplace.nasa.gov/seasons/en/"
+ },
+ {
+  "id": "w133",
+  "category": "Severe Weather",
+  "topic": "Thunderstorm ingredients",
+  "question": "The three ingredients for a thunderstorm are moisture, unstable air, and:",
+  "choices": [
+   "A lifting mechanism",
+   "A cold ocean current",
+   "Sand from the desert",
+   "Ozone"
+  ],
+  "answerIndex": 0,
+  "explanation": "Thunderstorms need moist air, unstable air that keeps rising, and a 'nudge' \u2014 a front, mountain, or boundary that lifts it.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/severe-weather/what-causes-thunderstorm"
+ },
+ {
+  "id": "w134",
+  "category": "Severe Weather",
+  "topic": "Thunderstorm stages",
+  "question": "Which is the correct order of a thunderstorm's life cycle?",
+  "choices": [
+   "Developing \u2192 mature \u2192 dissipating",
+   "Mature \u2192 developing \u2192 dissipating",
+   "Dissipating \u2192 mature \u2192 developing",
+   "Developing \u2192 dissipating \u2192 mature"
+  ],
+  "answerIndex": 0,
+  "explanation": "Storms grow (developing), peak with both updrafts and downdrafts (mature), then rain cuts off the updraft and they fade (dissipating).",
+  "source": "research",
+  "url": "https://www.nssl.noaa.gov/education/svrwx101/thunderstorms/"
+ },
+ {
+  "id": "w135",
+  "category": "Severe Weather",
+  "topic": "Thunderstorm stages",
+  "question": "During which stage is a thunderstorm most dangerous?",
+  "choices": [
+   "The mature stage",
+   "The developing stage",
+   "The dissipating stage",
+   "All stages are equal"
+  ],
+  "answerIndex": 0,
+  "explanation": "The mature stage has both updrafts and downdrafts running \u2014 heavy rain, lightning, hail, and gusts all at once.",
+  "source": "research",
+  "url": "https://www.nssl.noaa.gov/education/svrwx101/thunderstorms/"
+ },
+ {
+  "id": "w136",
+  "category": "Severe Weather",
+  "topic": "Thunderstorm mechanics",
+  "question": "What keeps a thunderstorm's updraft going?",
+  "choices": [
+   "Warm, moist air continuing to rise",
+   "Cold air rising from the ground",
+   "The jet stream pulling air up",
+   "Ozone pushing air upward"
+  ],
+  "answerIndex": 0,
+  "explanation": "Warm moist air is less dense than its surroundings, so it keeps rising \u2014 that buoyancy powers the storm's updraft.",
+  "source": "research",
+  "url": "https://www.nssl.noaa.gov/education/svrwx101/thunderstorms/"
+ },
+ {
+  "id": "w137",
+  "category": "Severe Weather",
+  "topic": "Thunderstorm definition",
+  "question": "The National Weather Service calls a thunderstorm 'severe' if it has hail 1 inch or larger and/or winds of at least:",
+  "choices": [
+   "58 mph",
+   "35 mph",
+   "74 mph",
+   "100 mph"
+  ],
+  "answerIndex": 0,
+  "explanation": "Official severe criteria: hail \u2265 1 inch (about quarter-size) or winds \u2265 58 mph \u2014 or a tornado.",
+  "source": "research",
+  "url": "https://www.weather.gov/safety/thunderstorm"
+ },
+ {
+  "id": "w138",
+  "category": "Severe Weather",
+  "topic": "Lightning",
+  "question": "Lightning forms when:",
+  "choices": [
+   "Built-up electric charges in a cloud discharge",
+   "Two clouds physically collide",
+   "Rain freezes in midair",
+   "The Sun charges the air"
+  ],
+  "answerIndex": 0,
+  "explanation": "Collisions inside clouds separate electric charge \u2014 negative below, positive above \u2014 until a giant spark equalizes it: lightning.",
+  "source": "research",
+  "url": "https://www.nssl.noaa.gov/education/svrwx101/lightning/"
+ },
+ {
+  "id": "w139",
+  "category": "Severe Weather",
+  "topic": "Lightning",
+  "question": "Most cloud-to-ground lightning moves negative charge from the cloud to the:",
+  "choices": [
+   "Ground",
+   "Sun",
+   "Ionosphere only",
+   "Nearest airplane"
+  ],
+  "answerIndex": 0,
+  "explanation": "Negative charge spreads down from the cloud base and is attracted to positive charge on the ground \u2014 the strike completes the circuit.",
+  "source": "research",
+  "url": "https://www.nssl.noaa.gov/education/svrwx101/lightning/"
+ },
+ {
+  "id": "w140",
+  "category": "Severe Weather",
+  "topic": "Thunder",
+  "question": "Thunder is produced when:",
+  "choices": [
+   "Superheated air around a lightning channel explosively expands",
+   "Clouds bump into each other",
+   "Rain hits the ground hard",
+   "Lightning cools the air instantly"
+  ],
+  "answerIndex": 0,
+  "explanation": "A lightning channel heats air to tens of thousands of degrees in a flash. The air expands like a shockwave \u2014 that boom is thunder.",
+  "source": "research",
+  "url": "https://www.nssl.noaa.gov/education/svrwx101/lightning/"
+ },
+ {
+  "id": "w141",
+  "category": "Severe Weather",
+  "topic": "Thunder",
+  "question": "Light travels much faster than sound, so the flash you see arrives:",
+  "choices": [
+   "Before the thunder you hear",
+   "After the thunder",
+   "At the same time as thunder",
+   "Only if thunder is far away"
+  ],
+  "answerIndex": 0,
+  "explanation": "Light reaches you almost instantly; sound crawls at about a fifth of a mile per second \u2014 so you always see lightning first.",
+  "source": "research",
+  "url": "https://www.nssl.noaa.gov/education/svrwx101/lightning/"
+ },
+ {
+  "id": "w142",
+  "category": "Severe Weather",
+  "topic": "Lightning safety distance",
+  "question": "If you count 5 seconds between a flash and the thunder, the lightning struck about:",
+  "choices": [
+   "1 mile away",
+   "5 miles away",
+   "50 miles away",
+   "500 feet away"
+  ],
+  "answerIndex": 0,
+  "explanation": "Sound travels roughly 1 mile in 5 seconds. Flash-to-bang counting gives you strike distance \u2014 5 seconds \u2248 1 mile.",
+  "source": "research",
+  "url": "https://www.nssl.noaa.gov/education/svrwx101/lightning/"
+ },
+ {
+  "id": "w143",
+  "category": "Severe Weather",
+  "topic": "Hail",
+  "question": "Hail grows inside thunderstorms when:",
+  "choices": [
+   "Updrafts carry droplets up into repeating freeze layers",
+   "Raindrops freeze instantly in the cloud",
+   "Ice cubes fall from planes",
+   "Static electricity freezes rain"
+  ],
+  "answerIndex": 0,
+  "explanation": "Updrafts fling raindrops upward; each trip into colder air adds an ice layer, like an onion, until the hail is too heavy and falls.",
+  "source": "research",
+  "url": "https://www.nssl.noaa.gov/education/svrwx101/hail/"
+ },
+ {
+  "id": "w144",
+  "category": "Severe Weather",
+  "topic": "Hail",
+  "question": "Cut open, a large hailstone shows:",
+  "choices": [
+   "Alternating clear and cloudy ice rings",
+   "A solid metal core",
+   "Only bubbles",
+   "Layers of dust and sand"
+  ],
+  "answerIndex": 0,
+  "explanation": "Each ring marks a trip through a different part of the storm \u2014 clear ice forms in slow, clean freezes; cloudy ice traps air bubbles.",
+  "source": "research",
+  "url": "https://www.nssl.noaa.gov/education/svrwx101/hail/"
+ },
+ {
+  "id": "w145",
+  "category": "Severe Weather",
+  "topic": "Hail",
+  "question": "Hail is officially 'severe' when stones reach at least:",
+  "choices": [
+   "1 inch in diameter (about quarter-size)",
+   "\u00bd inch (pea-size)",
+   "3 inches (baseball-size)",
+   "\u215b inch (lentil-size)"
+  ],
+  "answerIndex": 0,
+  "explanation": "The NWS severe threshold is 1-inch hail \u2014 roughly quarter-size \u2014 or winds of 58 mph.",
+  "source": "research",
+  "url": "https://www.nssl.noaa.gov/education/svrwx101/hail/"
+ },
+ {
+  "id": "w146",
+  "category": "Severe Weather",
+  "topic": "Hail",
+  "question": "Why does hail fall in summer if it forms from ice?",
+  "choices": [
+   "Summer storms have the strong updrafts needed to lift hailstones",
+   "Ice doesn't melt in clouds",
+   "Hail forms only in summer",
+   "Ground heat pushes hail down"
+  ],
+  "answerIndex": 0,
+  "explanation": "Hail needs powerful thunderstorm updrafts \u2014 most common in spring and summer when warm, unstable air dominates.",
+  "source": "research",
+  "url": "https://www.nssl.noaa.gov/education/svrwx101/hail/"
+ },
+ {
+  "id": "w147",
+  "category": "Severe Weather",
+  "topic": "Tornadoes",
+  "question": "A tornado is best described as:",
+  "choices": [
+   "A violently rotating column of air reaching from cloud to ground",
+   "A sudden straight-line wind burst",
+   "A giant hailstorm",
+   "A low-pressure cell over water"
+  ],
+  "answerIndex": 0,
+  "explanation": "Tornadoes are rotating columns of air in contact with the ground, usually beneath a thunderstorm. A funnel that hasn't touched down is a funnel cloud.",
+  "source": "research",
+  "url": "https://www.nssl.noaa.gov/education/svrwx101/tornadoes/"
+ },
+ {
+  "id": "w148",
+  "category": "Severe Weather",
+  "topic": "Tornadoes",
+  "question": "Most strong tornadoes grow from thunderstorms called:",
+  "choices": [
+   "Supercells",
+   "Squall lines only",
+   "Hurricanes",
+   "Derechos"
+  ],
+  "answerIndex": 0,
+  "explanation": "Supercells are thunderstorms with a rotating updraft (mesocyclone) \u2014 the cradle of most significant tornadoes.",
+  "source": "research",
+  "url": "https://www.nssl.noaa.gov/education/svrwx101/tornadoes/"
+ },
+ {
+  "id": "w149",
+  "category": "Severe Weather",
+  "topic": "Tornadoes",
+  "question": "Tornado strength is rated using the:",
+  "choices": [
+   "Enhanced Fujita (EF) Scale based on damage",
+   "Richter Scale",
+   "Saffir-Simpson Scale",
+   "Beaufort Scale"
+  ],
+  "answerIndex": 0,
+  "explanation": "Surveyors rate tornadoes EF0\u2013EF5 by the damage they leave behind \u2014 wind is estimated from what the storm destroyed.",
+  "source": "research",
+  "url": "https://www.nssl.noaa.gov/education/svrwx101/tornadoes/"
+ },
+ {
+  "id": "w150",
+  "category": "Severe Weather",
+  "topic": "Tornadoes",
+  "question": "On the Enhanced Fujita Scale, the strongest tornadoes are rated:",
+  "choices": [
+   "EF5",
+   "EF10",
+   "F1",
+   "EF9"
+  ],
+  "answerIndex": 0,
+  "explanation": "EF5 is the top rating \u2014 tornadoes with estimated winds above 200 mph that can level well-built structures.",
+  "source": "research",
+  "url": "https://www.nssl.noaa.gov/education/svrwx101/tornadoes/"
+ },
+ {
+  "id": "w151",
+  "category": "Severe Weather",
+  "topic": "Tornadoes",
+  "question": "Roughly how many tornadoes does the United States average each year?",
+  "choices": [
+   "About 1,000",
+   "About 10",
+   "About 100,000",
+   "Exactly 50"
+  ],
+  "answerIndex": 0,
+  "explanation": "The U.S. \u2014 tornado capital of the world \u2014 averages around 1,000 tornado reports per year.",
+  "source": "research",
+  "url": "https://www.weather.gov/lmk/tornadoesfaq"
+ },
+ {
+  "id": "w152",
+  "category": "Severe Weather",
+  "topic": "Tornadoes",
+  "question": "How is a tornado confirmed after an event?",
+  "choices": [
+   "A survey team documents tornado damage on the ground",
+   "Radar alone is always enough",
+   "It must be photographed",
+   "The wind speed exceeds 100 mph"
+  ],
+  "answerIndex": 0,
+  "explanation": "Damage indicators plus radar hints get verified: a survey team inspects the ground track before an event is officially a tornado.",
+  "source": "research",
+  "url": "https://www.weather.gov/lmk/tornadoesfaq"
+ },
+ {
+  "id": "w153",
+  "category": "Severe Weather",
+  "topic": "Straight-line winds",
+  "question": "Damaging winds that are NOT from a tornado are called:",
+  "choices": [
+   "Straight-line winds",
+   "Vortex winds",
+   "Cyclonic winds",
+   "Tornadic gusts"
+  ],
+  "answerIndex": 0,
+  "explanation": "Thunderstorm downdrafts spread damage in one direction \u2014 straight-line winds \u2014 and can rival tornado winds in strength.",
+  "source": "research",
+  "url": "https://www.nssl.noaa.gov/education/svrwx101/wind/"
+ },
+ {
+  "id": "w154",
+  "category": "Severe Weather",
+  "topic": "Downbursts",
+  "question": "A localized column of sinking air that blasts down and spreads out at the ground is a:",
+  "choices": [
+   "Downburst",
+   "Tornado",
+   "Waterspout",
+   "Heat burst"
+  ],
+  "answerIndex": 0,
+  "explanation": "Rain-cooled air becomes dense and plunges, hitting the ground and fanning out \u2014 a downburst that can snap trees like a tornado.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/our-environment/severe-weather/thunderstorms"
+ },
+ {
+  "id": "w155",
+  "category": "Severe Weather",
+  "topic": "Downbursts",
+  "question": "Downburst damage patterns differ from tornado damage because downburst winds:",
+  "choices": [
+   "Spread outward in one direction from the impact point",
+   "Rotate in a tight circle",
+   "Only hit water",
+   "Are always weaker than EF0"
+  ],
+  "answerIndex": 0,
+  "explanation": "Surveyors read damage directions: straight-line/downburst damage fans out one way; tornado damage swirls in multiple directions.",
+  "source": "research",
+  "url": "https://www.nssl.noaa.gov/education/svrwx101/wind/"
+ },
+ {
+  "id": "w156",
+  "category": "Severe Weather",
+  "topic": "Derechos",
+  "question": "A derecho is:",
+  "choices": [
+   "A widespread, long-lived windstorm of fast straight-line winds",
+   "A rotating ocean storm",
+   "A giant hailstorm",
+   "A sudden freeze after a warm spell"
+  ],
+  "answerIndex": 0,
+  "explanation": "Derechos are bundles of fast-moving severe thunderstorms producing hundreds of miles of straight-line wind damage.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/severe-weather/what-derecho"
+ },
+ {
+  "id": "w157",
+  "category": "Severe Weather",
+  "topic": "Derechos",
+  "question": "On radar, a mature derecho often looks like a:",
+  "choices": [
+   "Bow echo \u2014 an arrowhead-shaped line of storms",
+   "Spiral",
+   "Single dot",
+   "Circular blob"
+  ],
+  "answerIndex": 0,
+  "explanation": "The storm line bulges forward where winds are strongest, giving radar the distinctive bow (bow echo) shape.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/severe-weather/what-derecho"
+ },
+ {
+  "id": "w158",
+  "category": "Severe Weather",
+  "topic": "Flooding",
+  "question": "The fastest-growing weather-related hazard in the U.S. is:",
+  "choices": [
+   "Flooding",
+   "Tornadoes",
+   "Hail",
+   "Blizzards"
+  ],
+  "answerIndex": 0,
+  "explanation": "Flooding kills more people each year than tornadoes and happens almost anywhere rain concentrates \u2014 or snowmelt raises rivers.",
+  "source": "research",
+  "url": "https://www.nssl.noaa.gov/education/svrwx101/floods/"
+ },
+ {
+  "id": "w159",
+  "category": "Severe Weather",
+  "topic": "Flash floods",
+  "question": "Flash floods develop quickly when:",
+  "choices": [
+   "Heavy rain falls on saturated or paved ground faster than it soaks in",
+   "Ocean tides surge",
+   "Lakes overflow slowly over weeks",
+   "Glaciers melt"
+  ],
+  "answerIndex": 0,
+  "explanation": "Cities and steep terrain can't absorb sudden downpours \u2014 pavement sheds water into streams that rise within minutes.",
+  "source": "research",
+  "url": "https://www.nssl.noaa.gov/education/svrwx101/floods/"
+ },
+ {
+  "id": "w160",
+  "category": "Severe Weather",
+  "topic": "Flash floods",
+  "question": "Which human action makes flash-flood risk worse?",
+  "choices": [
+   "Building on floodplains and adding pavement",
+   "Planting trees",
+   "Building levees",
+   "Creating wetlands"
+  ],
+  "answerIndex": 0,
+  "explanation": "Pavement and rooftops speed runoff, and homes in floodplains sit right in the water's path \u2014 more risk, more damage.",
+  "source": "research",
+  "url": "https://www.nssl.noaa.gov/education/svrwx101/floods/"
+ },
+ {
+  "id": "w161",
+  "category": "Severe Weather",
+  "topic": "Winter weather",
+  "question": "To be a blizzard, falling or blowing snow must combine with winds of at least 35 mph and visibility below:",
+  "choices": [
+   "\u00bc mile for 3 hours or more",
+   "5 miles for 1 hour",
+   "1 mile for 10 minutes",
+   "\u00bd mile for 24 hours"
+  ],
+  "answerIndex": 0,
+  "explanation": "The NWS blizzard criteria: sustained winds or frequent gusts \u2265 35 mph, falling/blowing snow, visibility < \u00bc mile, for 3+ hours. It's about wind, not snowfall.",
+  "source": "research",
+  "url": "https://www.nssl.noaa.gov/education/svrwx101/winter/types/"
+ },
+ {
+  "id": "w162",
+  "category": "Severe Weather",
+  "topic": "Winter weather",
+  "question": "Heavy, wet snow that accumulates roughly 10 inches per hour can cause:",
+  "choices": [
+   "Quick flood danger as it melts",
+   "No flooding ever",
+   "Hurricane-force winds",
+   "Immediately freezing rain"
+  ],
+  "answerIndex": 0,
+  "explanation": "Snowmelt floods: rapid melt (or rain-on-snow) sends huge volumes of water into streams \u2014 snowmelt is a major flood source.",
+  "source": "research",
+  "url": "https://www.nssl.noaa.gov/education/svrwx101/floods/"
+ },
+ {
+  "id": "w163",
+  "category": "Severe Weather",
+  "topic": "Hurricanes",
+  "question": "Hurricanes draw their energy (fuel) from:",
+  "choices": [
+   "Warm ocean water and moist air",
+   "Cold polar air",
+   "Lightning strikes",
+   "Underwater volcanoes"
+  ],
+  "answerIndex": 0,
+  "explanation": "Warm, moist ocean air rises and releases heat, powering the storm. Cut the heat supply and the hurricane weakens.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/severe-weather/how-does-hurricane-form"
+ },
+ {
+  "id": "w164",
+  "category": "Severe Weather",
+  "topic": "Hurricanes",
+  "question": "When a hurricane moves over land it:",
+  "choices": [
+   "Weakens because it loses its warm-water fuel",
+   "Gets stronger",
+   "Turns into a blizzard",
+   "Stays exactly the same"
+  ],
+  "answerIndex": 0,
+  "explanation": "Without warm ocean water feeding it, friction and dry air take over \u2014 hurricanes weaken over land (though their rain and winds still live).",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/severe-weather/how-does-hurricane-form"
+ },
+ {
+  "id": "w165",
+  "category": "Severe Weather",
+  "topic": "Hurricanes",
+  "question": "A tropical cyclone earns the name 'hurricane' when sustained winds reach:",
+  "choices": [
+   "74 mph",
+   "39 mph",
+   "58 mph",
+   "100 mph"
+  ],
+  "answerIndex": 0,
+  "explanation": "Tropical depression \u2192 tropical storm (39 mph) \u2192 hurricane (74 mph, Category 1 on the Saffir-Simpson Scale).",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/severe-weather/how-does-hurricane-form"
+ },
+ {
+  "id": "w166",
+  "category": "Severe Weather",
+  "topic": "Extreme events",
+  "question": "The most intense Atlantic hurricane on record \u2014 with the lowest measured pressure \u2014 was:",
+  "choices": [
+   "Hurricane Wilma (2005)",
+   "Hurricane Katrina (2005)",
+   "Hurricane Andrew (1992)",
+   "The Galveston storm (1900)"
+  ],
+  "answerIndex": 0,
+  "explanation": "Wilma dropped to an astonishingly low central pressure in 2005, making it the strongest Atlantic hurricane ever measured.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/severe-weather/the-most-extreme-weather-america"
+ },
+ {
+  "id": "w167",
+  "category": "Severe Weather",
+  "topic": "Extreme events",
+  "question": "El Ni\u00f1o affects U.S. weather by:",
+  "choices": [
+   "Shifting Pacific warm water and altering the jet stream pattern",
+   "Creating tornadoes in California",
+   "Cooling the entire Atlantic",
+   "Stopping all hurricanes"
+  ],
+  "answerIndex": 0,
+  "explanation": "El Ni\u00f1o's warm Pacific water reorganizes upper-air flow, steering storms on different tracks \u2014 wetter patterns hit parts of the U.S.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/severe-weather/the-most-extreme-weather-america"
+ },
+ {
+  "id": "w168",
+  "category": "Severe Weather",
+  "topic": "Gust fronts",
+  "question": "The cool, storm-chilled air spreading out ahead of a thunderstorm lifts warmer air and can trigger:",
+  "choices": [
+   "New towering cumulus and gusty winds",
+   "Immediate tornadoes every time",
+   "Permanent fair weather",
+   "Fog that lasts a week"
+  ],
+  "answerIndex": 0,
+  "explanation": "The gust front's cool air acts like a small cold front \u2014 wedging under warm air, spawning new storms and sudden wind shifts.",
+  "source": "research",
+  "url": "https://www.nesdis.noaa.gov/about/k-12-education/severe-weather/what-gust-front"
+ },
+ {
+  "id": "w169",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Alert ladder",
+  "question": "What is the correct order of increasing severity on the NWS alert ladder?",
+  "choices": [
+   "Advisory \u2192 Watch \u2192 Warning",
+   "Watch \u2192 Advisory \u2192 Warning",
+   "Warning \u2192 Watch \u2192 Advisory",
+   "Advisory \u2192 Warning \u2192 Watch"
+  ],
+  "answerIndex": 0,
+  "explanation": "Advisory means 'be aware \u2014 it may cause inconvenience'; watch means conditions are favorable; warning means it's happening or imminent \u2014 take action.",
+  "source": "research",
+  "url": "https://www.weather.gov/sjt/WatchWarningAdvisoryExplained"
+ },
+ {
+  "id": "w170",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Alert ladder",
+  "question": "A WATCH means:",
+  "choices": [
+   "Conditions are favorable for the hazard to develop",
+   "The hazard is happening right now",
+   "Nothing \u2014 watches are informational only",
+   "The hazard has ended"
+  ],
+  "answerIndex": 0,
+  "explanation": "A watch is a 'heads-up': the atmosphere could produce the hazard. Time to review your plan and keep an eye on forecasts.",
+  "source": "research",
+  "url": "https://www.weather.gov/sjt/WatchWarningAdvisoryExplained"
+ },
+ {
+  "id": "w171",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Alert ladder",
+  "question": "A WARNING means:",
+  "choices": [
+   "The hazard is imminent or already occurring \u2014 take action",
+   "Conditions are merely favorable",
+   "Expect minor inconvenience",
+   "The storm is over"
+  ],
+  "answerIndex": 0,
+  "explanation": "Warnings mean it's about to happen or is happening. Move to your plan of action now \u2014 don't wait.",
+  "source": "research",
+  "url": "https://www.weather.gov/sjt/WatchWarningAdvisoryExplained"
+ },
+ {
+  "id": "w172",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Alert ladder",
+  "question": "An ADVISORY is issued when the weather is:",
+  "choices": [
+   "Hazardous but less severe \u2014 mostly an inconvenience or caution",
+   "Perfect \u2014 no risks at all",
+   "Life-threatening everywhere",
+   "Only a rumor"
+  ],
+  "answerIndex": 0,
+  "explanation": "Advisories cover annoying or potentially dangerous-but-less-severe conditions \u2014 like low-lying flooding or repeated gusts \u2014 where caution is wise.",
+  "source": "research",
+  "url": "https://www.weather.gov/sjt/WatchWarningAdvisoryExplained"
+ },
+ {
+  "id": "w173",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Who issues alerts",
+  "question": "Who issues tornado warnings in the United States?",
+  "choices": [
+   "Local National Weather Service forecast offices",
+   "The President",
+   "County school districts",
+   "The National Hurricane Center only"
+  ],
+  "answerIndex": 0,
+  "explanation": "Your local NWS office watches radar and storm reports and issues warnings for its counties \u2014 that's why warnings are county- or city-specific.",
+  "source": "research",
+  "url": "https://www.weather.gov/safety/tornado-ww"
+ },
+ {
+  "id": "w174",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Tornado safety",
+  "question": "At the first sign of a tornado warning, the safest place indoors is:",
+  "choices": [
+   "A small interior room on the lowest floor, away from windows",
+   "By a picture window for a good view",
+   "The top floor attic",
+   "A mobile home"
+  ],
+  "answerIndex": 0,
+  "explanation": "Go low and internal: a closet, bathroom, or safe room on the lowest floor. Walls and the earth between you and the storm are your friends \u2014 never windows or mobile homes.",
+  "source": "research",
+  "url": "https://www.weather.gov/safety/tornado-ww"
+ },
+ {
+  "id": "w175",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Tornado safety",
+  "question": "Why are mobile homes especially dangerous during tornadoes?",
+  "choices": [
+   "They can be easily destroyed or overturned \u2014 occupants must find sturdier shelter",
+   "They move on their own",
+   "They attract lightning",
+   "They have no roofs"
+  ],
+  "answerIndex": 0,
+  "explanation": "NWS guidance is blunt: mobile homes offer no protection in a tornado. Leave and go to a sturdy building or pre-designated shelter.",
+  "source": "research",
+  "url": "https://www.weather.gov/safety/tornado-ww"
+ },
+ {
+  "id": "w176",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Tornado safety",
+  "question": "A tornado warning for your county means:",
+  "choices": [
+   "A tornado has been spotted or indicated by radar \u2014 move to shelter now",
+   "Tornadoes are possible later this week",
+   "You should watch the sky from a window",
+   "School is cancelled automatically"
+  ],
+  "answerIndex": 0,
+  "explanation": "Warnings are issued when a tornado is sighted or radar indicates rotation. The NWS stresses that tornadoes can't be outrun \u2014 shelter immediately.",
+  "source": "research",
+  "url": "https://www.weather.gov/safety/tornado-ww"
+ },
+ {
+  "id": "w177",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Severe thunderstorm alerts",
+  "question": "A severe thunderstorm WARNING means:",
+  "choices": [
+   "Severe weather \u2014 like quarter-size hail or damaging winds \u2014 is imminent or occurring",
+   "Severe weather is possible soon",
+   "Light rain is expected",
+   "A tornado has been confirmed"
+  ],
+  "answerIndex": 0,
+  "explanation": "Warnings are issued when severe criteria (hail \u2265 1 inch, winds \u2265 58 mph, or tornado) are observed or expected. Move away from windows and prepare to act.",
+  "source": "research",
+  "url": "https://www.weather.gov/safety/thunderstorm-ww"
+ },
+ {
+  "id": "w178",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Flood alerts",
+  "question": "A FLASH FLOOD WATCH means:",
+  "choices": [
+   "Conditions are right or nearly right for flash flooding to develop",
+   "Flooding is happening now everywhere",
+   "Rivers will crest in a month",
+   "Drought conditions exist"
+  ],
+  "answerIndex": 0,
+  "explanation": "A watch means the setup is favorable \u2014 ready to move to higher ground quickly if a warning follows.",
+  "source": "research",
+  "url": "https://www.weather.gov/safety/flood-watch-warning"
+ },
+ {
+  "id": "w179",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Flood alerts",
+  "question": "A FLASH FLOOD WARNING means:",
+  "choices": [
+   "Flash flooding is imminent or occurring \u2014 move to high ground now",
+   "Flooding might happen someday",
+   "Low-lying areas may get wet",
+   "Dams are failing"
+  ],
+  "answerIndex": 0,
+  "explanation": "Warnings mean act now: flash floods can develop in minutes. Move to high ground and never cross flooded roads.",
+  "source": "research",
+  "url": "https://www.weather.gov/safety/flood-watch-warning"
+ },
+ {
+  "id": "w180",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Flood safety",
+  "question": "The NWS flood slogan teaches you to never drive or walk into flooded roads because:",
+  "choices": [
+   "'Turn Around, Don't Drown' \u2014 surprisingly little moving water is enough to sweep you away",
+   "Floods damage windshield wipers",
+   "Roads are hard to see at night",
+   "It wastes gasoline"
+  ],
+  "answerIndex": 0,
+  "explanation": "Most flood deaths happen in vehicles. About 6 inches of moving water can knock an adult down; a foot can carry a car away.",
+  "source": "research",
+  "url": "https://www.weather.gov/safety/flood-turn-around-dont-drown"
+ },
+ {
+  "id": "w181",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Flood safety",
+  "question": "Roughly how deep does flowing water need to be to carry away most vehicles?",
+  "choices": [
+   "About 2 feet (about 12\u201318 inches is already dangerous)",
+   "About 6 feet",
+   "About 1 inch",
+   "Vehicles are never moved by water"
+  ],
+  "answerIndex": 0,
+  "explanation": "Turn Around Don't Drown: just 6 inches of moving water can knock you down, 12 inches can carry away many vehicles, and around 2 feet floats most cars.",
+  "source": "research",
+  "url": "https://www.weather.gov/safety/flood-turn-around-dont-drown"
+ },
+ {
+  "id": "w182",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Flood safety",
+  "question": "If you're driving and water covers the road ahead, you should:",
+  "choices": [
+   "Turn around and find another route",
+   "Drive through slowly with windows down",
+   "Follow the car in front",
+   "Honk and speed through"
+  ],
+  "answerIndex": 0,
+  "explanation": "You can't judge road damage under water. The NWS rule: turn around, don't drown \u2014 every flood death in a vehicle was avoidable.",
+  "source": "research",
+  "url": "https://www.weather.gov/safety/flood-turn-around-dont-drown"
+ },
+ {
+  "id": "w183",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Hurricane alerts",
+  "question": "A HURRICANE WATCH means:",
+  "choices": [
+   "Hurricane conditions are possible within about 48 hours",
+   "A hurricane is hitting now",
+   "Hurricanes can never reach your area",
+   "The hurricane has weakened"
+  ],
+  "answerIndex": 0,
+  "explanation": "Watch: prepare now \u2014 finish supplies, review your evacuation plan. Warning (within ~36 hours): complete preparations and begin protecting property.",
+  "source": "research",
+  "url": "https://www.weather.gov/safety/hurricane-ww"
+ },
+ {
+  "id": "w184",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Hurricane alerts",
+  "question": "A HURRICANE WARNING means:",
+  "choices": [
+   "Hurricane conditions are expected somewhere within the warning area, generally within 36 hours",
+   "Nothing \u2014 warnings are too early to matter",
+   "The storm has already passed",
+   "Tornadoes are guaranteed"
+  ],
+  "answerIndex": 0,
+  "explanation": "Warning: finish hurricane preparations immediately \u2014 fuel up, secure property, and be ready to follow evacuation orders.",
+  "source": "research",
+  "url": "https://www.weather.gov/safety/hurricane-ww"
+ },
+ {
+  "id": "w185",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Hurricane cone",
+  "question": "The 'cone' on a hurricane forecast track shows:",
+  "choices": [
+   "The probable path of the storm's center, with growing uncertainty farther out",
+   "Where the strongest winds will definitely hit",
+   "The area that will flood",
+   "A map of evacuation routes"
+  ],
+  "answerIndex": 0,
+  "explanation": "The cone tracks the center's probable positions \u2014 but hazards like wind, rain, and surge spread far beyond it. Never decide safety by 'am I inside the cone?'",
+  "source": "research",
+  "url": "https://www.weather.gov/safety/hurricane-ww"
+ },
+ {
+  "id": "w186",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Hurricane hazards",
+  "question": "Storm surge is:",
+  "choices": [
+   "An abnormal rise of seawater pushed ashore by the storm \u2014 often the deadliest hurricane hazard",
+   "Rain that falls only on mountains",
+   "A sudden cold snap",
+   "Tornadoes spawned by hurricanes"
+  ],
+  "answerIndex": 0,
+  "explanation": "Surge is ocean water driven onshore by winds and low pressure. Historic hurricane deaths are dominated by drowning in surge, not wind.",
+  "source": "research",
+  "url": "https://www.weather.gov/safety/hurricane-ww"
+ },
+ {
+  "id": "w187",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Winter alerts",
+  "question": "An ICE STORM WARNING means significant icing is expected, which makes:",
+  "choices": [
+   "Travel extremely dangerous and power outages likely",
+   "Skiing conditions perfect everywhere",
+   "Floods more likely",
+   "Tornadoes possible"
+  ],
+  "answerIndex": 0,
+  "explanation": "Freezing rain coats roads, trees, and power lines in glaze ice \u2014 NWS says stay off the roads and expect tree limbs and lines to come down.",
+  "source": "research",
+  "url": "https://www.weather.gov/safety/winter-ww"
+ },
+ {
+  "id": "w188",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Winter alerts",
+  "question": "A WIND CHILL WARNING (or cold warning) means:",
+  "choices": [
+   "Very cold temperatures combined with wind make it feel dangerously cold \u2014 limit exposure",
+   "The air conditioning is broken",
+   "Hail is expected",
+   "A heat wave is ending"
+  ],
+  "answerIndex": 0,
+  "explanation": "Wind makes it feel colder than the thermometer says. NWS warns of frostbite risk in minutes under strong wind chill \u2014 cover up and get inside.",
+  "source": "research",
+  "url": "https://www.weather.gov/safety/winter-ww"
+ },
+ {
+  "id": "w189",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Winter safety",
+  "question": "If your car gets stranded in a winter storm, the NWS advises you to:",
+  "choices": [
+   "Stay with the vehicle \u2014 it's shelter and easier for rescuers to find",
+   "Walk toward the nearest town in a whiteout",
+   "Hide under the car",
+   "Abandon the car immediately"
+  ],
+  "answerIndex": 0,
+  "explanation": "Stranded? Stay in the car, run the engine briefly for heat (window slightly open), and stay visible. A car is far easier to spot than a person in snow.",
+  "source": "research",
+  "url": "https://www.weather.gov/safety/winter-ww"
+ },
+ {
+  "id": "w190",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Cold safety",
+  "question": "The best way to stay warm in cold weather is to dress:",
+  "choices": [
+   "In layers \u2014 a wicking base, insulating middle, and protective outer layer",
+   "In one thick heavy coat only",
+   "In cotton against the skin",
+   "However you like \u2014 layers don't matter"
+  ],
+  "answerIndex": 0,
+  "explanation": "Layers trap warm air, let you adjust as you move, and wick sweat away. Wet clothing loses heat fast \u2014 stay dry.",
+  "source": "research",
+  "url": "https://www.weather.gov/safety/cold"
+ },
+ {
+  "id": "w191",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Cold safety",
+  "question": "Hypothermia is:",
+  "choices": [
+   "A dangerous drop in core body temperature \u2014 a medical emergency",
+   "Feeling too hot",
+   "A skin infection",
+   "Dehydration from exercise"
+  ],
+  "answerIndex": 0,
+  "explanation": "When the body loses heat faster than it makes it, shivering stops, confusion sets in \u2014 get warm and get help immediately.",
+  "source": "research",
+  "url": "https://www.weather.gov/safety/cold"
+ },
+ {
+  "id": "w192",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Cold safety",
+  "question": "Frostbite is:",
+  "choices": [
+   "Skin and underlying tissue freezing, often fingers, toes, nose, or ears",
+   "A type of frost on windows",
+   "Cold-related hives",
+   "Sunburn in winter"
+  ],
+  "answerIndex": 0,
+  "explanation": "Exposed skin freezes in extreme cold and wind. NWS guidance: cover skin, watch for numbness and white/grayish skin, and get medical care.",
+  "source": "research",
+  "url": "https://www.weather.gov/safety/cold"
+ },
+ {
+  "id": "w193",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Lightning safety",
+  "question": "The NWS lightning rule of thumb is:",
+  "choices": [
+   "'When thunder roars, go indoors' \u2014 if you can hear thunder, you're close enough to be struck",
+   "Only run inside if you see a strike",
+   "Thunder means the storm is over",
+   "Lightning never strikes twice, so stay outside"
+  ],
+  "answerIndex": 0,
+  "explanation": "Thunder proves the storm is within striking distance. Plan indoor shelter before the storm arrives \u2014 postpone outdoor events when thunder starts.",
+  "source": "research",
+  "url": "https://www.weather.gov/safety/lightning-safety-overview"
+ },
+ {
+  "id": "w194",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Lightning safety",
+  "question": "The safest places during a lightning threat are:",
+  "choices": [
+   "A substantial building or a hard-topped metal vehicle",
+   "A picnic pavilion or open shed",
+   "Under a lone tall tree",
+   "On an open playing field"
+  ],
+  "answerIndex": 0,
+  "explanation": "Substantial buildings (plumbing and wiring help) and hard-topped cars with windows up are safe. Picnic shelters, convertibles, and open sheds are not.",
+  "source": "research",
+  "url": "https://www.weather.gov/safety/lightning-safety-overview"
+ },
+ {
+  "id": "w195",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Lightning safety",
+  "question": "While waiting out lightning indoors, you should stay away from:",
+  "choices": [
+   "Corded electronics and plumbing",
+   "Windows only",
+   "Doors only",
+   "Nothing \u2014 indoors is 100% risk-free"
+  ],
+  "answerIndex": 0,
+  "explanation": "Lightning can travel through wires and pipes. Unplug corded devices and avoid showers/dishwashing until the storm passes.",
+  "source": "research",
+  "url": "https://www.weather.gov/safety/lightning-safety-overview"
+ },
+ {
+  "id": "w196",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Getting alerts",
+  "question": "NOAA Weather Radio broadcasts weather information and warnings:",
+  "choices": [
+   "24 hours a day, 7 days a week, on VHF frequencies around 162 MHz",
+   "Only during storms",
+   "Once a day at noon",
+   "Only on weekends"
+  ],
+  "answerIndex": 0,
+  "explanation": "Each NWS transmitter runs continuously on its own 162.400\u2013162.475 MHz frequency, broadcasting warnings for its counties around the clock.",
+  "source": "research",
+  "url": "https://www.weather.gov/nwr"
+ },
+ {
+  "id": "w197",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Getting alerts",
+  "question": "NOAA Weather Radio is designed to alert you specifically about:",
+  "choices": [
+   "Hazards in your local counties, 24/7",
+   "Weather worldwide only",
+   "Only hurricane warnings",
+   "Only school closings"
+  ],
+  "answerIndex": 0,
+  "explanation": "Transmitters cover specific counties, so the radio sounds the alarm for YOUR area \u2014 'all hazards,' any hour.",
+  "source": "research",
+  "url": "https://www.weather.gov/nwr"
+ },
+ {
+  "id": "w198",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Emergency kit",
+  "question": "A basic emergency kit should include water, food, a flashlight, batteries, a radio, and:",
+  "choices": [
+   "First aid supplies and necessary medications",
+   "A television",
+   "Board games only",
+   "Canned paint"
+  ],
+  "answerIndex": 0,
+  "explanation": "Ready.gov's kit list: water (one gallon per person per day), non-perishable food, flashlight, batteries, NOAA radio, first aid kit, medications, and tools.",
+  "source": "research",
+  "url": "https://www.ready.gov/kit"
+ },
+ {
+  "id": "w199",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Emergency planning",
+  "question": "The NWS recommends preparing for severe weather by:",
+  "choices": [
+   "Knowing your local warnings, having alerts ready, and planning shelter locations in advance",
+   "Waiting to decide when the storm arrives",
+   "Watching movies about storms instead",
+   "Relying only on social media rumors"
+  ],
+  "answerIndex": 0,
+  "explanation": "Preparation beats reaction: sign up for alerts, know where your lowest safe room is, and have a kit ready before storm season.",
+  "source": "research",
+  "url": "https://www.weather.gov/safety"
+ },
+ {
+  "id": "w200",
+  "category": "Watches, Warnings & Safety",
+  "topic": "Alert ladder",
+  "question": "Your family has a tornado plan: a basement storm shelter. When a tornado WARNING is issued for your county, the right move is:",
+  "choices": [
+   "Go to the shelter immediately and stay until the warning ends",
+   "Wait for a second alert to be sure",
+   "Drive to check on neighbors",
+   "Watch from an upstairs window"
+  ],
+  "answerIndex": 0,
+  "explanation": "Warning = act now. Pre-planned shelter plus immediate action is exactly what NWS tornado safety guidance teaches.",
+  "source": "research",
+  "url": "https://www.weather.gov/safety/tornado-ww"
+ }
+]

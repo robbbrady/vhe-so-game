@@ -509,6 +509,29 @@ theme + icons approved as authored. Contract: `docs/chunks/08.md`; kickoff:
  console errors). **Patched page 5 (+ page 2 psychrometer line) approved
  by Robb 2026-12-31 ("Looks good. keep going"). Next: author ~200
  questions w001… from the seven pages.**
+  **Phase 2 — question bank authored (2026-12-31), awaiting Robb review.**
+  `data/weather-or-not.json`: 200 questions, w001–w200, sequential unique
+  IDs, `answerIndex: 0` everywhere (correct answer FIRST), 4 unique non-empty
+  choices, non-empty topic/explanation, `source: "research"` on every
+  question, category names exact-match check.py's set. Per-category counts:
+  Water Cycle 28 · Instruments 24 · Atmosphere 22 · Clouds 28 · Patterns 30
+  · Severe 36 · Watches/Warnings 32. Questions derive from the seven
+  approved pages' content (incl. the page-5 pressure patch: air-mass naming,
+  H/L flow, cold-front passage, jet stream; station-model decoding included
+  per the 2027 PDF's thermometer/barometer/anemometer readings; trends +
+  storm-motion word problems folded in as Robb suggested). **Every cited URL
+  is from the verified pool** — 65 unique https URLs, each probe-verified
+  with content markers before citation; known dead ends (usgs.gov
+  water-science-school, noaa.gov/jetstream, education.noaa.gov, ck12,
+  jpl.nasa.gov, spaceplace /weather//satellites paths, ready.gov/be-prepared,
+  weather.gov/lmk/basic-pressure, 11.06/11.07 libretexts paths) not cited.
+  Validation: JSON parses; standalone schema check against check.py rules —
+  0 errors. Orphan file: manifest-driven check.py unaffected (still exit 0,
+  411 questions across the two committed subjects); `node --check app.js`
+  clean. **Not committed — pending Robb's review of the bank.** After
+  approval: commit bank (+ kickoff doc), then Phase 3 integration (manifest
+  entry, `data/study/weather-or-not.json`, check.py BASELINES row, background
+  SVG, full browser gate).
  All-subject crosscheck (Starry Starry Night, Backyard Biologist) queued
  after Weather or Not.
 **Date:** 2026-12-31
