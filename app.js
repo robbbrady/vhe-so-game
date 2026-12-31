@@ -19,6 +19,11 @@
   var MINI_QS = 5;                       // questions in a study-page mini quiz (records nothing)
 
   var manifest = null;
+  // ?study=<category> deep-link target, applied once the subject's questions
+  // load (the mini quiz needs the bank to sample from). pendingStudyFrom
+  // records the tab to return to (2026-12-31).
+  var pendingStudy = null;
+  var pendingStudyFrom = "progress";
   var ctx = null;                // active subject (built in enterSubject); null on the picker
   var app = document.getElementById("app");
   var bg = document.getElementById("bg");
@@ -40,6 +45,32 @@
   }
   function save(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
 
+  // Guest session memory (2026-12-31, Robb: returning from a study page must
+  // not re-ask "Who's playing?"). sessionStorage is tab-scoped volatile
+  // memory — gone when the tab closes, never written to disk — so the kid-
+  // privacy invariant holds. Bonus: guest progress earned this tab session
+  // now survives a round trip to a standalone study page.
+  var GUEST_KEY = "so-prep.guest-session";
+  function guestPersist() {
+    try { sessionStorage.setItem(GUEST_KEY, JSON.stringify(guestMem)); } catch (e) {}
+  }
+  function guestRestore() {
+    try {
+      var raw = sessionStorage.getItem(GUEST_KEY);
+      if (raw == null) return false;
+      var g = JSON.parse(raw);
+      if (g && typeof g === "object") { guestMem = g; return true; }
+    } catch (e) {}
+    return false;
+  }
+  function guestForget() {
+    try { sessionStorage.removeItem(GUEST_KEY); } catch (e) {}
+  }
+  // keep the snapshot fresh on the way out (only once Guest was chosen)
+  window.addEventListener("pagehide", function () {
+    if (me === null) { try { if (sessionStorage.getItem(GUEST_KEY) != null) guestPersist(); } catch (e) {} }
+  });
+
   // Identity-routed subject stores: a profile writes localStorage; a Guest writes
   // memory only (spec §5.3 — Guest state never persists). `me`/`guestMem` are
   // declared in the identity section below.
@@ -51,7 +82,7 @@
     return load(kindKeyFor(sid, kind), fallback);
   }
   function storeSet(sid, kind, val) {
-    if (me === null) { guestMem[sid + "." + kind] = val; return; }
+    if (me === null) { guestMem[sid + "." + kind] = val; guestPersist(); return; }
     save(kindKeyFor(sid, kind), val);
   }
 
@@ -182,8 +213,41 @@
       ' M304 84a28 28 0 1 0 56 0a28 28 0 1 0 -56 0Z"/>';
     return s;
   }
+  function weatherSVG() {
+    var s = "";
+    // sun with rays, top right
+    s += '<circle cx="308" cy="96" r="34" fill="var(--warn)"/>';
+    for (var a = 0; a < 8; a++) {
+      var rad = a * Math.PI / 4;
+      var x1 = 308 + Math.cos(rad) * 44, y1 = 96 + Math.sin(rad) * 44;
+      var x2 = 308 + Math.cos(rad) * 58, y2 = 96 + Math.sin(rad) * 58;
+      s += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) +
+        '" y2="' + y2.toFixed(1) + '" stroke="var(--warn)" stroke-width="4" stroke-linecap="round"/>';
+    }
+    // cloud helper: bumpy circle cluster on a flat base
+    function cloud(x, y, sc, fill) {
+      return '<g fill="' + fill + '">' +
+        '<circle cx="' + x + '" cy="' + y + '" r="' + (26 * sc) + '"/>' +
+        '<circle cx="' + (x + 30 * sc) + '" cy="' + (y - 10 * sc) + '" r="' + (32 * sc) + '"/>' +
+        '<circle cx="' + (x + 64 * sc) + '" cy="' + y + '" r="' + (24 * sc) + '"/>' +
+        '<rect x="' + (x - 26 * sc) + '" y="' + y + '" width="' + (114 * sc) + '" height="' + (22 * sc) +
+        '" rx="' + (11 * sc) + '"/></g>';
+    }
+    s += cloud(52, 210, 1, "var(--muted)");
+    s += cloud(206, 430, 1.15, "var(--muted)");
+    s += cloud(20, 640, 0.85, "var(--accent)");
+    // rain streaks under the big cloud
+    for (var i = 0; i < 5; i++) {
+      var rx = 216 + i * 26;
+      s += '<line x1="' + rx + '" y1="486" x2="' + (rx - 10) + '" y2="522" stroke="var(--accent)"' +
+        ' stroke-width="4" stroke-linecap="round"/>';
+    }
+    // lightning bolt under the middle cloud
+    s += '<polygon points="268,470 238,534 260,534 236,596 296,520 272,520 296,470" fill="var(--warn)"/>';
+    return s;
+  }
   function setBackground(kind) {
-    var inner = kind === "meadow" ? meadowSVG() : kind === "night-sky" ? nightSkySVG() : null;
+    var inner = kind === "meadow" ? meadowSVG() : kind === "night-sky" ? nightSkySVG() : kind === "weather" ? weatherSVG() : null;
     if (!inner) { bg.innerHTML = ""; return; }
     var align = kind === "meadow" ? "xMidYMax slice" : "xMidYMid slice";
     bg.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" preserveAspectRatio="' +
@@ -237,7 +301,7 @@
   // Make p (profile) or null (Guest) the active player; views re-render from the new owner's stores.
   function switchTo(p) {
     me = p || null;
-    if (!me) guestMem = {};
+    if (!me) { guestMem = {}; guestPersist(); }   // Guest chosen: mark the session so returns are silent
     var idl = load(IDENTITY_KEY, { current: null, seen: 0 });
     idl.current = me ? me.id : null; idl.seen = Date.now();
     save(IDENTITY_KEY, idl);
@@ -306,6 +370,7 @@
     dropRewardsFor(p);
     if (me && me.id === p.id) {
       me = null; guestMem = {};
+      guestForget();   // active player removed: drop any guest-session marker
       var idl = load(IDENTITY_KEY, { current: null, seen: 0 });
       idl.current = null; save(IDENTITY_KEY, idl);
       updateChip();
@@ -458,8 +523,12 @@
       if (Date.now() - (idl.seen || 0) < IDLE_MS) lastActive = Date.now();
       else showContinue();
     } else {
+      // Guest was chosen earlier in this tab session (sessionStorage marker,
+      // 2026-12-31): restore silently instead of re-asking "Who's playing?"
+      // on every return from a standalone study page.
+      var wasGuest = guestRestore();
       updateChip();
-      showWho(true);
+      if (!wasGuest) showWho(true);
     }
   }
 
@@ -477,7 +546,7 @@
     return s && typeof s === "object" ? s : defaultRewards();
   }
   function saveMyRewards(r) {
-    if (me === null) { guestMem.rewards = r; return; }   // Guest: memory only
+    if (me === null) { guestMem.rewards = r; guestPersist(); return; }   // Guest: session memory only
     var s = rewardsStore(); s[me.id] = r; save(REWARDS_KEY, s);
   }
   function dropRewardsFor(p) {
@@ -811,7 +880,10 @@
         ctx.questions = data;
         data.forEach(function (q) { ctx.byId[q.id] = q; if (ctx.categories.indexOf(q.category) < 0) ctx.categories.push(q.category); });
         loadSubjectStores();
-        render();
+        if (pendingStudy && ctx.categories.indexOf(pendingStudy) >= 0) {
+          var ps = pendingStudy, psFrom = pendingStudyFrom; pendingStudy = null;
+          openStudyPage(ps, psFrom);   // back-links land back where you came from (Robb, 2026-12-31)
+        } else render();
       })
       .catch(function () {
         if (!ctx || ctx.meta.id !== sid) return;
@@ -1166,20 +1238,21 @@
 
     app.appendChild(adviceCard("What to study next"));
 
-    // by category — mastery-colored, clickable (chunk 07: rows open the study
-    // page). Stays in the Progress tab (2026-12-29, Robb): the Study tab shows
-    // a plain category list with no progress data; both tabs link to the same
-    // study pages.
+    // by category — mastery-colored, clickable. Rows open the category's
+    // tools view (2026-12-31 full-page flow: the "📖 Open the … study page"
+    // link there goes to the standalone page). Stays in the Progress tab
+    // (2026-12-29, Robb): the Study tab shows a plain category list with no
+    // progress data; its tiles go straight to the study pages.
     var cats = group(function (q) { return q.category; });
     var cc = null;
     cats.sort(function (a, b) { return ctx.categories.indexOf(a.name) - ctx.categories.indexOf(b.name); }).forEach(function (c) {
       cc = cc || el("div", { class: "card" }, [el("h2", { text: "By category", style: "margin-top:0" }),
-        el("p", { class: "small muted catlegend", text: "Colors show where you stand: not started · learning (under 70%) · getting there (70–89%) · strong (90%+). Tap a category to open its study page." })]);
+        el("p", { class: "small muted catlegend", text: "Colors show where you stand: not started · learning (under 70%) · getting there (70–89%) · strong (90%+). Tap a category for its study page link, practice, and facts." })]);
       var lvl = masteryLevel(c.name);
       var stat = (lvl.acc == null ? "" : lvl.acc + "% · ") + c.seen + "/" + c.total + " seen";
       cc.appendChild(el("button", {
         class: "cat lvl-" + lvl.key,
-        "aria-label": c.name + " — " + lvl.word + (lvl.acc == null ? "" : ", " + lvl.acc + "%") + ", " + c.seen + "/" + c.total + " seen. Open study page",
+        "aria-label": c.name + " — " + lvl.word + (lvl.acc == null ? "" : ", " + lvl.acc + "%") + ", " + c.seen + "/" + c.total + " seen. Open study tools",
         onclick: function () { openStudyPage(c.name, "progress"); }
       }, [
         el("div", { class: "line" }, [
@@ -1354,23 +1427,33 @@
     return card;
   }
 
-  // Embeds an approved standalone study page (study-pages/*.html) in a
-  // fixed-height frame — the page scrolls inside its own frame and its sticky
-  // nav stays pinned. Height is fixed on purpose: the pages size their hero
-  // with vh, so auto-growing the frame to content height would create a
-  // resize feedback loop. The pages are static, network-free, storage-free.
-  function embedPage(name, file) {
-    return el("div", { class: "card" }, [
-      el("h2", { text: "Interactive study guide", style: "margin-top:0" }),
-      el("p", { class: "small muted", text: "Explore the " + name + " guide below — everything the quiz asks about is taught here. Scroll inside the frame; the page's own menu jumps between sections." }),
-      el("div", { class: "embed" }, [
-        el("iframe", { title: name + " — interactive study guide", src: file, loading: "lazy" })])]);
+  // Key-facts card for a category (lazy-fetched once per subject, cached in
+  // ctx.study). Shared by the full-page study flow (reached via the page's
+  // "← SO Prep" back-link) and the chunk-07 template fallback.
+  function factsCard(name) {
+    var facts = el("div", { class: "card" }, [el("h2", { text: "Key facts", style: "margin-top:0" })]);
+    if (ctx.study === undefined) {
+      loadStudy(name);
+      facts.appendChild(el("p", { class: "muted", text: "Loading study notes…" }));
+    } else if (!ctx.study) {
+      facts.appendChild(el("p", { class: "muted", text: "Study notes aren't available right now." }));
+    } else {
+      (ctx.study.categories[name] || []).forEach(function (f) {
+        facts.appendChild(el("div", { class: "fact" }, [
+          el("p", { text: f.text }),
+          el("p", { class: "small muted" }, ["Source: ",
+            el("a", { href: f.url, target: "_blank", rel: "noopener noreferrer", text: f.source })])]));
+      });
+    }
+    return facts;
   }
 
   // The Study tab's landing: a plain list of the subject's categories — icon +
   // name only, no progress data (2026-12-29, Robb). Mastery lives in the
   // Progress tab; tapping a tile opens the same study page the Progress rows
-  // link to.
+  // link to. Mapped categories navigate straight to the standalone page
+  // (full-page, 2026-12-31 Robb — no iframe box); the page's "← SO Prep"
+  // back-link returns here via ?study=<category> to the tools view.
   function renderStudyHome() {
     var cats = group(function (q) { return q.category; });
     cats.sort(function (a, b) { return ctx.categories.indexOf(a.name) - ctx.categories.indexOf(b.name); });
@@ -1380,10 +1463,15 @@
       el("p", { class: "small muted catlegend", text: "Tap a category to open its interactive guide." })]));
     var grid = el("div", { class: "catgrid" });
     cats.forEach(function (c) {
+      var pageFile = ctx.meta.studyPages && ctx.meta.studyPages[c.name];
       grid.appendChild(el("button", {
         class: "cat-tile",
         "aria-label": c.name + ". Open study page",
-        onclick: function () { openStudyPage(c.name, "study"); }
+        onclick: pageFile
+          // ?from=study so the page's back-link returns to the Study tab
+          // (Robb, 2026-12-31: back-link goes back where you came from).
+          ? function () { location.href = pageFile + "?from=study"; }
+          : function () { openStudyPage(c.name, "study"); }
       }, [
         el("span", { class: "ct-ico", text: icons[c.name] || "📖" }),
         el("span", { class: "ct-name", text: c.name })]));
@@ -1399,24 +1487,42 @@
     app.appendChild(el("button", { class: "back", text: fromProgress ? "← Back to progress" : "← All categories",
       onclick: function () { ctx.studyCat = null; ctx.studyFrom = null; setView(fromProgress ? "progress" : "study"); } }));
 
-    // header: mastery badge (same chip word/color + bar as the progress row) + practice launch
+    // header: mastery badge (same chip word/color + bar as the progress row)
+    // + study-page link + practice launch. The page link exists because the
+    // full-page flow (2026-12-31, Robb) sends the page's "← SO Prep"
+    // back-link here: from the Progress rows you reach the interactive page
+    // through this link. The link carries ?from=progress so the page's
+    // back-link returns to this same tools view (Robb, 2026-12-31).
+    var pageFile = ctx.meta.studyPages && ctx.meta.studyPages[name];
     var lvl = masteryLevel(name);
-    var head = el("div", { class: "card lvl-" + lvl.key }, [
+    var headKids = [
       el("div", { class: "catname", style: "font-size:1.15rem" }, [name,
         el("span", { class: "catword", text: lvl.word + (lvl.key === "strong" ? " ✓" : "") })]),
       el("div", { style: "margin-top:8px" }, [barEl(lvl.key, lvl.acc)]),
-      el("p", { class: "small muted", text: lvl.acc == null ? "Not practiced yet — start below or hit Practice." :
-        lvl.acc + "% accuracy so far on this category." }),
-      el("button", { class: "btn block", text: "Practice this category", onclick: function () { practiceCategory(name); } })]);
-    app.appendChild(head);
+      el("p", { class: "small muted", text: lvl.acc == null
+        ? (pageFile ? "Not practiced yet — open the page or hit Practice." : "Not practiced yet — start below or hit Practice.")
+        : lvl.acc + "% accuracy so far on this category." })];
+    // flex column + gap: guaranteed stack, no inline-block whitespace seams
+    // (a stale-CSS render once merged these buttons — 2026-12-31, Robb).
+    var btns = [];
+    if (pageFile) btns.push(el("a", { class: "btn block", href: pageFile + "?from=" + (ctx.studyFrom === "study" ? "study" : "progress"),
+      "aria-label": "Open the " + name + " study page",
+      text: "📖 Study this category" }));
+    btns.push(el("button", { class: "btn block", text: "Practice this category", onclick: function () { practiceCategory(name); } }));
+    headKids.push(el("div", { style: "display:flex;flex-direction:column;gap:10px" }, btns));
+    app.appendChild(el("div", { class: "card lvl-" + lvl.key }, headKids));
 
     // Approved standalone interactive pages (study-page rebuild — PLAN.md §0
-    // objective 3): when the manifest maps this category to a page in
-    // study-pages/, embed it and skip the template content (facts, flip cards,
-    // mini quiz — the pages carry all the answers). Unmapped categories keep
-    // the chunk-07 template page as the in-app fallback.
-    var pageFile = ctx.meta.studyPages && ctx.meta.studyPages[name];
-    if (pageFile) { app.appendChild(embedPage(name, pageFile)); return; }
+    // objective 3). Full-page flow (2026-12-31, Robb): tiles navigate
+    // straight to the page; this view carries the tools — page link, practice
+    // launch, facts, mini quiz. No iframe and no flip cards: the page
+    // carries all the answers. Unmapped categories keep the chunk-07
+    // template page as the fallback.
+    if (pageFile) {
+      app.appendChild(factsCard(name));
+      app.appendChild(miniQuizCard(name));
+      return;
+    }
 
     var qs = ctx.questions.filter(function (q) { return q.category === name; });
 
@@ -1432,21 +1538,7 @@
     }
 
     // key facts (lazy-fetched once per subject, cached in ctx.study)
-    var facts = el("div", { class: "card" }, [el("h2", { text: "Key facts", style: "margin-top:0" })]);
-    if (ctx.study === undefined) {
-      loadStudy(name);
-      facts.appendChild(el("p", { class: "muted", text: "Loading study notes…" }));
-    } else if (!ctx.study) {
-      facts.appendChild(el("p", { class: "muted", text: "Study notes aren't available right now." }));
-    } else {
-      (ctx.study.categories[name] || []).forEach(function (f) {
-        facts.appendChild(el("div", { class: "fact" }, [
-          el("p", { text: f.text }),
-          el("p", { class: "small muted" }, ["Source: ",
-            el("a", { href: f.url, target: "_blank", rel: "noopener noreferrer", text: f.source })])]));
-      });
-    }
-    app.appendChild(facts);
+    app.appendChild(factsCard(name));
 
     // flip cards — every question in the category, grouped by topic, file order within a topic
     var byTopic = {}, order = [];
@@ -1500,8 +1592,15 @@
         document.getElementById("app-title").textContent = m.app.title;
       }
       initIdentity();
-      var sid = new URLSearchParams(location.search).get("subject");
+      var params = new URLSearchParams(location.search);
+      var sid = params.get("subject");
       var meta = sid ? findSubject(sid) : null;
+      // ?study=<category> lands on the category's tools view (where the
+      // standalone pages' "← SO Prep" back-links return to — 2026-12-31).
+      // &from=study|progress restores the tab the visitor came from; the
+      // back-link defaults to progress (Robb's original spec).
+      pendingStudy = params.get("study");
+      pendingStudyFrom = params.get("from") === "study" ? "study" : "progress";
       if (meta) enterSubject(meta.id); else showPicker();
     })
     .catch(function () {
