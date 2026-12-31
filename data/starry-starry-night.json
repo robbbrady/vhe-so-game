@@ -2782,5 +2782,53 @@
   "explanation": "A band of mountains about 6 miles high circles Iapetus's equator. Scientists are still debating how it formed.",
   "source": "research",
   "url": "https://science.nasa.gov/saturn/moons/iapetus/"
+ },
+ {
+  "id": "r131",
+  "category": "Constellations",
+  "topic": "Constellation + star",
+  "question": "Altair is the brightest star in which constellation?",
+  "choices": [
+   "Aquila \u2014 the eagle",
+   "Lyra \u2014 the lyre",
+   "Cygnus \u2014 the swan",
+   "Ursa Minor \u2014 the little bear"
+  ],
+  "answerIndex": 0,
+  "explanation": "Altair shines in Aquila, the eagle. With Vega and Deneb it forms the Summer Triangle, and it spins so fast that it is squished wider at its equator than at its poles.",
+  "source": "research",
+  "url": "https://science.nasa.gov/solar-system/skywatching/summer-triangle-corner-altair"
+ },
+ {
+  "id": "r132",
+  "category": "Earth, Moon & Sun",
+  "topic": "Eclipses",
+  "question": "What kind of eclipse totally blocks the Sun from view?",
+  "choices": [
+   "A total solar eclipse",
+   "A partial solar eclipse",
+   "A lunar eclipse",
+   "An annular eclipse"
+  ],
+  "answerIndex": 0,
+  "explanation": "In a total solar eclipse the Moon's dark inner shadow (the umbra) sweeps across Earth, and within its narrow path the Sun's bright face is completely covered. In a partial eclipse only part of the Sun is hidden.",
+  "source": "research",
+  "url": "https://www.nasa.gov/blogs/watch-the-skies/2017/07/14/total-solar-eclipse-the-physics-of-light/"
+ },
+ {
+  "id": "r133",
+  "category": "Earth, Moon & Sun",
+  "topic": "Moon phases",
+  "question": "The word \"month\" comes from an old word for what?",
+  "choices": [
+   "The Moon",
+   "The Sun",
+   "The tides",
+   "Morning star"
+  ],
+  "answerIndex": 0,
+  "explanation": "Month and Moon share the same ancient root. A month is roughly the time it takes the Moon to cycle through all of its phases \u2014 about 29 and a half days from one new Moon to the next.",
+  "source": "research",
+  "url": "https://science.nasa.gov/moon/moon-phases/"
  }
 ]

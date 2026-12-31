@@ -640,6 +640,20 @@ theme + icons approved as authored. Contract: `docs/chunks/08.md`; kickoff:
   which lets browsers heuristically cache index.html (stale-asset trap).
  All-subject crosscheck (Starry Starry Night, Backyard Biologist) queued
  after Weather or Not.
+ **Update: crosscheck DONE (2026-12-31).** Both banks audited against the
+ official GA event PDFs in `baseline data/`. Backyard Biologist: full
+ coverage — all 72 named organisms (15 birds, 13 mammals, 7 insects,
+ 12 reptiles/amphibians, 19 plants, 6 ecoregions) present in the bank.
+ Starry Starry Night: 18/18 constellations, all concept areas covered;
+ gaps found and **fixed (Robb-approved)**: added r131 (Altair/Aquila,
+ NASA summer-triangle source), r132 (total solar eclipse), r133 (month ←
+ Moon, phases basis) to `data/starry-starry-night.json` (174→177);
+ manifest + check.py baseline bumped to 177; gates green (614 total);
+ all 3 verified live in browser, zero console errors. Cosmetic note
+ (not acted on): c019 says "2026 list" — the 2027 directions keep the
+ same list. Follow-up (Robb-approved): the month←Moon etymology nugget
+ added to the 29.5-day-cycle card in earth-moon-sun.html (the only r133
+ fact not previously on a page); browser-verified, zero errors.
 **Date:** 2026-12-31
 
 ## Study-page rebuild conventions (Robb-approved 2026-12-28)

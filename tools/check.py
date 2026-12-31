@@ -46,7 +46,7 @@ BASELINES = {
     # 2026-12-28: Space Missions category (40 q) removed per the PDF gate in
     # PLAN.md §0 — no basis in the GAESO SSN Directions 2027 PDF.
     # Archived in data/archive/space-missions-removed-2026-12-28.json.
-    "starry-starry-night": {"questions": 174, "categories": 7},
+    "starry-starry-night": {"questions": 177, "categories": 7},
     "weather-or-not": {"questions": 200, "categories": 7},
 }
 
