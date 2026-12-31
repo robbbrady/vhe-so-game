@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>Weather Patterns &amp; Seasons — Weather or Not Guide</title>
+<style>
+  :root{
+    --bg:#0b1220;
+    --bg2:#101b30;
+    --card:rgba(255,255,255,.05);
+    --stroke:rgba(255,255,255,.12);
+    --sun:#f2b632;
+    --ice:#a5d8f3;
+    --rain:#6fb7d9;
+    --deep:#2f5f9e;
+    --storm:#9aa7c9;
+    --leaf:#6fbf87;
+    --soil:#c9a876;
+    --spring:#67d4c8;
+    --accent:#6fb7d9;
+    --text:#e6eef7;
+    --muted:#9db0c7;
+    --radius:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;
+  }
+  /* ---------- animated background ---------- */
+  .bg-orbs{position:fixed;inset:0;z-index:-1;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3;animation:drift 26s ease-in-out infinite alternate}
+  .orb.o1{width:520px;height:520px;background:#16324f;top:-140px;left:-120px}
+  .orb.o2{width:480px;height:480px;background:#3a2c14;bottom:-120px;right:-100px;animation-delay:-8s}
+  .orb.o3{width:380px;height:380px;background:#0f3050;top:40%;left:55%;animation-delay:-16s}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,-50px) scale(1.15)}}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 6vw;background:rgba(11,18,32,.78);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--stroke);
+  }
+  .logo{font-weight:800;font-size:1.25rem;letter-spacing:.5px}
+  .logo span{background:linear-gradient(90deg,var(--sun),var(--rain),var(--ice));-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav ul{display:flex;gap:18px;list-style:none;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;font-size:.92rem;transition:color .2s}
+  nav a:hover{color:#fff}
+
+  /* ---------- hero ---------- */
+  header{
+    min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:70px 6vw 50px;position:relative;
+  }
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:4px;font-size:.8rem;color:var(--sun);
+    border:1px solid var(--stroke);padding:6px 18px;border-radius:99px;background:var(--card);
+  }
+  h1{
+    font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;line-height:1.1;margin:26px 0 14px;
+    background:linear-gradient(120deg,#fff 20%,var(--sun) 50%,var(--rain) 78%,var(--ice));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .subtitle{max-width:640px;color:var(--muted);font-size:1.1rem}
+  .hero-btns{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+  .btn{
+    padding:13px 30px;border-radius:99px;font-weight:700;text-decoration:none;font-size:1rem;
+    transition:transform .2s,box-shadow .2s;cursor:pointer;border:none;display:inline-block;
+  }
+  .btn.primary{background:linear-gradient(90deg,var(--sun),var(--rain));color:#0b1220;box-shadow:0 8px 30px rgba(111,183,217,.35)}
+  .btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--stroke)}
+  .btn:hover{transform:translateY(-3px) scale(1.03)}
+  .float-leaf{position:absolute;pointer-events:none;user-select:none;animation:floaty 9s ease-in-out infinite;opacity:.85}
+  .fl1{top:16%;left:9%;font-size:2.4rem}
+  .fl2{top:60%;left:13%;font-size:1.8rem;animation-delay:-3s}
+  .fl3{top:22%;right:10%;font-size:2rem;animation-delay:-5s}
+  .fl4{top:66%;right:14%;font-size:1.6rem;animation-delay:-7s}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-24px) rotate(6deg)}}
+
+  /* ---------- sections ---------- */
+  section{padding:80px 6vw;max-width:1200px;margin:0 auto}
+  .section-tag{color:var(--accent);text-transform:uppercase;letter-spacing:3px;font-size:.78rem;font-weight:700}
+  h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:850;margin:8px 0 10px}
+  .lead{color:var(--muted);max-width:760px;margin-bottom:34px}
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ---------- explorer (stage + panel + chips) ---------- */
+  .explorer{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}
+  @media(max-width:900px){.explorer{grid-template-columns:1fr}}
+  .explorer-left{display:flex;flex-direction:column;min-width:0}
+  .photo-stage{
+    position:relative;border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    min-height:440px;background:linear-gradient(180deg,#0a101d 0%,#0b1220 60%,#101b30 100%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .photo-stage img{width:100%;height:100%;max-height:560px;object-fit:cover;display:block}
+  .stage-caption{
+    position:absolute;left:0;right:0;bottom:0;padding:10px 18px;font-size:.82rem;color:var(--muted);
+    background:linear-gradient(180deg,transparent,rgba(6,10,18,.88));text-align:center;pointer-events:none;
+  }
+  .stage-badge{position:absolute;top:10px;left:12px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--xpc,var(--sun));background:rgba(11,18,32,.72);border:1px solid var(--stroke);border-radius:999px;padding:4px 12px}
+  .info-panel{
+    background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;min-height:440px;transition:border-color .3s,box-shadow .3s;
+  }
+  .info-panel.glow{border-color:var(--xpc,var(--accent));box-shadow:0 0 34px -12px var(--xpc,var(--accent))}
+  .info-panel h3{font-size:1.5rem;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+  .fact-pill{
+    font-size:.7rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);
+    border:1px solid var(--stroke);padding:4px 12px;border-radius:99px;margin:10px 0 14px;
+    display:inline-block;width:fit-content;
+  }
+  .info-panel p{color:var(--muted);margin-bottom:10px}
+  .info-panel .fact-line{color:#d3deee;background:rgba(255,255,255,.04);border-left:3px solid var(--xpc,var(--accent));padding:10px 14px;border-radius:0 10px 10px 0;margin-top:6px}
+  .info-panel .fact-line b{color:#fff}
+  .info-panel .hint{margin-top:auto;padding-top:18px;font-size:.85rem;color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+  .chip{
+    padding:8px 15px;border-radius:99px;background:var(--card);border:1px solid var(--stroke);
+    font-size:.84rem;cursor:pointer;color:var(--muted);transition:all .2s;font-family:inherit;
+  }
+  .chip:hover{color:#fff;border-color:var(--xpc,var(--accent));transform:translateY(-2px)}
+  .chip.on{color:#fff;border-color:var(--xpc,var(--accent));background:color-mix(in srgb,var(--xpc,var(--accent)) 18%,transparent);box-shadow:0 0 14px -4px var(--xpc,var(--accent))}
+
+  /* ---------- fact cards ---------- */
+  .fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .photo-card{
+    background:linear-gradient(160deg,rgba(47,95,158,.22),rgba(11,18,32,.4));
+    border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    transition:transform .25s,border-color .25s;display:flex;flex-direction:column;
+  }
+  .photo-card:hover{transform:translateY(-5px);border-color:var(--xpc,var(--rain))}
+  .photo-card img{width:100%;height:170px;object-fit:cover;display:block}
+  .photo-card .pc-body{padding:18px 20px 20px}
+  .photo-card .big{font-size:1.6rem;margin-bottom:6px;display:block}
+  .photo-card h3{font-size:1.05rem;margin-bottom:6px}
+  .photo-card p{color:var(--muted);font-size:.92rem}
+  .photo-card.txt .pc-body .big{font-size:2rem}
+  .wx-says{display:inline-block;margin-top:10px;font-size:.8rem;font-weight:700;color:var(--xpc,var(--sun));border:1px dashed var(--stroke);border-radius:10px;padding:6px 10px}
+
+  /* ---------- front diagram ---------- */
+  .stack-wrap{display:flex;justify-content:center;margin:34px 0 6px}
+  .stack-wrap svg{max-width:560px;width:100%;height:auto}
+  .stack-wrap svg text{font-family:"Segoe UI",system-ui,sans-serif}
+  .front-band{cursor:pointer}
+  .front-band rect.hit{transition:filter .2s,opacity .2s}
+  .front-band:hover rect.hit{filter:brightness(1.3)}
+  .front-band.on rect.hit{stroke:#fff;stroke-width:2}
+
+  /* ---------- orbit diagram ---------- */
+  .orbit-wrap{display:flex;justify-content:center;margin:34px 0 6px}
+  .orbit-wrap svg{max-width:560px;width:100%;height:auto}
+  .orbit-wrap svg text{font-family:"Segoe UI",system-ui,sans-serif}
+  .orbit-pos{cursor:pointer}
+  .orbit-pos circle.earth{transition:filter .2s}
+  .orbit-pos:hover circle.earth{filter:brightness(1.35)}
+  .orbit-pos.on circle.halo-ring{stroke:#fff;stroke-width:2.5}
+
+  footer{
+    text-align:center;padding:46px 6vw;color:var(--muted);font-size:.9rem;
+    border-top:1px solid var(--stroke);
+  }
+  footer b{color:var(--text)}
+  @media (prefers-reduced-motion: reduce){
+    .orb,.float-leaf{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<nav>
+  <div class="logo">🌗 <span>Weather Patterns &amp; Seasons</span></div>
+  <ul>
+    <li><a href="#fronts">Air Masses &amp; Fronts</a></li>
+    <li><a href="#seasons">Why Seasons</a></li>
+    <li><a href="#sequence">Seasons in Sequence</a></li>
+    <li><a href="#ideas">Big Ideas</a></li>
+  </ul>
+</nav>
+
+<header>
+  <span class="float-leaf fl1">🌡️</span>
+  <span class="float-leaf fl2">🍂</span>
+  <span class="float-leaf fl3">⛈️</span>
+  <span class="float-leaf fl4">🌸</span>
+  <span class="eyebrow">Weather or Not · Georgia 2027</span>
+  <h1>Weather Patterns &amp; Seasons — What Comes After What</h1>
+  <p class="subtitle">The event lists <b>weather patterns</b> and <b>seasonal changes
+  in weather</b>. Weather isn't random — huge bodies of air called air masses collide
+  along fronts in a predictable sequence, and Earth's tilted axis hands us the seasons
+  in a fixed order. Learn the patterns and you can predict what's next.</p>
+  <div class="hero-btns">
+    <a class="btn primary" href="#fronts">Meet the Fronts</a>
+    <a class="btn ghost" href="#seasons">Why Seasons Happen</a>
+  </div>
+</header>
+
+<!-- ================= AIR MASSES & FRONTS ================= -->
+<section id="fronts" class="reveal">
+  <span class="section-tag">Air masses &amp; fronts</span>
+  <h2>⚔️ Where Two Air Masses Collide</h2>
+  <p class="lead">An <b>air mass</b> is a huge body of air with roughly the same
+  temperature and humidity everywhere. The boundary where two air masses meet is a
+  <b>front</b> — and fronts are where storms and change are born. Click a front in
+  the diagram or tap a chip to see its weather story.</p>
+  <div class="stack-wrap">
+    <svg id="frontDiagram" viewBox="0 0 560 300" role="group" aria-label="Front diagram: cold, warm, stationary and occluded fronts with NWS-style map symbols, clickable">
+      <!-- sky backdrop -->
+      <rect x="0" y="0" width="560" height="230" fill="#0e1830"/>
+      <!-- ground -->
+      <rect x="0" y="230" width="560" height="70" fill="#1a2740"/>
+
+      <!-- COLD FRONT: cold wedge on the left, steep face, triangles point
+           in the direction of movement (into the warm air ahead) -->
+      <g class="front-band" data-front="cold" tabindex="0" role="button" aria-label="Cold front">
+        <rect class="hit" x="8" y="8" width="130" height="284" rx="12" fill="rgba(111,183,217,.06)"/>
+        <path d="M 20 230 L 100 230 L 20 84 Z" fill="#2f5f9e" opacity=".85"/>
+        <path d="M 100 230 L 20 84" stroke="#6fb7d9" stroke-width="3" fill="none"/>
+        <g fill="#6fb7d9">
+          <g transform="translate(72,179) rotate(61)"><path d="M -6 0 L 0 -11 L 6 0 Z"/></g>
+          <g transform="translate(52,142) rotate(61)"><path d="M -6 0 L 0 -11 L 6 0 Z"/></g>
+          <g transform="translate(32,106) rotate(61)"><path d="M -6 0 L 0 -11 L 6 0 Z"/></g>
+        </g>
+        <text x="73" y="270" text-anchor="middle" fill="#c3d4ec" font-size="13" font-weight="700">Cold</text>
+        <text x="73" y="34" text-anchor="middle" fill="#6fb7d9" font-size="12" font-weight="700">❄️ cold air</text>
+        <text x="73" y="52" text-anchor="middle" fill="#9aa7c9" font-size="10">undercuts warm air</text>
+      </g>
+
+      <!-- WARM FRONT: warm air rides over cold; semicircles (not circles)
+           on the line, bulging in the direction of movement -->
+      <g class="front-band" data-front="warm" tabindex="0" role="button" aria-label="Warm front">
+        <rect class="hit" x="146" y="8" width="130" height="284" rx="12" fill="rgba(111,183,217,.06)"/>
+        <path d="M 158 230 L 268 230 L 268 110 Z" fill="#2f5f9e" opacity=".5"/>
+        <path d="M 158 230 L 268 110 L 158 110 Z" fill="#c9a876" opacity=".4"/>
+        <path d="M 158 230 L 268 110" stroke="#f2b632" stroke-width="3" fill="none"/>
+        <g fill="#f2b632">
+          <g transform="translate(191,194) rotate(132)"><path d="M -7 0 A 7 7 0 0 1 7 0 Z"/></g>
+          <g transform="translate(218,164) rotate(132)"><path d="M -7 0 A 7 7 0 0 1 7 0 Z"/></g>
+          <g transform="translate(246,134) rotate(132)"><path d="M -7 0 A 7 7 0 0 1 7 0 Z"/></g>
+        </g>
+        <text x="211" y="270" text-anchor="middle" fill="#c3d4ec" font-size="13" font-weight="700">Warm</text>
+        <text x="211" y="34" text-anchor="middle" fill="#f2b632" font-size="12" font-weight="700">☀️ warm air</text>
+        <text x="211" y="52" text-anchor="middle" fill="#9aa7c9" font-size="10">rides over cold air</text>
+      </g>
+
+      <!-- STATIONARY FRONT: alternating semicircles (warm side, pointing up)
+           and triangles (cold side, pointing down) on opposite sides -->
+      <g class="front-band" data-front="stationary" tabindex="0" role="button" aria-label="Stationary front">
+        <rect class="hit" x="284" y="8" width="130" height="284" rx="12" fill="rgba(111,183,217,.06)"/>
+        <rect x="296" y="100" width="106" height="50" fill="#c9a876" opacity=".4"/>
+        <rect x="296" y="150" width="106" height="80" fill="#2f5f9e" opacity=".55"/>
+        <path d="M 296 150 h 106" stroke="#9aa7c9" stroke-width="3" fill="none"/>
+        <g transform="translate(312,150)"><path d="M -7 0 A 7 7 0 0 1 7 0 Z" fill="#f2b632"/></g>
+        <g transform="translate(338,150) rotate(180)"><path d="M -6 0 L 0 -11 L 6 0 Z" fill="#6fb7d9"/></g>
+        <g transform="translate(364,150)"><path d="M -7 0 A 7 7 0 0 1 7 0 Z" fill="#f2b632"/></g>
+        <g transform="translate(390,150) rotate(180)"><path d="M -6 0 L 0 -11 L 6 0 Z" fill="#6fb7d9"/></g>
+        <text x="349" y="270" text-anchor="middle" fill="#c3d4ec" font-size="13" font-weight="700">Stationary</text>
+        <text x="349" y="34" text-anchor="middle" fill="#9aa7c9" font-size="12" font-weight="700">⏸️ stalled</text>
+        <text x="349" y="52" text-anchor="middle" fill="#9aa7c9" font-size="10">neither air mass moves</text>
+      </g>
+
+      <!-- OCCLUDED FRONT: purple line with alternating semicircles + triangles
+           on the same side (NWS style), warm air lifted off the ground -->
+      <g class="front-band" data-front="occluded" tabindex="0" role="button" aria-label="Occluded front">
+        <rect class="hit" x="422" y="8" width="130" height="284" rx="12" fill="rgba(111,183,217,.06)"/>
+        <rect x="434" y="124" width="106" height="30" fill="#c9a876" opacity=".35"/>
+        <rect x="434" y="166" width="106" height="64" fill="#2f5f9e" opacity=".45"/>
+        <path d="M 434 160 h 106" stroke="#b892ff" stroke-width="3" fill="none"/>
+        <g fill="#b892ff">
+          <g transform="translate(448,160)"><path d="M -7 0 A 7 7 0 0 1 7 0 Z"/></g>
+          <g transform="translate(472,160)"><path d="M -6 0 L 0 -11 L 6 0 Z"/></g>
+          <g transform="translate(496,160)"><path d="M -7 0 A 7 7 0 0 1 7 0 Z"/></g>
+          <g transform="translate(520,160)"><path d="M -6 0 L 0 -11 L 6 0 Z"/></g>
+        </g>
+        <text x="487" y="270" text-anchor="middle" fill="#c3d4ec" font-size="13" font-weight="700">Occluded</text>
+        <text x="487" y="34" text-anchor="middle" fill="#b892ff" font-size="12" font-weight="700">🌀 merged</text>
+        <text x="487" y="52" text-anchor="middle" fill="#9aa7c9" font-size="9.5">catches the warm front</text>
+      </g>
+    </svg>
+  </div>
+  <div class="explorer">
+    <div class="explorer-left">
+      <div class="photo-stage" id="frStage">
+        <span class="stage-badge" id="frBadge">Front</span>
+        <img id="frImg" src="images/weather-patterns/cold-front-storm.png" alt="Front weather">
+        <div class="stage-caption" id="frCaption">Cold front weather — a line of thunderstorms</div>
+      </div>
+      <div class="chips" id="frChips" role="group" aria-label="Types of fronts"></div>
+    </div>
+    <aside class="info-panel" id="frPanel" aria-live="polite"></aside>
+  </div>
+</section>
+
+<!-- ================= WHY SEASONS ================= -->
+<section id="seasons" class="reveal">
+  <span class="section-tag">Why seasons happen</span>
+  <h2>🌗 It's All About Earth's Tilt</h2>
+  <p class="lead">Most people think summer happens because Earth is closer to the Sun.
+  <b>NASA says that's wrong</b> — Earth is actually <i>closest</i> to the Sun in northern
+  winter! Seasons come from Earth's <b>tilted axis</b>. Click a position in the orbit to
+  see which way the tilt points.</p>
+  <div class="orbit-wrap">
+    <svg id="orbitDiagram" viewBox="0 0 560 420" role="group" aria-label="Earth orbit diagram with four seasonal positions, clickable">
+      <!-- orbit path -->
+      <ellipse cx="280" cy="210" rx="200" ry="150" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="2" stroke-dasharray="6 8"/>
+      <!-- sun -->
+      <circle cx="280" cy="210" r="34" fill="#f2b632"/>
+      <circle cx="280" cy="210" r="46" fill="#f2b632" opacity=".18"/>
+      <text x="280" y="216" text-anchor="middle" fill="#0b1220" font-size="13" font-weight="800">Sun</text>
+
+      <!-- June solstice: north pole tilted TOWARD sun (Earth on left, tilt line points right-down toward sun) -->
+      <g class="orbit-pos" data-pos="june" tabindex="0" role="button" aria-label="June solstice">
+        <circle class="halo-ring" cx="80" cy="210" r="34" fill="none" stroke="transparent"/>
+        <circle class="earth" cx="80" cy="210" r="24" fill="#2f5f9e"/>
+        <path d="M 62 192 L 98 228" stroke="#a5d8f3" stroke-width="3"/>
+        <circle cx="98" cy="228" r="4" fill="#f2b632"/>
+        <path d="M 98 228 L 258 214" stroke="#f2b632" stroke-width="2" opacity=".5"/>
+        <text x="80" y="262" text-anchor="middle" fill="#f2b632" font-size="12" font-weight="700">June solstice</text>
+        <text x="80" y="280" text-anchor="middle" fill="#9aa7c9" font-size="10">N pole tilted toward Sun</text>
+        <text x="80" y="294" text-anchor="middle" fill="#9aa7c9" font-size="10">summer in the north</text>
+      </g>
+
+      <!-- December solstice: north pole tilted AWAY from sun (Earth on right) -->
+      <g class="orbit-pos" data-pos="december" tabindex="0" role="button" aria-label="December solstice">
+        <circle class="halo-ring" cx="480" cy="210" r="34" fill="none" stroke="transparent"/>
+        <circle class="earth" cx="480" cy="210" r="24" fill="#2f5f9e"/>
+        <path d="M 462 192 L 498 228" stroke="#a5d8f3" stroke-width="3"/>
+        <circle cx="462" cy="192" r="4" fill="#f2b632"/>
+        <path d="M 462 192 L 302 208" stroke="#f2b632" stroke-width="2" opacity=".35" stroke-dasharray="4 5"/>
+        <text x="480" y="262" text-anchor="middle" fill="#a5d8f3" font-size="12" font-weight="700">December solstice</text>
+        <text x="480" y="280" text-anchor="middle" fill="#9aa7c9" font-size="10">N pole tilted away from Sun</text>
+        <text x="480" y="294" text-anchor="middle" fill="#9aa7c9" font-size="10">winter in the north</text>
+      </g>
+
+      <!-- March equinox: tilt sideways, both hemispheres get equal light (top) -->
+      <g class="orbit-pos" data-pos="march" tabindex="0" role="button" aria-label="March equinox">
+        <circle class="halo-ring" cx="280" cy="60" r="34" fill="none" stroke="transparent"/>
+        <circle class="earth" cx="280" cy="60" r="24" fill="#2f5f9e"/>
+        <path d="M 280 36 L 280 84" stroke="#a5d8f3" stroke-width="3"/>
+        <text x="330" y="56" fill="#6fbf87" font-size="12" font-weight="700">March equinox</text>
+        <text x="330" y="72" fill="#9aa7c9" font-size="10">equal day and night</text>
+        <text x="330" y="86" fill="#9aa7c9" font-size="10">everywhere on Earth</text>
+      </g>
+
+      <!-- September equinox (bottom) -->
+      <g class="orbit-pos" data-pos="september" tabindex="0" role="button" aria-label="September equinox">
+        <circle class="halo-ring" cx="280" cy="360" r="34" fill="none" stroke="transparent"/>
+        <circle class="earth" cx="280" cy="360" r="24" fill="#2f5f9e"/>
+        <path d="M 280 336 L 280 384" stroke="#a5d8f3" stroke-width="3"/>
+        <text x="330" y="356" fill="#c9a876" font-size="12" font-weight="700">September equinox</text>
+        <text x="330" y="372" fill="#9aa7c9" font-size="10">equal day and night,</text>
+        <text x="330" y="386" fill="#9aa7c9" font-size="10">autumn begins in the north</text>
+      </g>
+
+      <!-- perihelion/aphelion note -->
+      <text x="280" y="410" text-anchor="middle" fill="#9db0c7" font-size="11">Earth's orbit is slightly oval — but distance is NOT why we have seasons</text>
+    </svg>
+  </div>
+  <div class="explorer">
+    <div class="explorer-left">
+      <div class="photo-stage" id="seStage">
+        <span class="stage-badge" id="seBadge">Season</span>
+        <img id="seImg" src="images/weather-patterns/summer-sun.png" alt="Season scene">
+        <div class="stage-caption" id="seCaption">Summer — the Sun's rays hit the north more directly</div>
+      </div>
+      <div class="chips" id="seChips" role="group" aria-label="Seasonal positions"></div>
+    </div>
+    <aside class="info-panel" id="sePanel" aria-live="polite"></aside>
+  </div>
+
+  <h2 style="margin-top:56px">🚫 The Distance Myth — Busted by Numbers</h2>
+  <p class="lead">NASA's Space Place settles it with real distances:</p>
+  <div class="fact-grid">
+    <div class="photo-card" style="--xpc:var(--ice)">
+      <img src="images/weather-patterns/earth-tilt.png" alt="Earth glowing in sunlight with a tilted axis">
+      <div class="pc-body"><span class="big">🌗</span>
+        <h3>Where the tilt came from</h3>
+        <p>NASA's story: long ago, when Earth was young, <b>something big hit Earth</b>
+        and knocked it off-kilter. The rubble from that hit is thought to have become
+        our Moon — and the lean stuck. Ever since, the axis <b>always points the same
+        direction</b> as Earth orbits.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--rain)"><div class="pc-body"><span class="big">🥶</span>
+      <h3>Perihelion — closest, in January</h3>
+      <p>Earth's closest point to the Sun is about <b>91,400,000 miles</b> — and that
+      happens during <b>northern winter</b>. Closest ≠ summer.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--sun)"><div class="pc-body"><span class="big">🥵</span>
+      <h3>Aphelion — farthest, in July</h3>
+      <p>Earth's farthest point is about <b>94,500,000 miles</b> — during <b>northern
+      summer</b>. The 3-million-mile swing barely matters next to 93 million miles.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--ice)"><div class="pc-body"><span class="big">🌍</span>
+      <h3>What actually changes</h3>
+      <p>The <b>angle of the Sun's rays</b>. Tilted toward the Sun → rays hit more
+      directly → more heating → summer. Tilted away → slanted rays → winter. And the
+      tilt is why the north and south hemispheres always have <b>opposite seasons</b>.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= SEASONS IN SEQUENCE ================= -->
+<section id="sequence" class="reveal">
+  <span class="section-tag">Seasons in sequence</span>
+  <h2>🔄 The Year in Four Steps</h2>
+  <p class="lead">"Seasonal changes in weather" means knowing what each season does to
+  the sky, the light, and the land — and that the order never changes.</p>
+  <div class="fact-grid">
+    <div class="photo-card" style="--xpc:var(--sun)">
+      <img src="images/weather-patterns/summer-sun.png" alt="Bright summer sun over a green field">
+      <div class="pc-body"><span class="big">☀️</span>
+        <h3>Summer — rays hit straight</h3>
+        <p>North pole tilted toward the Sun (June solstice). Long days, direct rays,
+        the season of hot afternoons and <b>building thunderstorms</b> — cumulonimbus
+        grows when warm, wet air rises.</p></div></div>
+    <div class="photo-card" style="--xpc:var(--soil)">
+      <img src="images/weather-patterns/autumn-colors.png" alt="Autumn trees in red, orange and gold">
+      <div class="pc-body"><span class="big">🍂</span>
+        <h3>Autumn — the tilt flips back</h3>
+        <p>September equinox: day and night equal everywhere, then shorter days in the
+        north. Air masses get more volatile — <b>fronts sweep through faster</b>, with
+        bigger temperature swings.</p></div></div>
+    <div class="photo-card" style="--xpc:var(--ice)">
+      <img src="images/weather-patterns/winter-snow.png" alt="Snow-covered winter landscape with pale sun">
+      <div class="pc-body"><span class="big">❄️</span>
+        <h3>Winter — rays hit slanted</h3>
+        <p>North pole tilted away (December solstice) — even though Earth is
+        <b>closest</b> to the Sun right now. Short days, low Sun, and cold air masses
+        from the polar regions taking charge.</p></div></div>
+    <div class="photo-card" style="--xpc:var(--spring)">
+      <img src="images/weather-patterns/spring-bloom.png" alt="Spring meadow with wildflowers in bloom">
+      <div class="pc-body"><span class="big">🌸</span>
+        <h3>Spring — the balance returns</h3>
+        <p>March equinox: equal day and night again, days getting longer in the north.
+        Warmer air masses move back in, and clashing fronts bring that
+        <b>changeable, showery</b> pattern.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= BIG IDEAS ================= -->
+<section id="ideas" class="reveal">
+  <span class="section-tag">Big ideas</span>
+  <h2>💡 Six Things Worth Remembering</h2>
+  <div class="fact-grid">
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🌬️</span>
+      <h3>Air mass = one giant air blanket</h3>
+      <p>A huge body of air with roughly the same <b>temperature and humidity</b>
+      everywhere. Formed over polar or tropical regions, land or ocean.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">⚔️</span>
+      <h3>Fronts are the battle lines</h3>
+      <p>The boundary where two air masses meet. <b>Cold front</b> = steep and fast
+      (storms, then cooler); <b>warm front</b> = gentle (long drizzle, then warm).</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">⏸️</span>
+      <h3>Stalled fronts mean stubborn weather</h3>
+      <p>A <b>stationary front</b> barely moves — cloudy and rainy for days. An
+      <b>occluded front</b> is a cold front that caught up with a warm one: complex
+      weather, rain or snow or thunder.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🌗</span>
+      <h3>Tilt, not distance</h3>
+      <p>Earth's axis leans 23.5° and always points the same direction. Seasons come
+      from <b>ray angle</b> — Earth is closest to the Sun in northern winter.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🌏</span>
+      <h3>Hemispheres are opposites</h3>
+      <p>When the north pole tilts toward the Sun it's summer up north and
+      <b>winter down south</b> — same planet, opposite ends of the tilt.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">📅</span>
+      <h3>The order never changes</h3>
+      <p>Solstices (June, December) mark the tilt's extremes; equinoxes (March,
+      September) mark equal day and night. <b>Sun → autumn → winter → spring</b>,
+      forever.</p></div></div>
+  </div>
+</section>
+
+<footer>
+  <b>Weather or Not study page</b> · Georgia Science Olympiad 2027 event list ·
+  front weather from CK-12 flexi "four types of fronts" and LibreTexts Earth Science
+  (Air Masses 11.06, Fronts 11.07); seasons facts, perihelion/aphelion distances and
+  the distance myth from NASA Space Place "What Causes the Seasons?" — all sources
+  verified 2026-12-30.<br>
+  All photographs are AI-generated locally (ComfyUI) and stored in this repo —
+  no licensed images, no network calls.
+</footer>
+
+<script>
+/* ---------------- the four fronts ---------------- */
+const FRONTS = [
+  { id:"cold", name:"Cold Front", emoji:"❄️", img:"images/weather-patterns/cold-front-storm.png",
+    pill:"Cold air undercuts warm air", cap:"Cold front weather — a line of thunderstorms",
+    text:"A <b>cold air mass pushes out a warm air mass</b>. Cold air is denser, so it undercuts the warm air and wedges it up fast. Rising warm air builds towering cumulus — and often thunderstorms.",
+    fact:"After it passes: <b>clear skies and cooler weather</b> — the classic quick change.", color:"var(--rain)" },
+  { id:"warm", name:"Warm Front", emoji:"☀️", img:"images/weather-patterns/warm-front-drizzle.png",
+    pill:"Warm air rides over cold air", cap:"Warm front weather — grey, steady drizzle",
+    text:"A <b>warm air mass slides up and over a cold air mass</b> along a gentle slope. As the warm air rises it cools and condenses, building flat stratus clouds.",
+    fact:"Expect <b>light rain or drizzle</b> that can linger — then warm and clear after it passes.", color:"var(--sun)" },
+  { id:"stationary", name:"Stationary Front", emoji:"⏸️", img:"images/weather-patterns/stationary-rain.png",
+    pill:"Neither air mass moves", cap:"Stationary front weather — rainy days on end",
+    text:"A cold air mass and a warm air mass meet, but <b>neither is strong enough to replace the other</b>. The boundary just sits there, day after day.",
+    fact:"The result: <b>cloudy and rainy for several days</b> — stubborn, stuck weather.", color:"var(--storm)" },
+  { id:"occluded", name:"Occluded Front", emoji:"🌀", img:"images/weather-patterns/cold-front-storm.png",
+    pill:"A cold front catches a warm front", cap:"Occluded front weather — a complex mix",
+    text:"A faster <b>cold front overtakes a warm front</b>, lifting the warm air completely off the ground. The storm ends up wrapped up in a hybrid.",
+    fact:"The weather is <b>complex</b>: rain, snow, or thunderstorms can all show up.", color:"var(--deep)" },
+];
+/* ---------------- the seasonal positions ---------------- */
+const POSITIONS = [
+  { id:"june", name:"June Solstice", emoji:"☀️", img:"images/weather-patterns/summer-sun.png",
+    pill:"North pole tilted Toward the Sun", cap:"Summer — the Sun's rays hit the north more directly",
+    text:"Around June, the <b>north pole tilts toward the Sun</b>. The Sun's rays hit the northern half more directly than at any other time of year — more heating, longer days. That's summer in the north (and winter down south).",
+    fact:"NASA: this is when <b>Earth is farthest from the Sun</b> (aphelion) — proof the distance myth is backwards.", color:"var(--sun)" },
+  { id:"march", name:"March Equinox", emoji:"🌸", img:"images/weather-patterns/spring-bloom.png",
+    pill:"Equal day and night everywhere", cap:"Spring — the balance returns to the north",
+    text:"At an equinox the tilt points sideways relative to the Sun, so <b>day and night are equal everywhere on Earth</b>. In the north, days start getting longer — spring arrives, with warm air masses moving back in.",
+    fact:"Equinox means <b>'equal night'</b> — the hinge between the tilt's extremes.", color:"var(--spring)" },
+  { id:"september", name:"September Equinox", emoji:"🍂", img:"images/weather-patterns/autumn-colors.png",
+    pill:"Equal day and night, autumn begins", cap:"Autumn — shorter days, faster-moving fronts",
+    text:"The year's second equinox: <b>equal day and night again</b>, but now northern days shorten. The temperature gap between polar and tropical air masses grows, so fronts sweep through faster and weather turns more changeable.",
+    fact:"Autumn weather pattern: <b>big swings</b> — sunny, blustery, then rainy.", color:"var(--soil)" },
+  { id:"december", name:"December Solstice", emoji:"❄️", img:"images/weather-patterns/winter-snow.png",
+    pill:"North pole tilted Away from the Sun", cap:"Winter — slanted rays, even at the Sun's closest",
+    text:"Around December, the <b>south pole tilts toward the Sun</b> and the north is tilted away. Slanted rays and short days bring winter — <b>even though Earth is now at its closest point to the Sun</b> (perihelion, ~91.4 million miles).",
+    fact:"NASA: closest to the Sun ≠ summer. <b>Ray angle wins.</b>", color:"var(--ice)" },
+];
+
+/* ---------------- generic explorer factory (same as pages 1–4) ---------------- */
+function makeExplorer(opts){
+  const img = document.getElementById(opts.img),
+        caption = document.getElementById(opts.caption),
+        panel = document.getElementById(opts.panel),
+        badge = document.getElementById(opts.badge),
+        chips = document.getElementById(opts.chips);
+  let cur = null;
+  function show(item){
+    cur = item.id;
+    img.src = item.img; img.alt = item.name;
+    caption.textContent = item.cap;
+    badge.textContent = item.pill;
+    panel.style.setProperty("--xpc", item.color || opts.colorFor && opts.colorFor(item) || "var(--accent)");
+    panel.classList.add("glow");
+    panel.innerHTML =
+      `<h3>${item.emoji} ${item.name}</h3><span class="fact-pill">${item.pill}</span>` +
+      `<p>${item.text}</p><p class="fact-line">${item.fact}</p>` +
+      `<p class="hint">${opts.hint}</p>`;
+    for (const c of chips.children) c.classList.toggle("on", c.dataset.id === item.id);
+    for (const b of document.querySelectorAll(".front-band"))
+      b.classList.toggle("on", b.dataset.front === item.id);
+    for (const p of document.querySelectorAll(".orbit-pos"))
+      p.classList.toggle("on", p.dataset.pos === item.id);
+  }
+  function render(list){
+    chips.innerHTML = "";
+    for (const item of list){
+      const b = document.createElement("button");
+      b.className = "chip"; b.dataset.id = item.id; b.textContent = item.name;
+      b.addEventListener("click", () => show(item));
+      chips.appendChild(b);
+    }
+    show(list[0]);
+  }
+  return { render, show };
+}
+
+/* ---------------- fronts explorer ---------------- */
+const frontExplorer = makeExplorer({
+  img:"frImg", caption:"frCaption", panel:"frPanel", badge:"frBadge", chips:"frChips",
+  hint:"Tap a chip — or click a front in the diagram above.",
+});
+frontExplorer.render(FRONTS);
+
+/* ---------------- seasons explorer ---------------- */
+const seasonExplorer = makeExplorer({
+  img:"seImg", caption:"seCaption", panel:"sePanel", badge:"seBadge", chips:"seChips",
+  hint:"Tap a chip — or click a position in the orbit diagram above.",
+});
+seasonExplorer.render(POSITIONS);
+
+/* ---------------- SVG wiring ---------------- */
+for (const band of document.querySelectorAll("#frontDiagram .front-band")){
+  const item = FRONTS.find(f => f.id === band.dataset.front);
+  band.addEventListener("click", () => frontExplorer.show(item));
+  band.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); frontExplorer.show(item); } });
+}
+for (const pos of document.querySelectorAll("#orbitDiagram .orbit-pos")){
+  const item = POSITIONS.find(p => p.id === pos.dataset.pos);
+  pos.addEventListener("click", () => seasonExplorer.show(item));
+  pos.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); seasonExplorer.show(item); } });
+}
+
+/* ---------------- reveal on scroll ---------------- */
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting){ e.target.classList.add("visible"); io.unobserve(e.target); }
+}, { threshold:.08 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>

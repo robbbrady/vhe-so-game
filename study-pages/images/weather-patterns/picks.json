@@ -1,0 +1,37 @@
+{
+ "_note": "Weather-patterns batch selection verdicts (2026-12-30, montage review, 35-step recipe, de-captioned prompts). winner = candidate suffix (c1/c2/c3). Winner becomes the final <slug>.png for study-pages/weather-patterns.html; page still needs Robb's per-page approval. Each slug judged against the ID feature its prompt names (NASA Space Place seasons + CK-12/LibreTexts front weather) + the standing quality bar (no burned-in text/numbers/logos). Clean batch — all 24 candidates rendered first pass.",
+ "picks": {
+  "earth-tilt": {
+   "winner": "c1",
+   "reason": "Crisp white axis line through a photoreal Earth with sun flare — the tilt reads instantly. c2/c3 axes are thin and yellowish."
+  },
+  "cold-front-storm": {
+   "winner": "c3",
+   "reason": "Textbook shelf/squall line advancing across flat green fields with a rain shaft and clear sky behind — the cold-front story. c1 has a distracting contrail streak; c2's wall is imposing but less 'advancing line'."
+  },
+  "warm-front-drizzle": {
+   "winner": "c1",
+   "reason": "Visible fine rain streaks plus droplets on the window edge over a wet road — the drizzle actually reads as drizzle. c2's rain is barely visible; c3 is cluttered by the car door."
+  },
+  "stationary-rain": {
+   "winner": "c1",
+   "reason": "Drips falling off the leaf, raindrop ripples in the puddle, full soggy-field scene — sells 'rainy days on end'. c2's crumpled leaf is off; c3 crops the branch awkwardly."
+  },
+  "summer-sun": {
+   "winner": "c1",
+   "reason": "High radiant sun over a lush green field with treeline and vivid blue sky. c2's oversized foreground blade distracts; c3's giant wheat ear is unnaturally scaled."
+  },
+  "autumn-colors": {
+   "winner": "c1",
+   "reason": "Quiet path under red and gold maples with fallen leaves — cleanest and most natural. c3 has a sign pole in frame; c2's undergrowth is scruffier."
+  },
+  "winter-snow": {
+   "winner": "c3",
+   "reason": "Lone bare snow-laden tree in an open field with dry grass poking through, low pale sun, cold blue light — reads instantly as winter. c1/c2 are denser woods with less open-landscape calm."
+  },
+  "spring-bloom": {
+   "winner": "c1",
+   "reason": "Most cheerful mix (poppies, cornflowers, lupines) with fresh buds on the branch in soft light. c2 is busier; c3's background is darker and murkier."
+  }
+ }
+}

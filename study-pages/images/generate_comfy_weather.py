@@ -280,6 +280,48 @@ CATEGORIES = {
   "a bright circular halo ring of light around the sun, winter afternoon. "
   "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
 ],
+# Category 5 of 7 — Weather Patterns & Seasons (PDF: "weather patterns",
+# "seasonal changes in weather"). De-captioned prompt style. Seasons facts from
+# NASA Space Place "What Causes the Seasons?" (verified 200, 2026-12-30); front
+# weather from CK-12 flexi fronts + LibreTexts Air Masses/Fronts.
+"weather-patterns": [
+ ("earth-tilt",
+  "Illustration-style render of planet Earth glowing in sunlight against the "
+  "black of space, a clearly tilted rotation axis through the poles marked by "
+  "a thin glowing line, summer side bathed in warm light. "
+  "Pure image with no text, captions or writing anywhere. " + SCIENCE),
+ ("cold-front-storm",
+  "Photograph of a line of towering dark thunderstorm clouds advancing across "
+  "a flat green landscape on the horizon, bright clear sky behind, dramatic "
+  "cold front weather. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("warm-front-drizzle",
+  "Photograph of a quiet grey drizzly day with light rain falling on a wet "
+  "empty road, flat grey sky, water droplets on a window edge, soft gentle "
+  "warm-front weather. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("stationary-rain",
+  "Photograph of a rain-soaked countryside scene under a uniformly overcast "
+  "grey sky, puddles and dripping leaves, endless rainy days weather. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("summer-sun",
+  "Photograph of a bright summer scene: high golden sun over a lush green "
+  "field with long shadows short and warm light, vivid blue sky. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("autumn-colors",
+  "Photograph of autumn deciduous trees in vivid red orange and gold foliage "
+  "along a quiet path, a few leaves fallen on the ground, crisp seasonal "
+  "light. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("winter-snow",
+  "Photograph of a quiet winter landscape with bare snow-covered trees and "
+  "low pale winter sun, cold blue light, snow blanketing the ground. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("spring-bloom",
+  "Photograph of a spring meadow in bloom with colorful wildflowers and "
+  "fresh green buds on trees, soft morning light, gentle warm sunshine. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+],
 }
 
 

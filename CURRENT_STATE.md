@@ -398,11 +398,9 @@ theme + icons approved as authored. Contract: `docs/chunks/08.md`; kickoff:
  (undefined) — stack-band clicks threw; split into assign + render, re-gated
  clean (5 chips + 5 bands, zero broken images, no new console errors).
  Kickoff doc: `docs/chunks/08d-atmosphere-kickoff.md`.
- **Next: Robb reviews page 4 (Clouds & Weather Terms) — built + gated
- 2026-12-30, awaiting approval; then commit and move to page 5 (Weather
- Patterns & Seasons). Nothing chunk-08 pushed yet.**
- **Page 4 (Clouds & Weather Terms) built + gated 2026-12-30, awaiting Robb
- review.** `study-pages/clouds-weather-terms.html`: Cloud Chart (clickable SVG
+ **Page 4 (Clouds & Weather Terms) — Robb approved 2026-12-30** ("looks good.
+ lets keep going"); committed `28dbfe0` (14 files), not pushed.
+ `study-pages/clouds-weather-terms.html`: Cloud Chart (clickable SVG
  altitude diagram, high/mid/low bands + 7-cloud explorer with NOAA NESDIS
  predictions), Also On the Chart (cirrocumulus, altostratus, nimbostratus),
  Big Four photo cards, Special Clouds (lenticular, orographic, contrails,
@@ -418,7 +416,32 @@ theme + icons approved as authored. Contract: `docs/chunks/08.md`; kickoff:
  donut, halo c2). Gate: `node --check` clean, balance OK, 7 chips + 3 bands,
  zero broken images, zero console messages. Kickoff doc:
  `docs/chunks/08e-clouds-kickoff.md`.
-**Date:** 2026-12-30
+ **Page 5 (Weather Patterns & Seasons) — Robb approved 2026-12-31** ("looks
+ good. keep going", after one review round). Review round: Robb compared the
+ front symbols against an NWS chart — fixed in-session: warm front was full
+ circles → NWS semicircles; stationary was rectangles → alternating
+ semicircles (warm side) + triangles (cold side); occluded was gray mixed →
+ purple line with same-side alternating semicircles + triangles; cold-front
+ triangles re-aimed along the corrected wedge. Also shortened the occluded
+ subtext that clipped at the band edge. Gate re-run clean after the fix.
+ `study-pages/weather-patterns.html`: clickable SVG front diagram
+ (cold/warm/stationary/occluded, air-mass motion drawn) + 4-front explorer;
+ clickable Earth-orbit SVG (June/December solstices, both equinoxes) + seasons
+ explorer; distance-myth cards with NASA perihelion/aphelion numbers; Seasons
+ in Sequence photo cards; Big Ideas. Grounded in NASA Space Place "What Causes
+ the Seasons?" (verified 200), CK-12 flexi "four types of fronts" (via Tavily
+ extract — ck12.org direct fetches 403 now), LibreTexts Earth Science Air
+ Masses 11.06 / Fronts 11.07 (both 200). Images: 8 slugs × 3 candidates at 35
+ steps, clean first-pass batch; winners promoted + checksum-verified
+ (earth-tilt c1, cold-front-storm c3, warm-front-drizzle c1, stationary-rain
+ c1, summer-sun c1, autumn-colors c1, winter-snow c3, spring-bloom c1). Gate:
+ `node --check` clean (caught + fixed 8 multi-line JS data strings — keep JS
+ data strings single-line), balance OK, 4+4 chips + 4+4 diagram targets, zero
+ broken images, zero console messages. Kickoff doc:
+ `docs/chunks/08f-weather-patterns-kickoff.md`.
+ **Next: commit page 5, then page 6 (Severe Weather, `severe-weather.html`).
+ Nothing chunk-08 pushed yet.**
+**Date:** 2026-12-31
 
 ## Study-page rebuild conventions (Robb-approved 2026-12-28)
 
