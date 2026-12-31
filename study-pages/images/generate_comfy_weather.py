@@ -322,6 +322,99 @@ CATEGORIES = {
   "fresh green buds on trees, soft morning light, gentle warm sunshine. "
   "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
 ],
+# Category 6 of 7 — Severe Weather (PDF: "types of severe weather", "severe
+# weather photographs", "major weather events or disasters"). De-captioned
+# prompt style. Quality bar: no burned-in text/numbers/logos, believable
+# scenery, irregular natural shapes (hail, damage).
+"severe-weather": [
+ ("lightning-strike",
+  "Photograph of a bright forked lightning bolt striking down from a dark "
+  "storm cloud to a flat rural field at night, vivid electric-blue channel "
+  "branched like a tree, faint glow on the horizon. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("tornado-funnel",
+  "Photograph of a slender grey tornado funnel descending from a dark "
+  "rotating storm base to touch open farmland, swirling dust at its base, "
+  "green-brown fields and a road stretching to the horizon. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("hailstones",
+  "Photograph of dozens of irregular lumpy ice hailstones scattered on dark "
+  "wet grass, translucent chunks of different sizes with rough melted "
+  "surfaces, overcast daylight, close ground-level view. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("shelf-cloud",
+  "Photograph of a long low wedge-shaped shelf cloud advancing across the "
+  "horizon beneath a dark thunderstorm, smooth dark arc rising from the "
+  "ground, turbulent storm sky above and bright sky behind. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("downburst-trees",
+  "Photograph of storm damage in a grove of trees all snapped and bent "
+  "down in one direction like windblown combers, scattered debris on the "
+  "ground, dark broken cloud overhead, straight-line wind aftermath. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("flood-street",
+  "Photograph of a residential street turned into a muddy brown river, "
+  "water covering the road and lapping at front yards, mailboxes and "
+  "fences standing in water, heavy grey sky. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("blizzard-road",
+  "Photograph of a snow-covered country road during a blizzard, dense "
+  "blowing snow streaming horizontally in the wind, bare trees bending, "
+  "whiteout conditions swallowing the horizon, dim overcast light. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("hurricane-space",
+  "Orbital photograph looking down at a huge rotating hurricane from above, "
+  "spiral bands of white cloud wrapping around a small clear eye, deep blue "
+  "ocean visible between the bands, curvature of the Earth at the edge. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+],
+# Category 7 of 7 — Watches, Warnings & Safety (PDF: "weather safety",
+# "watches/warnings"). De-captioned prompt style. Quality bar: no burned-in
+# text/numbers/logos (radio dials, gauges), believable scenery, no people.
+"watches-warnings": [
+ ("watch-sky",
+  "Photograph of a dark rotating storm base on the horizon over open green "
+  "farmland in late afternoon, turbulent greenish-grey sky, tense calm "
+  "before the storm, wide fields and a dirt road. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("warning-supercell-town",
+  "Photograph of a large severe thunderstorm with a heavy dark rain shaft "
+  "approaching a small town at dusk, flattened anvil cloud overhead, "
+  "streets and rooftops in the foreground under deepening storm light. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("lightning-night-house",
+  "Photograph of a cozy two-story house on a grassy hill at night with a "
+  "bright forked lightning bolt striking near a distant tree line, electric "
+  "blue glow lighting the clouds, warm light in one window. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("flooded-road-car",
+  "Photograph of a passenger car driving through a flooded road, muddy "
+  "brown water covering the street deep enough to splash over the wheels, "
+  "bow wave in front of the bumper, submerged lane markings barely visible, "
+  "overcast sky. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("snow-stranded-car",
+  "Photograph of a car partially buried in deep snow on a rural road during "
+  "a blizzard, dense blowing snow streaming horizontally, drifts piled "
+  "against the doors, taillights glowing dimly in the whiteout. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("hurricane-wind-town",
+  "Photograph of a coastal town in strong hurricane-force winds, palm trees "
+  "bending nearly horizontal, litter blowing across the street, dark "
+  "storm bands overhead, rough grey sea visible in the distance. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("emergency-kit",
+  "Photograph of emergency supplies neatly arranged on a wooden table: a "
+  "backpack, sealed water bottles, a flashlight, batteries, canned food, "
+  "a first aid kit and a small battery radio with a plain dial, soft warm "
+  "indoor light. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+ ("storm-window-view",
+  "Photograph looking out from a warm dry room through a rain-speckled "
+  "window at a dark thunderstorm, rain streaking down the glass, a folded "
+  "blanket on the windowsill inside, dim stormy daylight outside. "
+  "Pure photograph with no text, captions or writing anywhere. " + SCIENCE),
+],
 }
 
 

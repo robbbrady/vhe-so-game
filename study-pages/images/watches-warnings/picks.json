@@ -1,0 +1,37 @@
+{
+ "_note": "Watches-warnings batch selection verdicts (2026-12-31, montage review, 35-step recipe, de-captioned prompts). winner = candidate suffix (c1/c2/c3). Winner becomes the final <slug>.png for study-pages/watches-warnings-safety.html; page still needs Robb's per-page approval. Each slug judged against the ID feature its prompt names (NWS alert-ladder/safety pages) + the standing quality bar (no burned-in text/numbers/logos). emergency-kit was the one flagged set: c1 carried an 'ngo' patch and c3 a garbled red label — c2 is the only clean candidate.",
+ "picks": {
+  "watch-sky": {
+   "winner": "c2",
+   "reason": "Massive rotating storm base looming over open fields with the dirt road leading in — the 'be prepared' watch mood without a funnel. c1's descending funnel reads as a tornado (wrong rung); c3's base is a flatter pancake stack."
+  },
+  "warning-supercell-town": {
+   "winner": "c1",
+   "reason": "Heavy dark rain shaft crowding the town street with rooftops in the foreground under deepening storm light — the 'take action' story. c2's shaft is centered but the warm dusk light softens it; c3 is too bright and the town dominates."
+  },
+  "lightning-night-house": {
+   "winner": "c3",
+   "reason": "True night sky with a forked bolt striking near the distant tree line and warm light in one window — matches the prompt beat for beat. c1's porch lighting is brighter than 'one window'; c2's sky is too twilight-blue for night."
+  },
+  "flooded-road-car": {
+   "winner": "c1",
+   "reason": "Clearest flooded-road story: bow wave in front of the bumper, submerged lane markings, overcast sky with the road context. c2's bow wave is bigger but the scene is a mud expanse; c3 similar with less depth read."
+  },
+  "snow-stranded-car": {
+   "winner": "c2",
+   "reason": "Drifts piled against the doors, taillights glowing red, horizontal blowing-snow streamers — the stranded-in-a-blizzard read. c1's blowing snow is good but the car sits lower in the drift; c3's plate area smears into a light blob."
+  },
+  "hurricane-wind-town": {
+   "winner": "c1",
+   "reason": "Palms bending nearly horizontal with litter across the street, dark storm bands overhead and rough grey sea — every prompt feature lands. c2's palms bend less; c3 has more litter but weaker wind pose."
+  },
+  "emergency-kit": {
+   "winner": "c2",
+   "reason": "Only clean candidate: plain backpack, unmarked red first-aid kit, plain-dial radio, no readable text anywhere. c1 has an 'ngo' patch burned into the backpack; c3 has a garbled red label and numbered radio dial."
+  },
+  "storm-window-view": {
+   "winner": "c1",
+   "reason": "Darkest storm sky through rain-streaked glass with the folded blanket on the warm windowsill — the cozy-inside-the-storm contrast. c2/c3 are lighter and the house outside pulls focus."
+  }
+ }
+}

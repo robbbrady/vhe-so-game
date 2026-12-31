@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>Watches, Warnings &amp; Safety — Weather or Not Guide</title>
+<style>
+  :root{
+    --bg:#0b1220;
+    --bg2:#101b30;
+    --card:rgba(255,255,255,.05);
+    --stroke:rgba(255,255,255,.12);
+    --sun:#f2b632;
+    --ice:#a5d8f3;
+    --rain:#6fb7d9;
+    --deep:#2f5f9e;
+    --storm:#9aa7c9;
+    --leaf:#6fbf87;
+    --soil:#c9a876;
+    --spring:#67d4c8;
+    --alert:#e0704f;
+    --alarm:#c94f3d;
+    --accent:#6fb7d9;
+    --text:#e6eef7;
+    --muted:#9db0c7;
+    --radius:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;
+  }
+  /* ---------- animated background ---------- */
+  .bg-orbs{position:fixed;inset:0;z-index:-1;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3;animation:drift 26s ease-in-out infinite alternate}
+  .orb.o1{width:520px;height:520px;background:#16324f;top:-140px;left:-120px}
+  .orb.o2{width:480px;height:480px;background:#3a2c14;bottom:-120px;right:-100px;animation-delay:-8s}
+  .orb.o3{width:380px;height:380px;background:#0f3050;top:40%;left:55%;animation-delay:-16s}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,-50px) scale(1.15)}}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 6vw;background:rgba(11,18,32,.78);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--stroke);
+  }
+  .logo{font-weight:800;font-size:1.25rem;letter-spacing:.5px}
+  .logo span{background:linear-gradient(90deg,var(--sun),var(--rain),var(--ice));-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav ul{display:flex;gap:18px;list-style:none;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;font-size:.92rem;transition:color .2s}
+  nav a:hover{color:#fff}
+
+  /* ---------- hero ---------- */
+  header{
+    min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:70px 6vw 50px;position:relative;
+  }
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:4px;font-size:.8rem;color:var(--sun);
+    border:1px solid var(--stroke);padding:6px 18px;border-radius:99px;background:var(--card);
+  }
+  h1{
+    font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;line-height:1.1;margin:26px 0 14px;
+    background:linear-gradient(120deg,#fff 20%,var(--sun) 50%,var(--rain) 78%,var(--ice));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .subtitle{max-width:640px;color:var(--muted);font-size:1.1rem}
+  .hero-btns{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+  .btn{
+    padding:13px 30px;border-radius:99px;font-weight:700;text-decoration:none;font-size:1rem;
+    transition:transform .2s,box-shadow .2s;cursor:pointer;border:none;display:inline-block;
+  }
+  .btn.primary{background:linear-gradient(90deg,var(--sun),var(--rain));color:#0b1220;box-shadow:0 8px 30px rgba(111,183,217,.35)}
+  .btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--stroke)}
+  .btn:hover{transform:translateY(-3px) scale(1.03)}
+  .float-leaf{position:absolute;pointer-events:none;user-select:none;animation:floaty 9s ease-in-out infinite;opacity:.85}
+  .fl1{top:16%;left:9%;font-size:2.4rem}
+  .fl2{top:60%;left:13%;font-size:1.8rem;animation-delay:-3s}
+  .fl3{top:22%;right:10%;font-size:2rem;animation-delay:-5s}
+  .fl4{top:66%;right:14%;font-size:1.6rem;animation-delay:-7s}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-24px) rotate(6deg)}}
+
+  /* ---------- sections ---------- */
+  section{padding:80px 6vw;max-width:1200px;margin:0 auto}
+  .section-tag{color:var(--accent);text-transform:uppercase;letter-spacing:3px;font-size:.78rem;font-weight:700}
+  h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:850;margin:8px 0 10px}
+  .lead{color:var(--muted);max-width:760px;margin-bottom:34px}
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ---------- explorer (stage + panel + chips) ---------- */
+  .explorer{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}
+  @media(max-width:900px){.explorer{grid-template-columns:1fr}}
+  .explorer-left{display:flex;flex-direction:column;min-width:0}
+  .photo-stage{
+    position:relative;border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    min-height:440px;background:linear-gradient(180deg,#0a101d 0%,#0b1220 60%,#101b30 100%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .photo-stage img{width:100%;height:100%;max-height:560px;object-fit:cover;display:block}
+  .stage-caption{
+    position:absolute;left:0;right:0;bottom:0;padding:10px 18px;font-size:.82rem;color:var(--muted);
+    background:linear-gradient(180deg,transparent,rgba(6,10,18,.88));text-align:center;pointer-events:none;
+  }
+  .stage-badge{position:absolute;top:10px;left:12px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--xpc,var(--sun));background:rgba(11,18,32,.72);border:1px solid var(--stroke);border-radius:999px;padding:4px 12px}
+  .info-panel{
+    background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;min-height:440px;transition:border-color .3s,box-shadow .3s;
+  }
+  .info-panel.glow{border-color:var(--xpc,var(--accent));box-shadow:0 0 34px -12px var(--xpc,var(--accent))}
+  .info-panel h3{font-size:1.5rem;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+  .fact-pill{
+    font-size:.7rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);
+    border:1px solid var(--stroke);padding:4px 12px;border-radius:99px;margin:10px 0 14px;
+    display:inline-block;width:fit-content;
+  }
+  .info-panel p{color:var(--muted);margin-bottom:10px}
+  .info-panel .fact-line{color:#d3deee;background:rgba(255,255,255,.04);border-left:3px solid var(--xpc,var(--accent));padding:10px 14px;border-radius:0 10px 10px 0;margin-top:6px}
+  .info-panel .fact-line b{color:#fff}
+  .info-panel .hint{margin-top:auto;padding-top:18px;font-size:.85rem;color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+  .chip{
+    padding:8px 15px;border-radius:99px;background:var(--card);border:1px solid var(--stroke);
+    font-size:.84rem;cursor:pointer;color:var(--muted);transition:all .2s;font-family:inherit;
+  }
+  .chip:hover{color:#fff;border-color:var(--xpc,var(--accent));transform:translateY(-2px)}
+  .chip.on{color:#fff;border-color:var(--xpc,var(--accent));background:color-mix(in srgb,var(--xpc,var(--accent)) 18%,transparent);box-shadow:0 0 14px -4px var(--xpc,var(--accent))}
+
+  /* ---------- fact cards ---------- */
+  .fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .photo-card{
+    background:linear-gradient(160deg,rgba(47,95,158,.22),rgba(11,18,32,.4));
+    border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;
+    transition:transform .25s,border-color .25s;display:flex;flex-direction:column;
+  }
+  .photo-card:hover{transform:translateY(-5px);border-color:var(--xpc,var(--rain))}
+  .photo-card img{width:100%;height:170px;object-fit:cover;display:block}
+  .photo-card .pc-body{padding:18px 20px 20px}
+  .photo-card .big{font-size:1.6rem;margin-bottom:6px;display:block}
+  .photo-card h3{font-size:1.05rem;margin-bottom:6px}
+  .photo-card p{color:var(--muted);font-size:.92rem}
+  .photo-card.txt .pc-body .big{font-size:2rem}
+  .photo-card.alarm{border-color:rgba(201,79,61,.55);background:linear-gradient(160deg,rgba(201,79,61,.20),rgba(11,18,32,.4))}
+  .photo-card.alarm.pulse{animation:alarmPulse 1.4s ease 2}
+  @keyframes alarmPulse{0%,100%{box-shadow:0 0 0 0 rgba(201,79,61,0)}50%{box-shadow:0 0 42px -6px rgba(201,79,61,.8)}}
+
+  /* ---------- alert ladder diagram ---------- */
+  .stack-wrap{display:flex;justify-content:center;margin:34px 0 6px}
+  .stack-wrap svg{max-width:560px;width:100%;height:auto}
+  .stack-wrap svg text{font-family:"Segoe UI",system-ui,sans-serif}
+  .ladder-rung{cursor:pointer}
+  .ladder-rung rect.hit{transition:filter .2s,opacity .2s}
+  .ladder-rung:hover rect.hit{filter:brightness(1.3)}
+  .ladder-rung.on rect.hit{stroke:#fff;stroke-width:2}
+
+  footer{
+    text-align:center;padding:46px 6vw;color:var(--muted);font-size:.9rem;
+    border-top:1px solid var(--stroke);
+  }
+  footer b{color:var(--text)}
+  @media (prefers-reduced-motion: reduce){
+    .orb,.float-leaf{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+    .photo-card.alarm.pulse{animation:none}
+  }
+</style>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<nav>
+  <div class="logo">📻 <span>Watches &amp; Warnings</span></div>
+  <ul>
+    <li><a href="#ladder">Alert Ladder</a></li>
+    <li><a href="#hazards">By Hazard</a></li>
+    <li><a href="#safety">Safety Moves</a></li>
+    <li><a href="#radio">Getting Alerts</a></li>
+    <li><a href="#ideas">Big Ideas</a></li>
+  </ul>
+</nav>
+
+<header>
+  <span class="float-leaf fl1">📻</span>
+  <span class="float-leaf fl2">⚠️</span>
+  <span class="float-leaf fl3">🌪️</span>
+  <span class="float-leaf fl4">🌊</span>
+  <span class="eyebrow">Weather or Not · Georgia 2027</span>
+  <h1>Watches, Warnings &amp; Safety</h1>
+  <p class="subtitle">The event lists <b>weather safety</b> and <b>watches/warnings</b> — and
+  those words are not interchangeable. This page decodes the National Weather Service alert
+  ladder: what each word means, who issues it, how big the area is — and what to do the
+  moment an alert is issued for your town.</p>
+  <div class="hero-btns">
+    <a class="btn primary" href="#ladder">Climb the Ladder</a>
+    <a class="btn ghost" href="#safety">Safety Moves</a>
+  </div>
+</header>
+
+<!-- ================= ALERT LADDER ================= -->
+<section id="ladder" class="reveal">
+  <span class="section-tag">The alert ladder</span>
+  <h2>🪜 Advisory → Watch → Warning</h2>
+  <p class="lead">Three rungs, three moods: <b>Be Aware</b>, <b>Be Prepared!</b>,
+  <b>Take Action!</b> Click a rung — or tap a chip — to see what each alert tells you.</p>
+  <div class="stack-wrap">
+    <svg id="ladderDiagram" viewBox="0 0 560 300" role="group" aria-label="Alert ladder diagram: Advisory at Be Aware, Watch at Be Prepared, Warning at Take Action, with Tornado Emergency as the highest alert above the ladder">
+      <rect x="0" y="0" width="560" height="300" fill="#0e1830" rx="14"/>
+
+      <!-- TORNADO EMERGENCY: the crown above the ladder -->
+      <g class="ladder-rung" id="emergencyRung" tabindex="0" role="button" aria-label="Tornado Emergency — the NWS highest alert">
+        <rect class="hit" x="150" y="22" width="260" height="46" rx="10" fill="rgba(201,79,61,.28)" stroke="rgba(201,79,61,.8)" stroke-width="1.5"/>
+        <text x="280" y="42" text-anchor="middle" fill="#ffb4a6" font-size="13" font-weight="800">🚨 TORNADO EMERGENCY</text>
+        <text x="280" y="58" text-anchor="middle" fill="#e8c8c0" font-size="10">NWS's highest alert — catastrophic damage confirmed</text>
+      </g>
+
+      <!-- ladder rails -->
+      <rect x="66" y="80" width="6" height="200" rx="3" fill="#243352"/>
+      <rect x="488" y="80" width="6" height="200" rx="3" fill="#243352"/>
+
+      <!-- WARNING -->
+      <g class="ladder-rung" data-level="warning" tabindex="0" role="button" aria-label="Warning — take action">
+        <rect class="hit" x="96" y="92" width="368" height="52" rx="10" fill="rgba(224,112,79,.18)" stroke="rgba(224,112,79,.7)" stroke-width="1.5"/>
+        <text x="280" y="115" text-anchor="middle" fill="#f0a68e" font-size="15" font-weight="800">🟠 WARNING</text>
+        <text x="280" y="133" text-anchor="middle" fill="#d8b8ac" font-size="11">Take Action! — occurring or imminent, city-sized area</text>
+      </g>
+
+      <!-- WATCH -->
+      <g class="ladder-rung" data-level="watch" tabindex="0" role="button" aria-label="Watch — be prepared">
+        <rect class="hit" x="66" y="156" width="428" height="52" rx="10" fill="rgba(111,183,217,.16)" stroke="rgba(111,183,217,.7)" stroke-width="1.5"/>
+        <text x="280" y="179" text-anchor="middle" fill="#a5d8f3" font-size="15" font-weight="800">🔵 WATCH</text>
+        <text x="280" y="197" text-anchor="middle" fill="#b9cde0" font-size="11">Be Prepared! — conditions favorable, large multi-county area</text>
+      </g>
+
+      <!-- ADVISORY -->
+      <g class="ladder-rung" data-level="advisory" tabindex="0" role="button" aria-label="Advisory — be aware">
+        <rect class="hit" x="36" y="220" width="488" height="52" rx="10" fill="rgba(242,182,50,.14)" stroke="rgba(242,182,50,.65)" stroke-width="1.5"/>
+        <text x="280" y="243" text-anchor="middle" fill="#f2b632" font-size="15" font-weight="800">🟡 ADVISORY</text>
+        <text x="280" y="261" text-anchor="middle" fill="#d8c9a4" font-size="11">Be Aware — nuisance-level weather, significant inconvenience</text>
+      </g>
+    </svg>
+  </div>
+  <div class="explorer">
+    <div class="explorer-left">
+      <div class="photo-stage" id="wwStage">
+        <span class="stage-badge" id="wwBadge">Alert</span>
+        <img id="wwImg" src="images/watches-warnings/storm-window-view.png" alt="Weather alert level">
+        <div class="stage-caption" id="wwCaption">Advisory — nuisance-level weather through the window</div>
+      </div>
+      <div class="chips" id="wwChips" role="group" aria-label="Alert levels"></div>
+    </div>
+    <aside class="info-panel" id="wwPanel" aria-live="polite"></aside>
+  </div>
+  <div class="photo-card alarm txt" id="emergencyBanner" style="margin-top:26px"><div class="pc-body"><span class="big">🚨</span>
+    <h3>Above the ladder: Tornado Emergency</h3>
+    <p>When a violent tornado is confirmed touching down with <b>catastrophic damage</b>
+    expected or occurring, the NWS can issue a <b>Tornado Emergency</b> — its highest level
+    of warning for a tornado. It's raised on top of an existing tornado warning for the
+    hardest-hit area. If you ever hear this one: get to your safe room <b>now</b>.</p></div></div>
+</section>
+
+<!-- ================= ALERTS BY HAZARD ================= -->
+<section id="hazards" class="reveal">
+  <span class="section-tag">Alerts by hazard</span>
+  <h2>🗂️ What Each Alert Covers</h2>
+  <p class="lead">The same ladder words get reused for every hazard — but who issues them,
+  how big the area is, and what triggers them all differ. Here's the rundown for the big
+  five.</p>
+  <div class="fact-grid">
+    <div class="photo-card txt" style="--xpc:var(--storm)"><div class="pc-body"><span class="big">🌪️</span>
+      <h3>Tornado alerts — three tiers</h3>
+      <p><b>Tornado Watch:</b> conditions are favorable — issued by the Storm Prediction
+      Center (SPC) for a <b>large, multi-county area</b>. <b>Tornado Warning:</b> a tornado
+      is sighted or indicated by radar — issued by your <b>local</b> NWS office for a
+      <b>city-sized area</b>. <b>Tornado Emergency:</b> catastrophic damage confirmed — the
+      NWS's highest alert.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--sun)"><div class="pc-body"><span class="big">⛈️</span>
+      <h3>Severe thunderstorm alerts</h3>
+      <p><b>Watch:</b> severe storms are possible — be prepared. <b>Warning:</b> a severe
+      thunderstorm is occurring or imminent (hail 1" or gusts 58+ mph) — issued by the
+      local forecast office for a city-sized area. When a warning hits: get inside a
+      <b>substantial building</b> and <b>out of mobile homes</b>.</p></div></div>
+    <div class="photo-card" style="--xpc:var(--soil)">
+      <img src="images/watches-warnings/flooded-road-car.png" alt="A car driving through a flooded street">
+      <div class="pc-body"><span class="big">🌊</span>
+        <h3>Flood alerts — and Turn Around Don't Drown</h3>
+        <p>A <b>Flash Flood Warning</b> means flooding is imminent or occurring —
+        <b>move to high ground now</b>. It can develop in minutes-to-hours <b>even where
+        it isn't raining</b> (rain falls elsewhere and runs in). The numbers:
+        <b>6 inches</b> of fast water knocks over an adult, <b>12 inches</b> carries away
+        most cars, <b>2 feet</b> carries away SUVs and trucks. Never drive or walk into
+        flood water.</p></div></div>
+    <div class="photo-card" style="--xpc:var(--ice)">
+      <img src="images/watches-warnings/snow-stranded-car.png" alt="A car buried in snow during a blizzard">
+      <div class="pc-body"><span class="big">🌨️</span>
+        <h3>Winter alerts</h3>
+        <p>A <b>Blizzard Warning</b> requires sustained/frequent winds or gusts of
+        <b>35 mph or more</b> with falling or blowing snow, visibility below
+        <b>1/4 mile</b> for <b>3 hours or more</b>. Don't travel; if you get stranded,
+        <b>stay with the vehicle</b>. Also on the winter roster: Winter Storm,
+        <b>Ice Storm</b> (~1/4 inch of ice) and <b>Wind Chill</b> warnings. Watches mean
+        be prepared.</p></div></div>
+    <div class="photo-card" style="--xpc:var(--rain)">
+      <img src="images/watches-warnings/hurricane-wind-town.png" alt="Palm trees bending in hurricane-force winds in a coastal town">
+      <div class="pc-body"><span class="big">🌀</span>
+        <h3>Hurricane alerts — and the cone</h3>
+        <p><b>Hurricane Watch:</b> hurricane conditions (74+ mph winds) are possible —
+        the National Hurricane Center issues it about <b>48 hours</b> before
+        tropical-storm-force winds could arrive. <b>Tropical Storm Watch:</b> 39–73 mph
+        winds possible within 48 hours. The <b>forecast cone</b> shows where the storm's
+        center may travel — it stays inside the cone only <b>60–70% of the time</b>, and
+        dangerous wind, rain and surge extend <b>far outside</b> it.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= SAFETY MOVES ================= -->
+<section id="safety" class="reveal">
+  <span class="section-tag">Safety moves</span>
+  <h2>🛡️ When the Alert Is Issued — What Do You Do?</h2>
+  <p class="lead">Every alert comes with an action. These are the moves the NWS teaches —
+  lightning first, because storms move faster than most people expect.</p>
+  <div class="fact-grid">
+    <div class="photo-card" style="--xpc:var(--sun)">
+      <img src="images/watches-warnings/lightning-night-house.png" alt="A house at night with lightning striking near the tree line">
+      <div class="pc-body"><span class="big">⚡</span>
+        <h3>"When Thunder Roars, Go Indoors!"</h3>
+        <p>If you can <b>hear thunder</b>, you are likely <b>within striking distance</b>
+        of the storm. Too many people wait far too long to get to a safe place — that
+        delayed action causes many lightning injuries. Have a lightning safety plan, and
+        <b>cancel or postpone outdoor activities early</b> when thunderstorms are
+        expected.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--leaf)"><div class="pc-body"><span class="big">🏠</span>
+      <h3>Safe places — and not-so-safe places</h3>
+      <p><b>Safe:</b> substantial buildings with wiring/plumbing, and hard-topped
+      vehicles with the windows closed. <b>NOT safe:</b> rain shelters, small sheds, and
+      open vehicles — not a picnic pavilion, not a convertible, not under a tree.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--rain)"><div class="pc-body"><span class="big">🔌</span>
+      <h3>Indoor lightning rules</h3>
+      <p>Once inside: don't touch anything <b>plugged into an outlet</b>, don't touch
+      <b>plumbing</b> (sinks, showers), and skip the <b>corded phone</b>. Cell phones and
+      cordless phones are safe. Keep away from windows and doors — and don't go back
+      outside too soon after the rain stops.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--storm)"><div class="pc-body"><span class="big">🌪️</span>
+      <h3>Tornado warning moves</h3>
+      <p>Go to an <b>interior room on the lowest floor</b> of a sturdy building — a closet
+      or bathroom works — and <b>avoid windows</b>. In a mobile home, vehicle or outdoors:
+      head for the closest substantial shelter. <b>Never</b> try to outrun a tornado in a
+      vehicle.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--ice)"><div class="pc-body"><span class="big">🚗</span>
+      <h3>Winter moves</h3>
+      <p>During a blizzard warning: <b>don't travel</b>. If you get stranded in your car,
+      <b>stay with the vehicle</b> — it's your shelter. Keep the tailpipe clear of snow so
+      you can run the engine briefly for heat, and stay awake if it's running.</p></div></div>
+    <div class="photo-card txt" style="--xpc:var(--soil)"><div class="pc-body"><span class="big">🌊</span>
+      <h3>Flood moves</h3>
+      <p><b>Turn Around Don't Drown.</b> Never drive or walk into flood water — it looks
+      shallower than it is, and the current is stronger than it looks. Flash floods mean
+      <b>move to high ground immediately</b>, even if the sky above you looks calm.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= GETTING ALERTS ================= -->
+<section id="radio" class="reveal">
+  <span class="section-tag">Getting the alerts</span>
+  <h2>📻 How the Warnings Reach You</h2>
+  <p class="lead">An alert only helps if you hear it. The NWS's dedicated radio network
+  runs around the clock — and a stocked kit means you're ready when the worst arrives.</p>
+  <div class="fact-grid">
+    <div class="photo-card txt" style="--xpc:var(--rain)"><div class="pc-body"><span class="big">📻</span>
+      <h3>NOAA Weather Radio</h3>
+      <p>Broadcasts official NWS warnings, watches and forecasts <b>24 hours a day, 365
+      days a year</b> — even in the middle of the night. It's part of the <b>All Hazards
+      network</b> linked to the FCC's Emergency Alert System, with <b>1,000+
+      transmitters</b> covering all 50 states on <b>seven VHF frequencies</b> (162.400–
+      162.550 MHz). Known as the "Voice of NOAA's National Weather Service".</p></div></div>
+    <div class="photo-card" style="--xpc:var(--soil)">
+      <img src="images/watches-warnings/emergency-kit.png" alt="Emergency supplies laid out on a table: backpack, water, flashlight, first aid kit, radio">
+      <div class="pc-body"><span class="big">🎒</span>
+        <h3>Kit up before storm season</h3>
+        <p>A simple emergency kit: <b>water</b> and canned food, a <b>flashlight</b> with
+        spare batteries, a <b>first aid kit</b>, a <b>battery or hand-crank radio</b>, warm
+        clothes, and copies of important numbers. Pack it before you need it — not during
+        the warning.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= BIG IDEAS ================= -->
+<section id="ideas" class="reveal">
+  <span class="section-tag">Big ideas</span>
+  <h2>💡 Six Things Worth Remembering</h2>
+  <div class="fact-grid">
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🪜</span>
+      <h3>The three moods</h3>
+      <p>Advisory = <b>Be Aware</b> (nuisance). Watch = <b>Be Prepared!</b> (conditions
+      favorable). Warning = <b>Take Action!</b> (happening or imminent).</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🗺️</span>
+      <h3>Who issues what</h3>
+      <p><b>Watches</b> come from national centers (SPC for severe weather/tornadoes, NHC
+      for hurricanes) and cover <b>large areas</b>. <b>Warnings</b> come from your
+      <b>local</b> forecast office and cover <b>city-sized areas</b>.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🚨</span>
+      <h3>The top of the ladder</h3>
+      <p>A <b>Tornado Emergency</b> is the NWS's highest alert — violent tornado with
+      catastrophic damage confirmed. Safe room, now.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">⚡</span>
+      <h3>Thunder means go indoors</h3>
+      <p>Hearing thunder = within striking distance. Substantial buildings and
+      hard-topped vehicles — never sheds, shelters or open vehicles.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🌊</span>
+      <h3>Turn Around Don't Drown</h3>
+      <p><b>6 inches</b> of fast water knocks an adult over, <b>12 inches</b> carries cars
+      away, <b>2 feet</b> carries trucks. Never enter flood water — on foot or driving.</p></div></div>
+    <div class="photo-card txt"><div class="pc-body"><span class="big">🌀</span>
+      <h3>The cone isn't the danger zone</h3>
+      <p>The forecast cone tracks the storm's <b>center</b> (inside it 60–70% of the
+      time). Wind, rain and surge spread <b>far outside</b> the cone — watch the whole
+      map, not just the funnel.</p></div></div>
+  </div>
+</section>
+
+<footer>
+  <b>Weather or Not study page</b> · Georgia Science Olympiad 2027 event list · alert
+  definitions from NWS "Understand the Alerts" pages (tornado, severe thunderstorm,
+  flood, winter, hurricane watch/warning); flood-depth numbers from NWS "Turn Around
+  Don't Drown"; lightning safety from NWS "When Thunder Roars, Go Indoors"; radio facts
+  from NOAA Weather Radio (weather.gov/nwr) — all sources verified 2026-12-31.<br>
+  All photographs are AI-generated locally (ComfyUI) and stored in this repo —
+  no licensed images, no network calls.
+</footer>
+
+<script>
+/* ---------------- the three alert rungs ---------------- */
+const ALERTS = [
+  { id:"advisory", name:"Advisory", emoji:"🟡", img:"images/watches-warnings/storm-window-view.png",
+    pill:"Be Aware", cap:"Advisory — nuisance-level weather through the window",
+    text:"An advisory covers <b>nuisance-level weather</b> — it causes significant inconvenience but is not typically threatening to life and property. Example: minor street flooding. The mood is <b>be aware</b>: keep an eye on the sky and the latest forecasts.",
+    fact:"Think of an advisory as a <b>heads-up</b> — annoying and maybe messy, but not take-action dangerous.", color:"var(--sun)" },
+  { id:"watch", name:"Watch", emoji:"🔵", img:"images/watches-warnings/watch-sky.png",
+    pill:"Be Prepared!", cap:"Watch — a dark rotating storm base over open country",
+    text:"A watch means <b>conditions are favorable</b> for the hazard. Watches cover a <b>large, multi-county area</b> and are issued by national centers: the <b>Storm Prediction Center</b> for tornado and severe thunderstorm watches, the <b>National Hurricane Center</b> for hurricane watches. The mood is <b>be prepared</b> — have a plan and a safe room ready.",
+    fact:"Watch = <b>Be Prepared!</b> — big area, issued ahead of time by SPC or NHC.", color:"var(--rain)" },
+  { id:"warning", name:"Warning", emoji:"🟠", img:"images/watches-warnings/warning-supercell-town.png",
+    pill:"Take Action!", cap:"Warning — a severe storm's rain shaft approaching town",
+    text:"A warning means the hazard is <b>occurring or imminent</b> — confirmed by spotters or radar. Warnings are issued by your <b>local NWS forecast office</b> and cover a <b>city-sized area</b>. The mood is <b>take action</b>: move to your safe place now and follow the guidance for that hazard.",
+    fact:"Warning = <b>Take Action!</b> — city-sized area, issued by your local forecast office.", color:"#e0704f" },
+];
+
+/* ---------------- generic explorer factory (same as pages 1–6) ---------------- */
+function makeExplorer(opts){
+  const img = document.getElementById(opts.img),
+        caption = document.getElementById(opts.caption),
+        panel = document.getElementById(opts.panel),
+        badge = document.getElementById(opts.badge),
+        chips = document.getElementById(opts.chips);
+  let cur = null;
+  function show(item){
+    cur = item.id;
+    img.src = item.img; img.alt = item.name;
+    caption.textContent = item.cap;
+    badge.textContent = item.pill;
+    panel.style.setProperty("--xpc", item.color || "var(--accent)");
+    panel.classList.add("glow");
+    panel.innerHTML =
+      `<h3>${item.emoji} ${item.name}</h3><span class="fact-pill">${item.pill}</span>` +
+      `<p>${item.text}</p><p class="fact-line">${item.fact}</p>` +
+      `<p class="hint">${opts.hint}</p>`;
+    for (const c of chips.children) c.classList.toggle("on", c.dataset.id === item.id);
+    for (const b of document.querySelectorAll(".ladder-rung[data-level]"))
+      b.classList.toggle("on", b.dataset.level === item.id);
+  }
+  function render(list){
+    chips.innerHTML = "";
+    for (const item of list){
+      const b = document.createElement("button");
+      b.className = "chip"; b.dataset.id = item.id; b.textContent = item.name;
+      b.addEventListener("click", () => show(item));
+      chips.appendChild(b);
+    }
+    show(list[0]);
+  }
+  return { render, show };
+}
+
+/* ---------------- alert ladder explorer ---------------- */
+const ladderExplorer = makeExplorer({
+  img:"wwImg", caption:"wwCaption", panel:"wwPanel", badge:"wwBadge", chips:"wwChips",
+  hint:"Tap a chip — or click a rung on the ladder above.",
+});
+ladderExplorer.render(ALERTS);
+
+/* ---------------- SVG wiring ---------------- */
+for (const rung of document.querySelectorAll("#ladderDiagram .ladder-rung[data-level]")){
+  const item = ALERTS.find(a => a.id === rung.dataset.level);
+  rung.addEventListener("click", () => ladderExplorer.show(item));
+  rung.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ladderExplorer.show(item); } });
+}
+const emergencyRung = document.getElementById("emergencyRung");
+const emergencyBanner = document.getElementById("emergencyBanner");
+function flashEmergency(){
+  emergencyBanner.scrollIntoView({ behavior:"smooth", block:"center" });
+  emergencyBanner.classList.remove("pulse");
+  void emergencyBanner.offsetWidth; /* restart the animation */
+  emergencyBanner.classList.add("pulse");
+}
+emergencyRung.addEventListener("click", flashEmergency);
+emergencyRung.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flashEmergency(); } });
+
+/* ---------------- reveal on scroll ---------------- */
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting){ e.target.classList.add("visible"); io.unobserve(e.target); }
+}, { threshold:.08 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>

@@ -461,8 +461,28 @@ theme + icons approved as authored. Contract: `docs/chunks/08.md`; kickoff:
  `docs/chunks/08g-severe-weather-kickoff.md`. Page 7 prep done while the
  batch ran: `docs/chunks/08h-watches-warnings-kickoff.md` + generator
  `watches-warnings` category (8 slugs) — left uncommitted until page 7
- lands. **Next: launch the page-7 image batch, then build
- `watches-warnings-safety.html`. Nothing chunk-08 pushed yet.**
+ lands. Committed with page 7.
+ **Page 7 Watches, Warnings & Safety — done, approved (Robb 2026-12-31).**
+ `study-pages/watches-warnings-safety.html`: Alert Ladder (clickable 4-tier
+ SVG: Advisory=Be Aware / Watch=Be Prepared / Warning=Take Action + Tornado
+ Emergency crown; 3-chip explorer, crown rung pulses the emergency banner),
+ Alerts by Hazard (tornado 3-tier SPC-vs-local, severe thunderstorm, flood +
+ TADD 6"/12"/2ft, winter blizzard 35mph/¼mi/3hr, hurricane 74mph/48h +
+ cone 60–70%), Safety Moves (When Thunder Roars Go Indoors, safe/unsafe
+ places, indoor rules, tornado/winter/flood moves), Getting Alerts (NOAA
+ Weather Radio 24/7 All Hazards 1000+ transmitters 7 frequencies + kit),
+ Big Ideas. 8 NWS/NOAA sources verified 2026-12-31. Images: 8 slugs × 3 at
+ 35 steps; **one flag** — emergency-kit c1 had an "ngo" patch and c3 a
+ garbled red label burned in, c2 the only clean candidate (the pick);
+ winners promoted + checksum-verified (watch-sky c2, warning-supercell-town
+ c1, lightning-night-house c3, flooded-road-car c1, snow-stranded-car c2,
+ hurricane-wind-town c1, emergency-kit c2, storm-window-view c1). Gate:
+ `node --check` clean, balance OK, chips/rungs/crown/banner browser-verified,
+ all 8 images load, zero console errors. Kickoff doc:
+ `docs/chunks/08h-watches-warnings-kickoff.md`. **Phase 1 complete — all 7
+ pages built and approved. Next: Phase 2, ~200 questions derived from the
+ seven approved pages (correct answer FIRST, source: research, verified
+ URLs), then Phase 3 integration. Nothing chunk-08 pushed yet.**
 **Date:** 2026-12-31
 
 ## Study-page rebuild conventions (Robb-approved 2026-12-28)
