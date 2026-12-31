@@ -35,7 +35,9 @@ Read `CURRENT_STATE.md` first. It is the handoff between sessions.
 ## Commands
 
 ```
-python3 -m http.server 8000   # dev → http://localhost:8000 (must serve; file:// won't work — the app fetches JSON)
+python3 tools/serve.py            # dev → http://localhost:8000, no-store headers
+                                  # (plain `python3 -m http.server 8000` also works but
+                                  # browsers may heuristically cache index.html → stale assets)
 node --check app.js           # JS syntax — must be clean
 python3 tools/check.py        # data validation: counts, schema, manifest consistency (created in chunk 01)
 ```

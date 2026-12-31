@@ -129,6 +129,11 @@ Question schema unchanged from the existing apps:
 Storage keys (all localStorage, schema-versioned):
 
 - `vhso_players` — profile layer (24Game store/pstore pattern; Guest state in-memory only)
+  Guest "in-memory only" means **tab-session-scoped** (amended 2026-12-31): the guest
+  identity flag + progress/rewards/session live in **sessionStorage** (`so-prep.guest-session`)
+  so they survive full-page round trips to standalone study pages and are gone when the
+  tab closes — never written to disk (localStorage), keeping the kid-privacy invariant.
+  Named-player storage is unchanged (localStorage).
 - `vhso_<subjectid>.progress.v1` — per-subject right/wrong history, streaks, points earned
 - `vhso_<subjectid>.prefs.v1` — category filter, mode
 - `vhso_<subjectid>.session.v1` — active session

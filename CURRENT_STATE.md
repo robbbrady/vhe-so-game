@@ -631,6 +631,13 @@ theme + icons approved as authored. Contract: `docs/chunks/08.md`; kickoff:
   Named-player path unaffected (localStorage). INVARIANT NOTE for specs.md:
   "Guest state is memory-only" now means *tab-session-scoped* — flag for
   Robb to bless or revert.
+  **Update (same day): both flagged items resolved on Robb's delegation.**
+  (1) specs.md §5.1 storage-keys amended: Guest "in-memory only" documented
+  as tab-session-scoped sessionStorage (`so-prep.guest-session`), nothing on
+  disk, named-player localStorage unchanged. (2) `tools/serve.py` added —
+  dev server with `Cache-Control: no-store` headers (verified via curl);
+  AGENTS.md Commands block now recommends it over plain `http.server`,
+  which lets browsers heuristically cache index.html (stale-asset trap).
  All-subject crosscheck (Starry Starry Night, Backyard Biologist) queued
  after Weather or Not.
 **Date:** 2026-12-31
